@@ -2,7 +2,7 @@
 
 **Project:** AI-Assisted P&ID Equipment Scope Identification and Annotation System
 **Phase:** 1 of 8 (New Architecture Checklist): Requirements & Scope only
-**Status:** Approved by project owner on 2026-10-26. Amended on 2026-10-26 during Phase 2 (see Section 14). Technology stack and AI models are NOT decided here (Phases 2–3).
+**Status:** Approved by project owner on 2026-10-26. Amended on 2026-10-26 during Phases 2 and 3 (see Section 14). Technology stack and AI models are NOT decided here (Phases 2–3).
 
 ## Context
 
@@ -81,7 +81,7 @@ Stage 1 = type only · Stage 2 = + nearby text/OCR · Stage 3 = context-aware (n
 |---|---|---|---|---|
 | Pump, tank, expansion tank, vessel, heater, heat exchanger/cooler (R02) | Include | – | – | – |
 | Operating filter/strainer/purifier (R26) | Review | Include if text confirms operating unit | – | Review |
-| Field instrument (R03) | Include if clearly field instrument | PT/LT/TT/FT/PI/TI/LI/FE… → Include; PIC/FIC/PA/HOS/ZSC/GS… → Review (R24) | – | Review |
+| Field instrument (R03) | Review: symbol alone not enough *(amended 2026-10-26, Phase 3; was "Include if clearly field instrument")* | PT/LT/TT/FT/PI/TI/LI/FE… → Include; PIC/FIC/PA/HOS/ZSC/GS… → Review (R24) | – | Review |
 | Confirmed DCS/logic/signal symbol (R01) | Exclude | – | – | Review if ambiguous |
 | Off-page connector, line ID, note, legend, title block (R16/R17) | Exclude / no equipment record | – | – | – |
 | Pipe fittings: reducer, flange, blind, spectacle blind (R12/A11) | Exclude (record kept) | – | – | – |
@@ -125,7 +125,7 @@ Evaluation constraints (never assign status alone): R13, R14, R15, R18, R19, R21
 
 ## 8. Constraints
 
-Individual one-semester project; single MacBook Pro M4 Max, 36 GB, macOS; local network only; no cloud, no paid APIs; pretrained models only (fine-tuning only as justified fallback); confidential company drawings stay local; criteria owned by the department and not formally approved.
+Individual one-semester project; single MacBook Pro M4 Max, 36 GB, macOS; local network only; no cloud, no paid APIs; pretrained models only, no fine-tuning *(amended 2026-10-26, Phase 3; was "fine-tuning only as justified fallback")*; confidential company drawings stay local; criteria owned by the department and not formally approved.
 
 ## 9. Assumptions
 
@@ -149,8 +149,8 @@ No access control beyond anonymous sessions while company drawings are shown (mi
 | OQ3 | Approved marking colour/style (V01, V19) | Department |
 | OQ4 | Completeness of the annotated archive (V02) | Department |
 | OQ5 | Safe number of parallel AI jobs; confirm ≤ 3 min/page | Phase 4 |
-| OQ6 | Detector class coverage for pumps, tanks, vessels, heaters | Phase 3/4 |
-| OQ7 | Stage-3 context-aware method | Phase 3 |
+| OQ6 | Detector class coverage for pumps, tanks, vessels, heaters (Phase 3: no pretrained detector covers them; OWLv2 with example crops selected provisionally) | Phase 4 |
+| OQ7 | Stage-3 context-aware method (Phase 3: geometric line tracing selected provisionally) | Phase 4 |
 | OQ8 | False-Exclude cap value | After baseline testing |
 
 ## 12. Changes from the proposal (for the traceability table)
@@ -180,6 +180,8 @@ D1 Manual Add + move/resize + delete · D2 KKS editable anytime · D3 KKS warnin
 
 Amendments during Phase 2 (2026-10-26): D44 NFR-02 limited to interactive actions + NFR-15 for large/complex exports · D45 PDF-only uploads (FR-01, scope, A5 withdrawn).
 
+Amendments during Phase 3 (2026-10-26): D46 no fine-tuning (§8) · D47 instrument symbols Review at Stage 1, Stage 2 decides from the bubble code; panel symbols Exclude only if confirmed DCS/logic (§5).
+
 ## 14. Amendments (2026-10-26, during Phase 2)
 
 Approved by the project owner while making Phase 2 decisions. Original wording is kept in `history.md` and in this section.
@@ -191,3 +193,11 @@ Approved by the project owner while making Phase 2 decisions. Original wording i
 | Scope, FR-01 | PDFs/images; PDF/PNG/JPG/TIFF | PDFs only | All department inputs are PDFs; no image-handling code or extra image library needed |
 | A5 | Annotated output is a PDF even for image input | Withdrawn | No image inputs remain |
 
+### Amendments during Phase 3 (2026-10-26)
+
+Approved by the project owner together with the Phase 3 specification (`Phase3_AI_ML_Architecture.md`, Section 13).
+
+| Item | Original | Amended | Reason |
+|---|---|---|---|
+| §8 Constraints | Pretrained models only; fine-tuning only as justified fallback | Pretrained models only; no fine-tuning (ADR-015) | Owner's decision: no labelled data available beyond the 69 pairs needed for examples, rule development and evaluation |
+| §5 Field instrument row (R03), Stage 1 | Include if clearly field instrument | Review: the symbol alone is not enough. Stage 2 decides from the bubble code (field codes → Include R03; controller, alarm, switch codes → Review R24). Panel and aux-panel symbols stay Review at Stage 1 and are Excluded (R01) only when confirmed as DCS, logic or signal symbols. | A Stage 1 Include could never be moved to Review by the Stage 2 code, because later stages never overturn earlier decisions (FR-06) |

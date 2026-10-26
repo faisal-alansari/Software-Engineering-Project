@@ -119,3 +119,83 @@
 **Reason:** Simplest architecture that meets the Phase 1 requirements for one developer on one laptop, without adding unproven services.
 
 **Outcome / Next Direction:** Phase 2 approved. Open points (job-queue behaviour, time limit, export time, browser memory, coordinate accuracy, worker count) are validated in Phase 4; image resolution and model compatibility in Phase 3. Phase 3 not started.
+
+### 2026-10-26 | Pretrained Models Only, No Fine-Tuning
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** No AI model will be trained or fine-tuned. Only pretrained models, and local VLMs, are used as published. Replaces the earlier "limited fine-tuning as a justified fallback".
+
+**Reason:** Not enough data: the 69 available drawing pairs are needed for examples, rule development and evaluation.
+
+**Outcome / Next Direction:** Equipment types that no pretrained model covers are handled by Manual Add and Review.
+
+### 2026-10-26 | Equipment Detection Strategy (Provisional)
+
+**Category:** Decision
+
+**Status:** Selected (provisional, pending Phase 4 validation)
+
+**Summary:** A published RF-DETR P&ID detector (`dimtri009`) finds valves, fittings and instruments. Major equipment (pumps, tanks, heaters, heat exchangers, filters, motors) is found by OWLv2 one-shot detection from a small library of example crops (3–5 per class) that the project owner cuts from the 13 unmarked drawings. Template matching and a local VLM are compared against it in Phase 4.
+
+**Reason:** No public pretrained P&ID detector covers both major equipment and valves/instruments, and fine-tuning is excluded.
+
+**Outcome / Next Direction:** Coverage, accuracy, time and memory tested in Technical Validation 1.
+
+### 2026-10-26 | Local VLM Not Used as the Primary Detector or Decision-Maker
+
+**Category:** Decision
+
+**Status:** Rejected (as primary approach); small VLM probe planned for Phase 4
+
+**Summary:** Using only a local VLM (e.g., Qwen3.5-9B) to find equipment and decide Include/Exclude/Review was considered and rejected as the main approach. A VLM remains the fallback for the context stage.
+
+**Reason:** Published benchmarks show poor box accuracy and near-chance connectivity reading for small VLMs; decisions would not be traceable to rule IDs; large drawings would need too many VLM calls.
+
+**Outcome / Next Direction:** A small VLM probe in Phase 4 adds measured evidence on the owner's drawings.
+
+### 2026-10-26 | Text Reading and Context Method (Provisional)
+
+**Category:** Decision
+
+**Status:** Selected (context method provisional, pending Phase 4 validation)
+
+**Summary:** KKS/tag text is read from the PDF's own text layer when available, otherwise with PaddleOCR. The context-aware stage uses geometric line tracing to decide manual valves (main path, instrument branch, drain/vent end), otherwise Review.
+
+**Reason:** PaddleOCR was the proposal's candidate and supports this Mac. Line tracing is explainable and cannot invent equipment, while small VLMs perform poorly on connectivity.
+
+**Outcome / Next Direction:** Tested on the owner's drawings in Phase 4. If line tracing is not satisfactory, a local VLM or a hybrid will be explored.
+
+### 2026-10-26 | Drawing Sizes, Render Resolution and Data Split
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Many GT drawings are A1 or larger scans at 400 DPI, contradicting the Phase 2 assumption that most drawings are A3 or smaller. Pages are rendered at their native resolution, capped at 300 DPI. Drawing use: 13 unmarked pairs for example crops and Phase 4 tests, 13 rule-development pairs for rule tests and threshold tuning, about 43 marked pairs for held-out evaluation only.
+
+**Reason:** Avoids oversized images while keeping small tags readable; keeps evaluation drawings separate from anything used for tuning.
+
+**Outcome / Next Direction:** Processing time and browser display for A1 pages measured in Phase 4. Only about 6 ST drawings are in the held-out set (limitation).
+
+### 2026-10-26 | Instrument Decisions Moved to the Text Stage
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Instrument symbols are no longer Included by type alone. They stay Review at the type stage, and the text stage decides from the code in the instrument bubble (field codes Include, controller/alarm/switch codes Review). Panel symbols are Excluded only when confirmed as DCS or logic symbols. Phase 1 rule table amended.
+
+**Reason:** Later stages never overturn earlier decisions, so an instrument Included by type could never be sent back to Review by its controller code.
+
+### 2026-10-26 | Phase 3 AI/ML Architecture Approved
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The Phase 3 AI/ML architecture was approved: pipeline, model and OCR choices, thresholds, fallbacks, the design of the three-approach comparison and eight new decision records. Earlier phases were amended for no fine-tuning, the A1 drawing sizes and the added image-processing libraries.
+
+**Outcome / Next Direction:** Detector, major-equipment and context-stage choices remain provisional until Phase 4 Technical Validation 1. Phase 4 not started.

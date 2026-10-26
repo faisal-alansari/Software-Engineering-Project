@@ -2,7 +2,7 @@
 
 **Project:** AI-Assisted P&ID Equipment Scope Identification and Annotation System
 **Phase:** 2 of 8 (New Architecture Checklist): Technology & Architecture Decisions only
-**Status:** Approved by project owner on 2026-10-26.
+**Status:** Approved by project owner on 2026-10-26. Amended on 2026-10-26 during Phase 3 (see Section 9).
 **Not decided here:** AI models, OCR and the Stage-3 method (Phase 3); API endpoints, schemas and the database schema (Phase 5); ports, processes at startup, security and observability tooling (Phase 6).
 
 ## Context
@@ -116,6 +116,7 @@ Exact endpoints and request/response schemas are defined in Phase 5.
 - The worker also renders an **overview** directly from the PDF at a lower DPI (long side ≤ about 4,096 px) for the zoomed-out view. The UI loads the full-resolution PNG when the user zooms in to read small symbols and KKS tags.
 - Boxes are stored in canonical pixel coordinates. Overview pixel = canonical pixel × (overview DPI ÷ canonical DPI). For export, PDF point = pixel × 72 ÷ DPI, followed by PyMuPDF's derotation for rotated pages. Marks are drawn on a copy of the original PDF page; the original is never changed.
 - Most department drawings are A3 or smaller (owner). At 300 DPI an A3 page is about 17 MP, about 70 MB once decoded in the browser.
+- *Amended 2026-10-26 (Phase 3):* this holds for the ST drawings but not for the GT drawings: about half of the GT drawings are A1 or larger, scanned at about 400 DPI. At the selected 300 DPI cap an A1 page is about 70 MP, so the tile fallback below is likely needed for A1 pages (OQ12). See Section 9.
 - **Fallback** if Phase 4 browser-memory tests fail (OQ12): a tile pyramid made with PyMuPDF clipped renders. The coordinate system stays the same, so the data model and AI are not affected, and no extra library is needed.
 - This approach is based on PyMuPDF's documented API. A round-trip accuracy test on real scans, including rotated pages, is done in Phase 4 (OQ16).
 
@@ -304,8 +305,8 @@ Format (MADR-lite): Status · Context · Decision · Alternatives · Trade-offs 
 | OQ10 | Enforcement mechanism for the 10-minute per-drawing limit | Phase 4 |
 | OQ11 | Simple vs large/complex export criteria and the NFR-15 target; interactive latency while an export runs (fallback: more Uvicorn processes or an export job) | Phase 4 |
 | OQ12 | Browser memory and clarity with the full-resolution canonical PNG; trigger for the tile fallback | Phase 4 |
-| OQ13 | Canonical render DPI, guided by the native resolution of the scanned page images | Phase 3 |
-| OQ14 | Python 3.13 compatibility of the selected models; whether the Stage-3 method needs a separate local model process (would need a new ADR) | Phase 3 |
+| OQ13 | Canonical render DPI, guided by the native resolution of the scanned page images. *Closed in Phase 3: min(native, 300 DPI), ADR-022.* | Phase 3 |
+| OQ14 | Python 3.13 compatibility of the selected models; whether the Stage-3 method needs a separate local model process (would need a new ADR). *Closed in Phase 3: all selected libraries support Python 3.13 on Apple silicon; no separate model process. The in-process library check continues as OQ19.* | Phase 3 |
 | OQ15 | Drawing creation and job deferral in one transaction | Phase 4 |
 | OQ16 | Pixel ↔ PDF-point round-trip accuracy with PyMuPDF on real scans, including rotated pages | Phase 4 |
 
@@ -316,3 +317,17 @@ OQ5 (final number of worker processes) remains open from Phase 1 and is resolved
 ## 8. Decision Log (Q&A, 2026-10-26)
 
 P2-D1 modular monolith · P2-D2 React + TS + react-konva · P2-D3 PostgreSQL 18 · P2-D4 FastAPI · P2-D5 Procrastinate (owner's decision) · P2-D6 one job per drawing · P2-D7 N worker processes, N = 1 initially · P2-D8 polling ~2 s · P2-D9 no automatic retry · P2-D10 10-minute limit · P2-D11 fair interleave · P2-D12 HttpOnly cookie, hash stored · P2-D13 application-layer isolation + tests, 404 for foreign resources · P2-D14 sliding 7-day cookie · P2-D15 local filesystem, UUID paths · P2-D16 shared rule engine · P2-D17 Python 3.13 · P2-D18 SQLAlchemy 2.1 + Alembic · P2-D19 synchronous export (with performance clarification) · P2-D20 major.minor + lockfiles · P2-D21 NFR-02 amended, NFR-15 added · P2-D22 canonical PNG, two-level display, tile fallback, A3 or smaller · P2-D23 periodic cleanup task · P2-D24 `ai` dependency group · P2-D25 components C1–C10 accepted · P2-D26 drawing row is status source of truth · P2-D27 14 focused ADRs, MADR-lite · P2-D28 Uvicorn; PyMuPDF only, no Pillow · P2-D29 PDF-only uploads (FR-01, scope, A5 amended; no limitation note) · P2-D30 TanStack Query + React Router.
+
+---
+
+## 9. Amendments Approved During Phase 3 (2026-10-26)
+
+Approved by the project owner together with the Phase 3 specification (`Phase3_AI_ML_Architecture.md`, Section 13). Original wording is kept above.
+
+| Item | Before | After | Reason |
+|---|---|---|---|
+| §4.3 page sizes | Most department drawings are A3 or smaller | ST drawings are A3; about half of the GT drawings are A1 or larger at about 400 DPI. A1 canonical images are about 70 MP at 300 DPI; the tile display is likely needed for them (OQ12). | Read-only metadata scan of the owner's PDFs |
+| ADR-010 | No other image library unless Phase 3 or 4 shows a need | OpenCV (headless), scikit-image and skan are added to the `ai` dependency group for preprocessing and Stage 3 line tracing. Pillow arrives indirectly through `rfdetr` and `transformers`. The API process still uses PyMuPDF only. | Need shown in Phase 3 (ADR-021) |
+| OQ13 | Render DPI open | Closed: min(native, 300 DPI) (ADR-022) | Phase 3 decision |
+| OQ14 | Python 3.13 compatibility; possible separate model process | Closed: all selected libraries support Python 3.13 on Apple silicon; all models run in-process in the worker (ADR-001 unchanged) | Phase 3 decision |
+| §1 AI models row | Decided in Phase 3 | See `Phase3_AI_ML_Architecture.md` §4.1 | Phase 3 decision |

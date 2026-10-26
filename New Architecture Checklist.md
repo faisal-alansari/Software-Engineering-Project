@@ -31,11 +31,11 @@
 
 **Goal:** Define how the AI pipeline will actually work, beyond naming candidate models.
 
-- [ ] Evaluate pretrained equipment detectors and compare class coverage, especially for pumps, tanks, heaters, valves, and instruments.
-- [ ] Define the AI pipeline: preprocessing → detection → OCR/KKS where feasible → rules/context → Include/Exclude/Review.
-- [ ] Design a comparison of the three approaches requested by the professor: type-based rules, rules + nearby text, and a context-aware method. Define how cases requiring context will be handled.
-- [ ] Select the models/algorithms and document their versions, input/output formats, confidence thresholds, and runtime requirements.
-- [ ] Define fallback behavior for incorrect or missed detections, OCR failure, uncertain results, and model errors.
+- [x] Evaluate pretrained equipment detectors and compare class coverage, especially for pumps, tanks, heaters, valves, and instruments.
+- [x] Define the AI pipeline: preprocessing → detection → OCR/KKS where feasible → rules/context → Include/Exclude/Review.
+- [x] Design a comparison of the three approaches requested by the professor: type-based rules, rules + nearby text, and a context-aware method. Define how cases requiring context will be handled.
+- [x] Select the models/algorithms and document their versions, input/output formats, confidence thresholds, and runtime requirements.
+- [x] Define fallback behavior for incorrect or missed detections, OCR failure, uncertain results, and model errors.
 
 
 
@@ -116,7 +116,7 @@
 **Do not start by drawing all the architecture diagrams.** Work in this order:
 
 - [x] **Start with Phase 1: Requirements & Scope.** Review requirements and decide how to address the professor's feedback, especially Manual Add Equipment, KKS correction, and context-dependent decisions.
-- [ ] **Continue with Phases 2 and 3: Technology & AI Architecture.** Select the initial technical stack and AI design. Do not finalize the detector before testing its class coverage.
+- [x] **Continue with Phases 2 and 3: Technology & AI Architecture.** Select the initial technical stack and AI design. Do not finalize the detector before testing its class coverage.
 - [ ] **Then complete Phase 4: Technical Validation.** Run the two small experiments. Use the observed results to confirm or revise architecture decisions.
 - [ ] **Finish with Phases 5–8: Detailed Design, Testing Plans, Diagrams & Report.** Complete the interfaces, data design, deployment, testing strategy, diagrams, and final rubric review.
 
