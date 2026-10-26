@@ -8,11 +8,11 @@
 
 **Goal:** Confirm exactly what the system will do and identify changes needed after the professor's feedback.
 
-- [ ] Review the submitted proposal and the professor's feedback. Identify the requirements to carry into the architecture.
-- [ ] Define the functional and non-functional requirements, including key targets such as 5–6 simultaneous users and API responses under 3 seconds for normal non-AI actions.
-- [ ] Decide whether to add Manual Add Equipment and Manual KKS/Tag Correction to the system scope. Document the changes.
-- [ ] Convert the equipment-selection criteria into clear Include / Exclude / Review rules. Identify cases that require process context or engineering review.
-- [ ] Finalize the scope, limitations, and assumptions, especially local deployment, drawing confidentiality, and VR workflow requirements that still need confirmation.
+- [x] Review the submitted proposal and the professor's feedback. Identify the requirements to carry into the architecture.
+- [x] Define the functional and non-functional requirements, including key targets such as 5–6 simultaneous users and API responses under 3 seconds for normal non-AI actions.
+- [x] Decide whether to add Manual Add Equipment and Manual KKS/Tag Correction to the system scope. Document the changes.
+- [x] Convert the equipment-selection criteria into clear Include / Exclude / Review rules. Identify cases that require process context or engineering review.
+- [x] Finalize the scope, limitations, and assumptions, especially local deployment, drawing confidentiality, and VR workflow requirements that still need confirmation.
 
 
 
@@ -115,7 +115,7 @@
 
 **Do not start by drawing all the architecture diagrams.** Work in this order:
 
-- [ ] **Start with Phase 1: Requirements & Scope.** Review requirements and decide how to address the professor's feedback, especially Manual Add Equipment, KKS correction, and context-dependent decisions.
+- [x] **Start with Phase 1: Requirements & Scope.** Review requirements and decide how to address the professor's feedback, especially Manual Add Equipment, KKS correction, and context-dependent decisions.
 - [ ] **Continue with Phases 2 and 3: Technology & AI Architecture.** Select the initial technical stack and AI design. Do not finalize the detector before testing its class coverage.
 - [ ] **Then complete Phase 4: Technical Validation.** Run the two small experiments. Use the observed results to confirm or revise architecture decisions.
 - [ ] **Finish with Phases 5–8: Detailed Design, Testing Plans, Diagrams & Report.** Complete the interfaces, data design, deployment, testing strategy, diagrams, and final rubric review.
