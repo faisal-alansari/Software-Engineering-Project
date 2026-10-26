@@ -14,6 +14,8 @@
 - [ ] Convert the equipment-selection criteria into clear Include / Exclude / Review rules. Identify cases that require process context or engineering review.
 - [ ] Finalize the scope, limitations, and assumptions, especially local deployment, drawing confidentiality, and VR workflow requirements that still need confirmation.
 
+
+
 ## Phase 2: Technology & Architecture Decisions
 
 **Goal:** Select the actual technologies and define each part of the system.
@@ -22,6 +24,8 @@
 - [ ] Define how background jobs will run and how each anonymous session's data will stay separate.
 - [ ] Divide the system into clear components. Define the responsibility, inputs, outputs, and dependencies of each component.
 - [ ] Document major decisions in Architecture Decision Records (ADRs), including the reasons, alternatives, and trade-offs.
+
+
 
 ## Phase 3: AI/ML Architecture
 
@@ -32,6 +36,8 @@
 - [ ] Design a comparison of the three approaches requested by the professor: type-based rules, rules + nearby text, and a context-aware method. Define how cases requiring context will be handled.
 - [ ] Select the models/algorithms and document their versions, input/output formats, confidence thresholds, and runtime requirements.
 - [ ] Define fallback behavior for incorrect or missed detections, OCR failure, uncertain results, and model errors.
+
+
 
 ## Phase 4: Technical Validation
 
@@ -53,6 +59,8 @@
 - [ ] Design the database schema and relationships, such as sessions, drawings, jobs, equipment, corrections, and exports.
 - [ ] Define data flow and file storage, separating original files, processed data, and final outputs. Include retention and deletion rules.
 
+
+
 ## Phase 6: Deployment, Security & Lifecycle
 
 **Goal:** Explain how the system will run and be maintained on the local machine.
@@ -62,6 +70,8 @@
 - [ ] Design reliability and scalability: job queue, concurrency limits, failure recovery, and backups.
 - [ ] Define security and observability: anonymous session isolation, file validation, confidentiality, logging, and performance metrics.
 - [ ] Document DevOps/MLOps: Git, automated tests, model/rule versioning, experiment tracking, release process, and rollback.
+
+
 
 ## Phase 7: Testing & Evaluation Strategy
 
@@ -88,6 +98,8 @@
 - [ ] **Deployment Diagram:** Show the system on the MacBook, its network, and resources.
 - [ ] **DevOps/MLOps Lifecycle Diagram:** Show testing, evaluation, release, monitoring, and rollback.
 
+
+
 ### Final document and submission
 
 - [ ] Assemble the architecture report according to rubric sections A–I, including ADRs, contracts, and technical validation evidence.
@@ -96,6 +108,8 @@
 - [ ] Prepare the final submission in the course-required format. The supplied rubric does not specify a mandatory file format.
 
 ---
+
+
 
 ## Recommended Execution Order (Quick Checklist)
 
