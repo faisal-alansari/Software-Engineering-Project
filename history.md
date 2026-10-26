@@ -71,3 +71,51 @@
 **Reason:** Rubric requires measurable targets; confidentiality of company drawings.
 
 **Outcome / Next Direction:** AI time and parallel job limit confirmed in Phase 4 testing. Phase 1 specification approved; Phase 2 not started.
+
+### 2026-10-26 | Procrastinate Selected as Background Job Queue
+
+**Category:** Decision
+
+**Status:** Selected (user-approved)
+
+**Summary:** Background processing jobs are managed by Procrastinate, a job-queue library that stores its jobs in our existing PostgreSQL database. PostgreSQL remains the main database. Alternatives compared: a custom job queue built on PostgreSQL (least dependencies, but all job handling written and maintained by us), Celery or Dramatiq with Redis (industry standard, but adds a Redis service the proposal wanted to avoid), and FastAPI in-process background tasks (jobs lost on restart and AI work competing with the web app).
+
+**Reason:** An established library reduces custom code, implementation complexity and maintenance risk, especially since AI will write most of the code. It reuses PostgreSQL and already provides job management, retries, periodic tasks and worker support.
+
+**Outcome / Next Direction:** Compatibility (PostgreSQL 18, Python 3.13, synchronous AI tasks) and recovery after a crash or restart must be validated in Phase 4.
+
+### 2026-10-26 | Synchronous Export and Export Performance Clarification
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Annotated PDF, CSV of all items and CSV of Include items are generated directly by the web application when requested, not as background jobs. Approved Phase 1 amendment: the 95% under 3 s target applies to normal interactive actions, and simple PDF and CSV exports should also aim for under 3 s. Large or complex annotated exports are excluded from the 3 s target and measured separately (new provisional requirement NFR-15). The criteria separating simple from large/complex exports are set during validation.
+
+**Reason:** Export does not use AI and is usually quick, so a background job adds complexity. But a large annotated drawing may not reliably finish in 3 s, so, like AI processing, its time is measured before a target is set. Exports must not slow down other users' normal actions.
+
+**Outcome / Next Direction:** Export time and its effect on other users measured in Phase 4. If it fails, exports move to a background job.
+
+### 2026-10-26 | PDF-Only Uploads and PyMuPDF Without Pillow
+
+**Category:** Scope Change
+
+**Status:** Selected
+
+**Summary:** Only PDF files can be uploaded; PNG, JPG and TIFF uploads are removed from the scope. The approved Phase 1 upload requirement, scope wording and the assumption about image inputs were amended. Page images for the AI and the review screen (a full-resolution image and a smaller overview) are produced with PyMuPDF only, without an extra image library.
+
+**Reason:** All department drawings are PDFs, so image input support is unnecessary. PyMuPDF can render a page at different resolutions, which covers both display levels with exact coordinate conversion. An extra dependency is added only if Phase 3 or 4 shows a specific need.
+
+**Outcome / Next Direction:** Coordinate accuracy between page images and the exported PDF to be checked in Phase 4.
+
+### 2026-10-26 | Phase 2 Technology and Architecture Decisions
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** One codebase running as a web application and separate background workers (no separate services). FastAPI backend, PostgreSQL 18 database, React web interface with an interactive drawing canvas, Python 3.13. One processing job per drawing page; users' pages are processed in turn; no automatic retry (the user retries or reviews manually); 10-minute limit per page; the number of parallel workers starts at one and is set after Phase 4 measurements. Each anonymous session is identified by a secure browser cookie, and every data access is restricted to its own session, with automated tests. Files are kept in local storage. One page image is shared by the AI and the review screen, with an overview for zooming out. The selection rules form one shared component used by both the workers and the web application. 14 Architecture Decision Records document the choices.
+
+**Reason:** Simplest architecture that meets the Phase 1 requirements for one developer on one laptop, without adding unproven services.
+
+**Outcome / Next Direction:** Phase 2 approved. Open points (job-queue behaviour, time limit, export time, browser memory, coordinate accuracy, worker count) are validated in Phase 4; image resolution and model compatibility in Phase 3. Phase 3 not started.

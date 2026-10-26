@@ -20,10 +20,10 @@
 
 **Goal:** Select the actual technologies and define each part of the system.
 
-- [ ] Finalize the technology stack: frontend, backend, database, file storage, and background worker, including versions.
-- [ ] Define how background jobs will run and how each anonymous session's data will stay separate.
-- [ ] Divide the system into clear components. Define the responsibility, inputs, outputs, and dependencies of each component.
-- [ ] Document major decisions in Architecture Decision Records (ADRs), including the reasons, alternatives, and trade-offs.
+- [x] Finalize the technology stack: frontend, backend, database, file storage, and background worker, including versions.
+- [x] Define how background jobs will run and how each anonymous session's data will stay separate.
+- [x] Divide the system into clear components. Define the responsibility, inputs, outputs, and dependencies of each component.
+- [x] Document major decisions in Architecture Decision Records (ADRs), including the reasons, alternatives, and trade-offs.
 
 
 

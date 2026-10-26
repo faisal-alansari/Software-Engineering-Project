@@ -2,7 +2,7 @@
 
 **Project:** AI-Assisted P&ID Equipment Scope Identification and Annotation System
 **Phase:** 1 of 8 (New Architecture Checklist): Requirements & Scope only
-**Status:** Approved by project owner on 2026-10-26. Technology stack and AI models are NOT decided here (Phases 2–3).
+**Status:** Approved by project owner on 2026-10-26. Amended on 2026-10-26 during Phase 2 (see Section 14). Technology stack and AI models are NOT decided here (Phases 2–3).
 
 ## Context
 
@@ -24,7 +24,7 @@ Classmates take part ONLY in the supervised multi-user demo/test (upload, proces
 
 ## 2. Scope
 
-**In scope (full system):** upload of scanned P&ID PDFs/images (multi-file); page rendering; equipment detection; OCR/KKS extraction and tag association where feasible; progressive 3-stage equipment selection; Include/Exclude/Review initial status with rule ID + reason; human review of all items; **Manual Add Equipment**; **box move/resize**; **mark detection as "Not equipment"**; **equipment type correction**; **manual KKS entry/correction**; full change log; save-for-later; approval with gates; reopen; exports (annotated PDF, CSV all, CSV Include); anonymous multi-user sessions; background processing with queue; local storage with retention and user deletion; automated tests; logging/monitoring; reproducible setup; AI evaluation and 3-approach comparison; manual vs AI-assisted study.
+**In scope (full system):** upload of scanned P&ID PDFs (multi-file); page rendering; equipment detection; OCR/KKS extraction and tag association where feasible; progressive 3-stage equipment selection; Include/Exclude/Review initial status with rule ID + reason; human review of all items; **Manual Add Equipment**; **box move/resize**; **mark detection as "Not equipment"**; **equipment type correction**; **manual KKS entry/correction**; full change log; save-for-later; approval with gates; reopen; exports (annotated PDF, CSV all, CSV Include); anonymous multi-user sessions; background processing with queue; local storage with retention and user deletion; automated tests; logging/monitoring; reproducible setup; AI evaluation and 3-approach comparison; manual vs AI-assisted study.
 
 **Out of scope (unchanged from proposal):** VR application and VR linking; VR company access; user accounts/authentication/roles; cloud deployment; plant control; company-wide rollout; training a model from scratch; autonomous decisions or AI-created rules; processing every company P&ID; GT/ST system-type-specific rule selection (D18).
 
@@ -45,7 +45,7 @@ Classmates take part ONLY in the supervised multi-user demo/test (upload, proces
 
 | ID | Requirement | Origin |
 |---|---|---|
-| FR-01 | Upload up to 5 files at once; PDF/PNG/JPG/TIFF; ≤ 20 MB and ≤ 10 pages per file; invalid/oversized/corrupt files rejected with a clear message. | Proposal + D27, D40 |
+| FR-01 | Upload up to 5 files at once; PDF only; ≤ 20 MB and ≤ 10 pages per file; invalid/oversized/corrupt files rejected with a clear message. *(Amended 2026-10-26: was PDF/PNG/JPG/TIFF.)* | Proposal + D27, D40, D45 |
 | FR-02 | Each PDF page becomes a separate drawing for processing, review and approval. | D23 |
 | FR-03 | Processing runs in the background; user sees status only (Queued / Processing / Done / Failed + message). | Proposal + D41 |
 | FR-04 | Detect equipment: type, bounding box, confidence per item. | Proposal |
@@ -99,7 +99,7 @@ Evaluation constraints (never assign status alone): R13, R14, R15, R18, R19, R21
 | ID | Area | Target | Status |
 |---|---|---|---|
 | NFR-01 | Concurrency | Pass at 6 simultaneous sessions completing upload→review→export; design headroom for 10 | Decided |
-| NFR-02 | Latency (non-AI) | p95 < 3 s with 6 sessions while AI jobs run | Decided |
+| NFR-02 | Latency (interactive) | p95 < 3 s for normal interactive web/API actions with 6 sessions while AI jobs run. Simple PDF and CSV exports also aim to finish within 3 s. *(Amended 2026-10-26.)* | Decided |
 | NFR-03 | AI processing time | ≤ 3 min per page, all stages, single job | Provisional (Phase 4) |
 | NFR-04 | Background processing | AI jobs never block non-AI actions; jobs beyond safe parallel limit queue | Decided (limit set in Phase 4) |
 | NFR-05 | Session isolation | 0 cross-session file/job/result mix-ups | Decided |
@@ -112,6 +112,7 @@ Evaluation constraints (never assign status alone): R13, R14, R15, R18, R19, R21
 | NFR-12 | Resources | CPU/GPU/memory and time per page recorded; peak AI memory ≤ 24 GB of 36 GB (headroom for OS, web app, DB) | Decided (measured Phase 4) |
 | NFR-13 | Availability | No crash/restart during supervised demo sessions | Decided |
 | NFR-14 | Browser | Current desktop Chrome/Safari/Edge; mobile/tablet not required | Decided |
+| NFR-15 | Export time | Large or complex annotated P&ID exports are excluded from the 3 s target and measured separately; simple vs large/complex criteria and target set during Phase 4 validation; exports must not degrade other users' interactive actions below NFR-02. *(Added 2026-10-26.)* | Provisional (Phase 4) |
 
 ## 7. Evaluation requirements
 
@@ -132,7 +133,7 @@ Individual one-semester project; single MacBook Pro M4 Max, 36 GB, macOS; local 
 - A2 The department's annotated versions represent real selection decisions, but may be incomplete (criteria doc V02).
 - A3 Manually added items take Include or Exclude only (not Review).
 - A4 A job interrupted by a restart is marked Failed and can be retried.
-- A5 The annotated output is a PDF even when the input was an image.
+- ~~A5 The annotated output is a PDF even when the input was an image.~~ *Withdrawn 2026-10-26: uploads are PDF-only.*
 - A6 Draft rules are used as-is for the prototype; they are labelled "draft, needs engineering validation" and are not presented as company policy.
 
 ## 10. Limitations and accepted risks
@@ -163,6 +164,7 @@ No access control beyond anonymous sessions while company drawings are shown (mi
 | Approval when no Review left | + warning acknowledgement; save-for-later; reopen | Usability, missed-equipment check |
 | Drawing = file | Drawing = PDF page | Multi-sheet archives |
 | Annotated PDF export | + CSV of all items, CSV of Include items | OQ1 uncertainty |
+| Upload of PDF or image files | PDF only (amended 2026-10-26) | All department drawings are PDFs |
 | Labels "from engineering validation where available" | Department annotated pairs; unmarked = Exclude + discrepancy list; 13 rule-dev pairs excluded | Practical, leakage control |
 | No workflow study | Manual vs AI-assisted study, all 5 measures, by owner | Feedback 5 |
 | False Exclude rate reported | + breakdown by rule/type/stage + live Exclude→Include counter | Feedback 5 emphasis |
@@ -175,3 +177,17 @@ Unchanged: no accounts/roles, local-only, local-first data policy, 60% target, m
 ## 13. Decision log (Q&A, 2026-10-26)
 
 D1 Manual Add + move/resize + delete · D2 KKS editable anytime · D3 KKS warning only · D4 delete = "Not equipment" · D5 manual items: user sets status · D6 type change + rule re-suggest · D7 full change log · D8 updated draft simplified · D9 unknown valve → Review · D10 progressive 3 stages + independent comparison · D11 rule ID + reason · D12 false-Exclude eval breakdown + live counter · D13 escalate Review only · D14 no overturn · D15 stage failure → Review · D16 actuated valve Include · D17 fittings Exclude · D18 no GT/ST input · D19 rule table accepted · D20 approval gate · D21 save for later · D22 reopen · D23 page = drawing · D24 exports · D25 failed → retry/manual · D26 ≤ 3 min/page · D27 20 MB/10 pages · D28 p95 < 3 s · D29 6 tested/10 design · D30 company drawings allowed · D31 7-day retention · D32 delete my data · D33 no access control · D34 5–6 equal users, classmates demo only · D35 annotated pairs as reference · D36 60% + cap later · D37 all 5 study measures · D38 unmarked = Exclude + discrepancy list; 13 pairs excluded · D39 one-colour mark around item + tag · D40 ≤ 5 files per upload · D41 status only · D42 minimum prototype unchanged · D43 study by owner.
+
+Amendments during Phase 2 (2026-10-26): D44 NFR-02 limited to interactive actions + NFR-15 for large/complex exports · D45 PDF-only uploads (FR-01, scope, A5 withdrawn).
+
+## 14. Amendments (2026-10-26, during Phase 2)
+
+Approved by the project owner while making Phase 2 decisions. Original wording is kept in `history.md` and in this section.
+
+| Item | Original | Amended | Reason |
+|---|---|---|---|
+| NFR-02 | p95 < 3 s for non-AI actions with 6 sessions while AI jobs run | p95 < 3 s for normal interactive web/API actions; simple PDF and CSV exports also aim for < 3 s | Export is non-AI and was covered by the original wording; large annotated exports may not reliably meet 3 s |
+| NFR-15 (new) | – | Large/complex annotated exports excluded from 3 s and measured separately; classification criteria and target from Phase 4; no degradation of other users' interactive actions | Export generation is synchronous (Phase 2, ADR-012) |
+| Scope, FR-01 | PDFs/images; PDF/PNG/JPG/TIFF | PDFs only | All department inputs are PDFs; no image-handling code or extra image library needed |
+| A5 | Annotated output is a PDF even for image input | Withdrawn | No image inputs remain |
+

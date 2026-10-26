@@ -10,8 +10,8 @@ This report is updated after each approved phase of the architecture work. Secti
 
 | Section | Content | Status |
 |---|---|---|
-| A | Architecture requirements and design decisions | Requirements and scope complete. ADRs pending (Phase 2). |
-| B | System architecture and component design | Not started (Phase 2) |
+| A | Architecture requirements and design decisions | Complete for Phases 1–2: requirements, scope, ADR-001 to ADR-014. Further ADRs added in later phases. |
+| B | System architecture and component design | Technology stack, components, communication paths, background jobs and session isolation complete (Phase 2). Component diagram pending (Phase 8). AI models pending (Phase 3). |
 | C | Interface and communication architecture | Not started (Phase 5) |
 | D | AI/ML technical architecture | Not started (Phase 3) |
 | E | Data and storage architecture | Not started (Phase 5) |
@@ -20,7 +20,7 @@ This report is updated after each approved phase of the architecture work. Secti
 | H | Reliability, scalability, security and observability | Not started (Phase 6) |
 | I | Architecture validation and technical feasibility | Not started (Phase 4) |
 | – | Mandatory architecture diagrams | Not started (Phase 8, drafts earlier) |
-| – | Proposal-to-Architecture Traceability Table | Started: requirement-level changes recorded |
+| – | Proposal-to-Architecture Traceability Table | Started: requirement-level and Phase 2 technology changes recorded |
 
 ## Introduction
 
@@ -62,7 +62,7 @@ Classmates take part only in the supervised multi-user demonstration and testing
 
 **In scope (full system):**
 
-- Upload of scanned P&ID PDFs and images, including several files at once.
+- Upload of scanned P&ID PDFs, including several files at once.
 - Page rendering, equipment detection, and KKS/tag extraction and association where feasible.
 - Progressive three-stage equipment selection that gives an initial Include, Exclude or Review status, with the rule ID and reason for each item.
 - Human review of all items, including:
@@ -129,7 +129,7 @@ Uploaded → Queued → Processing → In review ⇄ Saved for later
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-01 | Upload up to 5 files at once (PDF, PNG, JPG, TIFF), each at most 20 MB and 10 pages. Invalid, oversized or corrupted files are rejected with a clear message. | Proposal; refined |
+| FR-01 | Upload up to 5 PDF files at once, each at most 20 MB and 10 pages. Invalid, oversized or corrupted files are rejected with a clear message. | Proposal; refined (PDF-only since 2026-10-26) |
 | FR-02 | Each PDF page becomes a separate drawing for processing, review and approval. | New |
 | FR-03 | Processing runs in the background. The user sees the job status: Queued, Processing, Done, or Failed with a message. | Proposal |
 | FR-04 | Detect equipment, with type, bounding box and confidence for each item. | Proposal |
@@ -197,7 +197,7 @@ Exact detector classes and the Stage 3 method are defined in Section D.
 | ID | Area | Target | Status |
 |---|---|---|---|
 | NFR-01 | Concurrency | 6 simultaneous sessions complete upload → review → export. Designed with headroom for 10. | Decided |
-| NFR-02 | Response time (non-AI actions) | 95% of requests under 3 s with 6 sessions while AI jobs are running | Decided |
+| NFR-02 | Response time (interactive actions) | 95% of normal interactive web/API requests under 3 s with 6 sessions while AI jobs are running. Simple PDF and CSV exports also aim to finish within 3 s. | Decided; clarified 2026-10-26 |
 | NFR-03 | AI processing time | At most 3 minutes per page, all stages, single job | Provisional; confirmed in Phase 4 |
 | NFR-04 | Background processing | AI jobs never block non-AI actions. Jobs beyond the safe parallel limit wait in a queue. | Decided; limit set in Phase 4 |
 | NFR-05 | Session isolation | 0 cross-session file, job or result mix-ups | Decided |
@@ -210,6 +210,7 @@ Exact detector classes and the Stage 3 method are defined in Section D.
 | NFR-12 | Resources | CPU, GPU, memory and time per page are recorded. Peak AI memory is at most 24 GB of the 36 GB available. | Decided; measured in Phase 4 |
 | NFR-13 | Availability | No crash or restart during supervised demonstration sessions | Decided |
 | NFR-14 | Browser support | Current desktop Chrome, Safari and Edge. Mobile and tablet are not required. | Decided |
+| NFR-15 | Export generation time | Large or complex annotated P&ID exports are excluded from the 3 s target and measured separately. The criteria separating simple from large/complex exports, and the target, are set during Phase 4 validation. Exports must not slow other users' interactive actions below NFR-02. | Provisional; added 2026-10-26 |
 
 ### A.7 Evaluation and Acceptance Targets
 
@@ -244,7 +245,7 @@ The detailed evaluation design is defined in Section G.
 - A2. The department's annotated drawings show real selection decisions, but they may be incomplete.
 - A3. Manually added items take Include or Exclude only, not Review.
 - A4. A job interrupted by a restart is marked as Failed and can be retried.
-- A5. The annotated output is a PDF, even when the input was an image.
+- A5. *Withdrawn (2026-10-26):* uploads are PDF-only, so the case of an image input no longer exists.
 - A6. The draft rules are used as they are in the prototype. They are labelled as needing engineering validation and are not presented as company policy.
 
 ### A.10 Limitations and Accepted Risks
@@ -269,16 +270,190 @@ The detailed evaluation design is defined in Section G.
 | OQ6 | Detector class coverage for pumps, tanks, vessels and heaters | Phases 3–4 |
 | OQ7 | Choice of the Stage 3 context-aware method | Phase 3 |
 | OQ8 | Maximum acceptable false-Exclude rate | After baseline testing |
+| OQ9 | Procrastinate with PostgreSQL 18, psycopg 3 and Python 3.13; synchronous AI tasks; detection of jobs stalled by a crash or restart | Phase 4 |
+| OQ10 | How the 10-minute limit per drawing is enforced | Phase 4 |
+| OQ11 | Criteria separating simple from large/complex exports and the NFR-15 target; interactive latency while an export runs | Phase 4 |
+| OQ12 | Browser memory and clarity with the full-resolution page image; when to switch to the tile fallback | Phase 4 |
+| OQ13 | Page rendering resolution (DPI), guided by the native resolution of the scans | Phase 3 |
+| OQ14 | Python 3.13 compatibility of the selected models; whether the Stage 3 method needs its own local model process | Phase 3 |
+| OQ15 | Creating drawings and queueing their jobs in one database transaction | Phase 4 |
+| OQ16 | Accuracy of the conversion between page-image pixels and PDF coordinates, including rotated pages | Phase 4 |
 
 ### A.12 Architecture Decision Records (ADRs)
 
-*Pending (Phase 2).* Technology and architecture decisions, such as frontend, backend, database, file storage and background worker, will be recorded here with alternatives, trade-offs and rationale. Requirement-level scope decisions and the reasons for them are listed in the Traceability Table.
+All ADRs below were accepted on 2026-10-26. Each lists the selected option, the alternatives considered, the trade-offs and rationale, and how it is validated. Requirement-level scope decisions are listed in the Traceability Table.
+
+**ADR-001 — Modular monolith with separate worker processes.**
+- *Decision:* one Python codebase running as an API server process and one or more background worker processes, sharing PostgreSQL and the file store. The AI pipeline runs inside the worker.
+- *Alternatives:* separate services (API, worker, AI model server over HTTP).
+- *Rationale / trade-offs:* simplest to build, test and deploy for one developer; slow AI work cannot block interactive requests (NFR-02, NFR-04). Less independent scaling, which 6–10 users do not need. A Stage 3 method needing its own model process would require a new ADR (OQ14).
+- *Validation:* Technical Validation 2 (API → database → job).
+
+**ADR-002 — FastAPI on Uvicorn.**
+- *Decision:* FastAPI 0.162 with Pydantic 2.14 schemas, served by Uvicorn 0.54.
+- *Alternatives:* Django (heavier, includes admin and ORM); Flask (validation and schemas written by hand).
+- *Rationale / trade-offs:* typed request/response schemas and generated OpenAPI documentation support the interface contracts in Section C. CPU-heavy synchronous work shares Python's interpreter lock (OQ11).
+- *Validation:* Technical Validation 2.
+
+**ADR-003 — PostgreSQL 18 as the single database.**
+- *Decision:* PostgreSQL 18 stores all application data and the job-queue tables.
+- *Alternatives:* PostgreSQL 17 (equivalent here); SQLite (only one writer at a time).
+- *Rationale / trade-offs:* the API and the workers write concurrently; one database to back up. A database server must run on the host.
+- *Validation:* Technical Validation 2.
+
+**ADR-004 — Procrastinate as the background job queue (project owner's decision).**
+- *Decision:* Procrastinate 3.10 on the existing PostgreSQL. One job per drawing; sessions take turns through decreasing per-session priority; no automatic retry; 10-minute limit per drawing; hourly cleanup as a periodic task; the drawing record, not the job record, is the status shown to users.
+- *Alternatives:* a custom PostgreSQL job table (`SELECT … FOR UPDATE SKIP LOCKED`); Celery or Dramatiq with Redis; FastAPI in-process background tasks.
+- *Rationale / trade-offs:* an established library reduces custom code and maintenance and adds no new service; retries, periodic tasks and worker handling are built in. The system depends on the library's behaviour and on its running synchronous AI code in a thread.
+- *Validation:* Phase 4 checks compatibility, stalled-job recovery, the time limit and transactional queueing (OQ9, OQ10, OQ15).
+
+**ADR-005 — N worker processes with models loaded once.**
+- *Decision:* each worker process runs one job at a time and loads the models at startup. N = 1 initially; the final N comes from Phase 4 measurements (OQ5).
+- *Alternatives:* one process with a thread pool; a new process for every job.
+- *Rationale / trade-offs:* predictable memory (about N × model size, within the 24 GB limit of NFR-12) and simple failure isolation; throughput limited by one laptop.
+- *Validation:* Technical Validation 1 (memory and time per page).
+
+**ADR-006 — React + TypeScript single-page application with react-konva.**
+- *Decision:* React 19.3 and TypeScript built with Vite 8.3; react-konva 19.3 / Konva 10.9 for drawing, moving and resizing boxes; TanStack Query 5 for server data and polling; React Router 7; Node.js 24 LTS for building.
+- *Alternatives:* server-rendered pages (Jinja2 + HTMX) with plain Konva.js; Streamlit or Gradio; plain `fetch` instead of TanStack Query.
+- *Rationale / trade-offs:* the standard way to build an interactive canvas that stays in sync with stored data (FR-10, FR-11, FR-16); adds TypeScript and a build step.
+- *Validation:* Phase 4 browser memory and clarity check (OQ12).
+
+**ADR-007 — Polling for job status.**
+- *Decision:* the browser polls about every 2 s, only while the session has queued or processing drawings.
+- *Alternatives:* Server-Sent Events; WebSocket.
+- *Rationale / trade-offs:* plain REST and simple to test; up to about 2 s delay, which is acceptable for jobs lasting minutes.
+- *Validation:* included in the NFR-02 latency measurement.
+
+**ADR-008 — Anonymous cookie sessions with application-layer isolation.**
+- *Decision:* a server-generated 256-bit token in an `HttpOnly; SameSite=Lax` cookie, renewed for 7 days on each visit; only its SHA-256 hash is stored. A session-scoped data-access layer requires the session ID for every user-facing query. Another session's resources return 404. Automated cross-session tests.
+- *Alternatives:* token in the URL; token in browser localStorage; PostgreSQL Row-Level Security instead of, or in addition to, application-layer scoping.
+- *Rationale / trade-offs:* simple and well understood, and the token cannot be read by page scripts. Isolation depends on the data-access layer being used everywhere, which the tests check. Clearing cookies loses access to a session; its data is deleted after 7 days.
+- *Validation:* cross-session tests and the supervised multi-user demonstration (NFR-05).
+
+**ADR-009 — Local filesystem storage with UUID paths.**
+- *Decision:* one data root on the host, one directory per session, paths built only from server-generated UUIDs. The database stores each file's relative path, SHA-256 and size.
+- *Alternatives:* MinIO object storage; storing PDFs inside PostgreSQL.
+- *Rationale / trade-offs:* simple, local (NFR-07) and safe against manipulated filenames. Database and files must be kept consistent on deletion.
+- *Validation:* Technical Validation 2 (save and retrieve).
+
+**ADR-010 — One canonical page image, two-level display, PyMuPDF only, PDF-only input.**
+- *Decision:* uploads are PDF only. PyMuPDF renders each page once into a grayscale PNG used by both the AI and the review screen, plus a lower-resolution overview rendered from the PDF. Boxes are stored in page-image pixels and converted to PDF coordinates only at export. No other image library unless Phase 3 or 4 shows a need.
+- *Alternatives:* rendering the PDF in the browser with PDF.js; a tile pyramid from the start; a single image without overview; Pillow for image inputs and downscaling.
+- *Rationale / trade-offs:* one coordinate system everywhere, so boxes always line up (FR-10, FR-11, FR-20). Readable zoom on small symbols and tags for A3-size drawings. The full-resolution image is loaded whole when zoomed in; if this is too heavy, a tile fallback built from PyMuPDF clipped renders keeps the same coordinates.
+- *Validation:* Phase 4 browser memory (OQ12) and coordinate round-trip accuracy (OQ16); resolution chosen in Phase 3 (OQ13).
+
+**ADR-011 — Shared in-process rule engine.**
+- *Decision:* the deterministic rules are a versioned Python library in the shared domain package, called by both the worker and the API.
+- *Alternatives:* rules only in the worker; a separate rules service.
+- *Rationale / trade-offs:* one rule set without drift; immediate rule re-suggestion after a type correction (FR-13); rule-set version recorded with every result (FR-25).
+- *Validation:* rule unit and regression tests on the 13 rule-development pairs (Section G).
+
+**ADR-012 — Synchronous export generation.**
+- *Decision:* the API generates the annotated PDF and both CSV files when requested. Simple exports aim for under 3 s (NFR-02); large or complex annotated exports are measured separately (NFR-15).
+- *Alternatives:* export as a background job.
+- *Rationale / trade-offs:* simple and immediate for a task that needs no AI; CPU-heavy PDF work could slow other requests.
+- *Validation:* Phase 4 export timing and interactive latency during export (OQ11). Fallback: more API processes, or export as a job.
+
+**ADR-013 — Python 3.13, uv, separated AI dependencies, version policy.**
+- *Decision:* Python 3.13 managed by uv with a lock file. AI libraries are in a separate dependency group, and a test checks that the API never imports them. This report states major.minor versions; exact versions are pinned in lock files and recorded in the validation evidence.
+- *Alternatives:* Python 3.12 or 3.14; a separate worker environment from the start; no separation; exact patch versions fixed now.
+- *Rationale / trade-offs:* Python 3.13 is the newest version with PaddlePaddle builds for Apple silicon, keeping the proposal's OCR candidate open; the API stays light (NFR-11). May be revisited if a Phase 3 model requires it (OQ14).
+- *Validation:* clean-checkout setup (Section F); versions recorded in Section I.
+
+**ADR-014 — SQLAlchemy 2.1 with Alembic migrations.**
+- *Decision:* SQLAlchemy 2.1 ORM and Alembic 1.20 migrations, using the psycopg 3 driver also used by Procrastinate.
+- *Alternatives:* SQLModel; raw SQL with psycopg.
+- *Rationale / trade-offs:* standard tooling with versioned schema changes; one more layer to learn.
+- *Validation:* Technical Validation 2.
 
 ---
 
 ## B. System Architecture and Component Design
 
-*Not started (Phase 2).*
+The component diagram is drawn in Phase 8. AI models inside component C5 are selected in Section D (Phase 3).
+
+### B.1 Technology Stack
+
+This report states major.minor versions. Exact versions are pinned in `uv.lock` and `package-lock.json` and recorded in Section I.
+
+| Layer | Technology | Version |
+|---|---|---|
+| Architecture style | Modular monolith: API process + worker process(es) (ADR-001) | – |
+| Language | Python, managed with uv (ADR-013) | 3.13 |
+| Backend API | FastAPI, Pydantic, served by Uvicorn (ADR-002) | 0.162 / 2.14 / 0.54 |
+| Database | PostgreSQL (ADR-003) | 18 |
+| Database access | SQLAlchemy, Alembic, psycopg (ADR-014) | 2.1 / 1.20 / 3.3 |
+| Job queue | Procrastinate on PostgreSQL (ADR-004) | 3.10 |
+| File storage | Local filesystem, UUID paths (ADR-009) | – |
+| PDF processing | PyMuPDF: page rendering and annotated export (ADR-010) | 2.0 |
+| Frontend | React, TypeScript, Vite (ADR-006) | 19.3 / current major / 8.3 |
+| Canvas | react-konva, Konva | 19.3 / 10.9 |
+| Server state and routing | TanStack Query, React Router | 5 / 7 |
+| Frontend build | Node.js | 24 LTS |
+| AI models and runtime | Section D (Phase 3) | – |
+| Logging and metrics | Section H (Phase 6) | – |
+
+### B.2 Components
+
+| # | Component | Technology / location | Responsibility | Inputs → Outputs | Depends on | Failure behaviour |
+|---|---|---|---|---|---|---|
+| C1 | Web UI | React application in the user's browser | Upload; drawing list and status; review canvas (overview and full resolution, add/move/resize boxes, "Not equipment"); item panel (type, KKS, status, rule ID, reason); save for later; approval with warnings; reopen; exports; "Delete my data"; counters | User actions, JSON, page images → REST/JSON requests, uploads | C2 | Shows the API's error message; never holds authoritative state and re-fetches after every change |
+| C2 | API server | FastAPI on Uvicorn, process on the host | HTTP entry point containing modules C2.1–C2.7 | HTTP requests with session cookie → JSON, images, files | C3, C6, C7 | 4xx with a clear message for invalid input; unexpected errors logged as 500 while the process keeps running |
+| C2.1 | Session module | Inside C2 | Create, validate and renew the session cookie; resolve the session ID | Cookie → session ID | C3 | Invalid or expired token → new empty session |
+| C2.2 | Upload and validation | Inside C2 | Validate PDFs, store originals, create one drawing per page, queue jobs fairly (FR-01, FR-02) | Files → drawings, queued jobs | C3, C7, Procrastinate | Invalid files rejected; nothing partial stored |
+| C2.3 | Review service | Inside C2 | Status changes, Manual Add, box edits, "Not equipment", type correction with rule re-suggestion, KKS edits, change log, counters (FR-09 to FR-17, FR-24) | Edits → updated items, change-log entries | C3 | Transaction rolled back; no partial edit |
+| C2.4 | Workflow service | Inside C2 | Drawing state machine, approval gate, reopen, retry or manual review of failed drawings (FR-18, FR-19, FR-21) | Actions → state changes, re-queued jobs | C3, Procrastinate | Illegal transition → 409 with the reason |
+| C2.5 | Export service | Inside C2, synchronous | Annotated PDF on a copy of the original, CSV of all items, CSV of Include items; outdated marking on reopen (FR-20) | Approved drawing → export files | C3, C7, PyMuPDF | Error message; drawing stays approved; export can be retried |
+| C2.6 | Data deletion | Inside C2 | "Delete my data" (FR-22) | Request → empty session | C3, C7 | Files deleted after the database commit; leftovers removed by the cleanup task |
+| C2.7 | File delivery | Inside C2 | Serve page images and exports after the session check | Resource ID → file | C3, C7 | Other session's or missing file → 404 |
+| C3 | Shared domain library | Python package used by C2 and C4 | Data models; session-scoped data access; drawing state machine; rule engine (versioned rules, Stage 1–2 logic, rule IDs and reasons); file-store helper; version registry (FR-25) | Domain calls → domain objects, rule decisions | C6, C7, C8 | Errors raised to the caller |
+| C4 | Worker | Procrastinate worker process(es) on the host | Process one drawing: render page images → AI pipeline → rule stages → store items with versions → In review or Failed; 10-minute limit; hourly cleanup task (FR-03, FR-06, FR-08, FR-23) | Job (drawing ID) → items, images, status | C3, C5, C6, C7, C8 | Any error → drawing Failed with a message; Stage 2/3 failure → items stay Review |
+| C5 | AI pipeline | Python modules running inside C4 | Preprocessing, detector, OCR, tag association and Stage 3 adapters, each with a fixed output format so models can be swapped (FR-04 to FR-06); models selected in Section D | Page image + configuration → detections, OCR results, context decisions | Local model files, C8 | Adapter errors become a controlled failure or Review |
+| C6 | Database | PostgreSQL 18 on the host | Application data and job-queue tables (schema in Section E) | SQL | – | If unavailable: API returns 503, workers wait |
+| C7 | File store | Local filesystem | Original PDFs (never modified), page images, exports; one directory per session | File I/O | – | Disk errors become controlled failures |
+| C8 | Configuration and versions | YAML files in Git, `.env` | Thresholds, resolution, model identifiers, rule-set version, limits | – | – | Invalid configuration → the process does not start |
+| C9 | Evaluation harness | Offline command-line tool | Runs the AI pipeline and rules on the held-out set; metrics; three-approach comparison (Section G) | Evaluation set → metrics, experiment logs | C3, C5, C8 | – |
+| C10 | Logging and metrics | Section H (Phase 6) | Logs, request and job timings, resource usage | Events from C2, C4 → logs, metrics | – | – |
+
+### B.3 Communication Paths
+
+| From → To | Mechanism | Synchronous / asynchronous |
+|---|---|---|
+| Web UI → API | REST/JSON over HTTP on the local network; multipart for uploads | Synchronous |
+| Web UI → API (job progress) | Polling about every 2 s while jobs are active | Asynchronous result, synchronous polls |
+| API → job queue | Procrastinate `defer` (SQL insert) | Asynchronous hand-off |
+| Job queue → worker | Procrastinate fetch (SQL, woken by PostgreSQL LISTEN/NOTIFY) | Asynchronous |
+| API, worker → database | SQL via SQLAlchemy and psycopg 3 | Synchronous |
+| API, worker → file store | Local file I/O | Synchronous |
+| API → rule engine; worker → AI pipeline and rule engine | In-process function calls | Synchronous |
+
+Endpoints and request/response schemas are defined in Section C (Phase 5).
+
+### B.4 Background Processing
+
+- **One job per drawing.** On upload, the API checks each PDF, stores it unchanged, creates one drawing per page and queues one job per drawing in the same database transaction (to be confirmed in Phase 4, OQ15).
+- **Status.** The drawing record is the only status shown to users. The job record is linked to it but internal.
+- **Workers.** N worker processes, each running one job at a time with models loaded once. N = 1 initially, set from Phase 4 measurements (OQ5).
+- **Order.** Sessions take turns page by page: each new job gets a lower priority than the jobs its session already has waiting.
+- **Limits and failures.** 10 minutes per drawing; exceeded → Failed with "timed out". No automatic retry: the user chooses Retry or manual review (FR-21). A job interrupted by a crash or restart is detected when a worker starts and marked Failed (A4).
+- **Cleanup.** An hourly worker task deletes sessions inactive for 7 days, with their files (FR-23).
+- **Capacity.** One upload can contain up to 50 pages. With one worker and the provisional 3 minutes per page, that is about 2.5 hours of processing; turn-taking keeps other users' first pages moving. Real figures come from Phase 4.
+
+### B.5 Session Isolation
+
+- On the first visit, the API creates a random 256-bit token and sends it in an `HttpOnly; SameSite=Lax` cookie. The database stores only its SHA-256 hash. Each visit renews it for 7 days, matching the 7-day data deletion.
+- Every user-facing database query goes through a data-access layer that requires the session ID. A request for another session's drawing, item, image or export returns 404.
+- Files are stored per session under paths made from server-generated UUIDs; uploaded filenames are stored only as text. Files are delivered only through the API after the session check.
+- A worker job carries only the drawing ID; the worker finds the session from the database and writes only inside that session's directory.
+- Automated cross-session tests check that one session cannot list, read, change, approve, export, download or delete another session's data (NFR-05).
+
+### B.6 Page Images and Coordinates
+
+- The worker renders each PDF page once into a grayscale PNG. The AI and the review screen use the same image, so a box has the same coordinates everywhere. The resolution is chosen in Section D (OQ13).
+- A smaller overview is also rendered from the PDF for the zoomed-out view; the full-resolution image is loaded when the user zooms in to read symbols and tags. Most drawings are A3 or smaller.
+- At export, box coordinates are converted from pixels to PDF points (points = pixels × 72 ÷ DPI, with a correction for rotated pages), and the marks are drawn on a copy of the original PDF page.
+- If the full-resolution image proves too heavy for the browser (OQ12), the fallback is a set of image tiles rendered by PyMuPDF with the same coordinates. Coordinate accuracy is checked in Phase 4 (OQ16).
 
 ## C. Interface and Communication Architecture
 
@@ -345,5 +520,16 @@ The rows below cover the requirement-level changes made after the professor's fe
 | "<3 s", "5–6 users", AI time to be decided | p95 < 3 s at 6 sessions; headroom for 10; ≤ 3 min/page (provisional); upload limits; ≤ 24 GB peak AI memory | A.6 | Made measurable |
 | Data kept "as long as needed" | 7-day inactivity deletion and "Delete my data" | A.4 (FR-22, FR-23), A.6 | Defined |
 | Permission to use company drawings open | Confirmed for development, evaluation and demonstration | A.9 (A1) | Resolved |
+| Upload of PDF or image files | PDF files only | A.2, A.4 (FR-01), ADR-010 | Narrowed: all department drawings are PDFs |
+| "<3 s" for normal actions | 3 s target for interactive actions and simple exports; large/complex exports measured separately | A.6 (NFR-02, NFR-15), ADR-012 | Clarified |
+| FastAPI backend (proposed) | FastAPI 0.162 on Uvicorn | ADR-002, B.1, B.2 (C2) | Confirmed |
+| PostgreSQL database (proposed) | PostgreSQL 18, also hosting the job queue | ADR-003, B.1 (C6) | Confirmed; version fixed |
+| Background worker; queue technology "chosen after runtime testing" | Procrastinate 3.10 on PostgreSQL; one job per drawing; worker count from Phase 4 | ADR-004, ADR-005, B.4 | Selected; behaviour validated in Phase 4 |
+| Web frontend (technology not named) | React + TypeScript SPA with react-konva | ADR-006, B.2 (C1) | Selected |
+| Anonymous session ID | HttpOnly cookie token and session-scoped data access with cross-session tests | ADR-008, B.5 | Defined |
+| Local data directory for files | Local filesystem with UUID paths; database stores path, hash and size | ADR-009, B.2 (C7) | Defined |
+| Annotation with PyMuPDF or OpenCV | PyMuPDF for page rendering and annotated export | ADR-010, B.6 | Selected |
+| Deterministic rules "written as normal code" | Shared, versioned rule engine used by worker and API | ADR-011, B.2 (C3) | Defined |
+| Fixed Python and dependency setup | Python 3.13, uv with lock file; AI libraries separated from the API | ADR-013 | Defined |
 
 Unchanged from the proposal: no accounts or roles, local-only deployment, local-first data policy, the 60% target, the minimum prototype, and classmates as test users only.
