@@ -53,11 +53,11 @@
 
 **Goal:** Define how components communicate and how data moves through and is stored by the system.
 
-- [ ] Define the main API endpoints: upload, job status, results, status correction, manual add, tag correction, approval, and export, according to the finalized scope.
-- [ ] Document interface contracts: request/response schemas, protocols, session checks, timeouts, retries, and error handling.
-- [ ] Design the user workflow and job states, including human review, status changes, and blocking approval when unresolved Review items remain.
-- [ ] Design the database schema and relationships, such as sessions, drawings, jobs, equipment, corrections, and exports.
-- [ ] Define data flow and file storage, separating original files, processed data, and final outputs. Include retention and deletion rules.
+- [x] Define the main API endpoints: upload, job status, results, status correction, manual add, tag correction, approval, and export, according to the finalized scope.
+- [x] Document interface contracts: request/response schemas, protocols, session checks, timeouts, retries, and error handling.
+- [x] Design the user workflow and job states, including human review, status changes, and blocking approval when unresolved Review items remain.
+- [x] Design the database schema and relationships, such as sessions, drawings, jobs, equipment, corrections, and exports.
+- [x] Define data flow and file storage, separating original files, processed data, and final outputs. Include retention and deletion rules.
 
 
 

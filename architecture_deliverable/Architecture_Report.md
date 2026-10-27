@@ -12,15 +12,15 @@ This report is updated after each approved phase of the architecture work. Secti
 |---|---|---|
 | A | Architecture requirements and design decisions | Complete for Phases 1–4: requirements, scope, ADR-001 to ADR-022 with their Phase 4 validation results. Further ADRs added in later phases. |
 | B | System architecture and component design | Technology stack (including AI models), components, communication paths, background jobs and session isolation complete (Phases 2–3); integration validated in Phase 4. Component diagram pending (Phase 8). |
-| C | Interface and communication architecture | Not started (Phase 5) |
+| C | Interface and communication architecture | Complete (Phase 5): interfaces, common API contract, 22 endpoints, examples, job interface, workflow states, failure handling. Sequence diagram pending (Phase 8). |
 | D | AI/ML technical architecture | Design complete (Phase 3); Technical Validation 1 results added (Phase 4). OCR runtime revised. The detector (ADR-016), major-equipment method (ADR-017) and Stage 3 (ADR-021) failed their validation gates and stay provisional, pending the owner's discussion with the course instructor. AI execution diagram pending (Phase 8). |
-| E | Data and storage architecture | Not started (Phase 5) |
+| E | Data and storage architecture | Complete (Phase 5): data categories, data flow, logical data model, transactions, retention, versioning, sensitive data. Data-flow and data-model diagrams pending (Phase 8). |
 | F | Deployment and infrastructure architecture | Not started (Phase 6) |
 | G | DevOps, MLOps and lifecycle architecture | Not started (Phase 6, evaluation plan in Phase 7) |
 | H | Reliability, scalability, security and observability | Not started (Phase 6) |
 | I | Architecture validation and technical feasibility | Complete (Phase 4): two experiments with measured results, including failed tests |
 | – | Mandatory architecture diagrams | Not started (Phase 8, drafts earlier) |
-| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI and Phase 4 validation changes recorded |
+| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI, Phase 4 validation and Phase 5 interface and data changes recorded |
 
 ## Introduction
 
@@ -107,6 +107,11 @@ Uploaded → Queued → Processing → In review ⇄ Saved for later
 - One PDF page is one drawing for processing, review and approval.
 - When an approved drawing is reopened, its previous export is marked as outdated, and the drawing must be approved again.
 - A failed drawing can be retried, or reviewed manually by adding all equipment with Manual Add.
+- *Amended (Phase 5, 2026-10-27):* the states stored by the system are Queued, Processing, Failed, In review, Approved and Exported.
+  - "Uploaded" is not stored, because a drawing and its job are created together.
+  - "Saved for later" means the drawing stays In review, with every edit saved immediately.
+  - "Reopened" is an action that returns the drawing to In review.
+  - The full state table is in C.6.
 
 **Item information kept separately:**
 
@@ -289,6 +294,12 @@ The detailed evaluation design is defined in Section G.
 | OQ20 | *Closed (Phase 4):* A1 page 1.27 min end to end; separate A1 target of 7 min (NFR-03) | – |
 | OQ21 | Line-tracing reliability. *Phase 4:* not reliable (27% of marked valves Excluded; 1 of 8 rated decisions correct) | Owner, after discussion with the course instructor |
 | OQ22 | *Answered (Phase 4):* no usable text layer on the test drawings; the "≥ 20 words" rule must be replaced by a KKS-based rule at implementation | Implementation |
+| OQ23 | CSRF protection beyond `SameSite=Lax` (for example, a required custom header on write requests) | Phase 6 |
+| OQ24 | Ports, TLS on the local network, and how the built UI is served | Phase 6 |
+| OQ25 | Backup of the database and file store, consistent with the 7-day deletion | Phase 6 |
+| OQ26 | Log and metric format, including the request ID returned with `internal_error` | Phase 6 |
+| OQ27 | Operator command for deleting a session (FR-23) | Phase 6 |
+| OQ28 | How total review time and correction time are derived from the study timing data (E20) | Phase 7 |
 
 ### A.12 Architecture Decision Records (ADRs)
 
@@ -492,7 +503,7 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | C2.3 | Review service | Inside C2 | Status changes, Manual Add, box edits, "Not equipment", type correction with rule re-suggestion, KKS edits, change log, counters (FR-09 to FR-17, FR-24) | Edits → updated items, change-log entries | C3 | Transaction rolled back; no partial edit |
 | C2.4 | Workflow service | Inside C2 | Drawing state machine, approval gate, reopen, retry or manual review of failed drawings (FR-18, FR-19, FR-21) | Actions → state changes, re-queued jobs | C3, Procrastinate | Illegal transition → 409 with the reason |
 | C2.5 | Export service | Inside C2, synchronous | Annotated PDF on a copy of the original, CSV of all items, CSV of Include items; outdated marking on reopen (FR-20) | Approved drawing → export files | C3, C7, PyMuPDF | Error message; drawing stays approved; export can be retried |
-| C2.6 | Data deletion | Inside C2 | "Delete my data" (FR-22) | Request → empty session | C3, C7 | Files deleted after the database commit; leftovers removed by the cleanup task |
+| C2.6 | Data deletion | Inside C2 | "Delete my data" and deletion of one uploaded file (FR-22); cancels queued jobs | Request → empty session or removed file | C3, C7 | Files deleted after the database commit; leftovers removed by the cleanup task |
 | C2.7 | File delivery | Inside C2 | Serve page images and exports after the session check | Resource ID → file | C3, C7 | Other session's or missing file → 404 |
 | C3 | Shared domain library | Python package used by C2 and C4 | Data models; session-scoped data access; drawing state machine; rule engine (versioned rules, Stage 1–2 logic, rule IDs and reasons); file-store helper; version registry (FR-25) | Domain calls → domain objects, rule decisions | C6, C7, C8 | Errors raised to the caller |
 | C4 | Worker | Procrastinate worker process(es) on the host | Process one drawing: render page images → AI pipeline → rule stages → store items with versions → In review or Failed; 10-minute limit; hourly cleanup task (FR-03, FR-06, FR-08, FR-23) | Job (drawing ID) → items, images, status | C3, C5, C6, C7, C8 | Any error → drawing Failed with a message; Stage 2/3 failure → items stay Review |
@@ -515,7 +526,7 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | API, worker → file store | Local file I/O | Synchronous |
 | API → rule engine; worker → AI pipeline and rule engine | In-process function calls | Synchronous |
 
-Endpoints and request/response schemas are defined in Section C (Phase 5).
+Endpoints, request/response schemas, timeouts, retries and error handling for these paths are defined in Section C. The database schema and file layout are in Section E.
 
 ### B.4 Background Processing
 
@@ -546,7 +557,244 @@ Endpoints and request/response schemas are defined in Section C (Phase 5).
 
 ## C. Interface and Communication Architecture
 
-*Not started (Phase 5).*
+This section defines how the components in B.2 communicate. The formal contract is the OpenAPI document that FastAPI publishes at `/api/v1/openapi.json`. The tables below are its design. The sequence diagram is drawn in Phase 8 from C.8.
+
+### C.1 Interfaces
+
+| ID | Interface | Caller → consumer | Mechanism | Sync / async | Why |
+|---|---|---|---|---|---|
+| I1 | Web API | C1 Web UI (TanStack Query) → C2 API | REST/JSON over HTTP on the local network; multipart for uploads | Synchronous | Typed contracts, simple to test (ADR-002) |
+| I2 | Status polling | C1 → C2 `GET /api/v1/drawings` | REST, about every 2 s while jobs are active | Asynchronous result, synchronous polls | Jobs take minutes; no push channel needed (ADR-007) |
+| I3 | Job hand-off | C2 (defer) → C4 worker (fetch) | Procrastinate on PostgreSQL (LISTEN/NOTIFY) | Asynchronous | AI work must never block the API (ADR-004) |
+| I4 | Rule engine | C2, C4 → C3 | In-process Python call | Synchronous | One rule set, instant re-suggestion (ADR-011) |
+| I5 | AI pipeline | C4 → C5 | In-process call returning a Pydantic `PipelineResult` (D.4) | Synchronous inside the job | No separate model service (ADR-001) |
+| I6 | Persistence | C2, C4 → C6, C7 | SQL (SQLAlchemy 2.1, psycopg 3); local file I/O | Synchronous | ADR-003, ADR-009 |
+
+I1 is the only interface that crosses the trust boundary from the user's browser. I3 links the API and worker processes through the database. I4 and I5 are typed function interfaces inside one process, so they have no network timeouts or retries.
+
+### C.2 Common Contract for the Web API
+
+| Aspect | Contract |
+|---|---|
+| Format | JSON (UTF-8); uploads `multipart/form-data`; images `image/png`; exports PDF or CSV. Pydantic 2.14 models; unknown request fields are rejected. IDs are UUIDs, times ISO 8601 UTC, pages start at 1. Boxes are `[x0, y0, x1, y1]` integers in canonical-image pixels (B.6). |
+| Authentication | Anonymous session cookie on every route (ADR-008, B.5). A missing or expired cookie gives a new empty session; each request renews it for 7 days. All users have the same permissions. |
+| Authorisation | Every lookup goes through the session-scoped data-access layer. Another session's resource returns **404**, never 403. |
+| Error body | `{"error": {"code": "...", "message": "...", "details": {...}}}`, with fixed codes (below) |
+| Timeouts | Browser: 30 s per request, 120 s for uploads. API database connections: `statement_timeout` 10 s, `lock_timeout` 3 s. Jobs: 10-minute watchdog (B.4). |
+| Retries | The browser retries GET twice (after 1 s and 3 s) on network errors and 503. POST, PATCH and DELETE are never retried automatically. Jobs are never retried automatically (ADR-004). |
+| Idempotency | GET is safe. PATCH is idempotent, and setting a field to its current value is not logged. Workflow actions (approve, reopen, retry, export) are idempotent by state: a repeat returns the current state or 409. Uploads and Manual Add are not idempotent, so the UI disables the button while the request is in flight. There are no idempotency keys. |
+| Concurrency | Last write wins on items; both edits stay in the change log. Row locks on the drawing make sure no edit lands after the approval check (E.4). The UI re-fetches after every change (FR-16). |
+| Versioning | `/api/v1` prefix with additive-only changes (a breaking change becomes `/api/v2`). The UI and API are released together. The CSV layout, the `PipelineResult` format and the database schema are versioned separately (E.6). |
+
+**Error codes:**
+
+| Code | HTTP | When |
+|---|---|---|
+| `validation_error` | 422 | Bad, missing or unknown field; box outside the image; unknown type; KKS longer than 40 characters; Review set on a user-added item |
+| `too_many_files`, `too_many_pages`, `invalid_pdf` | 422 | Upload limits (FR-01). `details.file_name` names the failing file. |
+| `file_too_large` | 413 | A file over 20 MB or a request over 100 MB |
+| `unsupported_file_type` | 415 | The file does not start with `%PDF-` |
+| `not_found` | 404 | Missing, or owned by another session |
+| `illegal_transition` | 409 | Action not allowed in the drawing's state (`details.current_status`, `allowed_actions`) |
+| `approval_blocked` | 409 | Review items remain or an acknowledgement is missing (`details.unresolved_count`, `item_ids`) |
+| `no_page_image` | 409 | Manual review requested for a page that was never rendered |
+| `busy` | 409 | A row lock was not obtained within 3 s |
+| `export_outdated` | 410 | The export file was deleted when the drawing was reopened |
+| `database_unavailable` | 503 | PostgreSQL unreachable or a statement timed out |
+| `internal_error` | 500 | Unexpected error; logged with a request ID, and the API keeps running |
+
+### C.3 Endpoints (`/api/v1`)
+
+Caller: C1 Web UI. Every endpoint can also return 503 and 500.
+
+| # | Method and path | Module | Request | Success response | Specific errors | Req. |
+|---|---|---|---|---|---|---|
+| E1 | `POST /files` | C2.2 | `files` repeated 1–5 times (PDF) | 201 `{files: FileOut[]}`; each page a Queued drawing | 413, 415, 422. **The whole request is rejected** and nothing is stored. | FR-01, FR-02 |
+| E2 | `GET /files` | C2.2 | – | 200 `FileOut[]` | – | – |
+| E3 | `DELETE /files/{file_id}` | C2.6 | – | 204; queued jobs cancelled, rows and files deleted | 404 | FR-22 |
+| E4 | `GET /drawings` | C2.4 | – | 200 `{active, drawings: DrawingSummary[]}`; the UI polls while `active` is true | – | FR-03 |
+| E5 | `GET /drawings/{id}` | C2.4 | – | 200 `DrawingDetail` | 404 | FR-16, FR-18, FR-25 |
+| E6 | `GET /drawings/{id}/image?level=overview\|full` | C2.7 | – | 200 PNG; `Cache-Control: private`, ETag = SHA-256 | 404, 409 `no_page_image` | B.6 |
+| E7 | `POST /drawings/{id}/open` | C2.4 | – | 204; records `review_opened` (study timing) | 404, 409 | A.7 |
+| E8 | `GET /drawings/{id}/items` | C2.3 | `?include_hidden=` | 200 `ItemOut[]` | 404 | FR-07 |
+| E9 | `POST /drawings/{id}/items` | C2.3 | `{bbox_px, type, status: Include\|Exclude, kks?}` | 201 `ItemOut` (`source = user`) | 404, 409, 422 | FR-10 |
+| E10 | `PATCH /items/{id}` | C2.3 | Any of `{status, bbox_px, type, kks, hidden}` | 200 `ItemOut` | 404, 409, 422 | FR-09, FR-11 to FR-14 |
+| E11 | `GET /items/{id}/changes` | C2.3 | – | 200 `[{field, old, new, at}]` | 404 | FR-15 |
+| E12 | `POST /drawings/{id}/approve` | C2.4 | `{missed_equipment_checked: true, missing_kks_acknowledged}` | 200 `DrawingDetail` (Approved) | 404, 409 `approval_blocked` / `illegal_transition` | FR-18 |
+| E13 | `POST /drawings/{id}/reopen` | C2.4 | – | 200 (In review; exports outdated, files deleted) | 404, 409 | FR-19 |
+| E14 | `POST /drawings/{id}/retry` | C2.4 | – | 202 (Queued) | 404, 409 | FR-21 |
+| E15 | `POST /drawings/{id}/manual-review` | C2.4 | – | 200 (In review, no detected items) | 404, 409 | FR-21 |
+| E16 | `POST /drawings/{id}/exports` | C2.5 | `{kind: annotated_pdf\|csv_all\|csv_include}` | 201 `ExportOut`, or 200 with the existing current export of that kind | 404, 409 | FR-20 |
+| E17 | `GET /drawings/{id}/exports` | C2.5 | – | 200 `ExportOut[]` (current and outdated) | 404 | FR-19 |
+| E18 | `GET /exports/{id}/file` | C2.7 | – | 200 file, `Content-Disposition: attachment` | 404, 410 | FR-20 |
+| E19 | `GET /session` | C2.1 | – | 200 `{created_at, expires_at, counters}` | – | FR-24 |
+| E20 | `GET /session/study-export` | C2.1 | – | 200 CSV of drawing events and edit times (no names, KKS or boxes) | – | A.7 |
+| E21 | `DELETE /session` | C2.6 | – | 204; all data deleted, new empty session | – | FR-22 |
+| E22 | `GET /health` | C2 | – | 200 or 503 (database check; extended in Section F) | – | NFR-13 |
+
+**Main response models:**
+
+| Model | Fields |
+|---|---|
+| `FileOut` | `id`, `name` (metadata only), `size_bytes`, `page_count`, `uploaded_at`, `drawings[]` |
+| `DrawingSummary` | `id`, `file_id`, `file_name`, `page_no`, `status`, `error {code, message}`, `counts {include, exclude, review, hidden}`, `updated_at` |
+| `DrawingDetail` | `DrawingSummary` + `image {width_px, height_px, render_dpi, overview_scale}`, `allowed_actions[]`, `warnings {include_without_kks, unresolved_review}`, `latest_run {attempt, status, skipped_steps[], versions}`, `exports[]` |
+| `ItemOut` | `id`, `source` (detected / user), `type {detected, corrected, effective}`, `bbox {original, user, effective}`, `score`, `kks {ocr, ocr_score, ambiguous, user, effective}`, `tag_bbox`, `status`, `status_source` (system / resuggested / user), `decision {stage, rule_ids, reason, missing_evidence}`, `initial {…}` (never changed), `hidden`, `changed_by_user`, `updated_at` |
+| `ExportOut` | `id`, `kind`, `status` (current / outdated), `file_name`, `size_bytes`, `item_count`, `sha256`, `created_at`, `outdated_at`, `download_url` |
+
+**Rules behind the item edits (E10):**
+- A `status` change sets `status_source = user`.
+- A `type` change keeps the detected type and runs rule Stages 1–2 for the new type in the API, using the item's stored text evidence. The result is applied with `status_source = resuggested`, together with its new rule ID and reason, and the user can change it. Stage 3 is not re-run, so a case that needs context becomes Review.
+- `bbox_px` keeps the original box.
+- `kks: null` clears the user value and falls back to the OCR value.
+- `hidden` ("Not equipment") hides or restores an item. It also removes user-added items; items are never hard-deleted.
+
+**Approval gate (E12):**
+- The drawing is In review.
+- No visible item is Review.
+- `missed_equipment_checked` is true.
+- If any visible Include item has no KKS, `missing_kks_acknowledged` is true.
+
+**Equipment type codes:** `pump`, `tank_vessel`, `heater`, `heat_exchanger`, `filter`, `motor`, `actuated_valve`, `manual_valve`, `check_valve`, `relief_device`, `pipe_fitting`, `field_instrument`, `panel_instrument`, `terminal_box`, `other` (D.6). They are part of the versioned rule set.
+
+**FR-24 counters** (computed when requested):
+
+| Counter | Definition |
+|---|---|
+| Exclude→Include corrections | Per drawing, per session and per initial rule |
+| Review rate | Detected items initially Review ÷ detected items |
+| Correction rate | Detected items whose status differs from the initial status ÷ detected items |
+
+**Exports (per drawing):**
+- **Annotated PDF:** a copy of the original page with one-colour marks around each visible Include item and its tag (FR-20). Pixels are converted to PDF points as in B.6.
+- **CSV layout v1:** `file_name, page_no, type, kks, status, x0_pt, y0_pt, x1_pt, y1_pt`, containing the final status only. `csv_all` lists all visible items, and `csv_include` lists only Include items. Hidden items never appear in an export.
+
+### C.4 Request and Response Examples
+
+The examples use fictional names and codes.
+
+**Type correction with rule re-suggestion (E10):**
+
+```http
+PATCH /api/v1/items/a3f19c42-6e0b-4d8a-9f15-2c7b8e1d0a64 HTTP/1.1
+Cookie: pid_session=…
+Content-Type: application/json
+
+{"type": "actuated_valve"}
+```
+
+```json
+HTTP/1.1 200 OK
+{"id": "a3f19c42-6e0b-4d8a-9f15-2c7b8e1d0a64", "source": "detected",
+ "type": {"detected": "manual_valve", "corrected": "actuated_valve", "effective": "actuated_valve"},
+ "bbox": {"original": [2210, 1408, 2268, 1450], "user": null, "effective": [2210, 1408, 2268, 1450]},
+ "score": 0.82,
+ "kks": {"ocr": "10LAB20AA101", "ocr_score": 0.91, "ambiguous": false, "user": null, "effective": "10LAB20AA101"},
+ "tag_bbox": [2190, 1460, 2330, 1488],
+ "status": "Include", "status_source": "resuggested",
+ "decision": {"stage": 1, "rule_ids": ["R05"], "reason": "Actuated valve: included by type", "missing_evidence": []},
+ "initial": {"status": "Review", "stage": 3, "rule_ids": ["R22"],
+             "reason": "Valve function could not be established", "missing_evidence": ["line connection"]},
+ "hidden": false, "changed_by_user": true, "updated_at": "2026-11-10T09:21:05Z"}
+```
+
+**Approval blocked (E12):**
+
+```json
+HTTP/1.1 409 Conflict
+{"error": {"code": "approval_blocked",
+           "message": "3 items are still Review. Resolve them before approval.",
+           "details": {"unresolved_count": 3,
+                       "item_ids": ["a3f19c42-…", "c81e07b5-…", "f0d2a6e9-…"],
+                       "missing_acknowledgements": []}}}
+```
+
+**Rejected upload (E1):**
+
+```json
+HTTP/1.1 415 Unsupported Media Type
+{"error": {"code": "unsupported_file_type",
+           "message": "P-102.png is not a PDF. Only PDF files are accepted. Nothing was uploaded.",
+           "details": {"file_name": "P-102.png"}}}
+```
+
+The phase document `Phase5_Interfaces_Workflow_and_Data.md` also gives full upload, item and export examples.
+
+### C.5 Job Interface (I3)
+
+| Task | Arguments | Queue | Scheduling | Time limit | Retry |
+|---|---|---|---|---|---|
+| `process_drawing` | `drawing_id` only; the worker reads everything else from the database | `drawings` | Sessions take turns (B.4) | 10 min, watchdog | None |
+| `recover_stalled` | – | `maintenance` | Every 10 s; one at a time (queueing lock) | – | – |
+| `cleanup_expired_sessions` | – | `maintenance` | Hourly; one at a time | – | – |
+
+| Procrastinate job status | Drawing status |
+|---|---|
+| `todo` | Queued |
+| `doing` | Processing |
+| `succeeded` | In review (also when Stage 2 or 3 was skipped and its items stay Review, FR-08) |
+| `failed` | Failed (exception, watchdog time-out, or a stalled job closed by heartbeat recovery) |
+| `cancelled` | The drawing was deleted while queued |
+
+Users see only drawing states. The drawing row is the source of truth.
+
+### C.6 Drawing Workflow and States
+
+*Amends A.3 (Phase 5):*
+- "Uploaded" is not stored as a state: a drawing and its job are created in one transaction, so a drawing starts as Queued.
+- "Saved for later" is not a separate state: a drawing stays In review, and every edit is saved immediately.
+- "Reopen" is an action that returns the drawing to In review.
+
+| From | Action | To | Actor | Guard and side effects |
+|---|---|---|---|---|
+| – | Upload (E1) | Queued | API | All files valid; job deferred in the same transaction |
+| Queued | Job starts | Processing | Worker | Only if the drawing still exists and is Queued |
+| Processing | Pipeline done | In review | Worker | Items stored with versions (FR-25) |
+| Processing | Exception, time-out or worker crash | Failed | Worker / recovery task | Error code and message |
+| Failed | Retry (E14) | Queued | API | New job and run attempt |
+| Failed | Manual review (E15) | In review | API | Page image must exist; no detected items |
+| In review | Edit (E9, E10) | In review | API | Change log |
+| In review | Approve (E12) | Approved | API | Approval gate (C.3) |
+| Approved | First export (E16) | Exported | API | Export record |
+| Approved, Exported | Reopen (E13) | In review | API | Exports marked outdated and their files deleted |
+| Any | Delete file or session (E3, E21), 7-day cleanup | Removed | API / worker | Queued job cancelled; a running job discards its result |
+
+Items can be edited only In review. Any other action gives 409 `illegal_transition` with the allowed actions.
+
+**Item status:**
+- A detected item keeps its initial decision unchanged (`initial`).
+- The current `status` and `status_source` (system, resuggested or user) are stored next to it.
+- A user-added item is Include or Exclude only (A.9, A3).
+- A hidden item is left out of the counts, the approval gate, the drawing overlay and the exports.
+
+### C.7 Interface Failure Handling
+
+| Failure | Behaviour | Evidence |
+|---|---|---|
+| Invalid upload | 413/415/422; nothing stored | TV2 |
+| Pipeline exception | Drawing Failed; no automatic retry; the user retries or reviews manually | TV2 |
+| Step hangs | Watchdog marks the drawing Failed and ends the worker; the supervisor restarts it | TV2 (9.79 s for a 10 s limit) |
+| Worker crash | Heartbeat recovery marks the drawing Failed after restart | TV2 (37 s) |
+| Stage 2 or 3 fails or runs out of time | Job succeeds; affected items stay Review with a reason | D.7 |
+| Approval with Review items | 409 `approval_blocked` with the item IDs | Design |
+| Another session's resource | 404 | TV2 |
+| Database down | API 503; the browser retries GETs twice, then shows the message; the worker waits and reconnects | TV2 |
+| Deletion during processing | Queued job cancelled; a running job finds its drawing gone and discards its result | Design |
+
+### C.8 End-to-End Interaction (basis for the Phase 8 sequence diagram)
+
+1. The user uploads PDFs (E1). The API validates all files, stores the originals, and in one transaction creates the drawings and defers their jobs.
+2. The browser polls E4 about every 2 s.
+3. The worker takes a job (I3) and:
+   - renders the page and records the images,
+   - runs the AI pipeline (I5) and the rule stages (I4),
+   - writes the `PipelineResult` file,
+   - stores the items, and the drawing becomes In review.
+4. Polling shows In review with `active = false`, so polling stops.
+5. The user opens the review screen (E7, E5, E6, E8) and edits items (E9, E10). The UI re-fetches after each change.
+6. The user approves (E12), creates exports (E16) and downloads them (E18).
+
+The failure branches are listed in C.7.
 
 ## D. AI/ML Technical Architecture
 
@@ -784,7 +1032,133 @@ The owner decided on 2026-10-27 to run no further experiments before submission.
 
 ## E. Data and Storage Architecture
 
-*Not started (Phase 5).*
+PostgreSQL 18 (ADR-003) holds all structured data and the job queue. The local file store (ADR-009) holds every file. The data-flow and logical data-model diagrams are drawn in Phase 8 from E.2 and E.3.
+
+### E.1 Data Categories
+
+| Category | Contents | Location | Written by → read by |
+|---|---|---|---|
+| **Raw** | Uploaded PDFs, never modified | `<data_root>/sessions/<session_id>/originals/<file_id>.pdf` | API → worker, export |
+| **Processed** | Canonical PNG, overview PNG, one `PipelineResult` JSON per run (detections, text tokens, tag links, Stage 3 evidence, timings, versions) | `<data_root>/sessions/<session_id>/processed/<drawing_id>/` | Worker → API (images); same format as the evaluation harness |
+| **Operational** | Sessions, files, drawings, runs, items, change log, events, export records, version sets | PostgreSQL | API, worker → API |
+| **Output** | Annotated PDFs and CSVs | `<data_root>/sessions/<session_id>/exports/<export_id>.<pdf\|csv>` | API → user |
+| **Reference** | Model weights, exemplar crops, rule set, configuration | Model and exemplar folders outside `<data_root>` (not in Git); rules, configuration and the exemplar manifest in Git (C8) | Operator → worker, API |
+| **Evaluation** | Rule-development and held-out drawing pairs, reference marks, metrics | An evaluation folder outside `<data_root>`, never uploaded through the UI; only metrics in Git | Operator → C9 |
+| **Training** | None: no model is trained or fine-tuned (ADR-015) | – | – |
+
+The root paths and their environment variables are set in Section F.
+
+### E.2 Data Flow
+
+| Step | Transformation and validation | Store |
+|---|---|---|
+| 1. Upload | Count ≤ 5, ≤ 20 MB each, `%PDF-` signature, opens in PyMuPDF, ≤ 10 pages; the whole upload is rejected if any file fails | Temporary file |
+| 2. Store raw | Saved once under a UUID name; SHA-256 and size recorded | Raw |
+| 3. Render | PyMuPDF at min(native, 300) DPI: grayscale canonical PNG and overview (B.6, ADR-022). The image paths are recorded immediately, so a later failure can still be reviewed manually. | Processed |
+| 4. AI pipeline | Detection, OCR, KKS parsing, tag association, Stages 1–3 (D.3); every output checked by its Pydantic schema | Memory |
+| 5. Result | `PipelineResult` written with `schema_version` and versions; SHA-256 recorded | Processed |
+| 6. Items | One `item` row per detection, with its initial decision | Operational |
+| 7. Review | User edits validated (C.2); one change-log row per changed field | Operational |
+| 8. Approval | Gate check (C.3) | Operational |
+| 9. Export | Pixel → PDF point; Include items marked; CSV layout v1 | Output |
+| 10. Retrieval | Images and exports served only through session-checked endpoints (E6, E18), never by file path | – |
+
+### E.3 Logical Data Model
+
+**Relationships.** All foreign keys cascade from `user_session` downwards, so deleting a session row removes everything it owns.
+
+| Parent → child | Cardinality | On parent delete |
+|---|---|---|
+| `user_session` → `source_file` → `drawing` | 1–N, 1–N (one drawing per page) | Cascade |
+| `user_session` → `drawing` (`session_id` stored again for scoped queries) | 1–N | Cascade |
+| `drawing` → `pipeline_run` | 1–N (one per attempt) | Cascade |
+| `version_set` → `pipeline_run` | 1–N | Restrict (version sets are kept) |
+| `drawing` → `item` → `change_log` | 1–N, 1–N | Cascade |
+| `pipeline_run` → `item` | 1–N (null for user-added items) | Set null |
+| `drawing` → `drawing_event`, `export` | 1–N | Cascade |
+| `drawing.latest_run_id` → `pipeline_run` | N–1 | Set null |
+| `drawing.job_id` → Procrastinate job | N–1, no foreign key (library-owned table) | – |
+
+**Tables.** Conventions:
+- UUID primary keys and `timestamptz` timestamps.
+- Status fields are `text` with CHECK constraints.
+- Boxes are `integer[4]`.
+
+| Table | Main columns | Keys, constraints and indexes |
+|---|---|---|
+| `user_session` | `id`, `token_hash` (SHA-256 of the cookie token), `created_at`, `last_activity` | UNIQUE `token_hash`; index `last_activity` (cleanup) |
+| `source_file` | `id`, `session_id`, `original_name` (metadata only), `stored_path`, `sha256`, `size_bytes`, `page_count`, `uploaded_at` | Index `session_id` |
+| `drawing` | `id`, `session_id`, `file_id`, `page_no`, `status`, `error_code`, `error_message`, `job_id`, `render_dpi`, `width_px`, `height_px`, image paths and hashes, `overview_scale`, `latest_run_id`, `created_at`, `updated_at` | CHECK `status` in the six states; UNIQUE (`file_id`, `page_no`); index (`session_id`, `status`) for polling; index `job_id` for stalled-job recovery |
+| `version_set` | `detector`, `major_detector`, `exemplars`, `ocr`, `rule_set`, `config`, `pipeline_code` (each `identifier@revision#sha256`), `set_hash` | UNIQUE `set_hash`; shared by runs with identical versions |
+| `pipeline_run` | `id`, `drawing_id`, `attempt`, `version_set_id`, `status` (running / succeeded / failed), `started_at`, `finished_at`, `timings`, `skipped_steps` (jsonb), `error`, `result_path`, `result_sha256` | UNIQUE (`drawing_id`, `attempt`) |
+| `item` | `id`, `drawing_id`, `pipeline_run_id`, `source`, `detected_type`, `corrected_type`, `score`, `bbox_original`, `bbox_user`, `kks_ocr`, `kks_ocr_score`, `kks_ambiguous`, `kks_user`, `tag_bbox`, `text_evidence` (jsonb, used to re-suggest), `initial_status`, `initial_stage`, `initial_rule_ids`, `initial_reason`, `initial_missing_evidence`, `status`, `status_source`, `stage`, `rule_ids`, `reason`, `missing_evidence`, `rule_set_version`, `hidden`, `changed_by_user`, timestamps | CHECK user-added items are never Review; CHECK detected items have an original box and an initial status; partial index (`drawing_id`, `status`) WHERE NOT `hidden` (approval gate, counts) |
+| `change_log` | `id`, `item_id`, `drawing_id`, `field` (created / status / bbox / type / kks / hidden), `old_value`, `new_value` (jsonb), `at` | Index `item_id`; index (`drawing_id`, `at`) for counters and study timing |
+| `drawing_event` | `id`, `drawing_id`, `kind` (queued, processing_started, failed, retried, manual_review, review_opened, approved, reopened, exported), `details` (jsonb: acknowledgements, error code), `at` | Index (`drawing_id`, `at`) |
+| `export` | `id`, `drawing_id`, `kind`, `status` (current / outdated), `file_path` (null once outdated), `file_name`, `sha256`, `size_bytes`, `item_count`, `csv_layout_version`, `created_at`, `outdated_at` | UNIQUE (`drawing_id`, `kind`) WHERE `status = 'current'` |
+| `procrastinate_*` | Job queue tables, created by the library's schema scripts as an Alembic revision | Never written directly by the application |
+
+The tables tested in Technical Validation 2 (`user_session`, `drawing`, `item`, `change_log`) are a subset of this schema.
+
+### E.4 Transactions and Consistency
+
+The isolation level is READ COMMITTED with explicit row locks:
+- Edits and exports lock the drawing row `FOR SHARE`.
+- Approve, reopen, retry and the worker's result storage lock it `FOR UPDATE`.
+
+So no edit is committed after the approval check, and no export reads a drawing that is being reopened.
+
+| # | Operation | In one database transaction | Outside the transaction | On failure |
+|---|---|---|---|---|
+| T1 | Upload | INSERT files, drawings (Queued), events; defer the jobs on the same connection (validated, I.2) | Before: validate all files, write the originals | Rollback; written files deleted |
+| T2 | Job start | `UPDATE … SET status = 'Processing' WHERE status = 'Queued'`; INSERT run | – | 0 rows (deleted or not Queued) → job ends |
+| T2b | Render done | Record image paths and size | Before: write the PNGs | Drawing gone → PNGs deleted |
+| T3 | Job success | Lock drawing; INSERT items; record the version set; finish the run; In review | Before: write the `PipelineResult` | Drawing gone → the result is discarded and its files deleted |
+| T4 | Job failure | Run failed; drawing Failed; event | – | Also used by the watchdog and heartbeat recovery |
+| T5 | Edit / Manual Add | Lock drawing (In review); update or insert the item; change-log rows | – | Rollback; no partial edit |
+| T6 | Approve | Lock drawing; count Review items and Include items without KKS; check the acknowledgements; Approved; event | – | Rollback; 409 |
+| T7 | Reopen | Lock drawing; In review; exports → outdated; event | After commit: delete the export files | Leftovers removed by cleanup |
+| T8 | Export | Lock drawing (Approved or Exported); INSERT export; Approved → Exported; event | Before: generate the file | Rollback; file deleted |
+| T9 | Retry / manual review | Lock drawing (Failed); Queued and defer, or In review; event | – | 409 |
+| T10 | Delete file or session, 7-day cleanup | Cancel queued jobs; DELETE (cascade) | After commit: delete the directories | Orphan directories removed by the hourly cleanup |
+
+**File rule.** A file is written before the transaction that references it, and deleted only after the transaction that removes the reference. A failure can therefore leave only orphan files, never a database row pointing to a missing file, and the hourly cleanup task removes the orphans.
+
+### E.5 Retention and Deletion
+
+| Artifact | Delete file (E3) | Delete my data (E21) | 7 days idle (hourly cleanup) | Reopen (E13) |
+|---|---|---|---|---|
+| Original PDF, page images, `PipelineResult` files | Deleted | Deleted | Deleted | Kept |
+| Drawings, runs, items, change log, events | Deleted | Deleted | Deleted | Kept |
+| Export file | Deleted | Deleted | Deleted | Deleted |
+| Export record | Deleted | Deleted | Deleted | Kept as `outdated` |
+
+Other retention rules:
+- Finished Procrastinate job rows are removed after 7 days. They contain only drawing IDs.
+- Version sets are kept permanently, since they contain only identifiers and hashes.
+- Study timing data is deleted with its session, so the owner downloads it first (E20).
+- Evaluation and reference data are managed by the operator, outside the session retention.
+- The operator can delete any session at any time (FR-23; command in Section F).
+
+### E.6 Versioning
+
+| What | How it is versioned |
+|---|---|
+| Models, exemplar library, OCR, rule set, configuration, pipeline code | `version_set` row referenced by every `pipeline_run` (FR-25, NFR-10) |
+| Re-suggested decisions | `item.rule_set_version` |
+| `PipelineResult` files | `schema_version` field + SHA-256 in `pipeline_run` |
+| CSV exports | `csv_layout_version` in the record and the file name |
+| Database schema | Alembic revisions in Git (ADR-014) |
+| API | `/api/v1` (C.2) |
+
+### E.7 Sensitive Data
+
+| Data | Classification | Protection |
+|---|---|---|
+| Original PDFs, page images, `PipelineResult` files, exports | Confidential company data | Stay on the host (NFR-07); UUID paths in the session's folder; served only after the session check; never in logs or Git |
+| Original file names, KKS values, OCR text | Confidential | Visible only to the owning session; excluded from logs and the study export |
+| Session token | Secret | Only its SHA-256 hash is stored; the cookie is `HttpOnly` |
+| OCR text and AI output | Untrusted | Checked by Pydantic schemas; matched only against fixed patterns; never executed (D.6). User-entered KKS is length-limited and always shown as text. |
+| Exemplar crops | Confidential | Outside Git and outside session storage |
 
 ## F. Deployment and Infrastructure Architecture
 
@@ -938,7 +1312,7 @@ Supporting diagram files will be stored in `figures/`.
 
 ## Proposal-to-Architecture Traceability Table
 
-The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, and the validation results of Phase 4. The technical artifact column will be extended as later sections are completed.
+The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, the validation results of Phase 4, and the interface and data decisions of Phase 5. The technical artifact column will be extended as later sections are completed.
 
 | Proposal item | Architecture decision | Technical artifact | Change |
 |---|---|---|---|
@@ -980,5 +1354,12 @@ The rows below cover the requirement-level changes made after the professor's fe
 | Candidate detectors and one-shot major-equipment detection | Kept as designed; validation gates failed | ADR-016, ADR-017, I.1 | Open: to be discussed with the course instructor |
 | Context-aware method (line tracing) | Kept as designed; validation gate failed | ADR-021, I.1 | Open: to be discussed with the course instructor |
 | "<3 s" and AI time per page | Measured: interactive p95 0.24 s; A3 0.55–0.76 min; A1 1.27 min (A1 target 7 min) | A.6, I.1, I.2 | Confirmed; A1 target added |
+| Web interface talking to the backend (no interfaces specified) | REST/JSON API under `/api/v1` with 22 endpoints, one error format, timeouts, retries and idempotency rules; job interface through Procrastinate | C.1–C.5 | Defined |
+| Review and approval workflow | Six stored drawing states with guarded transitions; edits only In review; approval gate enforced with row locks | C.6, E.4 | Defined; "Uploaded", "Saved for later" and "Reopened" are not stored states |
+| PostgreSQL storage of results and corrections | Nine application tables with keys, constraints and indexes; system and user values side by side in one item table; full change log | E.3 | Tables defined |
+| Local storage of originals and outputs | Raw, processed and output files kept apart under per-session UUID folders; files written before and deleted after their database records | E.1, E.4 | Defined |
+| Model and rule versioning (MLOps) | Version set per pipeline run; rule-set version per item; CSV layout and result-file versions | E.6 | Defined |
+| Retention and deletion | Deletion per file and per session, 7-day cleanup, export files deleted on reopen | E.5 | Extended: per-file deletion added |
+| Manual vs AI-assisted study | Review timing events recorded and downloadable (no drawing content) | C.3 (E7, E20) | Added for the study |
 
 Unchanged from the proposal: no accounts or roles, local-only deployment, local-first data policy, the 60% target, the minimum prototype, and classmates as test users only.

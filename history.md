@@ -255,3 +255,34 @@
 **Reason:** Measured evidence from both technical validations. The owner prefers to discuss the failed AI tests with the professor before abandoning the detection models or making manual addition the main solution.
 
 **Outcome / Next Direction:** The failed tests are documented honestly in the deliverable. After submission, the owner discusses them with the professor, investigates the causes and decides the next technical steps.
+
+### 2026-10-27 | Last Write Wins for Simultaneous Edits
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** If the same item is edited at the same time (for example, from two browser tabs), the later edit is kept. Both edits stay in the change log. A version check that rejects the older edit was considered and not chosen.
+
+**Reason:** It is simpler, and with only a few users, conflicting edits are unlikely.
+
+**Outcome / Next Direction:** Part of the Phase 5 interface design.
+
+### 2026-10-27 | Phase 5 Interfaces, Workflow and Data Approved
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner approved how the parts of the system communicate, how a drawing moves through review, and how data is stored and deleted. Main decisions:
+- Drawing states are Queued, Processing, Failed, In review, Approved and Exported. "Saved for later" simply means the drawing stays In review.
+- Reopening an approved drawing keeps the export records but deletes the old files, so an outdated drawing cannot be sent by mistake.
+- Exports are per drawing page. The CSV shows only the final status.
+- After a type correction, the rules' new suggestion is applied directly, and the user can still change it.
+- An upload with any invalid file is rejected as a whole.
+- A user can delete a single uploaded file. Deleting data is always allowed, even while a drawing is being processed.
+- The system records review timing so the owner can download it for the manual vs AI-assisted study.
+
+**Reason:** Gives another engineer complete contracts and storage rules while keeping the design simple for a few users on one laptop.
+
+**Outcome / Next Direction:** Diagrams are left to Phase 8. Ports, backups and security hardening move to Phase 6. Phase 6 not started.
