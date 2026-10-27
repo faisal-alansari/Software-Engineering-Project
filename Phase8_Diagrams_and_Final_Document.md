@@ -31,6 +31,7 @@ Phases 1–7 completed the content of report sections A–I. Phase 8:
 | P8-D10 | Both sequence figures placed in C.8; figure numbers follow reading order and equal the file numbers | Assistant (for review) |
 | P8-D11 | The requirement → test table moved from the Phase 7 document into G.4.1, because phase documents are not part of the submission | Assistant (for review) |
 | P8-D12 | Mermaid rendered with the installed Google Chrome (`puppeteer.json`), so no browser download was needed; the CLI was installed only in the session scratchpad, not in the repository | Assistant |
+| P8-D13 | The submission's `figures/` holds only the SVG files. The `.mmd` sources, the `.png` copies (kept for the PDF build if needed) and the render README move to `diagram_sources/`, outside the submission folder | Owner |
 
 ---
 
@@ -125,7 +126,7 @@ The table records whether each criterion's required content is present and where
 **Contents of `architecture_deliverable/`:**
 - `Architecture_Report.md`
 - `Architecture_Report.pdf` (to be generated with the `make-pdf` skill)
-- `figures/`: 9 × `.mmd`/`.svg`/`.png` and `README.md`
+- `figures/`: the 9 `.svg` files only (owner decision P8-D13); the `.mmd` sources, `.png` copies and render `README.md` are in `diagram_sources/` in the project root
 - `Technical_Validation_1/` and `Technical_Validation_2/`: README, code, lock files and `results/`
 
 **Excluded from the zip:** `.venv`, `node_modules`, `browser_test/dist` and `public` (synthetic images), `__pycache__` and `.DS_Store`. All of these can be rebuilt from the lock files.

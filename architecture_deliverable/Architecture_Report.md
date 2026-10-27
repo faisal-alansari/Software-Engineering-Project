@@ -1891,7 +1891,7 @@ Both were fixed. A new test checks the watchdog exit with the database unavailab
 
 ## Mandatory Architecture Diagrams
 
-All seven required perspectives are covered by nine diagrams. Each is embedded in the section it explains. The Mermaid sources (`.mmd`) and the rendered SVG and PNG files are in `figures/`, with the render command in `figures/README.md`. Every connection is labelled with its actual mechanism (HTTP REST/JSON, SQL, LISTEN/NOTIFY, Unix socket, file I/O or in-process call). AI parts whose Phase 4 validation gate failed are marked as provisional.
+All seven required perspectives are covered by nine diagrams. Each is embedded in the section it explains. The rendered diagrams are in `figures/` as SVG files. They were drawn in Mermaid (Mermaid CLI 11.17.0). Every connection is labelled with its actual mechanism (HTTP REST/JSON, SQL, LISTEN/NOTIFY, Unix socket, file I/O or in-process call). AI parts whose Phase 4 validation gate failed are marked as provisional.
 
 | Perspective | Figure | Section | Content |
 |---|---|---|---|
