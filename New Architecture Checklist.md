@@ -65,11 +65,11 @@
 
 **Goal:** Explain how the system will run and be maintained on the local machine.
 
-- [ ] Define local deployment on the MacBook Pro M4 Max, including processes, ports, networking, storage, CPU/GPU, and memory.
-- [ ] Document setup and startup steps, plus development, testing, and demo environments.
-- [ ] Design reliability and scalability: job queue, concurrency limits, failure recovery, and backups.
-- [ ] Define security and observability: anonymous session isolation, file validation, confidentiality, logging, and performance metrics.
-- [ ] Document DevOps/MLOps: Git, automated tests, model/rule versioning, experiment tracking, release process, and rollback.
+- [x] Define local deployment on the MacBook Pro M4 Max, including processes, ports, networking, storage, CPU/GPU, and memory.
+- [x] Document setup and startup steps, plus development, testing, and demo environments.
+- [x] Design reliability and scalability: job queue, concurrency limits, failure recovery, and backups.
+- [x] Define security and observability: anonymous session isolation, file validation, confidentiality, logging, and performance metrics.
+- [x] Document DevOps/MLOps: Git, automated tests, model/rule versioning, experiment tracking, release process, and rollback.
 
 
 

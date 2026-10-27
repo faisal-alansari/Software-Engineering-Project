@@ -286,3 +286,45 @@
 **Reason:** Gives another engineer complete contracts and storage rules while keeping the design simple for a few users on one laptop.
 
 **Outcome / Next Direction:** Diagrams are left to Phase 8. Ports, backups and security hardening move to Phase 6. Phase 6 not started.
+
+### 2026-10-27 | One Single-Page PDF per User at a Time
+
+**Category:** Scope Change
+
+**Status:** Selected
+
+**Summary:** Each user uploads one single-page PDF at a time. A new upload is accepted only after the user's previous drawing has finished processing. This replaces the earlier limit of up to 5 files with up to 10 pages each.
+
+**Reason:** All of the owner's drawings are single-page PDFs, and it keeps the shared queue short during the multi-user demo. The owner first remembered processing as slow. The measured time with the selected text-reading runtime is under 1.3 minutes per page, so 6 users with one page each wait at most about 8 minutes.
+
+**Outcome / Next Direction:** Amends the upload requirement and the Phase 5 upload interface once Phase 6 is approved.
+
+### 2026-10-27 | Plain HTTP on University Wi-Fi, Network Access Only During Supervised Sessions
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Classmates connect over plain HTTP on the university Wi-Fi. The system is reachable from the network only during supervised test and demo sessions; the rest of the time it is reachable only from the laptop itself. Encrypted HTTPS was considered and not chosen. No backup of session data is kept.
+
+**Reason:** Simplest setup for a short supervised demo. The owner accepts the risk that, during a session, others on the same Wi-Fi could reach the site or read unencrypted traffic.
+
+**Outcome / Next Direction:** Recorded as an accepted risk in the Phase 6 security design. Whether the university Wi-Fi allows devices to reach each other must be checked before the demo.
+
+### 2026-10-27 | Phase 6 Deployment, Security and Lifecycle Approved
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner approved how the system runs, is protected, monitored and released:
+- Everything runs directly on the laptop with no containers. A process manager restarts the web application and the AI worker if they stop, and the database runs as a local service.
+- There are separate development, testing and demo setups. The demo runs from a fixed release version.
+- Monitoring uses simple log files and a summary command with warning limits.
+- Automated tests run on GitHub on every change, without drawings or models. AI tests run only on the laptop.
+- A new demo version is released only if all tests pass, AI changes do not make results worse on the held-out drawings, and the owner approves. Rolling back means returning to the previous version.
+- Experiments are recorded as small result files in Git.
+
+**Reason:** Keeps the system simple to run and maintain on one laptop, while keeping confidential drawings off GitHub and making every release traceable and reversible.
+
+**Outcome / Next Direction:** Nothing is run yet, because the application is not built; setup and recovery are specified as planned tests. Phase 7 (testing and evaluation plan) not started.

@@ -10,17 +10,17 @@ This report is updated after each approved phase of the architecture work. Secti
 
 | Section | Content | Status |
 |---|---|---|
-| A | Architecture requirements and design decisions | Complete for Phases 1–4: requirements, scope, ADR-001 to ADR-022 with their Phase 4 validation results. Further ADRs added in later phases. |
+| A | Architecture requirements and design decisions | Complete for Phases 1–6: requirements, scope, ADR-001 to ADR-029, with Phase 4 validation results and the Phase 6 upload change (FR-01) |
 | B | System architecture and component design | Technology stack (including AI models), components, communication paths, background jobs and session isolation complete (Phases 2–3); integration validated in Phase 4. Component diagram pending (Phase 8). |
 | C | Interface and communication architecture | Complete (Phase 5): interfaces, common API contract, 22 endpoints, examples, job interface, workflow states, failure handling. Sequence diagram pending (Phase 8). |
 | D | AI/ML technical architecture | Design complete (Phase 3); Technical Validation 1 results added (Phase 4). OCR runtime revised. The detector (ADR-016), major-equipment method (ADR-017) and Stage 3 (ADR-021) failed their validation gates and stay provisional, pending the owner's discussion with the course instructor. AI execution diagram pending (Phase 8). |
 | E | Data and storage architecture | Complete (Phase 5): data categories, data flow, logical data model, transactions, retention, versioning, sensitive data. Data-flow and data-model diagrams pending (Phase 8). |
-| F | Deployment and infrastructure architecture | Not started (Phase 6) |
-| G | DevOps, MLOps and lifecycle architecture | Not started (Phase 6, evaluation plan in Phase 7) |
-| H | Reliability, scalability, security and observability | Not started (Phase 6) |
+| F | Deployment and infrastructure architecture | Complete (Phase 6): runtime topology, processes, ports, resources, storage, configuration, environments, setup, startup order, health checks, runbook. Specified, not yet run; deployment diagram pending (Phase 8). |
+| G | DevOps, MLOps and lifecycle architecture | DevOps, release, rollback and MLOps complete (Phase 6). Evaluation plan pending (Phase 7, G.4); lifecycle diagram pending (Phase 8). |
+| H | Reliability, scalability, security and observability | Complete (Phase 6): workload, capacity, security with accepted risk, failure recovery, backup, metrics and thresholds |
 | I | Architecture validation and technical feasibility | Complete (Phase 4): two experiments with measured results, including failed tests |
 | – | Mandatory architecture diagrams | Not started (Phase 8, drafts earlier) |
-| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI, Phase 4 validation and Phase 5 interface and data changes recorded |
+| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI, Phase 4 validation, Phase 5 interface and data, and Phase 6 deployment and lifecycle changes recorded |
 
 ## Introduction
 
@@ -62,7 +62,7 @@ Classmates take part only in the supervised multi-user demonstration and testing
 
 **In scope (full system):**
 
-- Upload of scanned P&ID PDFs, including several files at once.
+- Upload of single-page scanned P&ID PDFs, one at a time per user. *(Amended in Phase 6, 2026-10-27; was "including several files at once".)*
 - Page rendering, equipment detection, and KKS/tag extraction and association where feasible.
 - Progressive three-stage equipment selection that gives an initial Include, Exclude or Review status, with the rule ID and reason for each item.
 - Human review of all items, including:
@@ -134,7 +134,7 @@ Uploaded → Queued → Processing → In review ⇄ Saved for later
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-01 | Upload up to 5 PDF files at once, each at most 20 MB and 10 pages. Invalid, oversized or corrupted files are rejected with a clear message. | Proposal; refined (PDF-only since 2026-10-26) |
+| FR-01 | Upload one PDF at a time, with exactly one page and at most 20 MB. A new upload is accepted only when the user's previous drawing is no longer Queued or Processing. Invalid, oversized, multi-page or corrupted files are rejected with a clear message. *(Amended in Phase 6, 2026-10-27; was "up to 5 PDF files at once, each at most 20 MB and 10 pages".)* | Proposal; refined (PDF-only since 2026-10-26; single page since 2026-10-27, because all of the owner's drawings are single-page) |
 | FR-02 | Each PDF page becomes a separate drawing for processing, review and approval. | New |
 | FR-03 | Processing runs in the background. The user sees the job status: Queued, Processing, Done, or Failed with a message. | Proposal |
 | FR-04 | Detect equipment, with type, bounding box and confidence for each item. | Proposal |
@@ -257,6 +257,8 @@ The detailed evaluation design is defined in Section G.
 ### A.10 Limitations and Accepted Risks
 
 - There is no access control beyond anonymous sessions, even though company drawings are shown during the demonstration. This risk is accepted and reduced by the local network and supervised use.
+- *Added in Phase 6:* sessions run over plain HTTP on the shared university Wi-Fi. During a session, others on that network could reach the site or read drawings and session cookies in transit. The owner accepts this risk. It is reduced by network access only during short supervised sessions (H.3, ADR-025).
+- *Added in Phase 6:* session data is not backed up, so a disk failure loses current review work (ADR-026).
 - The rules are not validated by engineers.
 - Labels taken from the annotations may make the false Include rate look higher than it is.
 - The workflow study has a single participant, who also built the system.
@@ -281,7 +283,7 @@ The detailed evaluation design is defined in Section G.
 | OQ7 | Stage 3 method. *Phase 4:* line tracing failed its gate (OQ21). Next step open. | Owner, after discussion with the course instructor |
 | OQ8 | Maximum acceptable false-Exclude rate | After baseline testing |
 | OQ9 | *Closed (Phase 4):* works; a killed worker's job is detected 37 s after restart (heartbeat) | – |
-| OQ10 | *Closed (Phase 4):* per-drawing watchdog marks the drawing Failed and ends the worker, which is restarted by a supervisor (Phase 6) | – |
+| OQ10 | *Closed (Phase 4):* per-drawing watchdog marks the drawing Failed and ends the worker, which is restarted by supervisord (ADR-023) | – |
 | OQ11 | *Closed (Phase 4):* all exports ≤ 0.15 s; interactive p95 0.236 s during exports and AI load | – |
 | OQ12 | *Closed (Phase 4) for Chrome on the host:* one full-resolution image up to 98.6 MP uses ≤ 0.93 GB at 88–120 fps; the tile fallback is kept for weaker client machines | – |
 | OQ13 | *Closed (Phase 3):* render at min(native scan DPI, 300 DPI) (ADR-022) | – |
@@ -294,16 +296,17 @@ The detailed evaluation design is defined in Section G.
 | OQ20 | *Closed (Phase 4):* A1 page 1.27 min end to end; separate A1 target of 7 min (NFR-03) | – |
 | OQ21 | Line-tracing reliability. *Phase 4:* not reliable (27% of marked valves Excluded; 1 of 8 rated decisions correct) | Owner, after discussion with the course instructor |
 | OQ22 | *Answered (Phase 4):* no usable text layer on the test drawings; the "≥ 20 words" rule must be replaced by a KKS-based rule at implementation | Implementation |
-| OQ23 | CSRF protection beyond `SameSite=Lax` (for example, a required custom header on write requests) | Phase 6 |
-| OQ24 | Ports, TLS on the local network, and how the built UI is served | Phase 6 |
-| OQ25 | Backup of the database and file store, consistent with the 7-day deletion | Phase 6 |
-| OQ26 | Log and metric format, including the request ID returned with `internal_error` | Phase 6 |
-| OQ27 | Operator command for deleting a session (FR-23) | Phase 6 |
+| OQ23 | *Closed (Phase 6):* custom header and origin check on write requests (H.3) | – |
+| OQ24 | *Closed (Phase 6):* port 8000 for API and UI, plain HTTP, UI served by FastAPI (F.1, ADR-025) | – |
+| OQ25 | *Closed (Phase 6):* no session-data backup; database dump before migrations (H.5, ADR-026) | – |
+| OQ26 | *Closed (Phase 6):* JSON log lines and a metrics file (H.6, ADR-027) | – |
+| OQ27 | *Closed (Phase 6):* `pid-admin delete-session` and `purge-all` (G.1) | – |
 | OQ28 | How total review time and correction time are derived from the study timing data (E20) | Phase 7 |
+| OQ29 | Does the university Wi-Fi let devices reach the laptop (no client isolation)? Fallback: a phone hotspot. | Check before the first supervised session (F.5) |
 
 ### A.12 Architecture Decision Records (ADRs)
 
-All ADRs below were accepted on 2026-10-26. Each lists the selected option, the alternatives considered, the trade-offs and rationale, and how it is validated. Phase 4 results (2026-10-27) are added to each validated ADR as *Phase 4 result*. Requirement-level scope decisions are listed in the Traceability Table.
+ADR-001 to ADR-022 were accepted on 2026-10-26, and ADR-023 to ADR-029 on 2026-10-27 (Phase 6). Each lists the selected option, the alternatives considered, the trade-offs and rationale, and how it is validated. Phase 4 results (2026-10-27) are added to each validated ADR as *Phase 4 result*. Requirement-level scope decisions are listed in the Traceability Table.
 
 **ADR-001 — Modular monolith with separate worker processes.**
 - *Decision:* one Python codebase running as an API server process and one or more background worker processes, sharing PostgreSQL and the file store. The AI pipeline runs inside the worker.
@@ -327,11 +330,11 @@ All ADRs below were accepted on 2026-10-26. Each lists the selected option, the 
 - *Phase 4 result:* confirmed with PostgreSQL 18.6 (Homebrew) on the host; a stopped database gives 503 and recovery works (I.2).
 
 **ADR-004 — Procrastinate as the background job queue (project owner's decision).**
-- *Decision:* Procrastinate 3.10 on the existing PostgreSQL. One job per drawing; sessions take turns through decreasing per-session priority; no automatic retry; 10-minute limit per drawing; hourly cleanup as a periodic task; the drawing record, not the job record, is the status shown to users.
+- *Decision:* Procrastinate 3.10 on the existing PostgreSQL. One job per drawing; sessions take turns through decreasing per-session priority (*amended in Phase 6:* first in, first out, because each session now has at most one job waiting); no automatic retry; 10-minute limit per drawing; hourly cleanup as a periodic task; the drawing record, not the job record, is the status shown to users.
 - *Alternatives:* a custom PostgreSQL job table (`SELECT … FOR UPDATE SKIP LOCKED`); Celery or Dramatiq with Redis; FastAPI in-process background tasks.
 - *Rationale / trade-offs:* an established library reduces custom code and maintenance and adds no new service; retries, periodic tasks and worker handling are built in. The system depends on the library's behaviour and on its running synchronous AI code in a thread.
 - *Validation:* Phase 4 checks compatibility, stalled-job recovery, the time limit and transactional queueing (OQ9, OQ10, OQ15).
-- *Phase 4 result:* confirmed (I.2). Procrastinate 3.10 with psycopg 3.3 and Python 3.13 runs synchronous tasks. Jobs are deferred through the request's own connection, so drawings and jobs are created atomically. Stalled jobs are found by heartbeat at worker start and every 10 s; a killed worker's drawing was Failed 37 s after restart. The time limit is enforced by a per-drawing watchdog that marks the drawing Failed ("timed out") and ends the worker process, which a supervisor restarts (Phase 6).
+- *Phase 4 result:* confirmed (I.2). Procrastinate 3.10 with psycopg 3.3 and Python 3.13 runs synchronous tasks. Jobs are deferred through the request's own connection, so drawings and jobs are created atomically. Stalled jobs are found by heartbeat at worker start and every 10 s; a killed worker's drawing was Failed 37 s after restart. The time limit is enforced by a per-drawing watchdog that marks the drawing Failed ("timed out") and ends the worker process, which supervisord restarts (ADR-023).
 
 **ADR-005 — N worker processes with models loaded once.**
 - *Decision:* each worker process runs one job at a time and loads the models at startup. N = 1 initially; the final N comes from Phase 4 measurements (OQ5).
@@ -359,6 +362,7 @@ All ADRs below were accepted on 2026-10-26. Each lists the selected option, the 
 - *Rationale / trade-offs:* simple and well understood, and the token cannot be read by page scripts. Isolation depends on the data-access layer being used everywhere, which the tests check. Clearing cookies loses access to a session; its data is deleted after 7 days.
 - *Validation:* cross-session tests and the supervised multi-user demonstration (NFR-05).
 - *Phase 4 result:* in the integration test, every tested route returned 404 for another session's resources (I.2).
+- *Amended (Phase 6, 2026-10-27):* the cookie cannot be marked `Secure`, because the system runs over plain HTTP (ADR-025). Write requests also need a CSRF header and a matching origin (H.3).
 
 **ADR-009 — Local filesystem storage with UUID paths.**
 - *Decision:* one data root on the host, one directory per session, paths built only from server-generated UUIDs. The database stores each file's relative path, SHA-256 and size.
@@ -460,6 +464,57 @@ The following ADRs were accepted on 2026-10-26 in Phase 3. ADRs marked *provisio
 - *Validation:* Technical Validation 1 timing on A3 and A1 pages; Phase 4 browser test.
 - *Phase 4 result:* confirmed — end-to-end 0.55–0.76 min per A3 page and 1.27 min per A1 page (9,935 × 7,017 px); the browser handles the full-resolution image (I.1, I.2).
 
+The following ADRs were accepted on 2026-10-27 in Phase 6.
+
+**ADR-023 — supervisord for process management.**
+- *Decision:* supervisord starts the API and the worker in order, restarts them whenever they exit, and captures their output. There is one configuration per environment.
+- *Alternatives:*
+  - macOS launchd: built in and starts at boot, but one plist per process and harder log handling
+  - a start script without restart: a worker that exits after a time-out would stay down
+  - Docker Compose: the worker cannot use the GPU
+- *Rationale / trade-offs:* one small extra tool. It does not start at boot, so `make up` is part of the runbook (F.5).
+- *Validation:* the TV2 time-limit design requires a restarting supervisor. The restart after the watchdog's exit is part of the Phase 7 failure tests.
+
+**ADR-024 — PostgreSQL from Homebrew, no containers.**
+- *Decision:* PostgreSQL 18 runs as a Homebrew service on `127.0.0.1:5432`, and all processes run directly on macOS.
+- *Alternatives:* PostgreSQL in Docker (slightly more reproducible, but adds Docker Desktop's memory and start-up time); everything in containers (the worker cannot use the Apple GPU in Docker on macOS).
+- *Rationale / trade-offs:* setup depends on Homebrew, which the clean-checkout procedure documents (F.4).
+- *Validation:* TV2 ran on PostgreSQL 18.6 from Homebrew (I.2).
+
+**ADR-025 — Plain HTTP on the local network, reachable only during supervised sessions (project owner's decision).**
+- *Decision:* Uvicorn serves HTTP on port 8000. It listens on the Wi-Fi address only during supervised sessions on the university Wi-Fi, and on localhost otherwise. Write requests need a custom header and a matching origin (CSRF check).
+- *Alternatives:*
+  - HTTPS with a self-signed certificate: encrypted, with a one-time browser warning per device
+  - HTTPS with a locally trusted CA: no warning, but a CA install on every device
+  - an IP allowlist
+  - a private router or hotspot
+- *Rationale / trade-offs:* simplest for short supervised sessions. During a session, others on the Wi-Fi could reach the site or read unencrypted traffic. This is an accepted risk (H.3). HTTPS remains a small upgrade.
+- *Validation:* Wi-Fi reachability check before the first session (OQ29); CSRF and isolation tests in Phase 7.
+
+**ADR-026 — No backup of session data; database dump before migrations (project owner's decision).**
+- *Decision:* session data is not backed up. A database dump is taken before every schema migration and kept for at most 7 days (latest 3).
+- *Alternatives:* a nightly backup with 7-day rotation to an external disk. It would survive a disk failure, but it keeps deleted confidential data for up to 7 more days and needs an encrypted disk.
+- *Rationale / trade-offs:* a disk failure loses current session work. That is acceptable, because users upload again and the originals are the owner's.
+- *Validation:* the restore procedure is tested as part of the rollback check before the first demo release.
+
+**ADR-027 — JSON logs, a metrics sampler and an operator command (project owner's decision).**
+- *Decision:* structured JSON log lines, a 10-second resource sampler writing to a local file, job metrics from the database, and `pid-admin metrics` comparing the values with fixed thresholds (H.6).
+- *Alternatives:* Prometheus + Grafana (live dashboards and alerts, but two more services); plain-text logs only.
+- *Rationale / trade-offs:* no extra services, matching the proposal's "simple and local" monitoring. There are no push alerts; the operator watches the summary during supervised sessions.
+- *Validation:* the Phase 7 performance tests compute p95 from the same request log.
+
+**ADR-028 — GitHub Actions CI with local-only AI tests (project owner's decision).**
+- *Decision:* CI runs linting and the non-AI tests with a PostgreSQL service container and synthetic PDFs. Tests that need drawings, models or the GPU run only on the laptop.
+- *Alternatives:* local tests only (nothing stops an untested push); AI tests in CI (would require uploading confidential drawings and models).
+- *Rationale / trade-offs:* AI behaviour is not checked on every push. It is checked by the release gate (G.2). The repository is private (checked 2026-10-27).
+- *Validation:* CI status on every push.
+
+**ADR-029 — JSON experiment records and a release gate with tag-based rollback (project owner's decision).**
+- *Decision:* one JSON record per evaluation run in `experiments/`. Releases are tagged `demo-vX.Y` only after the release gate: tests pass; no lower correctly-assisted rate and no higher false-Exclude rate on the held-out set for AI changes; a smoke test; and owner approval. Rollback is the previous tag with its configuration and the database dump.
+- *Alternatives:* a local MLflow server (a UI for comparing runs, but one more service); releases without held-out re-evaluation.
+- *Rationale / trade-offs:* runs are compared by reading the files rather than in a UI, and AI changes are slower to release, by design.
+- *Validation:* TV1 already used this record format. The gate metrics are defined in Phase 7.
+
 ---
 
 ## B. System Architecture and Component Design
@@ -490,7 +545,8 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | Image processing and Stage 3 | OpenCV (headless), scikit-image, skan, NumPy (ADR-021) | 5.0 / 0.26 / 0.13 / 2.5 |
 | Tag matching | SciPy (ADR-020) | 1.18 |
 | Tiling | In-house tiler (used in Technical Validation 1); SAHI not needed | – |
-| Logging and metrics | Section H (Phase 6) | – |
+| Logging and metrics | Python `logging` with JSON lines, psutil resource sampler, `pid-admin` (ADR-027, H.6) | – |
+| Process management | supervisord (ADR-023); PostgreSQL as a Homebrew service (ADR-024) | – |
 
 ### B.2 Components
 
@@ -499,7 +555,7 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | C1 | Web UI | React application in the user's browser | Upload; drawing list and status; review canvas (overview and full resolution, add/move/resize boxes, "Not equipment"); item panel (type, KKS, status, rule ID, reason); save for later; approval with warnings; reopen; exports; "Delete my data"; counters | User actions, JSON, page images → REST/JSON requests, uploads | C2 | Shows the API's error message; never holds authoritative state and re-fetches after every change |
 | C2 | API server | FastAPI on Uvicorn, process on the host | HTTP entry point containing modules C2.1–C2.7 | HTTP requests with session cookie → JSON, images, files | C3, C6, C7 | 4xx with a clear message for invalid input; unexpected errors logged as 500 while the process keeps running |
 | C2.1 | Session module | Inside C2 | Create, validate and renew the session cookie; resolve the session ID | Cookie → session ID | C3 | Invalid or expired token → new empty session |
-| C2.2 | Upload and validation | Inside C2 | Validate PDFs, store originals, create one drawing per page, queue jobs fairly (FR-01, FR-02) | Files → drawings, queued jobs | C3, C7, Procrastinate | Invalid files rejected; nothing partial stored |
+| C2.2 | Upload and validation | Inside C2 | Validate the single-page PDF, store the original, create its drawing and queue its job; one waiting drawing per session (FR-01, FR-02) | Files → drawings, queued jobs | C3, C7, Procrastinate | Invalid files rejected; nothing partial stored |
 | C2.3 | Review service | Inside C2 | Status changes, Manual Add, box edits, "Not equipment", type correction with rule re-suggestion, KKS edits, change log, counters (FR-09 to FR-17, FR-24) | Edits → updated items, change-log entries | C3 | Transaction rolled back; no partial edit |
 | C2.4 | Workflow service | Inside C2 | Drawing state machine, approval gate, reopen, retry or manual review of failed drawings (FR-18, FR-19, FR-21) | Actions → state changes, re-queued jobs | C3, Procrastinate | Illegal transition → 409 with the reason |
 | C2.5 | Export service | Inside C2, synchronous | Annotated PDF on a copy of the original, CSV of all items, CSV of Include items; outdated marking on reopen (FR-20) | Approved drawing → export files | C3, C7, PyMuPDF | Error message; drawing stays approved; export can be retried |
@@ -512,7 +568,7 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | C7 | File store | Local filesystem | Original PDFs (never modified), page images, exports; one directory per session | File I/O | – | Disk errors become controlled failures |
 | C8 | Configuration and versions | YAML files in Git, `.env` | Thresholds, resolution rule, tiling, stage on/off flags, step time budgets, model identifiers and revisions, example-library manifest hash, rule-set version, limits | – | – | Invalid configuration or a missing model file → the process does not start |
 | C9 | Evaluation harness | Offline command-line tool | Runs the AI pipeline and rules on the held-out set; reruns the four stage configurations on the same cached AI results (D.8); metrics (Section G) | Evaluation set → metrics, experiment logs | C3, C5, C8 | – |
-| C10 | Logging and metrics | Section H (Phase 6) | Logs, request and job timings, resource usage | Events from C2, C4 → logs, metrics | – | – |
+| C10 | Logging and metrics | JSON log files, metrics file and `pid-admin` on the host (H.6) | Request and job logs, resource samples every 10 s, threshold summary | Events from C2, C4 → logs, metrics | – | – |
 
 ### B.3 Communication Paths
 
@@ -533,10 +589,10 @@ Endpoints, request/response schemas, timeouts, retries and error handling for th
 - **One job per drawing.** On upload, the API checks each PDF, stores it unchanged, creates one drawing per page and queues one job per drawing in the same database transaction, by deferring each job through the request's own database connection (confirmed in Phase 4, OQ15).
 - **Status.** The drawing record is the only status shown to users. The job record is linked to it but internal.
 - **Workers.** One worker process (N = 1, set from Phase 4 measurements, OQ5), running one job at a time with models loaded once.
-- **Order.** Sessions take turns page by page: each new job gets a lower priority than the jobs its session already has waiting.
+- **Order.** First in, first out. Each session has at most one drawing Queued or Processing (FR-01), so sessions automatically take turns. *(Amended in Phase 6, 2026-10-27; the earlier per-session priorities are no longer needed.)*
 - **Limits and failures.** 10 minutes per drawing; exceeded → Failed with "timed out". No automatic retry: the user chooses Retry or manual review (FR-21). A job interrupted by a crash or restart is detected through Procrastinate's worker heartbeat (at worker start and every 10 s) and its drawing is marked Failed (A4; 37 s in Phase 4). The time limit is enforced by a per-drawing watchdog that marks the drawing Failed and ends the worker process, which the process supervisor restarts (OQ10).
 - **Cleanup.** An hourly worker task deletes sessions inactive for 7 days, with their files (FR-23).
-- **Capacity.** One upload can contain up to 50 pages. With one worker and the provisional 3 minutes per page, that is about 2.5 hours of processing; turn-taking keeps other users' first pages moving. *Phase 4:* measured pages took 0.55–0.76 min (A3) and 1.27 min (A1), so 50 A3 pages take about 30–40 minutes.
+- **Capacity.** At most one page per session is waiting. With the measured 0.55–0.76 min (A3) and 1.27 min (A1) per page, the last of 6 users waits about 4.6 min (A3) or 7.6 min (A1), and the last of 10 users about 12.7 min (A1). These waits are calculated from the measurements (H.2). *(Amended in Phase 6; the earlier note assumed up to 50 pages per upload.)*
 
 ### B.5 Session Isolation
 
@@ -591,7 +647,9 @@ I1 is the only interface that crosses the trust boundary from the user's browser
 | Code | HTTP | When |
 |---|---|---|
 | `validation_error` | 422 | Bad, missing or unknown field; box outside the image; unknown type; KKS longer than 40 characters; Review set on a user-added item |
-| `too_many_files`, `too_many_pages`, `invalid_pdf` | 422 | Upload limits (FR-01). `details.file_name` names the failing file. |
+| `too_many_files`, `too_many_pages`, `invalid_pdf` | 422 | Upload limits (FR-01): more than one file, more than one page, or an unreadable PDF. `details.file_name` names the file. |
+| `upload_in_progress` | 409 | The session already has a drawing Queued or Processing (FR-01, added in Phase 6) |
+| `csrf_rejected` | 403 | A write request without the `X-Requested-With: pid-ui` header or with a foreign `Origin` (H.3, added in Phase 6) |
 | `file_too_large` | 413 | A file over 20 MB or a request over 100 MB |
 | `unsupported_file_type` | 415 | The file does not start with `%PDF-` |
 | `not_found` | 404 | Missing, or owned by another session |
@@ -609,7 +667,7 @@ Caller: C1 Web UI. Every endpoint can also return 503 and 500.
 
 | # | Method and path | Module | Request | Success response | Specific errors | Req. |
 |---|---|---|---|---|---|---|
-| E1 | `POST /files` | C2.2 | `files` repeated 1–5 times (PDF) | 201 `{files: FileOut[]}`; each page a Queued drawing | 413, 415, 422. **The whole request is rejected** and nothing is stored. | FR-01, FR-02 |
+| E1 | `POST /files` | C2.2 | One `file`: a single-page PDF | 201 `{files: [FileOut]}`, with its one drawing Queued | 413, 415, 422, 409 `upload_in_progress`. A rejected upload stores nothing. | FR-01, FR-02 |
 | E2 | `GET /files` | C2.2 | – | 200 `FileOut[]` | – | – |
 | E3 | `DELETE /files/{file_id}` | C2.6 | – | 204; queued jobs cancelled, rows and files deleted | 404 | FR-22 |
 | E4 | `GET /drawings` | C2.4 | – | 200 `{active, drawings: DrawingSummary[]}`; the UI polls while `active` is true | – | FR-03 |
@@ -630,7 +688,7 @@ Caller: C1 Web UI. Every endpoint can also return 503 and 500.
 | E19 | `GET /session` | C2.1 | – | 200 `{created_at, expires_at, counters}` | – | FR-24 |
 | E20 | `GET /session/study-export` | C2.1 | – | 200 CSV of drawing events and edit times (no names, KKS or boxes) | – | A.7 |
 | E21 | `DELETE /session` | C2.6 | – | 204; all data deleted, new empty session | – | FR-22 |
-| E22 | `GET /health` | C2 | – | 200 or 503 (database check; extended in Section F) | – | NFR-13 |
+| E22 | `GET /health` | C2 | – | 200, or 503 naming the failing part (database `SELECT 1` within 2 s; worker heartbeat younger than 30 s; F.4) | – | NFR-13 |
 
 **Main response models:**
 
@@ -724,7 +782,7 @@ The phase document `Phase5_Interfaces_Workflow_and_Data.md` also gives full uplo
 
 | Task | Arguments | Queue | Scheduling | Time limit | Retry |
 |---|---|---|---|---|---|
-| `process_drawing` | `drawing_id` only; the worker reads everything else from the database | `drawings` | Sessions take turns (B.4) | 10 min, watchdog | None |
+| `process_drawing` | `drawing_id` only; the worker reads everything else from the database | `drawings` | First in, first out; at most one per session (B.4) | 10 min, watchdog | None |
 | `recover_stalled` | – | `maintenance` | Every 10 s; one at a time (queueing lock) | – | – |
 | `cleanup_expired_sessions` | – | `maintenance` | Hourly; one at a time | – | – |
 
@@ -1046,13 +1104,13 @@ PostgreSQL 18 (ADR-003) holds all structured data and the job queue. The local f
 | **Evaluation** | Rule-development and held-out drawing pairs, reference marks, metrics | An evaluation folder outside `<data_root>`, never uploaded through the UI; only metrics in Git | Operator → C9 |
 | **Training** | None: no model is trained or fine-tuned (ADR-015) | – | – |
 
-The root paths and their environment variables are set in Section F.
+The root paths and their environment variables are set in F.3.
 
 ### E.2 Data Flow
 
 | Step | Transformation and validation | Store |
 |---|---|---|
-| 1. Upload | Count ≤ 5, ≤ 20 MB each, `%PDF-` signature, opens in PyMuPDF, ≤ 10 pages; the whole upload is rejected if any file fails | Temporary file |
+| 1. Upload | One file, ≤ 20 MB, `%PDF-` signature, opens in PyMuPDF, exactly one page, no other drawing of the session Queued or Processing | Temporary file |
 | 2. Store raw | Saved once under a UUID name; SHA-256 and size recorded | Raw |
 | 3. Render | PyMuPDF at min(native, 300) DPI: grayscale canonical PNG and overview (B.6, ADR-022). The image paths are recorded immediately, so a later failure can still be reviewed manually. | Processed |
 | 4. AI pipeline | Detection, OCR, KKS parsing, tag association, Stages 1–3 (D.3); every output checked by its Pydantic schema | Memory |
@@ -1137,7 +1195,7 @@ Other retention rules:
 - Version sets are kept permanently, since they contain only identifiers and hashes.
 - Study timing data is deleted with its session, so the owner downloads it first (E20).
 - Evaluation and reference data are managed by the operator, outside the session retention.
-- The operator can delete any session at any time (FR-23; command in Section F).
+- The operator can delete any session at any time with `pid-admin delete-session` or `purge-all` (FR-23, G.1).
 
 ### E.6 Versioning
 
@@ -1162,15 +1220,348 @@ Other retention rules:
 
 ## F. Deployment and Infrastructure Architecture
 
-*Not started (Phase 6).*
+The whole system runs on the owner's laptop. Other devices are only browsers. Everything in this section is a specification: the application is not implemented yet. Numbers are measured (TV1, TV2) unless marked *estimate*. The deployment diagram is drawn in Phase 8 from F.1–F.2.
+
+### F.1 Runtime Topology
+
+| Element | Specification |
+|---|---|
+| Host | MacBook Pro, Apple M4 Max (14 CPU cores, integrated GPU through Metal Performance Shaders), 36 GB unified memory, macOS 15. FileVault full-disk encryption is on (checked 2026-10-27). |
+| Containers | **None** (ADR-024). The worker needs the Apple GPU (MPS), which Docker on macOS cannot use, and PostgreSQL was validated without Docker (TV2). |
+| Process manager | supervisord (ADR-023), one configuration per environment |
+| Network | University Wi-Fi during supervised sessions; localhost only at all other times (ADR-025) |
+
+| Process | Started by | Listens on | Resources |
+|---|---|---|---|
+| PostgreSQL 18 | Homebrew service | `127.0.0.1:5432` only | CPU; about 0.2–0.5 GB (*estimate*) |
+| API (C2), also serving the built UI (C1) | supervisord program `api`: `uvicorn … --port 8000 --workers 1` | `127.0.0.1:8000`; `<Wi-Fi IP>:8000` only during a supervised session | CPU; about 0.3–0.5 GB (*estimate*) |
+| Worker (C4 with C5) | supervisord program `worker`: Procrastinate worker, concurrency 1, queues `drawings` and `maintenance` | No port | CPU (OCR on ONNX Runtime) + GPU via MPS (RF-DETR, OWLv2); 1.1 GB idle, **4.4 GB peak** (measured) |
+| supervisord | Operator (`make up`) | Unix socket only | < 50 MB (*estimate*) |
+
+The total peak is about 5.5 GB, against the ≤ 24 GB AI limit (NFR-12) and 36 GB on the laptop. One worker is kept for speed, not memory: two workers would make each page 1.6 × slower (ADR-005).
+
+| Connection | Protocol | Port | Reachable from |
+|---|---|---|---|
+| Browser → API and UI | HTTP/1.1 (REST/JSON, multipart, static files) | 8000 | Wi-Fi clients only during supervised sessions; the laptop always |
+| API, worker → PostgreSQL | PostgreSQL protocol (psycopg 3), LISTEN/NOTIFY | 5432 | The laptop only |
+| API, worker → file store | Local file I/O | – | – |
+| Operator → supervisord | Unix socket (`supervisorctl`) | – | The laptop only |
+
+One port serves both the API and the built UI, so the browser sees one origin and no CORS is needed. The macOS application firewall stays on and allows incoming connections only for the Python that runs Uvicorn.
+
+**supervisord programs:**
+
+| Setting | `api` | `worker` |
+|---|---|---|
+| Start order (`priority`) | Second (20) | First (10) |
+| `startsecs` | 3 | 20 (models load in about 11 s) |
+| Restart | Any exit → restart | Any exit, including the watchdog's exit code 70 → restart (B.4) |
+| `stopwaitsecs` | 10 | 30; an interrupted page is marked Failed by heartbeat recovery after restart |
+| Output | `logs/<env>/api.out.log` | `logs/<env>/worker.out.log` |
+
+### F.2 Storage and Persistent Data
+
+| Folder | Contents | Size |
+|---|---|---|
+| `<data_root>/sessions/` | Raw, processed and output files (E.1) | Per page: original 0.2–1.5 MB and export 0.2–1.6 MB (measured, TV2); canonical PNG about 5–30 MB and overview about 1–3 MB (*estimate*) |
+| `<models_root>` | RF-DETR checkpoint (128 MB), OWLv2, RapidOCR models, `models_manifest.json` | About 1 GB (*estimate*) |
+| `<exemplars_root>`, `<eval_root>` | Exemplar crops and evaluation drawing pairs (confidential) | Owner's copies |
+| PostgreSQL data folder | Homebrew default | Small |
+| `logs/<env>/` | JSON logs and metrics (7 days, H.6) | Small |
+| `~/pid-backups/<env>/` | Database dumps before migrations (H.5) | Small |
+
+All folders are on the laptop's encrypted internal disk. None of the confidential folders is in the Git repository, and `.gitignore` excludes them as a safety net.
+
+### F.3 Configuration and Environments
+
+**Behaviour-changing settings** (thresholds, render resolution, stage switches, time budgets, model identifiers, exemplar manifest hash, rule-set version, upload limits) are versioned YAML files in Git (C8, E.6).
+
+**Environment-specific values** come from a `.env.<env>` file per environment. Only `.env.example` is committed.
+
+| Variable | Purpose |
+|---|---|
+| `PID_ENV` | `dev`, `test` or `demo`: selects the YAML profile and log folder |
+| `DATABASE_URL` | `postgresql://pid:***@127.0.0.1:5432/pid_<env>`. The database password is the only secret. |
+| `PID_DATA_ROOT`, `PID_MODELS_ROOT`, `PID_EXEMPLARS_ROOT`, `PID_EVAL_ROOT` | Folders in F.2 |
+| `PID_BIND_HOST` | `127.0.0.1`; changed only by `make demo-open` |
+| `PID_LOG_DIR` | Log and metrics folder |
+| `HF_HUB_OFFLINE=1` | No model download while running (NFR-07) |
+
+Each process validates its configuration and checks the model files against their SHA-256 hashes at start. If anything is wrong, it refuses to start, and supervisord shows it as failed.
+
+| | Development | Testing | Demo (production) |
+|---|---|---|---|
+| Purpose | Coding, debugging, experiments | Automated, integration, performance and evaluation runs | Supervised multi-user sessions and the final demonstration |
+| Code | Working tree | Candidate commit | Separate Git worktree at a `demo-vX.Y` tag |
+| Database | `pid_dev` | `pid_test`, re-created per run | `pid_demo` |
+| Data folder | `~/pid-data/dev` | Temporary per run | `~/pid-data/demo` |
+| Network | localhost (port 8001 while the demo runs) | localhost | localhost; Wi-Fi only during supervised sessions |
+
+All environments share one PostgreSQL server (separate databases) and the read-only model files.
+
+### F.4 Setup, Startup and Health Checks
+
+**Setup from a clean checkout:**
+1. `brew install postgresql@18 uv node@24`, then `brew services start postgresql@18`.
+2. Create the database role and the three databases (`deploy/create_databases.sql`).
+3. Clone the private repository and create `.env.<env>` from `.env.example`.
+4. `uv sync --group ai` (Python 3.13, exact versions from `uv.lock`).
+5. `npm ci && npm run build` in `frontend/`.
+6. `uv run alembic upgrade head` (application schema and Procrastinate schema).
+7. `uv run pid-admin download-models` (pinned revisions, verified by SHA-256).
+8. Copy the exemplar crops and run `pid-admin check-models`.
+9. `make up ENV=dev`.
+10. `GET /api/v1/health` returns 200.
+
+This procedure is the planned acceptance test for reproducibility (NFR-11, ADR-013). It will be run on a fresh clone once the application exists, and it has **not** been run yet.
+
+**Startup order:**
+
+| Order | Step | Gate before the next step |
+|---|---|---|
+| 1 | PostgreSQL | `pg_isready` |
+| 2 | If migrations are pending: database dump, then `alembic upgrade head` | Exit code 0 |
+| 3 | `pid-admin check-models` | All hashes match |
+| 4 | Worker | Running 20 s; heartbeat recorded |
+| 5 | API | Running 3 s |
+| 6 | `GET /api/v1/health` | 200 |
+
+**Health check (E22).** Returns 200 when both of these hold; otherwise 503 naming the failing part:
+- the database answers `SELECT 1` within 2 s
+- the worker's heartbeat in `procrastinate_workers` is less than 30 s old (the heartbeat is sent every 5 s, TV2)
+
+It needs no session and reveals no data.
+
+### F.5 Supervised-Session Runbook
+
+| When | Step |
+|---|---|
+| Day before | Check that devices on the university Wi-Fi can reach the laptop: open `http://<laptop IP>:8000/api/v1/health` from a phone. If the Wi-Fi blocks device-to-device connections, use a phone hotspot (OQ29). |
+| Before | Charger connected; `make up ENV=demo`; `pid-admin status`; `make demo-open` (binds to the current Wi-Fi IP, starts `caffeinate -dims` so the laptop does not sleep, prints the URL to share) |
+| During | `pid-admin metrics --watch` (H.6) |
+| After | `make demo-close` (back to localhost only, `caffeinate` stopped); `pid-admin purge-all` if the drawings should not stay for the 7-day period |
 
 ## G. DevOps, MLOps and Lifecycle Architecture
 
-*Not started (Phases 6–7).*
+DevOps covers how software changes (code, database schema, UI) are tested and released. MLOps covers how changes to AI behaviour (models, exemplar library, thresholds, rule set) are versioned, evaluated and released. Both pass the same release gate and are identified by the same Git tag. The lifecycle diagram is drawn in Phase 8. The evaluation metrics and test plan are added in Phase 7.
+
+### G.1 DevOps: Tools and Responsibilities
+
+| Area | Tool | Responsibility |
+|---|---|---|
+| Source control | Git, private GitHub repository | `main` holds approved work; changes are made on feature branches and merged after CI passes; `demo-vX.Y` tags mark releases |
+| Environments and builds | uv (`uv.lock`), npm (`package-lock.json`), Vite | Reproducible Python 3.13 and UI dependencies; build artifacts are the lock files and the built UI, rebuilt from the tag |
+| Database changes | Alembic | Versioned schema revisions with upgrade and downgrade; database dump before every upgrade (H.5) |
+| Code quality | ruff, mypy; ESLint, TypeScript compiler | Lint, format and type checks |
+| Automated tests | pytest | Unit tests (rule engine, state machine, coordinates, export rules); API and database tests against real PostgreSQL; cross-session isolation tests; failure tests. Test plan in Phase 7. |
+| Continuous integration | GitHub Actions (ADR-028) | On every push and pull request: ruff, mypy, pytest with a PostgreSQL 18 service container, UI lint and build. AI outputs are mocked and only synthetic PDFs are used, so no drawing, crop or model leaves the laptop. |
+| Local-only checks | pytest and the evaluation harness (C9) | AI pipeline smoke test, held-out evaluation, performance and multi-user tests. These need confidential data, the GPU and the model files. |
+| Process management | supervisord | F.1 |
+| Operations | `pid-admin` | `status`, `metrics`, `delete-session <id>`, `purge-all`, `check-models`, `download-models`, `db-dump` |
+
+### G.2 Release and Rollback
+
+**Release flow:**
+1. Feature branch.
+2. CI passes.
+3. Merge to `main`.
+4. Local AI tests, plus held-out evaluation when AI behaviour changes, in the testing environment.
+5. Release gate.
+6. Tag `demo-vX.Y`.
+7. In the demo worktree: check out the tag, dump the database, migrate, `make up ENV=demo`, smoke test.
+
+**Release gate (ADR-029):**
+
+| Check | Required for |
+|---|---|
+| CI passes and all local tests pass | Every release |
+| Held-out evaluation: correctly assisted cases not lower and false-Exclude rate not higher than the current release (metrics in Phase 7) | Any change to a model, exemplar library, threshold, configuration, preprocessing or rule set |
+| Time per page and peak memory within NFR-03 and NFR-12 | Any change to the AI pipeline |
+| Smoke test: one drawing from upload to export, and `/health` returns 200 | Every release |
+| Owner's approval, recorded in the tag message | Every release |
+
+**Rollback:**
+1. `make down`.
+2. Check out the previous tag in the demo worktree. Its configuration, rule set and model manifest come with it.
+3. If the schema changed, restore the pre-migration dump (or run the Alembic downgrade).
+4. `make up`.
+
+Earlier model revisions stay in the shared model folder, so rolling back needs no download.
+
+### G.3 MLOps: Versioned AI Behaviour
+
+No model is trained (ADR-015), but the system's behaviour still depends on versioned artifacts:
+
+| Artifact | Version identity | Stored in |
+|---|---|---|
+| Detector, OWLv2 and OCR models | Repository + revision + SHA-256 in `models_manifest.json` | Manifest in Git; files in `<models_root>` |
+| Exemplar library | Hash of the exemplar manifest (`exemplars_v1-…`) | Manifest in Git; crops outside Git |
+| Thresholds, preprocessing, stage switches, time budgets | Configuration hash | Git (YAML) |
+| Rule set | Rule-set version | Git (C3) |
+| Evaluation sets | `eval_set_v1`, …: manifest of drawing IDs and the tuning / held-out split, without drawings | Git |
+| Each pipeline run | `version_set` (E.6) | Database |
+
+**Experiment tracking.** Every evaluation or comparison run writes one JSON record, `experiments/<date>_<name>.json`, committed to Git. It contains:
+- purpose
+- Git commit
+- version set
+- evaluation-set version
+- configuration
+- metrics
+- time per page and peak memory
+- conclusion
+
+Technical Validation 1 already used this format. Only numbers and drawing IDs are recorded (P4-D5).
+
+**AI change process.**
+1. Each change is a candidate: a new model revision, exemplar library, threshold or rule-set version, or a different Stage 3 method after the discussion with the course instructor.
+2. It is evaluated on the held-out set with the same harness (C9) and recorded in `experiments/`.
+3. It is compared with the current release.
+4. It is released only through the gate in G.2.
+5. The three-approach comparison (D.8) is re-run whenever the rule set or Stage 3 changes.
+
+**Monitoring feedback.** Rising Review, correction or failure rates in live use (H.6) may indicate new drawing styles (data drift) or a regression. They lead to an investigation and a candidate change, never to an automatic change.
+
+### G.4 Evaluation Plan
+
+*To be added in Phase 7:* the software testing plan, the held-out AI evaluation metrics and protocol, the three-approach comparison and the manual vs AI-assisted study.
 
 ## H. Reliability, Scalability, Security and Observability
 
-*Not started (Phase 6).*
+### H.1 Workload Assumptions
+
+| Assumption | Value | Source |
+|---|---|---|
+| Users | 6 at once in tests and the demo; designed for 10 | NFR-01 |
+| Upload | One single-page PDF per user at a time | FR-01 (amended in Phase 6) |
+| Pages waiting | At most one per session: at most 6 (10 at the design limit) | FR-01 |
+| AI time per page | 0.55–0.76 min (A3), 1.27 min (A1) | Measured (TV1) |
+| Interactive load | Polling every 2 s per active user, plus review edits | ADR-007 |
+
+### H.2 Bottleneck, Concurrency and Capacity
+
+The single worker is the bottleneck. Interactive requests are not: p95 was 0.236 s with 6 sessions while AI processing and exports ran (TV2).
+
+| Load | Wait for the last page in the queue (calculated from the measurements) |
+|---|---|
+| 6 users, A3 pages | 6 × 0.76 min ≈ 4.6 min |
+| 6 users, A1 pages | 6 × 1.27 min ≈ 7.6 min |
+| 10 users, A1 pages | 10 × 1.27 min ≈ 12.7 min |
+
+**Concurrency limits:**
+- one worker process running one job at a time (ADR-005)
+- one Uvicorn process (enough for 6 sessions, TV2)
+- an API database pool of 10 + 10 connections
+- one waiting page per session (FR-01)
+
+**Queue order.** First in, first out. With one job per session, this is already fair.
+
+**Timeouts and retries.** As in C.2.
+
+**Consistency.** As in E.4.
+
+**Beyond 10 users.** A second worker would fit in memory (2 × 4.4 GB), but each page would be 1.6 × slower, so throughput would rise only about 1.25 × (calculated from TV1). The laptop itself is the limit, which is accepted for a one-laptop prototype.
+
+### H.3 Security
+
+**Trust boundaries:**
+
+| Boundary | Between | Controls |
+|---|---|---|
+| Network | Browsers on the university Wi-Fi ↔ API (untrusted network and clients) | Reachable only during supervised sessions; session isolation; CSRF check; input and file validation; no internal details in errors |
+| Local services | API and worker ↔ PostgreSQL, files, supervisord (same laptop and user) | Listening only on localhost or a Unix socket; database password in `.env` |
+| AI output | AI pipeline ↔ the rest of the system (untrusted data) | Pydantic validation; fixed patterns only; never executed; uncertain → Review (D.6, E.7) |
+| Source control | Laptop ↔ GitHub | Private repository; drawings, crops and models never committed; CI uses synthetic data only |
+
+**Authentication and authorisation.** There are no accounts, by scope (A.2). Each browser gets an anonymous session (ADR-008), and a resource can be reached only by its own session; any other session gets 404 (B.5). The operator works through `pid-admin` on the laptop, never through the web API.
+
+**CSRF.** Every POST, PATCH and DELETE request must carry `X-Requested-With: pid-ui`, which the UI always sends, and an `Origin` equal to the server's own origin. Otherwise the API returns 403 `csrf_rejected`. A page on another site cannot add that header to a cross-site request without a CORS preflight, which the API never approves.
+
+**Network exposure (ADR-025).**
+- Outside supervised sessions, the API listens only on `127.0.0.1`.
+- During a session, it listens on the laptop's Wi-Fi address, port 8000, over plain HTTP.
+
+**Accepted risk (owner's decision).** During a session:
+- others on the university Wi-Fi who learn the address can open the site as a new anonymous session (without access to other sessions' data)
+- traffic, including drawings and session cookies, is unencrypted and could be read on the same network
+- the session cookie cannot be marked `Secure` (amends ADR-008)
+
+Mitigations:
+- sessions are short and supervised
+- the network binding is closed afterwards
+- data can be purged at once
+
+HTTPS with a self-signed certificate is the documented upgrade: one certificate file and two Uvicorn options.
+
+**Input validation.**
+- Upload checks (E.2): one PDF, one page, ≤ 20 MB, `%PDF-` signature, opens in PyMuPDF. The uploaded file name is never used in a path.
+- Pydantic rejects unknown or invalid fields.
+- Boxes are checked against the image size.
+- KKS text is length-limited and always displayed as text.
+- PyMuPDF, which parses untrusted PDFs, is pinned and updated only through the release gate.
+
+**Secrets and data at rest:**
+
+| Item | Handling |
+|---|---|
+| Database password | `.env.<env>` only, never committed |
+| Session tokens | SHA-256 hash only (ADR-008) |
+| Confidential files | FileVault-encrypted disk, outside Git, per-session UUID folders (E.1, E.7) |
+| Logs | IDs, timings and error codes only, with no file names, KKS values or images |
+| Models | Downloaded only at setup, pinned by revision and SHA-256; offline at run time |
+| Dependencies | Exact versions in the lock files |
+
+### H.4 Failure Detection and Recovery
+
+| Failure | Detected by | Automatic action | Operator action | Effect on data |
+|---|---|---|---|---|
+| API process crashes | supervisord | Restart within seconds | Read `api.out.log` | None; the browser retries GETs (C.2) |
+| Worker crashes | supervisord; heartbeat check at restart | Restart; the interrupted drawing is marked Failed (37 s in TV2) | – | The user retries (FR-21) |
+| Page exceeds 10 minutes | Watchdog | Drawing Failed "timed out"; the worker exits and is restarted | Investigate if repeated | Retry or manual review |
+| PostgreSQL stops | `/health`; API errors | API returns 503; the worker waits and reconnects | `brew services restart postgresql@18` | Committed data is kept; unfinished edits are rolled back |
+| Disk nearly full | Metrics sampler (< 10 GB free) | Warning in `pid-admin metrics` | `purge-all` or free space | A full disk makes uploads fail cleanly (E.4) |
+| Laptop sleeps or reboots | Runbook (`caffeinate`); `pid-admin status` | Nothing starts until `make up` | `make up ENV=demo` | An interrupted page is marked Failed; a long sleep during a job can trigger the watchdog |
+| Wi-Fi drops or the IP changes | Users cannot connect | – | `make demo-open` again and share the new URL | None; session cookies stay valid |
+| Invalid configuration or model file | Start-up check | The process refuses to start | Fix it or re-download | None |
+
+### H.5 Backup and Restore (ADR-026)
+
+| What | Backup | Restore |
+|---|---|---|
+| Session data | **None**, by design. It is temporary (7 days), the originals are the owner's, and a backup would keep confidential data beyond the retention rule. | The user uploads again |
+| Code, configuration, rules, manifests, experiment records | Private GitHub repository | Clone or check out a tag |
+| Database before a schema migration | `pid-admin db-dump` (`pg_dump -Fc`) to `~/pid-backups/<env>/`; the latest 3 are kept, and none older than 7 days | `pg_restore --clean` with the matching code tag (G.2) |
+| Model weights | Not needed: public and pinned | `pid-admin download-models` |
+| Exemplars and evaluation drawings | The owner's own copies | Copy back |
+
+### H.6 Observability
+
+**What is collected (ADR-027):**
+
+| Data | How | Where | Kept |
+|---|---|---|---|
+| Request log | One JSON line per request: time, request ID, method, route template, status, duration, error code | `logs/<env>/api.jsonl` | 7 days, rotated daily |
+| Job metrics | Stored for every run: queue, start and end times, time per step, skipped steps, status, error, versions | `pipeline_run`, `drawing_event` (E.3) | With the session |
+| Worker log | One JSON line per job and pipeline step | `logs/<env>/worker.jsonl` | 7 days |
+| Resource samples | Every 10 s (`psutil`): CPU and memory of the API, worker and PostgreSQL; free disk; queue length; sessions active in the last 5 min | `logs/<env>/metrics.jsonl` | 7 days |
+| AI output signals | Computed from the database: Review, low-confidence and correction rates; Exclude→Include corrections; Include / Exclude / Review shares | Database | – |
+| Process state | supervisord status and restart counts | `supervisorctl` | – |
+
+Logging uses Python's standard `logging` with a JSON formatter and daily rotation, so no extra service runs. `pid-admin metrics` compares the last 15 minutes (or the whole session) with the thresholds below. During supervised sessions it runs in watch mode.
+
+**Thresholds and actions:**
+
+| Signal | Threshold | Action |
+|---|---|---|
+| Interactive latency | p95 > 3 s (NFR-02) | Check the worker's CPU use and how often exports run; if it persists, add a second Uvicorn process (ADR-012 fallback) |
+| Queue wait | > 10 min | Check the worker and its heartbeat; restart it if it is stalled |
+| Time per page | > 3 min (A3) or > 7 min (A1) (NFR-03) | Find the slow step in `pipeline_run.timings` |
+| Memory | Worker > 24 GB (NFR-12), or < 4 GB free on the laptop | Close the network binding and investigate |
+| Failed drawings | > 20% in a session, or 3 in a row | Read the error codes; check the models and configuration |
+| Worker heartbeat | Older than 30 s | supervisord should restart the worker; otherwise restart it by hand |
+| Free disk | < 10 GB | `purge-all` or free space |
+| Process restarts | > 2 in a session | Read the process logs |
+| Review or correction rate | Clearly above the last held-out evaluation | Possible drift or regression: investigate, then a candidate change through G.3. Classmates' corrections are never used as accuracy labels (A.7). |
 
 ## I. Architecture Validation and Technical Feasibility
 
@@ -1312,7 +1703,7 @@ Supporting diagram files will be stored in `figures/`.
 
 ## Proposal-to-Architecture Traceability Table
 
-The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, the validation results of Phase 4, and the interface and data decisions of Phase 5. The technical artifact column will be extended as later sections are completed.
+The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, the validation results of Phase 4, the interface and data decisions of Phase 5, and the deployment and lifecycle decisions of Phase 6. The technical artifact column will be extended as later sections are completed.
 
 | Proposal item | Architecture decision | Technical artifact | Change |
 |---|---|---|---|
@@ -1361,5 +1752,14 @@ The rows below cover the requirement-level changes made after the professor's fe
 | Model and rule versioning (MLOps) | Version set per pipeline run; rule-set version per item; CSV layout and result-file versions | E.6 | Defined |
 | Retention and deletion | Deletion per file and per session, 7-day cleanup, export files deleted on reopen | E.5 | Extended: per-file deletion added |
 | Manual vs AI-assisted study | Review timing events recorded and downloadable (no drawing content) | C.3 (E7, E20) | Added for the study |
+| Upload of several files at once | One single-page PDF per user at a time | A.4 (FR-01), B.4, C.3 (E1) | Narrowed: all of the owner's drawings are single-page; keeps the shared queue short |
+| Local deployment on the MacBook; Docker "only if it gives a real benefit" | supervisord runs the API and worker; PostgreSQL from Homebrew; no containers; one port | F.1, ADR-023, ADR-024 | Defined; Docker not used (no GPU access on macOS, no tested benefit) |
+| Access over a local network during supervised sessions | Plain HTTP on the university Wi-Fi, reachable only during supervised sessions; CSRF check | H.3, ADR-025 | Defined; the unencrypted traffic is recorded as an accepted risk |
+| Three environments (development, testing, production/demo) | Separate `.env`, database and data folder; demo from a release-tag worktree | F.3 | Made concrete |
+| README, lock files, `.env.example` | Ten-step clean-checkout setup, startup order and health checks | F.4 | Defined; to be tested once implemented |
+| Git tags, configuration tracking, rollback | GitHub Actions CI, release gate with held-out re-evaluation, tag-based rollback with database dump | G.1, G.2, ADR-028, ADR-029 | Defined |
+| Local MLflow "or a structured local experiment log" | JSON experiment record per run in Git | G.3, ADR-029 | Selected the simpler option |
+| Simple local monitoring with logs | JSON logs, a resource sampler and threshold summary with actions | H.6, ADR-027 | Defined |
+| Retention "as long as needed" (data protection) | No session-data backup; database dump only before migrations | H.5, ADR-026 | Defined |
 
 Unchanged from the proposal: no accounts or roles, local-only deployment, local-first data policy, the 60% target, the minimum prototype, and classmates as test users only.
