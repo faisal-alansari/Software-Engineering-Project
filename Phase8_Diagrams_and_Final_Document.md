@@ -2,7 +2,7 @@
 
 **Project:** AI-Assisted P&ID Equipment Scope Identification and Annotation System
 **Phase:** 8 of 8 (New Architecture Checklist): Diagrams & Final Architecture Document
-**Status:** Draft for owner review (2026-10-27). Not yet approved. The PDF, the submission zip, the history entries and the checklist ticks follow after approval.
+**Status:** Draft for owner review (2026-10-27). Not yet approved. The submission zip is built (no PDF, P8-D14). The approval entry in the history and the checklist ticks follow after approval.
 
 ## Context
 
@@ -22,7 +22,7 @@ Phases 1–7 completed the content of report sections A–I. Phase 8:
 | P8-D1 | Mermaid diagrams rendered to SVG and PNG with Mermaid CLI 11.17.0; sources (`.mmd`) and images in `figures/` | Owner |
 | P8-D2 | Nine diagrams for the seven perspectives (sequence: main + failures; data: flow + ER) | Owner |
 | P8-D3 | Clean final text: in-place amendment notes removed; a "Changes During the Architecture Work" table keeps every original value and reason | Owner |
-| P8-D4 | Markdown + PDF (the PDF is explicitly requested, an exception to the Markdown-only default) | Owner |
+| P8-D4 | Markdown + PDF (the PDF is explicitly requested, an exception to the Markdown-only default). *Superseded by P8-D14.* | Owner |
 | P8-D5 | Zip of `architecture_deliverable/` without local environments and synthetic images (about 2–5 MB) | Owner |
 | P8-D6 | No rubric map table in the report | Owner |
 | P8-D7 | Title block unchanged | Owner |
@@ -32,6 +32,7 @@ Phases 1–7 completed the content of report sections A–I. Phase 8:
 | P8-D11 | The requirement → test table moved from the Phase 7 document into G.4.1, because phase documents are not part of the submission | Assistant (for review) |
 | P8-D12 | Mermaid rendered with the installed Google Chrome (`puppeteer.json`), so no browser download was needed; the CLI was installed only in the session scratchpad, not in the repository | Assistant |
 | P8-D13 | The submission's `figures/` holds only the SVG files. The `.mmd` sources, the `.png` copies (kept for the PDF build if needed) and the render README move to `diagram_sources/`, outside the submission folder | Owner |
+| P8-D14 | No PDF. The submission is the Markdown report, the SVG figures and the two validation folders, packed as one zip | Owner |
 
 ---
 
@@ -121,17 +122,16 @@ The table records whether each criterion's required content is present and where
 
 ---
 
-## 6. Submission Package (after approval)
+## 6. Submission Package
 
 **Contents of `architecture_deliverable/`:**
-- `Architecture_Report.md`
-- `Architecture_Report.pdf` (to be generated with the `make-pdf` skill)
+- `Architecture_Report.md` (no PDF, owner decision P8-D14)
 - `figures/`: the 9 `.svg` files only (owner decision P8-D13); the `.mmd` sources, `.png` copies and render `README.md` are in `diagram_sources/` in the project root
 - `Technical_Validation_1/` and `Technical_Validation_2/`: README, code, lock files and `results/`
 
 **Excluded from the zip:** `.venv`, `node_modules`, `browser_test/dist` and `public` (synthetic images), `__pycache__` and `.DS_Store`. All of these can be rebuilt from the lock files.
 
-**Zip:** `Architecture_Deliverable_Faisal_Alansari.zip` in the project root, excluded from Git. The expected size is about 3–6 MB, including the PDF.
+**Zip:** `Architecture_Deliverable_Faisal_Alansari.zip` in the project root, excluded from Git. Built on 2026-10-27 from the committed files of `architecture_deliverable/` (commit `0f4c774`): 88 files, 535 KB. Checked: it contains no environments, caches, PNG images, `.mmd` sources or `rule_dev_ids.json`, and it opens without errors.
 
 ## 7. Fixes After the External Review (2026-10-27)
 
@@ -157,4 +157,4 @@ Also fixed: the OWLv2 revision is now stated as pinned (`cfd3195`) in D.4. All c
 
 ## 8. Decision Log (2026-10-27)
 
-P8-D1 Mermaid + SVG/PNG · P8-D2 nine diagrams · P8-D3 clean final text + changes table · P8-D4 Markdown + PDF · P8-D5 zip without environments · P8-D6 no rubric map · P8-D7 title unchanged · P8-D8 to P8-D12 assistant proposals, for owner review.
+P8-D1 Mermaid + SVG/PNG · P8-D2 nine diagrams · P8-D3 clean final text + changes table · P8-D4 Markdown + PDF (superseded by P8-D14: no PDF) · P8-D5 zip without environments · P8-D6 no rubric map · P8-D7 title unchanged · P8-D8 to P8-D12 assistant proposals, for owner review.

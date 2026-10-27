@@ -381,3 +381,15 @@
 **Reason:** These gaps would have made the design inconsistent or the validation hard to repeat.
 
 **Outcome / Next Direction:** The second validation was run again on a brand-new database after its two code fixes: all 10 tests passed. Phase 8 still awaits approval; the PDF and submission zip are not built yet.
+
+### 2026-10-27 | Submission Package Without a PDF
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner decided not to produce a PDF of the architecture report. The submission is one zip of the architecture folder: the Markdown report, the diagrams (SVG only) and the two technical validations with their code and results. The diagram source files stay outside the submission folder.
+
+**Reason:** One picture file per diagram keeps the submission simple; the PDF was not needed.
+
+**Outcome / Next Direction:** The zip was built and checked (88 files, about 0.5 MB, no confidential files). Phase 8 still awaits approval.
