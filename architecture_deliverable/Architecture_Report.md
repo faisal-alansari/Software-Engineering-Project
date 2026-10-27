@@ -6,21 +6,24 @@
 
 ## Document Status
 
-This report is updated after each approved phase of the architecture work. Sections that are not yet complete are marked clearly. No result, measurement or technology choice is stated here before it has been decided or measured.
+This is the final architecture deliverable. Every section is complete. The system itself is not implemented yet: the deployment, tests and evaluations in Sections F and G are specifications and plans. **Measured** results come only from the two technical validations (Section I). Values marked *estimate* are not measurements.
 
-| Section | Content | Status |
-|---|---|---|
-| A | Architecture requirements and design decisions | Complete for Phases 1–6: requirements, scope, ADR-001 to ADR-029, with Phase 4 validation results and the Phase 6 upload change (FR-01) |
-| B | System architecture and component design | Technology stack (including AI models), components, communication paths, background jobs and session isolation complete (Phases 2–3); integration validated in Phase 4. Component diagram pending (Phase 8). |
-| C | Interface and communication architecture | Complete (Phase 5): interfaces, common API contract, 22 endpoints, examples, job interface, workflow states, failure handling. Sequence diagram pending (Phase 8). |
-| D | AI/ML technical architecture | Design complete (Phase 3); Technical Validation 1 results added (Phase 4). OCR runtime revised. The detector (ADR-016), major-equipment method (ADR-017) and Stage 3 (ADR-021) failed their validation gates and stay provisional, pending the owner's discussion with the course instructor. AI execution diagram pending (Phase 8). |
-| E | Data and storage architecture | Complete (Phase 5): data categories, data flow, logical data model, transactions, retention, versioning, sensitive data. Data-flow and data-model diagrams pending (Phase 8). |
-| F | Deployment and infrastructure architecture | Complete (Phase 6): runtime topology, processes, ports, resources, storage, configuration, environments, setup, startup order, health checks, runbook. Specified, not yet run; deployment diagram pending (Phase 8). |
-| G | DevOps, MLOps and lifecycle architecture | Complete: DevOps, release, rollback and MLOps (Phase 6); testing and evaluation plan (Phase 7, G.4), specified as plans to run after implementation. Lifecycle diagram pending (Phase 8). |
-| H | Reliability, scalability, security and observability | Complete (Phase 6): workload, capacity, security with accepted risk, failure recovery, backup, metrics and thresholds |
-| I | Architecture validation and technical feasibility | Complete (Phase 4): two experiments with measured results, including failed tests |
-| – | Mandatory architecture diagrams | Not started (Phase 8, drafts earlier) |
-| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI, Phase 4 validation, Phase 5 interface and data, Phase 6 deployment and lifecycle, and Phase 7 testing and evaluation changes recorded |
+| Section | Content |
+|---|---|
+| A | Users, scope, workflow, functional and non-functional requirements with measurable targets, constraints, assumptions, limitations, open issues and ADR-001 to ADR-029 |
+| B | Technology stack with versions, components C1–C10, communication paths, background processing, session isolation, page images and coordinates (Figure 2) |
+| C | Interfaces I1–I6, the common API contract, 22 endpoints, examples, the job interface, workflow states and failure handling (Figures 3–4) |
+| D | AI pipeline, models and versions, thresholds, stages, fallbacks, the three-approach comparison support and Phase 4 results (Figure 5) |
+| E | Data categories, data flow, logical data model, transactions, retention, versioning and sensitive data (Figures 6–7) |
+| F | Runtime topology, resources, storage, configuration, environments, setup, startup and runbook (Figure 8) |
+| G | DevOps, release and rollback, MLOps, and the testing and evaluation plan (Figure 9) |
+| H | Workload, capacity, security, failure recovery, backup and observability |
+| I | Two technical validations with measured results, including failed gates |
+
+**Still open or provisional** (A.11):
+- The valve/instrument detector (ADR-016), the major-equipment method (ADR-017) and Stage 3 line tracing (ADR-021) failed their Phase 4 validation gates. They stay provisional until the owner discusses the results with the course instructor.
+- The false-Exclude limit (OQ8) and the reference for KKS accuracy (OQ30) are decided at the same time.
+- The engineering validation of the draft selection rules (OQ2) is up to the department.
 
 ## Introduction
 
@@ -37,7 +40,7 @@ This report turns the submitted proposal, updated after the professor's feedback
 | Equipment-selection criteria | The department's criteria for what belongs in the VR scope. |
 | Deterministic rules | The parts of the criteria that the system applies as fixed rules. Each rule has an ID (e.g., R02). |
 | Marking rules | How a verified Include item is marked on the exported drawing. |
-| Drawing | One P&ID page. A multi-page PDF becomes several drawings. |
+| Drawing | One P&ID page. Uploads are single-page PDFs, so one upload is one drawing. |
 | Initial system status | Include, Exclude or Review, as suggested by the system. |
 | Final user-confirmed status | Include or Exclude, as confirmed by the user. Stored separately from the initial system status. |
 | Review (status) | The system does not have enough evidence for Include or Exclude, so a human decision is needed. |
@@ -49,6 +52,10 @@ This report turns the submitted proposal, updated after the professor's feedback
 ## A. Architecture Requirements and Design Decisions
 
 ### A.1 Users
+
+![Figure 1: System context: users, external systems and the system boundary.](figures/01_system_context.svg)
+
+*Figure 1. System context: users, external systems and the system boundary.*
 
 | User | Description | Permissions |
 |---|---|---|
@@ -62,7 +69,7 @@ Classmates take part only in the supervised multi-user demonstration and testing
 
 **In scope (full system):**
 
-- Upload of single-page scanned P&ID PDFs, one at a time per user. *(Amended in Phase 6, 2026-10-27; was "including several files at once".)*
+- Upload of single-page scanned P&ID PDFs, one at a time per user.
 - Page rendering, equipment detection, and KKS/tag extraction and association where feasible.
 - Progressive three-stage equipment selection that gives an initial Include, Exclude or Review status, with the rule ID and reason for each item.
 - Human review of all items, including:
@@ -95,23 +102,20 @@ Classmates take part only in the supervised multi-user demonstration and testing
 **Drawing states:**
 
 ```text
-Uploaded → Queued → Processing → In review ⇄ Saved for later
-                         │              ↓
-                         │        Approved (verified) → Exported
-                         ↓              ↓
-                       Failed      Reopened → In review
-                         ├─ Retry → Queued
-                         └─ Review manually → In review (no detected items)
+Upload → Queued → Processing → In review → Approved (verified) → Exported
+                      │            ↑              │                  │
+                      ↓            └── Reopen ────┴──────────────────┘
+                    Failed
+                      ├─ Retry → Queued
+                      └─ Review manually → In review (no detected items)
 ```
 
 - One PDF page is one drawing for processing, review and approval.
-- When an approved drawing is reopened, its previous export is marked as outdated, and the drawing must be approved again.
+- The stored states are Queued, Processing, Failed, In review, Approved and Exported. A drawing and its job are created together, so a new drawing starts as Queued.
+- Save for later needs no separate state: the drawing stays In review, and every edit is saved immediately.
+- Reopen is an action: it returns an approved or exported drawing to In review, marks its exports as outdated, and the drawing must be approved again.
 - A failed drawing can be retried, or reviewed manually by adding all equipment with Manual Add.
-- *Amended (Phase 5, 2026-10-27):* the states stored by the system are Queued, Processing, Failed, In review, Approved and Exported.
-  - "Uploaded" is not stored, because a drawing and its job are created together.
-  - "Saved for later" means the drawing stays In review, with every edit saved immediately.
-  - "Reopened" is an action that returns the drawing to In review.
-  - The full state table is in C.6.
+- The full state table is in C.6.
 
 **Item information kept separately:**
 
@@ -134,7 +138,7 @@ Uploaded → Queued → Processing → In review ⇄ Saved for later
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-01 | Upload one PDF at a time, with exactly one page and at most 20 MB. A new upload is accepted only when the user's previous drawing is no longer Queued or Processing. Invalid, oversized, multi-page or corrupted files are rejected with a clear message. *(Amended in Phase 6, 2026-10-27; was "up to 5 PDF files at once, each at most 20 MB and 10 pages".)* | Proposal; refined (PDF-only since 2026-10-26; single page since 2026-10-27, because all of the owner's drawings are single-page) |
+| FR-01 | Upload one PDF at a time, with exactly one page and at most 20 MB. A new upload is accepted only when the user's previous drawing is no longer Queued or Processing. Invalid, oversized, multi-page or corrupted files are rejected with a clear message. | Proposal; refined (PDF-only; single page, because all of the owner's drawings are single-page) |
 | FR-02 | Each PDF page becomes a separate drawing for processing, review and approval. | New |
 | FR-03 | Processing runs in the background. The user sees the job status: Queued, Processing, Done, or Failed with a message. | Proposal |
 | FR-04 | Detect equipment, with type, bounding box and confidence for each item. | Proposal |
@@ -175,7 +179,7 @@ The table defines which decisions can be made from the equipment type alone and 
 |---|---|---|---|---|
 | Pump, tank, expansion tank, vessel, heater, heat exchanger/cooler (R02) | Include | – | – | – |
 | Operating filter, strainer or purifier (R26) | Review | Include if text confirms an operating unit | – | Review |
-| Field instrument (R03) | Review: the symbol alone is not enough (amended 2026-10-26, see D.6) | Field codes (PT, LT, TT, FT, PI, TI, LI, FE, …) → Include. Controller, alarm or switch codes (PIC, FIC, PA, HOS, ZSC, GS, …) → Review (R24) | – | Review |
+| Field instrument (R03) | Review: the symbol alone is not enough (see D.6) | Field codes (PT, LT, TT, FT, PI, TI, LI, FE, …) → Include. Controller, alarm or switch codes (PIC, FIC, PA, HOS, ZSC, GS, …) → Review (R24) | – | Review |
 | Confirmed DCS, logic or signal symbol (R01) | Exclude | – | – | Review if ambiguous |
 | Off-page connector, line ID, note, legend, title block (R16/R17) | Exclude; no equipment record | – | – | – |
 | Pipe fittings: reducer, flange, blind, spectacle blind (R12) | Exclude; record kept | – | – | – |
@@ -203,7 +207,7 @@ Instrument symbols that are panel or auxiliary-panel mounted stay Review at Stag
 |---|---|---|---|
 | NFR-01 | Concurrency | 6 simultaneous sessions complete upload → review → export. Designed with headroom for 10. | Decided |
 | NFR-02 | Response time (interactive actions) | 95% of normal interactive web/API requests under 3 s with 6 sessions while AI jobs are running. Simple PDF and CSV exports also aim to finish within 3 s. | Decided; clarified 2026-10-26. Measured in Phase 4: p95 0.236 s with 6 sessions, an AI process and continuous exports (I.2) |
-| NFR-03 | AI processing time | At most 3 minutes per page, all stages, single job. *Amended 2026-10-27 (Phase 4):* at most 3 minutes per A3-size page and at most 7 minutes per A1 page. | Confirmed in Phase 4: A3 0.55–0.76 min, A1 1.27 min (I.1) |
+| NFR-03 | AI processing time | At most 3 minutes per A3-size page and at most 7 minutes per A1 page, all stages, single job. | Confirmed in Phase 4: A3 0.55–0.76 min, A1 1.27 min (I.1) |
 | NFR-04 | Background processing | AI jobs never block non-AI actions. Jobs beyond the safe parallel limit wait in a queue. | Decided; limit set in Phase 4: one worker (ADR-005) |
 | NFR-05 | Session isolation | 0 cross-session file, job or result mix-ups | Decided |
 | NFR-06 | Failure handling | 100% of AI and processing failures end in a controlled error or Review, and the application keeps running | Decided |
@@ -215,7 +219,7 @@ Instrument symbols that are panel or auxiliary-panel mounted stay Review at Stag
 | NFR-12 | Resources | CPU, GPU, memory and time per page are recorded. Peak AI memory is at most 24 GB of the 36 GB available. | Decided; measured in Phase 4: 4.4 GB peak per worker (I.1) |
 | NFR-13 | Availability | No crash or restart during supervised demonstration sessions | Decided |
 | NFR-14 | Browser support | Current desktop Chrome, Safari and Edge. Mobile and tablet are not required. | Decided |
-| NFR-15 | Export generation time | Large or complex annotated P&ID exports are excluded from the 3 s target and measured separately. The criteria separating simple from large/complex exports, and the target, are set during Phase 4 validation. Exports must not slow other users' interactive actions below NFR-02. *Amended 2026-10-27 (Phase 4):* no separate class is needed for current drawings: all measured exports (A3 and A1, 200 items) take at most 0.15 s and stay under the NFR-02 target; re-measured if pages exceed about 300 items. | Closed in Phase 4 (I.2) |
+| NFR-15 | Export generation time | Exports must not slow other users' interactive actions below NFR-02. No separate target for large exports is needed: all measured exports (A3 and A1, 200 items) take at most 0.15 s, within the NFR-02 target. Re-measured if pages exceed about 300 items. | Closed in Phase 4 (I.2) |
 
 ### A.7 Evaluation and Acceptance Targets
 
@@ -240,7 +244,7 @@ The detailed evaluation design, including metric definitions, the comparison and
 - Individual, one-semester project.
 - One host machine: MacBook Pro, Apple M4 Max, 36 GB unified memory, macOS. Other devices are browser clients on the local network.
 - No cloud deployment and no paid external AI APIs.
-- Existing pretrained models only, used as published. No model is trained or fine-tuned (ADR-015; amended 2026-10-26, previously "limited fine-tuning only as a justified fallback").
+- Existing pretrained models only, used as published. No model is trained or fine-tuned (ADR-015).
 - Available company data: 44 GT and 25 ST pairs of original and annotated drawings, and no other drawings. Their use is fixed in D.9.
 - Confidential company drawings stay on the host machine.
 - The equipment-selection criteria belong to the department and are not formally approved.
@@ -251,14 +255,14 @@ The detailed evaluation design, including metric definitions, the comparison and
 - A2. The department's annotated drawings show real selection decisions, but they may be incomplete.
 - A3. Manually added items take Include or Exclude only, not Review.
 - A4. A job interrupted by a restart is marked as Failed and can be retried.
-- A5. *Withdrawn (2026-10-26):* uploads are PDF-only, so the case of an image input no longer exists.
+- A5. All department drawings are available as PDF files, so image-file inputs are not needed.
 - A6. The draft rules are used as they are in the prototype. They are labelled as needing engineering validation and are not presented as company policy.
 
 ### A.10 Limitations and Accepted Risks
 
 - There is no access control beyond anonymous sessions, even though company drawings are shown during the demonstration. This risk is accepted and reduced by the local network and supervised use.
-- *Added in Phase 6:* sessions run over plain HTTP on the shared university Wi-Fi. During a session, others on that network could reach the site or read drawings and session cookies in transit. The owner accepts this risk. It is reduced by network access only during short supervised sessions (H.3, ADR-025).
-- *Added in Phase 6:* session data is not backed up, so a disk failure loses current review work (ADR-026).
+- Sessions run over plain HTTP on the shared university Wi-Fi. During a session, others on that network could reach the site or read drawings and session cookies in transit. The owner accepts this risk. It is reduced by network access only during short supervised sessions (H.3, ADR-025).
+- Session data is not backed up, so a disk failure loses current review work (ADR-026).
 - The rules are not validated by engineers.
 - Labels taken from the annotations may make the false Include rate look higher than it is.
 - The workflow study has a single participant, who also built the system.
@@ -331,7 +335,7 @@ ADR-001 to ADR-022 were accepted on 2026-10-26, and ADR-023 to ADR-029 on 2026-1
 - *Phase 4 result:* confirmed with PostgreSQL 18.6 (Homebrew) on the host; a stopped database gives 503 and recovery works (I.2).
 
 **ADR-004 — Procrastinate as the background job queue (project owner's decision).**
-- *Decision:* Procrastinate 3.10 on the existing PostgreSQL. One job per drawing; sessions take turns through decreasing per-session priority (*amended in Phase 6:* first in, first out, because each session now has at most one job waiting); no automatic retry; 10-minute limit per drawing; hourly cleanup as a periodic task; the drawing record, not the job record, is the status shown to users.
+- *Decision:* Procrastinate 3.10 on the existing PostgreSQL. One job per drawing; first-in-first-out order with at most one job waiting per session (FR-01), so sessions take turns; no automatic retry; 10-minute limit per drawing; hourly cleanup as a periodic task; the drawing record, not the job record, is the status shown to users.
 - *Alternatives:* a custom PostgreSQL job table (`SELECT … FOR UPDATE SKIP LOCKED`); Celery or Dramatiq with Redis; FastAPI in-process background tasks.
 - *Rationale / trade-offs:* an established library reduces custom code and maintenance and adds no new service; retries, periodic tasks and worker handling are built in. The system depends on the library's behaviour and on its running synchronous AI code in a thread.
 - *Validation:* Phase 4 checks compatibility, stalled-job recovery, the time limit and transactional queueing (OQ9, OQ10, OQ15).
@@ -363,7 +367,7 @@ ADR-001 to ADR-022 were accepted on 2026-10-26, and ADR-023 to ADR-029 on 2026-1
 - *Rationale / trade-offs:* simple and well understood, and the token cannot be read by page scripts. Isolation depends on the data-access layer being used everywhere, which the tests check. Clearing cookies loses access to a session; its data is deleted after 7 days.
 - *Validation:* cross-session tests and the supervised multi-user demonstration (NFR-05).
 - *Phase 4 result:* in the integration test, every tested route returned 404 for another session's resources (I.2).
-- *Amended (Phase 6, 2026-10-27):* the cookie cannot be marked `Secure`, because the system runs over plain HTTP (ADR-025). Write requests also need a CSRF header and a matching origin (H.3).
+- *Note:* the cookie cannot be marked `Secure`, because the system runs over plain HTTP (ADR-025). Write requests also need a CSRF header and a matching origin (H.3).
 
 **ADR-009 — Local filesystem storage with UUID paths.**
 - *Decision:* one data root on the host, one directory per session, paths built only from server-generated UUIDs. The database stores each file's relative path, SHA-256 and size.
@@ -373,11 +377,10 @@ ADR-001 to ADR-022 were accepted on 2026-10-26, and ADR-023 to ADR-029 on 2026-1
 - *Phase 4 result:* confirmed: files and results saved and retrieved; nothing stored for rejected uploads (I.2).
 
 **ADR-010 — One canonical page image, two-level display, PyMuPDF only, PDF-only input.**
-- *Decision:* uploads are PDF only. PyMuPDF renders each page once into a grayscale PNG used by both the AI and the review screen, plus a lower-resolution overview rendered from the PDF. Boxes are stored in page-image pixels and converted to PDF coordinates only at export. No other image library unless Phase 3 or 4 shows a need.
+- *Decision:* uploads are PDF only. PyMuPDF renders each page once into a grayscale PNG used by both the AI and the review screen, plus a lower-resolution overview rendered from the PDF. Boxes are stored in page-image pixels and converted to PDF coordinates only at export. The API process uses no other image library; the AI worker additionally uses OpenCV (headless), scikit-image and skan for preprocessing and Stage 3 (ADR-021).
 - *Alternatives:* rendering the PDF in the browser with PDF.js; a tile pyramid from the start; a single image without overview; Pillow for image inputs and downscaling.
 - *Rationale / trade-offs:* one coordinate system everywhere, so boxes always line up (FR-10, FR-11, FR-20). Readable zoom on small symbols and tags for A3-size drawings. The full-resolution image is loaded whole when zoomed in; if this is too heavy, a tile fallback built from PyMuPDF clipped renders keeps the same coordinates.
 - *Validation:* Phase 4 browser memory (OQ12) and coordinate round-trip accuracy (OQ16); resolution chosen in Phase 3 (OQ13, ADR-022).
-- *Amended (Phase 3, 2026-10-26):* the AI worker also uses OpenCV (headless), scikit-image and skan for preprocessing and Stage 3 line tracing (ADR-021). The API process still uses PyMuPDF only. Many GT drawings are A1 or larger, so the tiled display is likely needed for them (B.6).
 - *Phase 4 result:* coordinate round trip ≤ 0.085 px at 0/90/180/270° (OQ16); the single full-resolution image is sufficient in Chrome on the host up to 98.6 MP, so the tile pyramid stays a documented fallback (OQ12) (I.1, I.2).
 
 **ADR-011 — Shared in-process rule engine.**
@@ -438,12 +441,12 @@ The following ADRs were accepted on 2026-10-26 in Phase 3. ADRs marked *provisio
 - *Validation:* VLM probe in Technical Validation 1.
 - *Phase 4 result:* **confirmed with measured evidence** — Qwen3.5-9B through Ollama returned valid JSON on all 22 tiles but its boxes had precision 0.064, at 3–22 s per tile and 9.7 GB (gate D3).
 
-**ADR-019 — PDF text layer first, PaddleOCR PP-OCRv5 otherwise (project owner's decision).**
-- *Decision:* use the PDF's own words (PyMuPDF) when the page has a usable text layer; otherwise PaddleOCR 3.7 PP-OCRv5 server models on CPU, on overlapping tiles with 0° and 90° passes. RapidOCR (same models through ONNX Runtime) is the fallback.
-- *Alternatives:* Apple Vision through `ocrmac`; docTR; EasyOCR; Tesseract; Surya (restrictive weights licence); VLM-based OCR.
-- *Rationale / trade-offs:* the proposal's candidate; Apache-2.0; Python 3.13 builds for Apple silicon. CPU only, so OCR may dominate time on A1 pages (OQ20); possible library conflict with PyTorch (OQ19).
+**ADR-019 — PDF text layer first, otherwise PP-OCRv5 mobile models through RapidOCR (project owner's decision).**
+- *Decision:* use the PDF's own words (PyMuPDF) when the page has a usable text layer; otherwise **RapidOCR 3.10 on ONNX Runtime 1.31 with the PP-OCRv5 mobile models** on CPU, on overlapping tiles with 0° and 90° passes.
+- *Alternatives:* PaddleOCR 3.7 on PaddlePaddle with the PP-OCRv5 server models (the proposal's candidate and the first choice; replaced after Technical Validation 1, see below); Apple Vision through `ocrmac`; docTR; EasyOCR; Tesseract; Surya (restrictive weights licence); VLM-based OCR.
+- *Rationale / trade-offs:* the same PP-OCRv5 models as the proposal's candidate, Apache-2.0, Python 3.13 builds for Apple silicon, and a much faster runtime on this Mac. CPU only, so OCR is the largest part of the time per page.
 - *Validation:* Technical Validation 1.
-- *Amended (Phase 4, 2026-10-27, owner's decision):* the OCR runtime is **RapidOCR 3.10 on ONNX Runtime 1.31 with the PP-OCRv5 mobile models**, the fallback named above; PaddlePaddle is removed. Evidence (I.1): PaddleOCR on PaddlePaddle needed 515 s for the text step of one A3 page; RapidOCR took 104–323 s with server models and 25–52 s with mobile models (A1: 50 s), with the same KKS yield and 2.6 GB. The text-layer check stays, but no test drawing had a usable text layer (OQ22). **Gate D4 failed on coverage** (a full KKS was found inside 57% of marks against 60%; 100% on GT drawings, low where ST marks circle the symbol rather than the tag); manual KKS entry (FR-14) remains the fallback.
+- *Phase 4 result:* PaddleOCR on PaddlePaddle needed 515 s for the text step of one A3 page; RapidOCR took 104–323 s with server models and 25–52 s with mobile models (A1: 50 s), with the same KKS yield and 2.6 GB. The text-layer check stays, but no test drawing had a usable text layer (OQ22). **Gate D4 failed on coverage** (a full KKS was found inside 57% of marks against 60%; 100% on GT drawings, low where ST marks circle the symbol rather than the tag); manual KKS entry (FR-14) remains the fallback.
 
 **ADR-020 — Global tag association with KKS validation.**
 - *Decision:* one-to-one matching of items and text (Hungarian algorithm) with a geometric cost, a maximum distance of 3 × the symbol diagonal and a 15% ambiguity margin; KKS pattern validation with position-based character correction. Ambiguous or invalid links fill no KKS automatically.
@@ -474,7 +477,7 @@ The following ADRs were accepted on 2026-10-27 in Phase 6.
   - a start script without restart: a worker that exits after a time-out would stay down
   - Docker Compose: the worker cannot use the GPU
 - *Rationale / trade-offs:* one small extra tool. It does not start at boot, so `make up` is part of the runbook (F.5).
-- *Validation:* the TV2 time-limit design requires a restarting supervisor. The restart after the watchdog's exit is part of the Phase 7 failure tests.
+- *Validation:* the TV2 time-limit design requires a restarting supervisor. The restart after the watchdog's exit is part of the failure tests (G.4.1).
 
 **ADR-024 — PostgreSQL from Homebrew, no containers.**
 - *Decision:* PostgreSQL 18 runs as a Homebrew service on `127.0.0.1:5432`, and all processes run directly on macOS.
@@ -490,7 +493,7 @@ The following ADRs were accepted on 2026-10-27 in Phase 6.
   - an IP allowlist
   - a private router or hotspot
 - *Rationale / trade-offs:* simplest for short supervised sessions. During a session, others on the Wi-Fi could reach the site or read unencrypted traffic. This is an accepted risk (H.3). HTTPS remains a small upgrade.
-- *Validation:* Wi-Fi reachability check before the first session (OQ29); CSRF and isolation tests in Phase 7.
+- *Validation:* Wi-Fi reachability check before the first session (OQ29); CSRF and isolation tests (G.4.1).
 
 **ADR-026 — No backup of session data; database dump before migrations (project owner's decision).**
 - *Decision:* session data is not backed up. A database dump is taken before every schema migration and kept for at most 7 days (latest 3).
@@ -502,7 +505,7 @@ The following ADRs were accepted on 2026-10-27 in Phase 6.
 - *Decision:* structured JSON log lines, a 10-second resource sampler writing to a local file, job metrics from the database, and `pid-admin metrics` comparing the values with fixed thresholds (H.6).
 - *Alternatives:* Prometheus + Grafana (live dashboards and alerts, but two more services); plain-text logs only.
 - *Rationale / trade-offs:* no extra services, matching the proposal's "simple and local" monitoring. There are no push alerts; the operator watches the summary during supervised sessions.
-- *Validation:* the Phase 7 performance tests compute p95 from the same request log.
+- *Validation:* the performance tests (G.4.1) compute p95 from the same request log.
 
 **ADR-028 — GitHub Actions CI with local-only AI tests (project owner's decision).**
 - *Decision:* CI runs linting and the non-AI tests with a PostgreSQL service container and synthetic PDFs. Tests that need drawings, models or the GPU run only on the laptop.
@@ -514,13 +517,13 @@ The following ADRs were accepted on 2026-10-27 in Phase 6.
 - *Decision:* one JSON record per evaluation run in `experiments/`. Releases are tagged `demo-vX.Y` only after the release gate: tests pass; no lower correctly-assisted rate and no higher false-Exclude rate on the held-out set for AI changes; a smoke test; and owner approval. Rollback is the previous tag with its configuration and the database dump.
 - *Alternatives:* a local MLflow server (a UI for comparing runs, but one more service); releases without held-out re-evaluation.
 - *Rationale / trade-offs:* runs are compared by reading the files rather than in a UI, and AI changes are slower to release, by design.
-- *Validation:* TV1 already used this record format. The gate metrics are defined in Phase 7.
+- *Validation:* TV1 already used this record format. The gate metrics are defined in G.4.2.
 
 ---
 
 ## B. System Architecture and Component Design
 
-The component diagram is drawn in Phase 8. The AI models and algorithms inside component C5 are specified in Section D.
+The AI models and algorithms inside component C5 are specified in Section D.
 
 ### B.1 Technology Stack
 
@@ -542,7 +545,7 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | Frontend build | Node.js | 24 LTS |
 | Valve, fitting and instrument detector | `dimtri009/rfdetr-pid-detector` (RF-DETR Base) with `rfdetr`, on PyTorch with Apple MPS (ADR-016, provisional) | revision `bc41b7c` / 1.11 / 2.14 |
 | Major-equipment detector | OWLv2 `google/owlv2-base-patch16-ensemble` with `transformers`, image-guided queries from an example library (ADR-017, provisional; failed Technical Validation 1, decision open) | 5.21 |
-| Text | PDF text layer (PyMuPDF); otherwise RapidOCR with PP-OCRv5 mobile models on ONNX Runtime, CPU (ADR-019, amended in Phase 4) | 2.0; 3.10 / 1.31 |
+| Text | PDF text layer (PyMuPDF); otherwise RapidOCR with PP-OCRv5 mobile models on ONNX Runtime, CPU (ADR-019) | 2.0; 3.10 / 1.31 |
 | Image processing and Stage 3 | OpenCV (headless), scikit-image, skan, NumPy (ADR-021) | 5.0 / 0.26 / 0.13 / 2.5 |
 | Tag matching | SciPy (ADR-020) | 1.18 |
 | Tiling | In-house tiler (used in Technical Validation 1); SAHI not needed | – |
@@ -550,6 +553,10 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | Process management | supervisord (ADR-023); PostgreSQL as a Homebrew service (ADR-024) | – |
 
 ### B.2 Components
+
+![Figure 2: Component/container view: C1–C10 with technologies and the labelled interfaces I1–I6.](figures/02_container_component.svg)
+
+*Figure 2. Component/container view: C1–C10 with technologies and the labelled interfaces I1–I6.*
 
 | # | Component | Technology / location | Responsibility | Inputs → Outputs | Depends on | Failure behaviour |
 |---|---|---|---|---|---|---|
@@ -590,10 +597,10 @@ Endpoints, request/response schemas, timeouts, retries and error handling for th
 - **One job per drawing.** On upload, the API checks each PDF, stores it unchanged, creates one drawing per page and queues one job per drawing in the same database transaction, by deferring each job through the request's own database connection (confirmed in Phase 4, OQ15).
 - **Status.** The drawing record is the only status shown to users. The job record is linked to it but internal.
 - **Workers.** One worker process (N = 1, set from Phase 4 measurements, OQ5), running one job at a time with models loaded once.
-- **Order.** First in, first out. Each session has at most one drawing Queued or Processing (FR-01), so sessions automatically take turns. *(Amended in Phase 6, 2026-10-27; the earlier per-session priorities are no longer needed.)*
+- **Order.** First in, first out. Each session has at most one drawing Queued or Processing (FR-01), so sessions automatically take turns.
 - **Limits and failures.** 10 minutes per drawing; exceeded → Failed with "timed out". No automatic retry: the user chooses Retry or manual review (FR-21). A job interrupted by a crash or restart is detected through Procrastinate's worker heartbeat (at worker start and every 10 s) and its drawing is marked Failed (A4; 37 s in Phase 4). The time limit is enforced by a per-drawing watchdog that marks the drawing Failed and ends the worker process, which the process supervisor restarts (OQ10).
 - **Cleanup.** An hourly worker task deletes sessions inactive for 7 days, with their files (FR-23).
-- **Capacity.** At most one page per session is waiting. With the measured 0.55–0.76 min (A3) and 1.27 min (A1) per page, the last of 6 users waits about 4.6 min (A3) or 7.6 min (A1), and the last of 10 users about 12.7 min (A1). These waits are calculated from the measurements (H.2). *(Amended in Phase 6; the earlier note assumed up to 50 pages per upload.)*
+- **Capacity.** At most one page per session is waiting. With the measured 0.55–0.76 min (A3) and 1.27 min (A1) per page, the last of 6 users waits about 4.6 min (A3) or 7.6 min (A1), and the last of 10 users about 12.7 min (A1). These waits are calculated from the measurements (H.2).
 
 ### B.5 Session Isolation
 
@@ -607,14 +614,14 @@ Endpoints, request/response schemas, timeouts, retries and error handling for th
 
 - The worker renders each PDF page once into a grayscale PNG. The AI and the review screen use the same image, so a box has the same coordinates everywhere. The resolution is the native scan resolution capped at 300 DPI (ADR-022).
 - A smaller overview is also rendered from the PDF for the zoomed-out view; the full-resolution image is loaded when the user zooms in to read symbols and tags.
-- *Amended (Phase 3, 2026-10-26):* the earlier assumption that most drawings are A3 or smaller holds for the ST drawings but not for the GT drawings. About half of the GT drawings are A1 or larger, scanned at about 400 DPI (D.1). Canonical images are about 17 MP for A3 and about 70 MP for A1, so the tiled display below is likely needed for A1 pages (OQ12).
+- Page sizes: the ST drawings are A3; about half of the GT drawings are A1 or larger, scanned at about 400 DPI (D.1). Canonical images are about 17 MP for A3 and about 70 MP for A1.
 - At export, box coordinates are converted from pixels to PDF points (points = pixels × 72 ÷ DPI, with a correction for rotated pages), and the marks are drawn on a copy of the original PDF page.
 - If the full-resolution image proves too heavy for the browser (OQ12), the fallback is a set of image tiles rendered by PyMuPDF with the same coordinates. Coordinate accuracy is checked in Phase 4 (OQ16).
 - *Phase 4 result:* the round trip pixel → PDF point → pixel is accurate to 0.085 px, including a real 90° page and pages rotated 90/180/270° (OQ16). One full-resolution image of up to 98.6 MP stays at ≤ 0.93 GB renderer memory and 88–120 fps in Chrome on the host, so the tile fallback is not needed now and is kept for weaker client machines (OQ12).
 
 ## C. Interface and Communication Architecture
 
-This section defines how the components in B.2 communicate. The formal contract is the OpenAPI document that FastAPI publishes at `/api/v1/openapi.json`. The tables below are its design. The sequence diagram is drawn in Phase 8 from C.8.
+This section defines how the components in B.2 communicate. The formal contract is the OpenAPI document that FastAPI publishes at `/api/v1/openapi.json`. The tables below are its design.
 
 ### C.1 Interfaces
 
@@ -649,8 +656,8 @@ I1 is the only interface that crosses the trust boundary from the user's browser
 |---|---|---|
 | `validation_error` | 422 | Bad, missing or unknown field; box outside the image; unknown type; KKS longer than 40 characters; Review set on a user-added item |
 | `too_many_files`, `too_many_pages`, `invalid_pdf` | 422 | Upload limits (FR-01): more than one file, more than one page, or an unreadable PDF. `details.file_name` names the file. |
-| `upload_in_progress` | 409 | The session already has a drawing Queued or Processing (FR-01, added in Phase 6) |
-| `csrf_rejected` | 403 | A write request without the `X-Requested-With: pid-ui` header or with a foreign `Origin` (H.3, added in Phase 6) |
+| `upload_in_progress` | 409 | The session already has a drawing Queued or Processing (FR-01) |
+| `csrf_rejected` | 403 | A write request without the `X-Requested-With: pid-ui` header or with a foreign `Origin` (H.3) |
 | `file_too_large` | 413 | A file over 20 MB or a request over 100 MB |
 | `unsupported_file_type` | 415 | The file does not start with `%PDF-` |
 | `not_found` | 404 | Missing, or owned by another session |
@@ -777,7 +784,6 @@ HTTP/1.1 415 Unsupported Media Type
            "details": {"file_name": "P-102.png"}}}
 ```
 
-The phase document `Phase5_Interfaces_Workflow_and_Data.md` also gives full upload, item and export examples.
 
 ### C.5 Job Interface (I3)
 
@@ -828,6 +834,8 @@ Items can be edited only In review. Any other action gives 409 `illegal_transiti
 
 ### C.7 Interface Failure Handling
 
+Figure 4 (in C.8) shows these failures as a sequence.
+
 | Failure | Behaviour | Evidence |
 |---|---|---|
 | Invalid upload | 413/415/422; nothing stored | TV2 |
@@ -840,7 +848,15 @@ Items can be edited only In review. Any other action gives 409 `illegal_transiti
 | Database down | API 503; the browser retries GETs twice, then shows the message; the worker waits and reconnects | TV2 |
 | Deletion during processing | Queued job cancelled; a running job finds its drawing gone and discards its result | Design |
 
-### C.8 End-to-End Interaction (basis for the Phase 8 sequence diagram)
+### C.8 End-to-End Interaction
+
+![Figure 3: Sequence diagram of the primary end-to-end use case.](figures/03_sequence_main.svg)
+
+*Figure 3. Sequence diagram of the primary end-to-end use case.*
+
+![Figure 4: Sequence diagram of the failure scenarios and their recovery.](figures/04_sequence_failures.svg)
+
+*Figure 4. Sequence diagram of the failure scenarios and their recovery.*
 
 1. The user uploads PDFs (E1). The API validates all files, stores the originals, and in one transaction creates the drawings and defers their jobs.
 2. The browser polls E4 about every 2 s.
@@ -857,7 +873,7 @@ The failure branches are listed in C.7.
 
 ## D. AI/ML Technical Architecture
 
-The AI pipeline is component C5. It runs in-process inside the worker (C4), one drawing per job, with models loaded once per worker (ADR-005). No model is trained (ADR-015). All model choices were **provisional until Technical Validation 1**; its results are summarised in D.11 and reported in Section I.1. Values marked *estimate* are not measurements. The AI execution diagram is drawn in Phase 8.
+The AI pipeline is component C5. It runs in-process inside the worker (C4), one drawing per job, with models loaded once per worker (ADR-005). No model is trained (ADR-015). All model choices were **provisional until Technical Validation 1**; its results are summarised in D.11 and reported in Section I.1. Values marked *estimate* are not measurements.
 
 ### D.1 Input Characteristics
 
@@ -888,6 +904,10 @@ No public pretrained P&ID detector covers both major equipment and valves/instru
 
 ### D.3 Execution Pipeline
 
+![Figure 5: AI execution: preprocessing, models and algorithms, validation, output and fallback paths. Red boxes are provisional parts whose Phase 4 validation gate failed.](figures/05_ai_execution.svg)
+
+*Figure 5. AI execution: preprocessing, models and algorithms, validation, output and fallback paths. Red boxes are provisional parts whose Phase 4 validation gate failed.*
+
 ```text
 PDF page (original, never modified)
  1. Render (PyMuPDF): canonical grayscale PNG at min(native, 300) DPI; 150 DPI copy; overview
@@ -895,7 +915,7 @@ PDF page (original, never modified)
  3. Detect: 3a RF-DETR on 1280 px tiles (20% overlap) of the canonical image
             3b OWLv2 image-guided queries (example library) on 960 px tiles of the 150 DPI copy
             3c merge: canonical pixels, per-class NMS, cross-detector type conflicts
- 4. Text: PDF text layer if usable, else PP-OCRv5 on tiles (0° and 90° passes), de-duplicate, merge split tags
+ 4. Text: PDF text layer if usable, else PP-OCRv5 mobile models through RapidOCR on tiles (0° and 90° passes), de-duplicate, merge split tags
  5. KKS parsing and validation
  6. Tag association (global one-to-one matching)
  7. Confidence gate: low score or unmapped class → Review
@@ -923,7 +943,7 @@ The budgets fit inside the 10-minute job limit (ADR-004). The NFR-03 target of a
 | Major-equipment detection | OWLv2 `google/owlv2-base-patch16-ensemble`, image-guided | Revision pinned at implementation; `transformers` 5.21 | PyTorch 2.14, MPS | 960 px tile + example crop → boxes, similarity score |
 | Example library | 24 crops (pump 5, motor 4, tank 4, filter 5, heater 3, heat exchanger 3) from the unmarked drawings, chosen by the AI assistant with the owner's permission | `exemplars_v1-e463b403e316` | – | – |
 | Text layer | PyMuPDF `get_text("words")` | 2.0 | CPU | PDF page → words with boxes |
-| OCR | PP-OCRv5 mobile detection and recognition through RapidOCR (ONNX) — *amended in Phase 4* | RapidOCR 3.10, ONNX Runtime 1.31 | CPU | Tile (0° and 90°) → polygons, text, score |
+| OCR | PP-OCRv5 mobile detection and recognition through RapidOCR (ONNX) | RapidOCR 3.10, ONNX Runtime 1.31 | CPU | Tile (0° and 90°) → polygons, text, score |
 | OCR fallback | PP-OCRv5 server models through RapidOCR (slower: up to 323 s on an A1 page) | As above | CPU | As above |
 | Tag association | Hungarian matching | SciPy 1.18 | CPU | Cost matrix → links |
 | Stage 3 | Skeleton-graph line tracing | OpenCV 5.0, scikit-image 0.26, skan 0.13 | CPU | Binarised page + item boxes → branch evidence |
@@ -1052,7 +1072,7 @@ Cases needing context are the R04/R06/R07/R09 manual-valve rows and the R08/R10 
 | Set | Drawings | Use | Never used for |
 |---|---|---|---|
 | Pairs whose annotated copy has no marks (4 GT + 9 ST) | 13 | Example crops; Phase 4 test drawings | Evaluation |
-| Rule-development pairs (3 GT + 10 ST) | 13 | Rule regression tests; threshold tuning; Technical Validation 1 test drawings (*amended in Phase 4*, owner's decision) | Held-out results |
+| Rule-development pairs (3 GT + 10 ST) | 13 | Rule regression tests; threshold tuning; Technical Validation 1 test drawings (owner's decision) | Held-out results |
 | Remaining marked pairs (about 37 GT + 6 ST) | ~43 | Held-out evaluation only | Tuning, example crops, thresholds |
 
 *Phase 4 note:* a script found 11 of the 13 pairs whose annotated copy has no marks (no annotation objects); the example library was taken from them. Technical Validation 1 used five rule-development pairs because their marks give a reference.
@@ -1061,7 +1081,7 @@ Example crops are confidential: they stay in the local data directory, and only 
 
 ### D.10 Resources and Runtime (measured in Phase 4)
 
-Phase 3 estimates are kept in the phase documents; the measured values (one process, models loaded once, RapidOCR mobile) are:
+The measured values (one process, models loaded once, RapidOCR mobile) replace the Phase 3 estimates:
 
 | Item | Measured |
 |---|---|
@@ -1083,7 +1103,7 @@ Technical Validation 1 tested the AI choices on five rule-development drawings (
 | `dimtri009` RF-DETR (ADR-016) | D1 | Failed narrowly (recall 0.484; precision 0.622) |
 | OWLv2 + example library (ADR-017); template matching | D2 | Failed (precision ≈ 0 and 0.021) |
 | VLM not primary (ADR-018) | D3 | Confirmed (VLM precision 0.064) |
-| OCR (ADR-019) | D4 | Failed on coverage (0.567); time passes with RapidOCR mobile; runtime amended |
+| OCR (ADR-019) | D4 | Failed on coverage (0.567); time passes with RapidOCR mobile, which replaced PaddleOCR |
 | Stage 3 line tracing (ADR-021) | D5 | Failed (27% of marked valves Excluded) |
 | Time, memory, environment, coordinates | T, M, E, C | Passed; one worker |
 
@@ -1091,7 +1111,7 @@ The owner decided on 2026-10-27 to run no further experiments before submission.
 
 ## E. Data and Storage Architecture
 
-PostgreSQL 18 (ADR-003) holds all structured data and the job queue. The local file store (ADR-009) holds every file. The data-flow and logical data-model diagrams are drawn in Phase 8 from E.2 and E.3.
+PostgreSQL 18 (ADR-003) holds all structured data and the job queue. The local file store (ADR-009) holds every file.
 
 ### E.1 Data Categories
 
@@ -1109,6 +1129,10 @@ The root paths and their environment variables are set in F.3.
 
 ### E.2 Data Flow
 
+![Figure 6: Data flow: sources, validation, transformations, stores, outputs and deletion.](figures/06_data_flow.svg)
+
+*Figure 6. Data flow: sources, validation, transformations, stores, outputs and deletion.*
+
 | Step | Transformation and validation | Store |
 |---|---|---|
 | 1. Upload | One file, ≤ 20 MB, `%PDF-` signature, opens in PyMuPDF, exactly one page, no other drawing of the session Queued or Processing | Temporary file |
@@ -1123,6 +1147,10 @@ The root paths and their environment variables are set in F.3.
 | 10. Retrieval | Images and exports served only through session-checked endpoints (E6, E18), never by file path | – |
 
 ### E.3 Logical Data Model
+
+![Figure 7: Logical data model (entity-relationship) with keys and cardinalities.](figures/07_er_model.svg)
+
+*Figure 7. Logical data model (entity-relationship) with keys and cardinalities.*
 
 **Relationships.** All foreign keys cascade from `user_session` downwards, so deleting a session row removes everything it owns.
 
@@ -1221,9 +1249,13 @@ Other retention rules:
 
 ## F. Deployment and Infrastructure Architecture
 
-The whole system runs on the owner's laptop. Other devices are only browsers. Everything in this section is a specification: the application is not implemented yet. Numbers are measured (TV1, TV2) unless marked *estimate*. The deployment diagram is drawn in Phase 8 from F.1–F.2.
+The whole system runs on the owner's laptop. Other devices are only browsers. Everything in this section is a specification: the application is not implemented yet. Numbers are measured (TV1, TV2) unless marked *estimate*.
 
 ### F.1 Runtime Topology
+
+![Figure 8: Deployment on the host: processes, resources, network, ports and storage.](figures/08_deployment.svg)
+
+*Figure 8. Deployment on the host: processes, resources, network, ports and storage.*
 
 | Element | Specification |
 |---|---|
@@ -1344,7 +1376,7 @@ It needs no session and reveals no data.
 
 ## G. DevOps, MLOps and Lifecycle Architecture
 
-DevOps covers how software changes (code, database schema, UI) are tested and released. MLOps covers how changes to AI behaviour (models, exemplar library, thresholds, rule set) are versioned, evaluated and released. Both pass the same release gate and are identified by the same Git tag. The lifecycle diagram is drawn in Phase 8. The testing and evaluation plan is in G.4.
+DevOps covers how software changes (code, database schema, UI) are tested and released. MLOps covers how changes to AI behaviour (models, exemplar library, thresholds, rule set) are versioned, evaluated and released. Both pass the same release gate and are identified by the same Git tag. The testing and evaluation plan is in G.4.
 
 ### G.1 DevOps: Tools and Responsibilities
 
@@ -1354,13 +1386,17 @@ DevOps covers how software changes (code, database schema, UI) are tested and re
 | Environments and builds | uv (`uv.lock`), npm (`package-lock.json`), Vite | Reproducible Python 3.13 and UI dependencies; build artifacts are the lock files and the built UI, rebuilt from the tag |
 | Database changes | Alembic | Versioned schema revisions with upgrade and downgrade; database dump before every upgrade (H.5) |
 | Code quality | ruff, mypy; ESLint, TypeScript compiler | Lint, format and type checks |
-| Automated tests | pytest | Unit tests (rule engine, state machine, coordinates, export rules); API and database tests against real PostgreSQL; cross-session isolation tests; failure tests. Test plan in Phase 7. |
+| Automated tests | pytest | Unit tests (rule engine, state machine, coordinates, export rules); API and database tests against real PostgreSQL; cross-session isolation tests; failure tests. Test plan in G.4.1. |
 | Continuous integration | GitHub Actions (ADR-028) | On every push and pull request: ruff, mypy, pytest with a PostgreSQL 18 service container, UI lint and build. AI outputs are mocked and only synthetic PDFs are used, so no drawing, crop or model leaves the laptop. |
 | Local-only checks | pytest and the evaluation harness (C9) | AI pipeline smoke test, held-out evaluation, performance and multi-user tests. These need confidential data, the GPU and the model files. |
 | Process management | supervisord | F.1 |
 | Operations | `pid-admin` | `status`, `metrics`, `delete-session <id>`, `purge-all`, `check-models`, `download-models`, `db-dump` |
 
 ### G.2 Release and Rollback
+
+![Figure 9: DevOps/MLOps lifecycle: development, CI, evaluation, release gate, monitoring and rollback.](figures/09_devops_mlops_lifecycle.svg)
+
+*Figure 9. DevOps/MLOps lifecycle: development, CI, evaluation, release gate, monitoring and rollback.*
 
 **Release flow:**
 1. Feature branch.
@@ -1376,7 +1412,7 @@ DevOps covers how software changes (code, database schema, UI) are tested and re
 | Check | Required for |
 |---|---|
 | CI passes and all local tests pass | Every release |
-| Held-out evaluation: correctly assisted cases not lower and false-Exclude rate not higher than the current release (metrics in Phase 7) | Any change to a model, exemplar library, threshold, configuration, preprocessing or rule set |
+| Held-out evaluation: correctly assisted cases not lower and false-Exclude rate not higher than the current release (metrics in G.4.2) | Any change to a model, exemplar library, threshold, configuration, preprocessing or rule set |
 | Time per page and peak memory within NFR-03 and NFR-12 | Any change to the AI pipeline |
 | Smoke test: one drawing from upload to export, and `/health` returns 200 | Every release |
 | Owner's approval, recorded in the tag message | Every release |
@@ -1425,7 +1461,7 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 
 ### G.4 Testing and Evaluation Plan
 
-**Everything in G.4 is a plan.** The tests, the held-out evaluation, the three-approach comparison and the study run after implementation, and after the discussion with the course instructor about the failed Phase 4 AI gates. No expected outcome is stated as a result. The only measured numbers cited are from Technical Validations 1 and 2 (Section I). The full plan is in `Phase7_Testing_and_Evaluation.md`.
+**Everything in G.4 is a plan.** The tests, the held-out evaluation, the three-approach comparison and the study run after implementation, and after the discussion with the course instructor about the failed Phase 4 AI gates. No expected outcome is stated as a result. The only measured numbers cited are from Technical Validations 1 and 2 (Section I).
 
 #### G.4.1 Software Testing
 
@@ -1447,7 +1483,31 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 - Before every release: all levels except the supervised session (G.2).
 - On any AI behaviour change: also the held-out evaluation and, if rules or Stage 3 changed, the comparison.
 
-Each requirement (FR-01 to FR-25, NFR-01 to NFR-15) is mapped to its tests in the Phase 7 plan.
+**Requirement → test traceability:**
+
+| Requirement | Verified by |
+|---|---|
+| FR-01, FR-02 | Unit (upload validation); API (E1 codes, `upload_in_progress`); E2E |
+| FR-03 | Integration (states); E2E (polling) |
+| FR-04, FR-05 | AI smoke; held-out evaluation (detection recall, KKS) |
+| FR-06, FR-07, FR-08 | Unit (rule engine, no overturn); integration (Stage 2/3 skipped → Review); held-out evaluation |
+| FR-09 to FR-15 | Unit (item lifecycle); API (E9–E11); E2E |
+| FR-16 | E2E (preview equals stored state after each step) |
+| FR-17 to FR-19, FR-21 | Unit (state machine, gate); API (E12–E15); E2E |
+| FR-20 | Unit (export content); API (E16–E18); E2E |
+| FR-22, FR-23 | Integration (T10, cleanup task); E2E (Delete my data) |
+| FR-24 | Unit (counter formulas); API (E19) |
+| FR-25, NFR-10 | Integration (version set on every run); AI smoke |
+| NFR-01, NFR-02, NFR-04 | Performance and multi-user; supervised session |
+| NFR-03, NFR-12 | Performance; AI smoke |
+| NFR-15 | Performance (export time per kind recorded during the load test; no separate class needed since Phase 4) |
+| NFR-05 | Security (isolation); supervised session |
+| NFR-06, NFR-13 | Failure tests; supervised session |
+| NFR-07 | Security (no network calls while running: model loading offline, test with the network blocked) |
+| NFR-08 | Integration (deletion and cleanup) |
+| NFR-09 | Unit + E2E (status update, annotation sync, export Include-only) |
+| NFR-11 | Setup reproducibility |
+| NFR-14 | Playwright on Chromium and WebKit (Safari engine) |
 
 #### G.4.2 AI Evaluation
 
@@ -1561,7 +1621,7 @@ The department's current time of about 10 minutes per drawing (proposal §1) is 
 | Assumption | Value | Source |
 |---|---|---|
 | Users | 6 at once in tests and the demo; designed for 10 | NFR-01 |
-| Upload | One single-page PDF per user at a time | FR-01 (amended in Phase 6) |
+| Upload | One single-page PDF per user at a time | FR-01 |
 | Pages waiting | At most one per session: at most 6 (10 at the design limit) | FR-01 |
 | AI time per page | 0.55–0.76 min (A3), 1.27 min (A1) | Measured (TV1) |
 | Interactive load | Polling every 2 s per active user, plus review edits | ADR-007 |
@@ -1815,83 +1875,87 @@ Confidentiality: drawings were processed only on the host; the deliverable conta
 
 ## Mandatory Architecture Diagrams
 
-| Diagram | Required content | Status |
-|---|---|---|
-| System context | Users, external systems, boundary and interactions | Not started |
-| Component/container | Technologies, responsibilities and labelled interfaces | Not started |
-| Sequence | Primary end-to-end use case, including failures | Not started |
-| Data | Flows, stores, schemas and artifacts | Not started |
-| AI execution | Preprocessing, model/algorithm, validation and output | Not started |
-| Deployment | Hosts, containers, resources, networks, ports and storage | Not started |
-| DevOps/MLOps lifecycle | Development, evaluation, release, monitoring and rollback | Not started |
+All seven required perspectives are covered by nine diagrams. Each is embedded in the section it explains. The Mermaid sources (`.mmd`) and the rendered SVG and PNG files are in `figures/`, with the render command in `figures/README.md`. Every connection is labelled with its actual mechanism (HTTP REST/JSON, SQL, LISTEN/NOTIFY, Unix socket, file I/O or in-process call). AI parts whose Phase 4 validation gate failed are marked as provisional.
 
-Supporting diagram files will be stored in `figures/`.
+| Perspective | Figure | Section | Content |
+|---|---|---|---|
+| System context | 1 `01_system_context` | A.1 | Users, operator, external VR company, GitHub and Hugging Face; the laptop as the system boundary |
+| Component/container | 2 `02_container_component` | B.2 | C1–C10 with technologies and versions; interfaces I1–I6; process and trust boundaries |
+| Sequence | 3 `03_sequence_main`, 4 `04_sequence_failures` | C.8 | Upload to export with transactions T1–T8; failures: invalid upload, pipeline exception, time-out, worker crash, skipped stages, blocked approval, database down, deletion during processing |
+| Data | 6 `06_data_flow`, 7 `07_er_model` | E.2, E.3 | Raw, processed, operational, output, reference and evaluation stores; deletion; the nine tables with keys and cardinalities |
+| AI execution | 5 `05_ai_execution` | D.3 | Rendering, preprocessing, detectors, OCR, KKS, association, confidence gate, Stages 1–3, validation, time budgets and every fallback path |
+| Deployment | 8 `08_deployment` | F.1 | MacBook Pro M4 Max, processes under supervisord, ports, network exposure, memory, storage, GitHub CI |
+| DevOps/MLOps lifecycle | 9 `09_devops_mlops_lifecycle` | G.2 | Feature branch, CI, local tests, held-out evaluation, release gate, tag, deployment, monitoring and rollback |
 
 ---
 
 ## Proposal-to-Architecture Traceability Table
 
-The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, the validation results of Phase 4, the interface and data decisions of Phase 5, the deployment and lifecycle decisions of Phase 6, and the testing and evaluation plan of Phase 7. The technical artifact column will be extended as later sections are completed.
+Each row links an item of the submitted proposal (section number in brackets) to its final architecture decision, where it is specified, and what changed. Changes made because of the professor's feedback are marked **FB-n**, where *n* is the feedback point:
+- **FB-2:** detector class coverage
+- **FB-3:** MLOps
+- **FB-4:** context and the three-approach comparison
+- **FB-5:** workflow study
+- **FB-6:** Manual Add
+- **FB-7:** KKS
 
-| Proposal item | Architecture decision | Technical artifact | Change |
+| Proposal item (§) | Architecture decision | Technical artifact | Change |
 |---|---|---|---|
-| Missed detections handled manually; adding boxes was future work | Manual Add Equipment, box move/resize, "Not equipment" and type correction are in scope | A.4 (FR-10 to FR-13) | Added (professor feedback, point 6) |
-| KKS/tag extraction optional, OCR only | Manual KKS entry and correction on any item; a missing KKS gives an approval warning | A.3, A.4 (FR-14) | Added (professor feedback, point 7) |
-| Optional VLM or topology analysis | Required progressive three-stage selection; three approaches evaluated independently | A.4 (FR-06), A.5, A.7 | Changed from optional to required (professor feedback, point 4) |
-| Original equipment-selection criteria | Simplified updated criteria draft; rule ID and reason stored for every item | A.5, A.4 (FR-07) | Refined after drawing analysis |
-| Approval when no Review items remain | Approval also requires acknowledged warnings; save for later; reopen | A.3, A.4 (FR-17 to FR-19) | Extended |
-| One uploaded file reviewed as a whole | One PDF page is one drawing | A.3, A.4 (FR-02) | Clarified |
-| Annotated P&ID export | Annotated PDF, plus CSV of all items and CSV of Include items | A.4 (FR-20) | Extended (open issue OQ1) |
-| Reference labels from engineering validation where available | Department's original/annotated pairs; unmarked = Exclude, plus a discrepancy list; rule-development pairs excluded | A.7 | Defined |
-| No workflow study | Manual vs AI-assisted review study with five measures | A.7 | Added (professor feedback, point 5) |
-| False Exclude rate reported | Breakdown by rule, type and stage, plus a live Exclude→Include counter | A.4 (FR-24), A.7 | Extended |
-| "<3 s", "5–6 users", AI time to be decided | p95 < 3 s at 6 sessions; headroom for 10; ≤ 3 min/page (provisional); upload limits; ≤ 24 GB peak AI memory | A.6 | Made measurable |
-| Data kept "as long as needed" | 7-day inactivity deletion and "Delete my data" | A.4 (FR-22, FR-23), A.6 | Defined |
-| Permission to use company drawings open | Confirmed for development, evaluation and demonstration | A.9 (A1) | Resolved |
-| Upload of PDF or image files | PDF files only | A.2, A.4 (FR-01), ADR-010 | Narrowed: all department drawings are PDFs |
-| "<3 s" for normal actions | 3 s target for interactive actions and simple exports; large/complex exports measured separately | A.6 (NFR-02, NFR-15), ADR-012 | Clarified |
-| FastAPI backend (proposed) | FastAPI 0.162 on Uvicorn | ADR-002, B.1, B.2 (C2) | Confirmed |
-| PostgreSQL database (proposed) | PostgreSQL 18, also hosting the job queue | ADR-003, B.1 (C6) | Confirmed; version fixed |
-| Background worker; queue technology "chosen after runtime testing" | Procrastinate 3.10 on PostgreSQL; one job per drawing; worker count from Phase 4 | ADR-004, ADR-005, B.4 | Selected; behaviour validated in Phase 4 |
-| Web frontend (technology not named) | React + TypeScript SPA with react-konva | ADR-006, B.2 (C1) | Selected |
-| Anonymous session ID | HttpOnly cookie token and session-scoped data access with cross-session tests | ADR-008, B.5 | Defined |
-| Local data directory for files | Local filesystem with UUID paths; database stores path, hash and size | ADR-009, B.2 (C7) | Defined |
-| Annotation with PyMuPDF or OpenCV | PyMuPDF for page rendering and annotated export | ADR-010, B.6 | Selected |
-| Deterministic rules "written as normal code" | Shared, versioned rule engine used by worker and API | ADR-011, B.2 (C3) | Defined |
-| Fixed Python and dependency setup | Python 3.13, uv with lock file; AI libraries separated from the API | ADR-013 | Defined |
-| Candidate detectors: RF-DETR P&ID detector, YOLO-based or other; combine detectors if justified | `dimtri009` RF-DETR for valves, fittings and instruments + OWLv2 one-shot detection with an example library for major equipment | ADR-016, ADR-017, D.2, D.4 | Selected (provisional until Technical Validation 1); two detectors combined because no single detector covers the required classes |
-| Limited fine-tuning as an optional fallback | No training or fine-tuning | ADR-015 | Removed (no labelled data available) |
-| OCR with PaddleOCR; simple KKS parser | PDF text layer first, PaddleOCR PP-OCRv5 otherwise; KKS validation and correction | ADR-019, D.5 | Selected; text layer added |
-| Tag association by simple geometry first | Global one-to-one matching with ambiguity rule | ADR-020 | Defined |
-| Confidence check sends uncertain items to Review | Keep/accept thresholds with a Review band, tuned only on rule-development drawings | D.5 | Defined |
-| Optional local VLM for context-dependent items | Geometric line tracing as the context stage; a local VLM only as fallback and Phase 4 probe; VLM-only approach rejected | ADR-018, ADR-021, D.6.1 | Changed (professor's feedback, points 4 and 6; published evidence) |
-| Preprocessing and page rendering | Native scan resolution capped at 300 DPI; tiled inference | ADR-022, D.3 | Defined; A1 drawings identified |
-| Tuning part and held-out part of the evaluation data | 13 unmarked / 13 rule-development / ~43 held-out pairs | D.9 | Defined |
-| Technical validation (not in the proposal) | Two experiments with preregistered gates; failed tests reported | Section I; `Technical_Validation_1/`, `Technical_Validation_2/` | Added (rubric I) |
-| OCR with PaddleOCR | RapidOCR runtime with PP-OCRv5 mobile models | ADR-019 (amended), I.1 | Changed: PaddlePaddle took 515 s per A3 page on the host |
-| Background worker count "after runtime testing" | One worker process | ADR-005, I.1 | Decided from measurement |
-| Candidate detectors and one-shot major-equipment detection | Kept as designed; validation gates failed | ADR-016, ADR-017, I.1 | Open: to be discussed with the course instructor |
-| Context-aware method (line tracing) | Kept as designed; validation gate failed | ADR-021, I.1 | Open: to be discussed with the course instructor |
-| "<3 s" and AI time per page | Measured: interactive p95 0.24 s; A3 0.55–0.76 min; A1 1.27 min (A1 target 7 min) | A.6, I.1, I.2 | Confirmed; A1 target added |
-| Web interface talking to the backend (no interfaces specified) | REST/JSON API under `/api/v1` with 22 endpoints, one error format, timeouts, retries and idempotency rules; job interface through Procrastinate | C.1–C.5 | Defined |
-| Review and approval workflow | Six stored drawing states with guarded transitions; edits only In review; approval gate enforced with row locks | C.6, E.4 | Defined; "Uploaded", "Saved for later" and "Reopened" are not stored states |
-| PostgreSQL storage of results and corrections | Nine application tables with keys, constraints and indexes; system and user values side by side in one item table; full change log | E.3 | Tables defined |
-| Local storage of originals and outputs | Raw, processed and output files kept apart under per-session UUID folders; files written before and deleted after their database records | E.1, E.4 | Defined |
-| Model and rule versioning (MLOps) | Version set per pipeline run; rule-set version per item; CSV layout and result-file versions | E.6 | Defined |
-| Retention and deletion | Deletion per file and per session, 7-day cleanup, export files deleted on reopen | E.5 | Extended: per-file deletion added |
-| Manual vs AI-assisted study | Review timing events recorded and downloadable (no drawing content) | C.3 (E7, E20) | Added for the study |
-| Upload of several files at once | One single-page PDF per user at a time | A.4 (FR-01), B.4, C.3 (E1) | Narrowed: all of the owner's drawings are single-page; keeps the shared queue short |
-| Local deployment on the MacBook; Docker "only if it gives a real benefit" | supervisord runs the API and worker; PostgreSQL from Homebrew; no containers; one port | F.1, ADR-023, ADR-024 | Defined; Docker not used (no GPU access on macOS, no tested benefit) |
-| Access over a local network during supervised sessions | Plain HTTP on the university Wi-Fi, reachable only during supervised sessions; CSRF check | H.3, ADR-025 | Defined; the unencrypted traffic is recorded as an accepted risk |
-| Three environments (development, testing, production/demo) | Separate `.env`, database and data folder; demo from a release-tag worktree | F.3 | Made concrete |
-| README, lock files, `.env.example` | Ten-step clean-checkout setup, startup order and health checks | F.4 | Defined; to be tested once implemented |
-| Git tags, configuration tracking, rollback | GitHub Actions CI, release gate with held-out re-evaluation, tag-based rollback with database dump | G.1, G.2, ADR-028, ADR-029 | Defined |
-| Local MLflow "or a structured local experiment log" | JSON experiment record per run in Git | G.3, ADR-029 | Selected the simpler option |
-| Simple local monitoring with logs | JSON logs, a resource sampler and threshold summary with actions | H.6, ADR-027 | Defined |
-| Retention "as long as needed" (data protection) | No session-data backup; database dump only before migrations | H.5, ADR-026 | Defined |
-| Unit, integration, system and multi-user tests with pytest | Ten test levels including API contract, Playwright browser tests, failure and security tests; every requirement mapped to tests; CI vs local split | G.4.1 | Extended (browser tests, contract snapshot, coverage target) |
-| Correctly assisted ≥ 60%, false Include/Exclude and Review rates | Item set = marks + unmatched detections; six outcomes that sum to 100%; marks-only figure, detection precision sample and bootstrap intervals by drawing; false-Exclude cap fixed before the final run | G.4.2 | Defined; cap and KKS-accuracy reference still open (OQ8, OQ30) |
-| Three approaches compared (professor feedback, point 4) | A1, A2, A3 and P on the same cached AI outputs and items; paired differences; context-needed subset; stage shares | G.4.3, D.8 | Defined as a plan |
-| Manual vs AI-assisted study (professor feedback, point 5) | Owner, 2 × 5 matched drawings, manual condition = same system with AI off, alternating order, five measures defined | G.4.4 | Defined as a plan; runs after implementation |
+| Problem, users and use case (§2, §4) | 5–6 equal anonymous users plus the operator; the VR company outside the system; one PDF page = one drawing | A.1, A.3, Figure 1 | Clarified (drawing = page) |
+| Minimum prototype (§3) | Unchanged fallback: one page → detection → Stage 1 rules → Include/Exclude/Review → CSV | A.2 | Unchanged |
+| Upload of scanned PDF or image files (§3, §6) | One single-page PDF per user at a time, ≤ 20 MB; no image files | A.4 (FR-01), C.3 (E1), ADR-010 | Narrowed: all department drawings are single-page PDFs; keeps the shared queue short |
+| Adding missed equipment was future work (§6) | Manual Add, box move/resize, "Not equipment", type correction with rule re-suggestion | A.4 (FR-10 to FR-13), C.3 (E9, E10) | Added (**FB-6**) |
+| KKS extraction optional, OCR only (§6) | Manual KKS entry or correction on any item; OCR value kept separately; missing KKS = approval warning | A.4 (FR-14), C.3, E.3 | Added (**FB-7**); what the VR team minimally needs is still open (OQ1) |
+| Optional VLM or topology analysis (§6) | Required progressive three-stage selection (type → text → context); later stages never overturn earlier decisions | A.4 (FR-06), A.5, D.6 | Changed from optional to required (**FB-4**) |
+| Original equipment-selection criteria (§6) | Simplified updated draft; rule ID, reason and missing evidence stored per item; instrument symbols decided by their bubble code | A.5, A.4 (FR-07), D.6 | Refined after drawing analysis; still a draft needing engineering validation |
+| Approval when no Review items remain (§6) | Approval also needs acknowledged warnings (missed equipment, missing KKS); save for later; reopen with outdated exports | A.3, A.4 (FR-17 to FR-19), C.6 | Extended |
+| Annotated P&ID export (§3, §6) | Per-drawing annotated PDF, CSV of all items, CSV of Include items | A.4 (FR-20), C.3 | Extended |
+| High-level architecture (§6) | Modular monolith: FastAPI API, Procrastinate worker, shared domain library, PostgreSQL 18, local file store; React + react-konva UI | ADR-001 to ADR-006, B.1, B.2, Figure 2 | Technologies selected; components and responsibilities defined |
+| Components exchange information (§6) | REST/JSON API `/api/v1` with 22 endpoints, one error format, timeouts, retries and idempotency; polling; job hand-off through Procrastinate; in-process rule and AI calls | C.1–C.5, Figures 3–4 | Interfaces and contracts defined |
+| Review workflow (§4, §6) | Six stored drawing states with guarded transitions; edits only In review; approval gate enforced with row locks | C.6, E.4 | Defined |
+| Candidate detectors: RF-DETR P&ID model, YOLO or others; combine if justified (§6) | `dimtri009` RF-DETR for valves, fittings and instruments + OWLv2 one-shot detection with an exemplar library for major equipment | ADR-016, ADR-017, D.2, D.4, Figure 5 | Selected because no single detector covers the classes (**FB-2**). **Both validation gates failed** (I.1); kept provisional pending the instructor discussion |
+| Limited fine-tuning as an optional fallback (§6) | No training or fine-tuning | ADR-015 | Removed: no labelled data beyond the 69 pairs |
+| Optional local VLM (§6) | Not used as detector or decision-maker (VLM probe: precision 0.064); geometric line tracing as the context stage | ADR-018, ADR-021, D.6.1 | Changed (**FB-4**, published evidence). **Line tracing failed its gate** (I.1); kept provisional pending the instructor discussion |
+| OCR with PaddleOCR; simple KKS parser (§6) | PDF text layer first, otherwise RapidOCR with PP-OCRv5 mobile models; KKS validation with OCR-confusion correction; global tag association | ADR-019, ADR-020, D.4, D.5 | Changed runtime: PaddlePaddle took 515 s per A3 page; RapidOCR 25–52 s with the same KKS yield |
+| Confidence check sends uncertain items to Review (§6) | Keep/accept thresholds with a Review band, tuned only on rule-development drawings | D.5, D.7 | Defined |
+| Preprocessing and page rendering (§6) | Native scan resolution capped at 300 DPI; tiled inference; one canonical image for AI and UI | ADR-010, ADR-022, B.6 | Defined; A1 drawings identified and handled |
+| Local deployment on the MacBook; Docker only if useful (§7) | supervisord runs the API and worker; PostgreSQL from Homebrew; no containers; one port 8000 | F.1, ADR-023, ADR-024, Figure 8 | Defined; Docker not used (no GPU access on macOS) |
+| Background worker; parallel jobs "after runtime testing" (§7) | Procrastinate, one job per drawing, one worker process, no automatic retry, 10-minute watchdog, heartbeat recovery | ADR-004, ADR-005, B.4, I.2 | Selected and validated; one worker because two run 1.6× slower |
+| Access over the local network, supervised (§7, §11) | Plain HTTP on the university Wi-Fi, reachable only during supervised sessions; CSRF check; anonymous cookie sessions with session-scoped data access | H.3, ADR-008, ADR-025 | Defined; unencrypted traffic recorded as an accepted risk |
+| Three environments (§7) | Development, testing and demo with separate `.env`, database and data folder; demo from a release-tag worktree | F.3 | Made concrete |
+| Testing strategy (§8) | Ten test levels including API contract, Playwright browser tests, failure and security tests; every requirement mapped to tests; CI vs local split | G.4.1 | Extended |
+| AI-specific testing; 60% correctly assisted (§8) | Held-out `eval_set_v1`; item set = marks + unmatched detections; six outcomes; confidence intervals by drawing; false-Exclude breakdown | G.4.2 | Defined as a plan; false-Exclude cap and KKS-accuracy reference open (OQ8, OQ30) |
+| Reference labels from engineering validation where available (§8) | Department's original/annotated pairs; unmarked = Exclude plus a discrepancy list; 13 + 13 development pairs excluded | A.7, D.9 | Defined |
+| (Not in the proposal) Three-approach comparison | A1, A2, A3 and P on the same cached AI outputs and items | D.8, G.4.3 | Added (**FB-4**) |
+| (Not in the proposal) Manual vs AI-assisted study | Owner, 2 × 5 matched drawings, manual condition = system with AI off; review timing recorded by the system | G.4.4, C.3 (E7, E20) | Added (**FB-5**) |
+| Measurable targets: "< 3 s", 5–6 users, AI time to be decided (§8, §10) | p95 < 3 s at 6 sessions, designed for 10; ≤ 3 min per A3 page, ≤ 7 min per A1 page; ≤ 24 GB AI memory | A.6 | Made measurable; measured p95 0.24 s, A3 0.55–0.76 min, A1 1.27 min, 4.4 GB |
+| Versioning, reproducibility, model updates, experiment tracking (§9) | Version set per run; manifests for models and exemplars; GitHub Actions CI; release gate with held-out re-evaluation; tag-based rollback; JSON experiment records | E.6, G.1–G.3, ADR-028, ADR-029, Figure 9 | Defined (**FB-3**); MLflow not needed |
+| Simple local monitoring (§10) | JSON logs, a resource sampler, and a threshold summary with actions | H.6, ADR-027 | Defined |
+| Persistent storage (§6) | Nine PostgreSQL tables with keys, constraints and indexes; system and user values side by side; full change log; raw, processed and output files kept apart | E.1–E.4, Figures 6–7 | Tables and transactions defined |
+| Privacy and retention "as long as needed" (§11) | 7-day inactivity deletion, "Delete my data", per-file deletion; no backup of session data; logs without content | A.4 (FR-22, FR-23), E.5, H.5, ADR-026 | Defined |
+| Permission to use company drawings (§11) | Confirmed for development, evaluation and the supervised demonstration | A.9 (A1) | Resolved |
+| (Not in the proposal) Technical validation | Two experiments with preregistered gates; failed tests reported as failed | Section I; `Technical_Validation_1/`, `Technical_Validation_2/` | Added (rubric I) |
 
-Unchanged from the proposal: no accounts or roles, local-only deployment, local-first data policy, the 60% target, the minimum prototype, and classmates as test users only.
+Unchanged from the proposal: no accounts or roles, local-only deployment, the local-first data policy, the 60% target, the minimum prototype, and classmates as test users only.
+
+### Changes During the Architecture Work
+
+Requirements and assumptions that changed after they were first approved. The body of this report states only the final values. The full record is kept in the project's working documents and history log, which are not part of this submission.
+
+| Item | Original | Final | When | Reason |
+|---|---|---|---|---|
+| Upload input (A.2, FR-01) | PDF, PNG, JPG or TIFF | PDF only | Phase 2 | All department drawings are PDFs |
+| Upload limits (FR-01) | Up to 5 files of up to 10 pages each | One single-page PDF per user at a time | Phase 6 | The owner's drawings are single-page; a short shared queue with one worker |
+| A5 | The annotated output is a PDF even for image inputs | Not needed (PDF-only inputs) | Phase 2 | Follows from PDF-only input |
+| NFR-02 | p95 < 3 s for all non-AI actions | p95 < 3 s for interactive actions and simple exports | Phase 2 | Large annotated exports might exceed 3 s |
+| NFR-15 | Large exports measured separately, target to be set | No separate target needed | Phase 4 | All measured exports ≤ 0.15 s |
+| NFR-03 | ≤ 3 min per page | ≤ 3 min per A3 page, ≤ 7 min per A1 page | Phase 4 | Many GT drawings are A1; measured 1.27 min per A1 page |
+| Fine-tuning (A.8) | Limited fine-tuning as a justified fallback | No fine-tuning | Phase 3 | No labelled data beyond the 69 pairs |
+| Field instruments (A.5, R03) | Include at Stage 1 if clearly a field instrument | Review at Stage 1; Stage 2 decides from the bubble code | Phase 3 | A Stage 1 Include could never be moved to Review by a controller code |
+| Drawing sizes (B.6) | Most drawings A3 or smaller | About half of the GT drawings are A1 or larger | Phase 3 | Metadata scan of the owner's PDFs |
+| Image libraries (ADR-010) | PyMuPDF only | PyMuPDF in the API; also OpenCV, scikit-image and skan in the worker | Phase 3 | Needed for preprocessing and Stage 3 |
+| OCR runtime (ADR-019) | PaddleOCR on PaddlePaddle | RapidOCR with PP-OCRv5 mobile models | Phase 4 | 515 s vs 25–52 s per A3 page |
+| Use of rule-development pairs (D.9) | Rule tests and tuning only | Also Technical Validation 1 | Phase 4 | Their marks give a reference; the held-out set stays untouched |
+| Drawing states (A.3) | Uploaded, Saved for later and Reopened as states | Six stored states; Reopen is an action | Phase 5 | Drawing and job are created together; every edit is saved immediately |
+| Queue order (B.4, ADR-004) | Per-session decreasing priority | First in, first out | Phase 6 | Each session has at most one waiting job |
+| Session cookie (ADR-008) | `HttpOnly; SameSite=Lax` | Unchanged, but cannot be `Secure` over plain HTTP; CSRF header added | Phase 6 | Plain HTTP on the local network |

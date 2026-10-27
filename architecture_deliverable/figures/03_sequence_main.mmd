@@ -1,0 +1,42 @@
+%% 03 Sequence diagram: primary end-to-end use case (successful path)
+sequenceDiagram
+    autonumber
+    actor U as User (browser, C1)
+    participant API as C2 API (FastAPI)
+    participant DB as C6 PostgreSQL
+    participant FS as C7 File store
+    participant W as C4 Worker (Procrastinate)
+    participant AI as C5 AI pipeline + C3 rules
+
+    U->>API: POST /api/v1/files (multipart, one single-page PDF)
+    API->>API: validate: %PDF-, PyMuPDF open, 1 page, ≤ 20 MB,<br/>no drawing of this session waiting
+    API->>FS: write original (UUID path, SHA-256)
+    API->>DB: T1: INSERT source_file + drawing (Queued)<br/>+ defer process_drawing on the same connection
+    API-->>U: 201 {files:[…drawing Queued]}
+    loop every ~2 s while active = true
+        U->>API: GET /api/v1/drawings
+        API->>DB: SELECT drawings (session-scoped)
+        API-->>U: 200 {active, drawings}
+    end
+    DB-->>W: job available (LISTEN/NOTIFY)
+    W->>DB: T2: Queued → Processing, INSERT pipeline_run
+    W->>FS: render canonical PNG + overview (PyMuPDF)
+    W->>DB: T2b: record image paths
+    W->>AI: run pipeline (in-process)
+    AI-->>W: PipelineResult (detections, text, Stage 1–3 decisions, versions)
+    W->>FS: write PipelineResult JSON
+    W->>DB: T3: INSERT items + version_set, drawing → In review
+    U->>API: POST /drawings/{id}/open, GET /drawings/{id}, /image, /items
+    API-->>U: drawing detail, page image, items
+    U->>API: PATCH /items/{id} (status, box, type, KKS, hidden) / POST /drawings/{id}/items (Manual Add)
+    API->>DB: T5: update item + change_log (same transaction)
+    API-->>U: 200 ItemOut (UI re-fetches)
+    U->>API: POST /drawings/{id}/approve (acknowledgements)
+    API->>DB: T6: lock drawing, 0 Review items? → Approved + event
+    API-->>U: 200 Approved
+    U->>API: POST /drawings/{id}/exports {annotated_pdf | csv_all | csv_include}
+    API->>FS: generate export (pixel → PDF point)
+    API->>DB: T8: INSERT export, Approved → Exported
+    API-->>U: 201 ExportOut
+    U->>API: GET /exports/{id}/file
+    API-->>U: 200 file (attachment)

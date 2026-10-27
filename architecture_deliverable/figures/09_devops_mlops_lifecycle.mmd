@@ -1,0 +1,38 @@
+%% 09 DevOps / MLOps lifecycle: development, evaluation, release, monitoring and rollback
+flowchart TB
+    subgraph devops["DevOps — software changes (code, schema, UI)"]
+        fb["Feature branch<br/>(Git)"]
+        ci["GitHub Actions CI<br/>ruff, mypy, pytest + PostgreSQL 18,<br/>Playwright (mocked AI), UI build"]
+        main["Merge to main"]
+    end
+
+    subgraph mlops["MLOps — AI behaviour changes (models, exemplars, thresholds, rules)"]
+        cand["Candidate change<br/>manifest / YAML / rule-set version in Git"]
+        dev["Compare on rule-development pairs<br/>(never on held-out)"]
+        heldout["Held-out evaluation (eval_set_v1)<br/>harness C9, 4 configurations<br/>experiment record JSON in experiments/"]
+    end
+
+    local["Local tests on the host<br/>AI smoke + rule regression,<br/>failure, performance, multi-user"]
+    gate{"Release gate<br/>tests pass · no drop in correctly assisted ·<br/>no rise in false Excludes · NFR-03/12 ·<br/>smoke test · owner approval"}
+    tag["Tag demo-vX.Y"]
+    deploy["Demo worktree at the tag<br/>pg_dump → alembic upgrade → make up<br/>→ /health 200"]
+    mon["Monitoring (pid-admin metrics)<br/>p95 latency, queue wait, memory,<br/>failures, Review / correction rates"]
+    rb["Rollback<br/>previous tag + its config +<br/>pg_restore of the dump"]
+
+    fb -- "git push" --> ci -- "green" --> main --> local
+    cand --> dev --> heldout
+    main -. "AI change?" .-> cand
+    heldout --> gate
+    local --> gate
+    gate -- "pass" --> tag --> deploy --> mon
+    gate -- "fail" --> fb
+    mon -- "threshold exceeded / drift signal" --> cand
+    mon -- "regression after release" --> rb
+    rb --> deploy
+
+    classDef dv fill:#e8f1fb,stroke:#2b6cb0,color:#111
+    classDef ml fill:#eef8ee,stroke:#2f855a,color:#111
+    classDef g fill:#fff7e6,stroke:#b7791f,color:#111
+    class fb,ci,main,local dv
+    class cand,dev,heldout ml
+    class gate,tag,deploy,mon,rb g

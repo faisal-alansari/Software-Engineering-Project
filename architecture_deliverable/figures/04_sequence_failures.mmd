@@ -1,0 +1,53 @@
+%% 04 Sequence diagram: failure scenarios and recovery
+sequenceDiagram
+    autonumber
+    actor U as User (browser, C1)
+    participant API as C2 API
+    participant DB as C6 PostgreSQL
+    participant W as C4 Worker
+    participant S as supervisord
+
+    alt Invalid upload
+        U->>API: POST /api/v1/files (not a PDF / 2 pages / > 20 MB)
+        API-->>U: 415 unsupported_file_type / 422 too_many_pages / 413 file_too_large<br/>(nothing stored)
+    else Upload while a drawing is still waiting
+        U->>API: POST /api/v1/files
+        API-->>U: 409 upload_in_progress
+    end
+
+    alt Pipeline exception (e.g. detector error)
+        W->>DB: T4: drawing → Failed (error code + message), no automatic retry
+        U->>API: GET /drawings → status Failed
+        U->>API: POST /drawings/{id}/retry (or /manual-review)
+        API->>DB: T9: Failed → Queued + new job (or → In review, no items)
+    else Step hangs beyond the 10-minute limit
+        W->>DB: watchdog: drawing → Failed "timed out"
+        W->>W: worker process exits (code 70)
+        S->>W: restart worker
+    else Worker crashes (kill -9)
+        S->>W: restart worker
+        W->>DB: heartbeat check: stalled job → drawing Failed (37 s in TV2)
+    else Stage 2 or 3 fails or exceeds its budget
+        W->>DB: T3: job succeeds, affected items stay Review with reason (FR-08)
+    end
+
+    alt Approval with unresolved Review items
+        U->>API: POST /drawings/{id}/approve
+        API->>DB: T6: count visible Review items > 0 → rollback
+        API-->>U: 409 approval_blocked {unresolved_count, item_ids}
+    end
+
+    alt Database unavailable
+        U->>API: GET /drawings
+        API--xDB: connection refused / statement timeout
+        API-->>U: 503 database_unavailable
+        U->>API: automatic GET retry (1 s, 3 s), then message shown
+        W->>W: waits and reconnects
+    end
+
+    alt Delete during processing
+        U->>API: DELETE /files/{id} (or DELETE /session)
+        API->>DB: T10: cancel queued job, DELETE cascade, then delete files
+        W->>DB: T3: lock drawing → not found
+        W->>W: discard result, delete written files
+    end

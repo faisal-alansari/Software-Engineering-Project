@@ -1,0 +1,47 @@
+%% 02 Component / container view: components C1–C10, technologies and labelled interfaces I1–I6
+flowchart LR
+    subgraph client["User's browser — untrusted network"]
+        C1["<b>C1 Web UI</b><br/>React 19.3 + TypeScript · Vite 8.3<br/>react-konva 19.3 / Konva 10.9 · TanStack Query 5"]
+    end
+
+    subgraph laptop["Host: MacBook Pro M4 Max — trusted local services"]
+        direction TB
+        subgraph apiproc["API process (supervisord: api)"]
+            C2["<b>C2 API server</b> — FastAPI 0.162 · Uvicorn 0.54 · Pydantic 2.14<br/>C2.1 Session · C2.2 Upload · C2.3 Review · C2.4 Workflow<br/>C2.5 Export · C2.6 Deletion · C2.7 File delivery"]
+        end
+        subgraph workerproc["Worker process (supervisord: worker)"]
+            C4["<b>C4 Worker</b> — Procrastinate 3.10, concurrency 1<br/>process_drawing · recover_stalled · cleanup_expired_sessions"]
+            C5["<b>C5 AI pipeline</b> — PyMuPDF 2.0 · RF-DETR* · OWLv2*<br/>RapidOCR 3.10 + PP-OCRv5 mobile · SciPy · OpenCV · line tracing*"]
+        end
+        C3["<b>C3 Shared domain library</b> (Python package in both processes)<br/>SQLAlchemy 2.1 models · session-scoped repositories · state machine<br/>rule engine (Stages 1–2) · version registry"]
+        C6[("<b>C6 Database</b><br/>PostgreSQL 18 (Homebrew)<br/>app tables + procrastinate_*")]
+        C7[("<b>C7 File store</b><br/>local filesystem, UUID paths<br/>originals · processed · exports")]
+        C8["<b>C8 Configuration</b><br/>YAML in Git + .env<br/>model / exemplar manifests"]
+        C10["<b>C10 Logging and metrics</b><br/>JSON logs · metrics.jsonl · pid-admin"]
+        C9["<b>C9 Evaluation harness</b><br/>offline CLI, not in the running system"]
+    end
+
+    C1 -- "I1 HTTP REST/JSON + multipart /api/v1<br/>(session cookie, CSRF header)<br/>I2 polling GET /drawings ~2 s" --> C2
+    C2 -- "I4 in-process calls" --> C3
+    C4 -- "I4 in-process calls" --> C3
+    C4 -- "I5 in-process call → PipelineResult" --> C5
+    C2 -- "I6 SQL (psycopg 3)<br/>+ I3 defer job in the same transaction" --> C6
+    C6 -- "I3 job fetch (SQL, LISTEN/NOTIFY)<br/>+ I6 SQL" --> C4
+    C2 -- "I6 file I/O" --> C7
+    C4 -- "I6 file I/O" --> C7
+    C8 -. "read at start" .-> C2
+    C8 -. "read at start" .-> C4
+    C2 -. "JSON log lines" .-> C10
+    C4 -. "logs, metrics" .-> C10
+    C9 -. "in-process, cached results" .-> C5
+
+    note["* provisional: Phase 4 validation gate failed (ADR-016, ADR-017, ADR-021)"]
+
+    classDef store fill:#fff7e6,stroke:#b7791f,color:#111
+    classDef comp fill:#e8f1fb,stroke:#2b6cb0,color:#111
+    classDef off fill:#f4f4f4,stroke:#888,color:#222,stroke-dasharray: 4 3
+    classDef nt fill:#ffffff,stroke:#ffffff,color:#555
+    class C6,C7 store
+    class C1,C2,C3,C4,C5 comp
+    class C8,C9,C10 off
+    class note nt

@@ -1,0 +1,98 @@
+%% 07 Logical data model (entity-relationship). All FKs cascade from user_session down, except version_set (restrict).
+erDiagram
+    user_session ||--o{ source_file : "uploads"
+    user_session ||--o{ drawing : "owns (session_id, scoped queries)"
+    source_file ||--|{ drawing : "one per page"
+    drawing ||--o{ pipeline_run : "one per attempt"
+    version_set ||--o{ pipeline_run : "versions used"
+    drawing ||--o{ item : "contains"
+    pipeline_run |o--o{ item : "created (null if user-added)"
+    item ||--o{ change_log : "edits"
+    drawing ||--o{ drawing_event : "state + timing events"
+    drawing ||--o{ export : "exports"
+    drawing }o--o| procrastinate_jobs : "job_id (no FK, library table)"
+
+    user_session {
+        uuid id PK
+        char64 token_hash UK "SHA-256 of cookie token"
+        timestamptz last_activity "indexed, 7-day cleanup"
+    }
+    source_file {
+        uuid id PK
+        uuid session_id FK
+        text original_name "metadata only"
+        text stored_path "UUID path"
+        char64 sha256
+        int page_count
+    }
+    drawing {
+        uuid id PK
+        uuid session_id FK
+        uuid file_id FK
+        int page_no "UNIQUE (file_id, page_no)"
+        text status "Queued..Exported (CHECK)"
+        bigint job_id "indexed"
+        int render_dpi
+        uuid latest_run_id FK
+    }
+    version_set {
+        uuid id PK
+        text detector
+        text ocr
+        text rule_set
+        text config
+        char64 set_hash UK
+    }
+    pipeline_run {
+        uuid id PK
+        uuid drawing_id FK
+        int attempt "UNIQUE (drawing_id, attempt)"
+        uuid version_set_id FK
+        text status
+        jsonb skipped_steps
+        text result_path "PipelineResult JSON"
+    }
+    item {
+        uuid id PK
+        uuid drawing_id FK
+        uuid pipeline_run_id FK
+        text source "detected | user"
+        text detected_type
+        text corrected_type
+        int4array bbox_original
+        int4array bbox_user
+        text kks_ocr
+        text kks_user
+        text initial_status "never updated"
+        text status "Include | Exclude | Review"
+        text status_source "system | resuggested | user"
+        textarray rule_ids
+        bool hidden "Not equipment"
+    }
+    change_log {
+        bigint id PK
+        uuid item_id FK
+        uuid drawing_id
+        text field
+        jsonb old_value
+        jsonb new_value
+        timestamptz at
+    }
+    drawing_event {
+        bigint id PK
+        uuid drawing_id FK
+        text kind "queued..exported, review_opened"
+        jsonb details
+        timestamptz at
+    }
+    export {
+        uuid id PK
+        uuid drawing_id FK
+        text kind "annotated_pdf | csv_all | csv_include"
+        text status "current | outdated"
+        text file_path "null once outdated"
+    }
+    procrastinate_jobs {
+        bigint id PK
+        text status "todo | doing | succeeded | failed | cancelled"
+    }

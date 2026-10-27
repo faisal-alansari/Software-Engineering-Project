@@ -1,0 +1,48 @@
+%% 05 AI execution: preprocessing, models/algorithms, validation, output and fallback paths (inside C4 worker)
+flowchart TB
+    in(["PDF page (original, never modified)<br/>job: drawing_id"])
+    r["1 Render — PyMuPDF 2.0<br/>canonical grayscale PNG at min(native, 300) DPI<br/>+ 150 DPI copy + overview<br/><i>budget 1 min</i>"]
+    p["2 Preprocess — NumPy / OpenCV<br/>3-channel copies for detectors;<br/>binarised copy for Stage 3"]
+    d1["3a RF-DETR dimtri009 (PyTorch, MPS)<br/>1280 px tiles, 20% overlap<br/><b>provisional — gate D1 failed</b>"]
+    d2["3b OWLv2 image-guided (exemplars_v1)<br/>960 px tiles of 150 DPI copy<br/><b>provisional — gate D2 failed</b>"]
+    m["3c Merge — canonical px, per-class NMS,<br/>cross-detector conflicts → R23<br/><i>detection budget 3 min</i>"]
+    t["4 Text — PDF text layer if usable,<br/>else RapidOCR 3.10 + PP-OCRv5 mobile (ONNX, CPU)<br/>0° and 90° passes"]
+    k["5 KKS parsing + validation<br/>(fixed patterns, OCR-confusion fixes)"]
+    a["6 Tag association — SciPy Hungarian matching<br/>ambiguity margin 15%<br/><i>text budget 3 min</i>"]
+    g{"7 Confidence gate<br/>score ≥ 0.60 and class mapped?"}
+    s1["8 Stage 1 — type rules (C3 rule engine)"]
+    s2["9 Stage 2 — type + nearby text rules<br/>(only items still Review)"]
+    s3["10 Stage 3 — geometric line tracing<br/>(scikit-image, skan; only items still Review)<br/><b>provisional — gate D5 failed</b><br/><i>budget 2 min</i>"]
+    v["Pydantic validation of every step's output<br/>(invalid output = failure of that step)"]
+    o(["11 PipelineResult + version set → C4 stores items<br/>drawing → In review → human review (Section C)"])
+
+    failed(["Drawing Failed (error + message)<br/>user: Retry or Manual review"])
+    review(["Item stays Review with reason / missing evidence<br/>user decides (Manual Add, type, KKS, status)"])
+
+    in --> r --> p
+    p --> d1 & d2
+    d1 --> m
+    d2 --> m
+    m --> t --> k --> a --> g
+    g -- "yes" --> s1
+    g -- "0.30–0.60 or unmapped (R22)" --> review
+    s1 -- "Include / Exclude: final initial decision" --> v
+    s1 -- "Review" --> s2
+    s2 -- "decided" --> v
+    s2 -- "still Review, needs context" --> s3
+    s3 --> v
+    v --> o
+
+    r -. "exception / > 1 min" .-> failed
+    m -. "exception / > 3 min" .-> failed
+    t -. "OCR fails / > 3 min:<br/>Stage 2 skipped" .-> review
+    s3 -. "fails / > 2 min /<br/>not connected" .-> review
+    v -.-> failed
+    o -. "missed equipment → Manual Add;<br/>false detection → Not equipment" .-> review
+
+    classDef prov fill:#fdecea,stroke:#c53030,color:#111
+    classDef ok fill:#e8f1fb,stroke:#2b6cb0,color:#111
+    classDef fb fill:#f4f4f4,stroke:#888,color:#222
+    class d1,d2,s3 prov
+    class r,p,m,t,k,a,s1,s2,v ok
+    class failed,review fb

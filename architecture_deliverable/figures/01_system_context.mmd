@@ -1,0 +1,23 @@
+%% 01 System context: users, external systems, system boundary and interactions
+flowchart LR
+    user(["<b>Prototype user</b><br/>5–6 classmates + owner<br/>anonymous browser session"])
+    operator(["<b>Operator</b><br/>project owner<br/>host-level access"])
+    vr(["<b>External VR company</b><br/>no access to the system"])
+
+    subgraph host["System boundary: MacBook Pro M4 Max (host)"]
+        sys["<b>P&ID Equipment Scope<br/>Identification System</b><br/>web UI + API + worker + AI pipeline<br/>+ PostgreSQL + local file store"]
+    end
+
+    gh[("GitHub (private)<br/>source code + Actions CI<br/>no drawings, no models")]
+    hf[("Hugging Face Hub<br/>pretrained model weights")]
+
+    user -- "HTTP REST/JSON :8000<br/>university Wi-Fi, supervised sessions only<br/>upload PDF, review, approve, download exports" --> sys
+    operator -- "CLI on the host<br/>pid-admin, supervisorctl, make" --> sys
+    sys -. "exports downloaded by the user<br/>(annotated PDF, CSV)<br/>handed over outside the system" .-> vr
+    operator -- "git push (HTTPS)<br/>code, configuration, manifests" --> gh
+    hf -- "one-off download at setup (HTTPS)<br/>pinned revision + SHA-256;<br/>offline at run time" --> sys
+
+    classDef ext fill:#f4f4f4,stroke:#888,color:#222
+    classDef core fill:#e8f1fb,stroke:#2b6cb0,color:#111
+    class gh,hf,vr ext
+    class sys core
