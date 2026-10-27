@@ -1,0 +1,52 @@
+{
+  "G1": {
+    "align_inliers": 9467,
+    "align_matches": 9467,
+    "align_ncc": 1.0,
+    "align_rotation_deg": 0,
+    "align_scale": 1.0,
+    "marks": 60,
+    "marks_inside_page": 60,
+    "render_dpi": 300
+  },
+  "G2": {
+    "align_inliers": 15323,
+    "align_matches": 15323,
+    "align_ncc": 1.0,
+    "align_rotation_deg": 0,
+    "align_scale": 1.0,
+    "marks": 14,
+    "marks_inside_page": 14,
+    "render_dpi": 300
+  },
+  "S2": {
+    "align_inliers": 9442,
+    "align_matches": 10114,
+    "align_ncc": 0.953,
+    "align_rotation_deg": 270,
+    "align_scale": 1.0003,
+    "marks": 89,
+    "marks_inside_page": 89,
+    "render_dpi": 300
+  },
+  "S5": {
+    "align_inliers": 6329,
+    "align_matches": 6770,
+    "align_ncc": 0.92,
+    "align_rotation_deg": 180,
+    "align_scale": 1.0001,
+    "marks": 26,
+    "marks_inside_page": 26,
+    "render_dpi": 300
+  },
+  "S8": {
+    "align_inliers": 4099,
+    "align_matches": 5025,
+    "align_ncc": 0.949,
+    "align_rotation_deg": 0,
+    "align_scale": 1.0,
+    "marks": 51,
+    "marks_inside_page": 51,
+    "render_dpi": 300
+  }
+}

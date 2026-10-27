@@ -199,3 +199,59 @@
 **Summary:** The Phase 3 AI/ML architecture was approved: pipeline, model and OCR choices, thresholds, fallbacks, the design of the three-approach comparison and eight new decision records. Earlier phases were amended for no fine-tuning, the A1 drawing sizes and the added image-processing libraries.
 
 **Outcome / Next Direction:** Detector, major-equipment and context-stage choices remain provisional until Phase 4 Technical Validation 1. Phase 4 not started.
+
+### 2026-10-27 | Phase 4 Technical Validation Plan Approved
+
+**Category:** Decision
+
+**Status:** Planned
+
+**Summary:** Phase 4 runs both experiments in full. Technical Validation 1 tests all seven planned AI parts (two detectors, template matching, a local VLM probe, OCR, line tracing, environment) on 3–5 rule-development drawing pairs, using the marks in the annotated copies as the reference, plus a short local check by the owner. Technical Validation 2 tests the web application, database and background jobs, including failure cases, export timing, worker count, coordinate accuracy and browser memory. Pass/fail limits were fixed before any test. Target time per A1 page set at 7 minutes instead of 9.5.
+
+**Reason:** Evidence is needed before the provisional AI and job-queue choices are confirmed. Fixing limits in advance avoids adjusting them after seeing results. 9.5 minutes was too close to the roughly 10 minutes an engineer spends per drawing.
+
+**Outcome / Next Direction:** Drawings stay confidential: the AI assistant does not view drawing images, and only numbers go into the submission. The held-out evaluation set is not used. Exemplar crops are proposed by a script and approved by the owner.
+
+### 2026-10-27 | Exemplar Crops Selected by the AI Assistant
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner allowed the AI assistant to view the exemplar candidate crops, which show only small pieces of the drawings, and to choose the exemplars itself. 24 exemplars were chosen from the unmarked drawings (pumps, motors, tanks, filters, heaters, heat exchangers). The full drawings and the review regions are still not viewed by the assistant.
+
+**Reason:** The candidate crops contain no confidential content, and this saves the owner's time.
+
+### 2026-10-27 | Technical Validation 2: Web Application, Database and Background Jobs
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** The selected web framework, database and job queue were tested together, including failure cases. All 9 scenarios passed on the first run: results saved and retrieved; no stray records after a failed upload; invalid files rejected; a failed drawing is not retried automatically, but the user's retry works; a hung drawing is stopped at the time limit; a crashed worker's drawing is marked Failed 37 s after restart; other sessions cannot see a user's data; a stopped database gives a clear error. With 6 users, an AI process and continuous exports running, normal actions stayed under 0.25 s, and exports took about 0.1 s. A full-resolution A1 drawing displayed smoothly in the browser using under 1 GB.
+
+**Outcome / Next Direction:** The Phase 2 technology and job-handling decisions are supported by measurements. A process supervisor is needed to restart a worker after a time-out (Phase 6).
+
+### 2026-10-27 | Technical Validation 1: AI Models on Real Drawings
+
+**Category:** Experiment
+
+**Status:** Failed (partly)
+
+**Summary:** The provisional AI choices were tested on five rule-development drawings, using the marks in the annotated copies as the reference. Time and memory targets were met easily (A3 page under 1 minute, A1 page about 1.3 minutes, 4.4 GB). The valve detector finds valves with reasonable precision but missed about half of the marked valves and instruments and failed on one ST drawing style. No training-free method found major equipment: OWLv2, template matching and the local VLM all produced mostly wrong boxes. The planned OCR library was far too slow on this Mac (8.6 minutes for one page); the same models through a lighter runtime took under 1 minute with the same results. The line-tracing context method made mostly wrong decisions. Two parallel workers slowed each page by 1.6 times. Precision was judged by the AI assistant with the owner's permission.
+
+**Reason:** Phase 3 left these choices provisional until real drawings were tested.
+
+**Outcome / Next Direction:** Gates for timing, memory, environment and coordinates passed; gates for the detector, major equipment, text coverage and line tracing failed. Proposed changes (keep the valve detector, add major equipment manually, change the OCR runtime, turn off or replace line tracing, one worker) await the owner's decision.
+
+### 2026-10-27 | Phase 4 Results Accepted; Failed AI Tests Kept Open
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner approved Phase 4. Text reading switches to a lighter runtime (RapidOCR with the mobile PP-OCRv5 models) because the planned PaddleOCR library was far too slow on this Mac. One background worker is used. The time target is confirmed for A3 pages, with a 7-minute target for A1 pages. Large exports need no separate time target. The validated job-handling methods and the full-resolution drawing display are kept. The detector, major-equipment and line-tracing choices are not changed: they stay provisional with their failed test results. No further experiments are run before submission.
+
+**Reason:** Measured evidence from both technical validations. The owner prefers to discuss the failed AI tests with the professor before abandoning the detection models or making manual addition the main solution.
+
+**Outcome / Next Direction:** The failed tests are documented honestly in the deliverable. After submission, the owner discusses them with the professor, investigates the causes and decides the next technical steps.

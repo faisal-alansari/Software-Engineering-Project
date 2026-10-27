@@ -1,0 +1,5 @@
+{
+  "note": "PaddleOCR 3.7 / PaddlePaddle 3.3.1, PP-OCRv5 server det+rec, CPU (macOS arm64), 1280 px tiles, 50% overlap, 0 and 90 deg passes. Run stopped after S2 because of the time per page.",
+  "S2": {"canonical_px": [4963, 3509], "render_dpi": 300, "render_s": 0.1, "ocr_s": 514.9, "ocr_tiles": 70, "ocr_s_per_tile": 7.36, "ocr_tokens": 693, "ocr_kks_valid": 8, "ocr_tokens_score_ge_0_8": 258, "text_layer_words": 0, "text_layer_kks_valid": 0, "text_layer_rule_usable": false},
+  "process_rss_gb_observed": "about 10 (ps, during the run)"
+}

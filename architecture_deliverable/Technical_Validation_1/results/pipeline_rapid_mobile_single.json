@@ -1,0 +1,83 @@
+{
+  "drawings": {
+    "G1": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "steps_s": {
+        "ocr": 26.3,
+        "owlv2": 5.4,
+        "render": 0.1,
+        "rfdetr": 0.5,
+        "stage3": 0.5
+      },
+      "total_min": 0.55,
+      "total_s": 32.8
+    },
+    "G2": {
+      "canonical_px": [
+        9935,
+        7017
+      ],
+      "steps_s": {
+        "ocr": 52.5,
+        "owlv2": 18.1,
+        "render": 0.7,
+        "rfdetr": 1.6,
+        "stage3": 3.3
+      },
+      "total_min": 1.27,
+      "total_s": 76.2
+    },
+    "S2": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "steps_s": {
+        "ocr": 29.4,
+        "owlv2": 5.9,
+        "render": 0.2,
+        "rfdetr": 0.9,
+        "stage3": 0.5
+      },
+      "total_min": 0.61,
+      "total_s": 36.8
+    },
+    "S5": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "steps_s": {
+        "ocr": 26.6,
+        "owlv2": 5.6,
+        "render": 0.1,
+        "rfdetr": 0.5,
+        "stage3": 0.3
+      },
+      "total_min": 0.55,
+      "total_s": 33.0
+    },
+    "S8": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "steps_s": {
+        "ocr": 38.6,
+        "owlv2": 5.6,
+        "render": 0.1,
+        "rfdetr": 0.5,
+        "stage3": 0.6
+      },
+      "total_min": 0.76,
+      "total_s": 45.3
+    }
+  },
+  "model_load_s": 10.8,
+  "ocr_engine": "rapid_mobile",
+  "peak_rss_gb": 4.414,
+  "rss_after_load_gb": 1.097
+}

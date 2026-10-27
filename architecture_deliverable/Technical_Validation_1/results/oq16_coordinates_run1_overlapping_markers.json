@@ -1,0 +1,100 @@
+{
+  "G1": {
+    "canonical_px": [
+      4963,
+      3509
+    ],
+    "markers": 60,
+    "markers_found": 59,
+    "max_error_px": 4.63,
+    "mean_error_px": 0.875,
+    "page_rotation": 90,
+    "render_dpi": 300
+  },
+  "G2": {
+    "canonical_px": [
+      9935,
+      7017
+    ],
+    "markers": 60,
+    "markers_found": 60,
+    "max_error_px": 1.072,
+    "mean_error_px": 0.768,
+    "page_rotation": 0,
+    "render_dpi": 300
+  },
+  "S2": {
+    "canonical_px": [
+      4963,
+      3509
+    ],
+    "markers": 60,
+    "markers_found": 60,
+    "max_error_px": 1.019,
+    "mean_error_px": 0.738,
+    "page_rotation": 0,
+    "render_dpi": 300
+  },
+  "S2_rotated_180": {
+    "canonical_px": [
+      4963,
+      3509
+    ],
+    "markers": 60,
+    "markers_found": 59,
+    "max_error_px": 1.791,
+    "mean_error_px": 0.796,
+    "page_rotation": 180,
+    "render_dpi": 300
+  },
+  "S2_rotated_270": {
+    "canonical_px": [
+      3509,
+      4963
+    ],
+    "markers": 60,
+    "markers_found": 60,
+    "max_error_px": 1.049,
+    "mean_error_px": 0.759,
+    "page_rotation": 270,
+    "render_dpi": 300
+  },
+  "S2_rotated_90": {
+    "canonical_px": [
+      3509,
+      4963
+    ],
+    "markers": 60,
+    "markers_found": 60,
+    "max_error_px": 1.03,
+    "mean_error_px": 0.74,
+    "page_rotation": 90,
+    "render_dpi": 300
+  },
+  "S5": {
+    "canonical_px": [
+      4963,
+      3509
+    ],
+    "markers": 60,
+    "markers_found": 60,
+    "max_error_px": 1.055,
+    "mean_error_px": 0.753,
+    "page_rotation": 0,
+    "render_dpi": 300
+  },
+  "S8": {
+    "canonical_px": [
+      4963,
+      3509
+    ],
+    "markers": 60,
+    "markers_found": 59,
+    "max_error_px": 7.218,
+    "mean_error_px": 0.995,
+    "page_rotation": 0,
+    "render_dpi": 300
+  },
+  "gate_C_pass": false,
+  "max_error_px_all": 7.218
+}

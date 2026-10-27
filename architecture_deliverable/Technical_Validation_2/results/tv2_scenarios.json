@@ -1,0 +1,66 @@
+{
+  "cross_session_isolation": {
+    "passed": true,
+    "status_codes": {
+      "edit": 404,
+      "export_csv": 404,
+      "export_pdf": 404,
+      "get": 404,
+      "items": 404,
+      "retry": 404
+    }
+  },
+  "database_down": {
+    "after_restart": 200,
+    "passed": true,
+    "while_down": 503
+  },
+  "exception_no_auto_retry": {
+    "attempts": 1,
+    "failed_after_s": 0.26,
+    "passed": true,
+    "retry_to_in_review_s": 0.26
+  },
+  "invalid_uploads": {
+    "passed": true,
+    "status_codes": {
+      "corrupt_pdf": 422,
+      "not_pdf": 415,
+      "too_large": 413,
+      "too_many_pages": 422
+    }
+  },
+  "save_retrieve": {
+    "items_per_page": 200,
+    "pages": 2,
+    "passed": true,
+    "upload_to_both_in_review_s": 0.31
+  },
+  "status_edit": {
+    "passed": true
+  },
+  "time_limit_OQ10": {
+    "limit_s": 10,
+    "passed": true,
+    "processing_to_failed_s": 9.79,
+    "restart_to_job_closed_s": 31.23,
+    "worker_exit_code": 70
+  },
+  "transactional_deferral_OQ15": {
+    "after_forced_rollback": [
+      3,
+      4
+    ],
+    "drawings_and_jobs_before": [
+      3,
+      4
+    ],
+    "passed": true
+  },
+  "worker_crash_OQ9": {
+    "heartbeat_timeout_s": 30,
+    "passed": true,
+    "procrastinate_job_status": "failed",
+    "restart_to_failed_s": 37.1
+  }
+}

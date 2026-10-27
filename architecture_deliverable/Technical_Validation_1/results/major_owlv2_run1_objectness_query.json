@@ -1,0 +1,121 @@
+{
+  "drawings": {
+    "G1": {
+      "by_class": {
+        "filter": 5755,
+        "heat_exchanger": 4179,
+        "heater": 2588,
+        "motor": 245,
+        "pump": 2119,
+        "tank": 3048
+      },
+      "detections": 17934,
+      "seconds": 3.1
+    },
+    "G2": {
+      "by_class": {
+        "filter": 8744,
+        "heat_exchanger": 6088,
+        "heater": 2986,
+        "motor": 388,
+        "pump": 1926,
+        "tank": 4226
+      },
+      "detections": 24358,
+      "seconds": 7.3
+    },
+    "S2": {
+      "by_class": {
+        "filter": 8047,
+        "heat_exchanger": 6422,
+        "heater": 3121,
+        "motor": 273,
+        "pump": 2624,
+        "tank": 3979
+      },
+      "detections": 24466,
+      "seconds": 4.1
+    },
+    "S5": {
+      "by_class": {
+        "filter": 5127,
+        "heat_exchanger": 3570,
+        "heater": 2450,
+        "motor": 186,
+        "pump": 2004,
+        "tank": 2711
+      },
+      "detections": 16048,
+      "seconds": 3.0
+    },
+    "S8": {
+      "by_class": {
+        "filter": 6007,
+        "heat_exchanger": 4227,
+        "heater": 2254,
+        "motor": 299,
+        "pump": 2575,
+        "tank": 3516
+      },
+      "detections": 18878,
+      "seconds": 3.3
+    }
+  },
+  "exemplar_library": "exemplars_v1-e463b403e316",
+  "exemplars": 24,
+  "method": "owlv2",
+  "peak_rss_gb": 1.081,
+  "self_match_scores": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.999,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.996,
+    0.997,
+    0.998,
+    0.996,
+    1.0,
+    1.0,
+    1.0,
+    0.998,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "setup_s": 10.6,
+  "thresholds": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.598,
+    0.598,
+    0.598,
+    0.598,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "owlv2": {
+    "files": [
+      ".cache",
+      "added_tokens.json",
+      "config.json",
+      "merges.txt",
+      "model.safetensors",
+      "preprocessor_config.json",
+      "special_tokens_map.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ],
+    "repo": "google/owlv2-base-patch16-ensemble",
+    "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+  },
+  "rfdetr_pid_detector": {
+    "file": "checkpoint_best_total.pth",
+    "repo": "dimtri009/rfdetr-pid-detector",
+    "revision": "bc41b7c6c2dfe8b05e91842b53a45c4af6e419c6",
+    "sha256": "063a43b7fbc4066fa6a7ab0a999c0964839b3a40a02a17e33473c5f6502d4df6"
+  }
+}

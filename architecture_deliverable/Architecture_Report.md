@@ -10,17 +10,17 @@ This report is updated after each approved phase of the architecture work. Secti
 
 | Section | Content | Status |
 |---|---|---|
-| A | Architecture requirements and design decisions | Complete for Phases 1–3: requirements, scope, ADR-001 to ADR-022. Further ADRs added in later phases. |
-| B | System architecture and component design | Technology stack (including AI models), components, communication paths, background jobs and session isolation complete (Phases 2–3). Component diagram pending (Phase 8). |
+| A | Architecture requirements and design decisions | Complete for Phases 1–4: requirements, scope, ADR-001 to ADR-022 with their Phase 4 validation results. Further ADRs added in later phases. |
+| B | System architecture and component design | Technology stack (including AI models), components, communication paths, background jobs and session isolation complete (Phases 2–3); integration validated in Phase 4. Component diagram pending (Phase 8). |
 | C | Interface and communication architecture | Not started (Phase 5) |
-| D | AI/ML technical architecture | Complete for Phase 3 (design). Model choices are provisional until Technical Validation 1 (Phase 4). AI execution diagram pending (Phase 8). |
+| D | AI/ML technical architecture | Design complete (Phase 3); Technical Validation 1 results added (Phase 4). OCR runtime revised. The detector (ADR-016), major-equipment method (ADR-017) and Stage 3 (ADR-021) failed their validation gates and stay provisional, pending the owner's discussion with the course instructor. AI execution diagram pending (Phase 8). |
 | E | Data and storage architecture | Not started (Phase 5) |
 | F | Deployment and infrastructure architecture | Not started (Phase 6) |
 | G | DevOps, MLOps and lifecycle architecture | Not started (Phase 6, evaluation plan in Phase 7) |
 | H | Reliability, scalability, security and observability | Not started (Phase 6) |
-| I | Architecture validation and technical feasibility | Not started (Phase 4) |
+| I | Architecture validation and technical feasibility | Complete (Phase 4): two experiments with measured results, including failed tests |
 | – | Mandatory architecture diagrams | Not started (Phase 8, drafts earlier) |
-| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology and Phase 3 AI changes recorded |
+| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI and Phase 4 validation changes recorded |
 
 ## Introduction
 
@@ -197,9 +197,9 @@ Instrument symbols that are panel or auxiliary-panel mounted stay Review at Stag
 | ID | Area | Target | Status |
 |---|---|---|---|
 | NFR-01 | Concurrency | 6 simultaneous sessions complete upload → review → export. Designed with headroom for 10. | Decided |
-| NFR-02 | Response time (interactive actions) | 95% of normal interactive web/API requests under 3 s with 6 sessions while AI jobs are running. Simple PDF and CSV exports also aim to finish within 3 s. | Decided; clarified 2026-10-26 |
-| NFR-03 | AI processing time | At most 3 minutes per page, all stages, single job | Provisional; confirmed in Phase 4 |
-| NFR-04 | Background processing | AI jobs never block non-AI actions. Jobs beyond the safe parallel limit wait in a queue. | Decided; limit set in Phase 4 |
+| NFR-02 | Response time (interactive actions) | 95% of normal interactive web/API requests under 3 s with 6 sessions while AI jobs are running. Simple PDF and CSV exports also aim to finish within 3 s. | Decided; clarified 2026-10-26. Measured in Phase 4: p95 0.236 s with 6 sessions, an AI process and continuous exports (I.2) |
+| NFR-03 | AI processing time | At most 3 minutes per page, all stages, single job. *Amended 2026-10-27 (Phase 4):* at most 3 minutes per A3-size page and at most 7 minutes per A1 page. | Confirmed in Phase 4: A3 0.55–0.76 min, A1 1.27 min (I.1) |
+| NFR-04 | Background processing | AI jobs never block non-AI actions. Jobs beyond the safe parallel limit wait in a queue. | Decided; limit set in Phase 4: one worker (ADR-005) |
 | NFR-05 | Session isolation | 0 cross-session file, job or result mix-ups | Decided |
 | NFR-06 | Failure handling | 100% of AI and processing failures end in a controlled error or Review, and the application keeps running | Decided |
 | NFR-07 | Data locality | No drawing or result leaves the host machine. No external AI services are used. | Decided |
@@ -207,10 +207,10 @@ Instrument symbols that are panel or auxiliary-panel mounted stay Review at Stag
 | NFR-09 | Correctness | 100% of predefined status-update, annotation-synchronization and export (Include-only) tests pass | Decided |
 | NFR-10 | Traceability | 100% of results record the model, rule-set and configuration versions | Decided |
 | NFR-11 | Reproducibility | Clean setup from the README and the dependency/configuration files | Decided |
-| NFR-12 | Resources | CPU, GPU, memory and time per page are recorded. Peak AI memory is at most 24 GB of the 36 GB available. | Decided; measured in Phase 4 |
+| NFR-12 | Resources | CPU, GPU, memory and time per page are recorded. Peak AI memory is at most 24 GB of the 36 GB available. | Decided; measured in Phase 4: 4.4 GB peak per worker (I.1) |
 | NFR-13 | Availability | No crash or restart during supervised demonstration sessions | Decided |
 | NFR-14 | Browser support | Current desktop Chrome, Safari and Edge. Mobile and tablet are not required. | Decided |
-| NFR-15 | Export generation time | Large or complex annotated P&ID exports are excluded from the 3 s target and measured separately. The criteria separating simple from large/complex exports, and the target, are set during Phase 4 validation. Exports must not slow other users' interactive actions below NFR-02. | Provisional; added 2026-10-26 |
+| NFR-15 | Export generation time | Large or complex annotated P&ID exports are excluded from the 3 s target and measured separately. The criteria separating simple from large/complex exports, and the target, are set during Phase 4 validation. Exports must not slow other users' interactive actions below NFR-02. *Amended 2026-10-27 (Phase 4):* no separate class is needed for current drawings: all measured exports (A3 and A1, 200 items) take at most 0.15 s and stay under the NFR-02 target; re-measured if pages exceed about 300 items. | Closed in Phase 4 (I.2) |
 
 ### A.7 Evaluation and Acceptance Targets
 
@@ -255,9 +255,10 @@ The detailed evaluation design is defined in Section G.
 - The rules are not validated by engineers.
 - Labels taken from the annotations may make the false Include rate look higher than it is.
 - The workflow study has a single participant, who also built the system.
-- No public pretrained detector covers all required equipment types, and no fine-tuning is done. Major equipment relies on one-shot detection from example crops; types without any detector are added with Manual Add. Accuracy on the company's drawings is unknown until Phase 4.
+- No public pretrained detector covers all required equipment types, and no fine-tuning is done. Major equipment relies on one-shot detection from example crops; types without any detector are added with Manual Add. *Phase 4 result:* on five tuning drawings, the example-based methods (OWLv2, template matching) and the local VLM found major equipment with precision of at most 0.06, and the valve/instrument detector reached a mark recall of 0.48 (gates failed, I.1). Until this is resolved, missed equipment depends on Manual Add and the approval check.
 - The held-out evaluation set contains only about 6 ST drawings, so ST results have low statistical weight.
-- Line tracing for the context stage is sensitive to scan noise; uncertain cases stay Review.
+- Line tracing for the context stage is sensitive to scan noise; uncertain cases stay Review. *Phase 4 result:* on the tuning drawings, 27% of marked valves were Excluded by line tracing and 1 of 8 rated decisions was correct (gate failed, I.1).
+- The Phase 4 accuracy figures come from five tuning drawings, and precision was judged by the AI assistant with the owner's permission, not by an engineer.
 - One laptop limits the number of parallel AI jobs.
 - PyMuPDF is licensed under AGPL-3.0 or a commercial licence. This has no practical effect on the local prototype, but a future company deployment would need a licence review.
 - Disputes specific to a plant system type, such as gas-turbine instrument-support valves, are not handled specifically.
@@ -270,64 +271,70 @@ The detailed evaluation design is defined in Section G.
 | OQ2 | Engineering validation of the draft rule proposals | Department |
 | OQ3 | Approved marking colour and style | Department |
 | OQ4 | Completeness of the annotated drawing archive | Department |
-| OQ5 | Safe number of parallel AI jobs; confirmation of the 3 min/page target | Phase 4 |
-| OQ6 | Coverage and accuracy of major-equipment detection (OWLv2 with example crops), compared with template matching and a local VLM | Phase 4 (Technical Validation 1) |
-| OQ7 | Stage 3 method: geometric line tracing selected provisionally (ADR-021); reliability tracked as OQ21 | Phase 4 |
+| OQ5 | *Closed (Phase 4):* one worker (two in parallel slow each page by 1.6×); 3 min/page confirmed for A3, 7 min for A1 | – |
+| OQ6 | Major-equipment detection. *Phase 4:* OWLv2, template matching and the VLM all failed (precision ≤ 0.06). Next step open. | Owner, after discussion with the course instructor |
+| OQ7 | Stage 3 method. *Phase 4:* line tracing failed its gate (OQ21). Next step open. | Owner, after discussion with the course instructor |
 | OQ8 | Maximum acceptable false-Exclude rate | After baseline testing |
-| OQ9 | Procrastinate with PostgreSQL 18, psycopg 3 and Python 3.13; synchronous AI tasks; detection of jobs stalled by a crash or restart | Phase 4 |
-| OQ10 | How the 10-minute limit per drawing is enforced | Phase 4 |
-| OQ11 | Criteria separating simple from large/complex exports and the NFR-15 target; interactive latency while an export runs | Phase 4 |
-| OQ12 | Browser memory and clarity with the full-resolution page image; when to switch to the tile fallback | Phase 4 |
+| OQ9 | *Closed (Phase 4):* works; a killed worker's job is detected 37 s after restart (heartbeat) | – |
+| OQ10 | *Closed (Phase 4):* per-drawing watchdog marks the drawing Failed and ends the worker, which is restarted by a supervisor (Phase 6) | – |
+| OQ11 | *Closed (Phase 4):* all exports ≤ 0.15 s; interactive p95 0.236 s during exports and AI load | – |
+| OQ12 | *Closed (Phase 4) for Chrome on the host:* one full-resolution image up to 98.6 MP uses ≤ 0.93 GB at 88–120 fps; the tile fallback is kept for weaker client machines | – |
 | OQ13 | *Closed (Phase 3):* render at min(native scan DPI, 300 DPI) (ADR-022) | – |
 | OQ14 | *Closed (Phase 3):* all selected AI libraries have Python 3.13 builds for Apple silicon; all models run inside the worker, with no separate model process. The in-process library check continues as OQ19. | – |
-| OQ15 | Creating drawings and queueing their jobs in one database transaction | Phase 4 |
-| OQ16 | Accuracy of the conversion between page-image pixels and PDF coordinates, including rotated pages | Phase 4 |
-| OQ17 | Accuracy of the `dimtri009` detector on real company scans (it was probably trained on synthetic drawings) | Phase 4 (Technical Validation 1) |
+| OQ15 | *Closed (Phase 4):* jobs are deferred through the request's own database connection; a forced failure leaves no drawing or job | – |
+| OQ16 | *Closed (Phase 4):* round-trip error ≤ 0.085 px at 0/90/180/270° | – |
+| OQ17 | `dimtri009` on real scans. *Phase 4:* valve precision 0.66, valve/instrument mark recall 0.48; fails on one ST style. Next step open. | Owner, after discussion with the course instructor |
 | OQ18 | Exact KKS pattern used in the company's drawings | Rule-engine implementation, from the 13 rule-development pairs |
-| OQ19 | PyTorch and PaddlePaddle in one Python 3.13 process on macOS (possible OpenMP conflict; fallback RapidOCR) | Phase 4 |
-| OQ20 | Processing time for A1 pages; whether NFR-03 needs a target per page size | Phase 4 |
-| OQ21 | Reliability of line tracing on scanned drawings | Phase 4 |
-| OQ22 | Quality of the existing PDF text layers and the rule for using them instead of OCR | Phase 4 |
+| OQ19 | *Closed (Phase 4):* both run in one process, but PaddlePaddle is too slow on this Mac; RapidOCR selected (ADR-019) | – |
+| OQ20 | *Closed (Phase 4):* A1 page 1.27 min end to end; separate A1 target of 7 min (NFR-03) | – |
+| OQ21 | Line-tracing reliability. *Phase 4:* not reliable (27% of marked valves Excluded; 1 of 8 rated decisions correct) | Owner, after discussion with the course instructor |
+| OQ22 | *Answered (Phase 4):* no usable text layer on the test drawings; the "≥ 20 words" rule must be replaced by a KKS-based rule at implementation | Implementation |
 
 ### A.12 Architecture Decision Records (ADRs)
 
-All ADRs below were accepted on 2026-10-26. Each lists the selected option, the alternatives considered, the trade-offs and rationale, and how it is validated. Requirement-level scope decisions are listed in the Traceability Table.
+All ADRs below were accepted on 2026-10-26. Each lists the selected option, the alternatives considered, the trade-offs and rationale, and how it is validated. Phase 4 results (2026-10-27) are added to each validated ADR as *Phase 4 result*. Requirement-level scope decisions are listed in the Traceability Table.
 
 **ADR-001 — Modular monolith with separate worker processes.**
 - *Decision:* one Python codebase running as an API server process and one or more background worker processes, sharing PostgreSQL and the file store. The AI pipeline runs inside the worker.
 - *Alternatives:* separate services (API, worker, AI model server over HTTP).
 - *Rationale / trade-offs:* simplest to build, test and deploy for one developer; slow AI work cannot block interactive requests (NFR-02, NFR-04). Less independent scaling, which 6–10 users do not need. A Stage 3 method needing its own model process would require a new ADR (OQ14).
 - *Validation:* Technical Validation 2 (API → database → job).
+- *Phase 4 result:* confirmed; API, worker and database worked together in all nine scenarios (I.2).
 
 **ADR-002 — FastAPI on Uvicorn.**
 - *Decision:* FastAPI 0.162 with Pydantic 2.14 schemas, served by Uvicorn 0.54.
 - *Alternatives:* Django (heavier, includes admin and ORM); Flask (validation and schemas written by hand).
 - *Rationale / trade-offs:* typed request/response schemas and generated OpenAPI documentation support the interface contracts in Section C. CPU-heavy synchronous work shares Python's interpreter lock (OQ11).
 - *Validation:* Technical Validation 2.
+- *Phase 4 result:* confirmed; one Uvicorn process kept interactive p95 at 0.236 s during exports and AI load (I.2).
 
 **ADR-003 — PostgreSQL 18 as the single database.**
 - *Decision:* PostgreSQL 18 stores all application data and the job-queue tables.
 - *Alternatives:* PostgreSQL 17 (equivalent here); SQLite (only one writer at a time).
 - *Rationale / trade-offs:* the API and the workers write concurrently; one database to back up. A database server must run on the host.
 - *Validation:* Technical Validation 2.
+- *Phase 4 result:* confirmed with PostgreSQL 18.6 (Homebrew) on the host; a stopped database gives 503 and recovery works (I.2).
 
 **ADR-004 — Procrastinate as the background job queue (project owner's decision).**
 - *Decision:* Procrastinate 3.10 on the existing PostgreSQL. One job per drawing; sessions take turns through decreasing per-session priority; no automatic retry; 10-minute limit per drawing; hourly cleanup as a periodic task; the drawing record, not the job record, is the status shown to users.
 - *Alternatives:* a custom PostgreSQL job table (`SELECT … FOR UPDATE SKIP LOCKED`); Celery or Dramatiq with Redis; FastAPI in-process background tasks.
 - *Rationale / trade-offs:* an established library reduces custom code and maintenance and adds no new service; retries, periodic tasks and worker handling are built in. The system depends on the library's behaviour and on its running synchronous AI code in a thread.
 - *Validation:* Phase 4 checks compatibility, stalled-job recovery, the time limit and transactional queueing (OQ9, OQ10, OQ15).
+- *Phase 4 result:* confirmed (I.2). Procrastinate 3.10 with psycopg 3.3 and Python 3.13 runs synchronous tasks. Jobs are deferred through the request's own connection, so drawings and jobs are created atomically. Stalled jobs are found by heartbeat at worker start and every 10 s; a killed worker's drawing was Failed 37 s after restart. The time limit is enforced by a per-drawing watchdog that marks the drawing Failed ("timed out") and ends the worker process, which a supervisor restarts (Phase 6).
 
 **ADR-005 — N worker processes with models loaded once.**
 - *Decision:* each worker process runs one job at a time and loads the models at startup. N = 1 initially; the final N comes from Phase 4 measurements (OQ5).
 - *Alternatives:* one process with a thread pool; a new process for every job.
 - *Rationale / trade-offs:* predictable memory (about N × model size, within the 24 GB limit of NFR-12) and simple failure isolation; throughput limited by one laptop.
 - *Validation:* Technical Validation 1 (memory and time per page).
+- *Phase 4 result:* N = 1. One worker peaks at 4.4 GB; two parallel workers slowed each page by 1.6× (gate: 1.5×), because OCR competes for the CPU (I.1).
 
 **ADR-006 — React + TypeScript single-page application with react-konva.**
 - *Decision:* React 19.3 and TypeScript built with Vite 8.3; react-konva 19.3 / Konva 10.9 for drawing, moving and resizing boxes; TanStack Query 5 for server data and polling; React Router 7; Node.js 24 LTS for building.
 - *Alternatives:* server-rendered pages (Jinja2 + HTMX) with plain Konva.js; Streamlit or Gradio; plain `fetch` instead of TanStack Query.
 - *Rationale / trade-offs:* the standard way to build an interactive canvas that stays in sync with stored data (FR-10, FR-11, FR-16); adds TypeScript and a build step.
 - *Validation:* Phase 4 browser memory and clarity check (OQ12).
+- *Phase 4 result:* React 19.3, react-konva 19.3 and Konva 10.9 hold one page image of up to 98.6 MP at ≤ 0.93 GB renderer memory and 88–120 fps in Chrome (I.2).
 
 **ADR-007 — Polling for job status.**
 - *Decision:* the browser polls about every 2 s, only while the session has queued or processing drawings.
@@ -340,12 +347,14 @@ All ADRs below were accepted on 2026-10-26. Each lists the selected option, the 
 - *Alternatives:* token in the URL; token in browser localStorage; PostgreSQL Row-Level Security instead of, or in addition to, application-layer scoping.
 - *Rationale / trade-offs:* simple and well understood, and the token cannot be read by page scripts. Isolation depends on the data-access layer being used everywhere, which the tests check. Clearing cookies loses access to a session; its data is deleted after 7 days.
 - *Validation:* cross-session tests and the supervised multi-user demonstration (NFR-05).
+- *Phase 4 result:* in the integration test, every tested route returned 404 for another session's resources (I.2).
 
 **ADR-009 — Local filesystem storage with UUID paths.**
 - *Decision:* one data root on the host, one directory per session, paths built only from server-generated UUIDs. The database stores each file's relative path, SHA-256 and size.
 - *Alternatives:* MinIO object storage; storing PDFs inside PostgreSQL.
 - *Rationale / trade-offs:* simple, local (NFR-07) and safe against manipulated filenames. Database and files must be kept consistent on deletion.
 - *Validation:* Technical Validation 2 (save and retrieve).
+- *Phase 4 result:* confirmed: files and results saved and retrieved; nothing stored for rejected uploads (I.2).
 
 **ADR-010 — One canonical page image, two-level display, PyMuPDF only, PDF-only input.**
 - *Decision:* uploads are PDF only. PyMuPDF renders each page once into a grayscale PNG used by both the AI and the review screen, plus a lower-resolution overview rendered from the PDF. Boxes are stored in page-image pixels and converted to PDF coordinates only at export. No other image library unless Phase 3 or 4 shows a need.
@@ -353,6 +362,7 @@ All ADRs below were accepted on 2026-10-26. Each lists the selected option, the 
 - *Rationale / trade-offs:* one coordinate system everywhere, so boxes always line up (FR-10, FR-11, FR-20). Readable zoom on small symbols and tags for A3-size drawings. The full-resolution image is loaded whole when zoomed in; if this is too heavy, a tile fallback built from PyMuPDF clipped renders keeps the same coordinates.
 - *Validation:* Phase 4 browser memory (OQ12) and coordinate round-trip accuracy (OQ16); resolution chosen in Phase 3 (OQ13, ADR-022).
 - *Amended (Phase 3, 2026-10-26):* the AI worker also uses OpenCV (headless), scikit-image and skan for preprocessing and Stage 3 line tracing (ADR-021). The API process still uses PyMuPDF only. Many GT drawings are A1 or larger, so the tiled display is likely needed for them (B.6).
+- *Phase 4 result:* coordinate round trip ≤ 0.085 px at 0/90/180/270° (OQ16); the single full-resolution image is sufficient in Chrome on the host up to 98.6 MP, so the tile pyramid stays a documented fallback (OQ12) (I.1, I.2).
 
 **ADR-011 — Shared in-process rule engine.**
 - *Decision:* the deterministic rules are a versioned Python library in the shared domain package, called by both the worker and the API.
@@ -365,18 +375,22 @@ All ADRs below were accepted on 2026-10-26. Each lists the selected option, the 
 - *Alternatives:* export as a background job.
 - *Rationale / trade-offs:* simple and immediate for a task that needs no AI; CPU-heavy PDF work could slow other requests.
 - *Validation:* Phase 4 export timing and interactive latency during export (OQ11). Fallback: more API processes, or export as a job.
+- *Phase 4 result:* confirmed; annotated PDF ≤ 0.15 s and CSV 4 ms for A3 and A1 drawings with 200 items, without slowing other users (I.2).
 
 **ADR-013 — Python 3.13, uv, separated AI dependencies, version policy.**
 - *Decision:* Python 3.13 managed by uv with a lock file. AI libraries are in a separate dependency group, and a test checks that the API never imports them. This report states major.minor versions; exact versions are pinned in lock files and recorded in the validation evidence.
 - *Alternatives:* Python 3.12 or 3.14; a separate worker environment from the start; no separation; exact patch versions fixed now.
 - *Rationale / trade-offs:* Python 3.13 is the newest version with PaddlePaddle builds for Apple silicon, keeping the proposal's OCR candidate open; the API stays light (NFR-11). Phase 3 confirmed that all selected AI libraries have Python 3.13 builds for Apple silicon (OQ14 closed).
 - *Validation:* clean-checkout setup (Section F); versions recorded in Section I.
+- *Phase 4 result:* both experiments were set up from lock files with Python 3.13.13; exact versions are in I.3. PaddlePaddle is no longer needed (ADR-019), so the Python 3.13 choice now rests on the other libraries, which all support it.
 
 **ADR-014 — SQLAlchemy 2.1 with Alembic migrations.**
 - *Decision:* SQLAlchemy 2.1 ORM and Alembic 1.20 migrations, using the psycopg 3 driver also used by Procrastinate.
 - *Alternatives:* SQLModel; raw SQL with psycopg.
 - *Rationale / trade-offs:* standard tooling with versioned schema changes; one more layer to learn.
 - *Validation:* Technical Validation 2.
+
+The following ADRs- *Phase 4 result:* SQLAlchemy 2.1.6 with psycopg 3.3.6 worked in the integration test; Alembic migrations are not yet exercised (Phase 5).
 
 The following ADRs were accepted on 2026-10-26 in Phase 3. ADRs marked *provisional* are confirmed or revised after Technical Validation 1.
 
@@ -385,30 +399,35 @@ The following ADRs were accepted on 2026-10-26 in Phase 3. ADRs marked *provisio
 - *Alternatives:* limited fine-tuning on 10–15 labelled company drawings plus public datasets; fine-tuning on public datasets only.
 - *Rationale / trade-offs:* the 69 available drawing pairs are needed for examples, rule development and evaluation, so no labelled training data exists. No training pipeline to maintain. Detection quality is limited to what pretrained models achieve; gaps are covered by Manual Add and Review.
 - *Validation:* Technical Validation 1 shows the resulting coverage.
+- *Phase 4 result:* unchanged by the owner. Technical Validation 1 showed the coverage that published models reach on these drawings (I.1); the owner will discuss the failed detection tests with the course instructor before deciding further steps.
 
 **ADR-016 — `dimtri009` RF-DETR detector for valves, fittings and instruments (provisional).**
 - *Decision:* `dimtri009/rfdetr-pid-detector` (RF-DETR Base, Hugging Face revision `bc41b7c`, `rfdetr` 1.11, PyTorch 2.14 on Apple MPS), on overlapping 1280 px tiles; keep threshold 0.30, accept threshold 0.60.
 - *Alternatives:* `ch-hristov/p-id-symbols` (YOLOv5, same classes, no licence stated); `DanielCerda/pid_yolov8` (5 classes); example-based OWLv2 detection for valves as well; a local VLM.
 - *Rationale / trade-offs:* the only public pretrained detector covering the valve, fitting and instrument rows broadly; Apache-2.0. It was probably trained on synthetic drawings, so its accuracy on real scans is unknown (OQ17).
 - *Validation:* Technical Validation 1.
+- *Phase 4 result:* **gate D1 failed narrowly** — valve/instrument mark recall 0.484 (gate 0.50), precision 0.622 (gate 0.60); valve precision 0.66, instrument precision 0.25; 0 of 42 boxes correct on one ST drawing style; the Rupture_disk and Sight_glass classes produced no correct box (0 of 46). Fast: ≤ 1.9 s per A3 page and 1.7 s per A1 page on MPS, 2.0 GB. **Status: provisional; no change decided** until the owner's discussion with the course instructor.
 
 **ADR-017 — OWLv2 one-shot detection with an example library for major equipment (provisional, project owner's decision).**
 - *Decision:* OWLv2 (`google/owlv2-base-patch16-ensemble`, `transformers` 5.21) image-guided detection on a 150 DPI copy of the page, using a versioned library of 3–5 crops per class (pump, tank/vessel, heater, heat exchanger/cooler, filter/strainer, motor) cut by the project owner from the 13 unmarked drawings.
 - *Alternatives:* template matching; VLM grounding (Qwen3.5-9B / Qwen3-VL); text-prompted open-vocabulary detectors; Manual Add only.
 - *Rationale / trade-offs:* no pretrained detector covers these types and fine-tuning is excluded. Example crops capture the company's drawing style without training. No published P&ID evidence, so template matching and a VLM probe are measured against it. Crops are confidential and stay outside Git; their manifest hash is versioned (FR-25).
 - *Validation:* Technical Validation 1.
+- *Phase 4 result:* **gate D2 failed for all methods.** With the 24-crop library `exemplars_v1-e463b403e316` (chosen by the AI assistant with the owner's permission), OWLv2's image-guided scores saturate on line drawings (16,000–76,000 boxes per page with either query method; precision ≈ 0); template matching reached precision 0.021 and never matched a pump; the VLM probe 0.064. **Status: provisional; the owner keeps the decision open** and does not make Manual Add the main solution before discussing the results with the course instructor.
 
 **ADR-018 — A local VLM is not the primary detector or decision-maker (project owner's decision).**
 - *Decision:* a local VLM used alone to find equipment and decide Include/Exclude/Review is rejected as the primary approach. It is used only in the Technical Validation 1 probe and as the Stage 3 alternative.
 - *Alternatives:* VLM-only pipeline; VLM second opinion on every item.
 - *Rationale / trade-offs:* published benchmarks show very poor box accuracy and near-chance connectivity reading for small VLMs on schematics; decisions would not be traceable to rule IDs (FR-07); A1 pages would need hundreds of VLM calls (D.2).
 - *Validation:* VLM probe in Technical Validation 1.
+- *Phase 4 result:* **confirmed with measured evidence** — Qwen3.5-9B through Ollama returned valid JSON on all 22 tiles but its boxes had precision 0.064, at 3–22 s per tile and 9.7 GB (gate D3).
 
 **ADR-019 — PDF text layer first, PaddleOCR PP-OCRv5 otherwise (project owner's decision).**
 - *Decision:* use the PDF's own words (PyMuPDF) when the page has a usable text layer; otherwise PaddleOCR 3.7 PP-OCRv5 server models on CPU, on overlapping tiles with 0° and 90° passes. RapidOCR (same models through ONNX Runtime) is the fallback.
 - *Alternatives:* Apple Vision through `ocrmac`; docTR; EasyOCR; Tesseract; Surya (restrictive weights licence); VLM-based OCR.
 - *Rationale / trade-offs:* the proposal's candidate; Apache-2.0; Python 3.13 builds for Apple silicon. CPU only, so OCR may dominate time on A1 pages (OQ20); possible library conflict with PyTorch (OQ19).
 - *Validation:* Technical Validation 1.
+- *Amended (Phase 4, 2026-10-27, owner's decision):* the OCR runtime is **RapidOCR 3.10 on ONNX Runtime 1.31 with the PP-OCRv5 mobile models**, the fallback named above; PaddlePaddle is removed. Evidence (I.1): PaddleOCR on PaddlePaddle needed 515 s for the text step of one A3 page; RapidOCR took 104–323 s with server models and 25–52 s with mobile models (A1: 50 s), with the same KKS yield and 2.6 GB. The text-layer check stays, but no test drawing had a usable text layer (OQ22). **Gate D4 failed on coverage** (a full KKS was found inside 57% of marks against 60%; 100% on GT drawings, low where ST marks circle the symbol rather than the tag); manual KKS entry (FR-14) remains the fallback.
 
 **ADR-020 — Global tag association with KKS validation.**
 - *Decision:* one-to-one matching of items and text (Hungarian algorithm) with a geometric cost, a maximum distance of 3 × the symbol diagonal and a 15% ambiguity margin; KKS pattern validation with position-based character correction. Ambiguous or invalid links fill no KKS automatically.
@@ -421,12 +440,14 @@ The following ADRs were accepted on 2026-10-26 in Phase 3. ADRs marked *provisio
 - *Alternatives:* local VLM on a crop with a fixed answer set (would need a local model service and a new ADR); hybrid geometry + VLM agreement; learned topology models (no released weights); nearest-neighbour heuristics.
 - *Rationale / trade-offs:* deterministic, explainable, cannot invent equipment, no new service. Scan noise and crossing lines can break traces; such items stay Review (OQ21). If Phase 4 results are not satisfactory, the VLM or hybrid alternative is explored.
 - *Validation:* Technical Validation 1; three-approach comparison (Section G).
+- *Phase 4 result:* **gate D5 failed** — 13 of 48 marked valves were Excluded (gate ≤ 10%) and 1 of 8 rated decisions was correct (gate ≥ 70%); typical errors were "drain end" on continuous lines and "main path" on normally-closed drain branches. Fast (0.3–3.3 s per page). **Status: provisional; no change decided** until the owner's discussion with the course instructor; the method stays the A3 configuration of the three-approach comparison.
 
 **ADR-022 — Render resolution min(native, 300 DPI) and tiled inference (project owner's decision).**
 - *Decision:* the canonical page image is rendered at the native scan resolution, capped at 300 DPI and never upscaled. Valve/instrument detection and OCR run on overlapping tiles; major-equipment detection runs on a 150 DPI copy.
 - *Alternatives:* fixed 200 DPI (small KKS text about 24 px high, risking OCR); native resolution (A1 pages of 124–175 MP).
 - *Rationale / trade-offs:* 3 mm text stays about 35 px high for OCR. A1 pages remain about 70 MP, so time per page (OQ20) and browser display (OQ12) are checked in Phase 4.
 - *Validation:* Technical Validation 1 timing on A3 and A1 pages; Phase 4 browser test.
+- *Phase 4 result:* confirmed — end-to-end 0.55–0.76 min per A3 page and 1.27 min per A1 page (9,935 × 7,017 px); the browser handles the full-resolution image (I.1, I.2).
 
 ---
 
@@ -453,11 +474,11 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | Server state and routing | TanStack Query, React Router | 5 / 7 |
 | Frontend build | Node.js | 24 LTS |
 | Valve, fitting and instrument detector | `dimtri009/rfdetr-pid-detector` (RF-DETR Base) with `rfdetr`, on PyTorch with Apple MPS (ADR-016, provisional) | revision `bc41b7c` / 1.11 / 2.14 |
-| Major-equipment detector | OWLv2 `google/owlv2-base-patch16-ensemble` with `transformers`, image-guided queries from an example library (ADR-017, provisional) | 5.21 |
-| Text | PDF text layer (PyMuPDF); otherwise PaddleOCR PP-OCRv5 on PaddlePaddle (CPU); RapidOCR with ONNX Runtime as fallback (ADR-019) | 2.0 / 3.7 / 3.3; 3.10 / 1.31 |
+| Major-equipment detector | OWLv2 `google/owlv2-base-patch16-ensemble` with `transformers`, image-guided queries from an example library (ADR-017, provisional; failed Technical Validation 1, decision open) | 5.21 |
+| Text | PDF text layer (PyMuPDF); otherwise RapidOCR with PP-OCRv5 mobile models on ONNX Runtime, CPU (ADR-019, amended in Phase 4) | 2.0; 3.10 / 1.31 |
 | Image processing and Stage 3 | OpenCV (headless), scikit-image, skan, NumPy (ADR-021) | 5.0 / 0.26 / 0.13 / 2.5 |
 | Tag matching | SciPy (ADR-020) | 1.18 |
-| Tiling | SAHI or in-house tiler (chosen at implementation) | 0.12 |
+| Tiling | In-house tiler (used in Technical Validation 1); SAHI not needed | – |
 | Logging and metrics | Section H (Phase 6) | – |
 
 ### B.2 Components
@@ -498,13 +519,13 @@ Endpoints and request/response schemas are defined in Section C (Phase 5).
 
 ### B.4 Background Processing
 
-- **One job per drawing.** On upload, the API checks each PDF, stores it unchanged, creates one drawing per page and queues one job per drawing in the same database transaction (to be confirmed in Phase 4, OQ15).
+- **One job per drawing.** On upload, the API checks each PDF, stores it unchanged, creates one drawing per page and queues one job per drawing in the same database transaction, by deferring each job through the request's own database connection (confirmed in Phase 4, OQ15).
 - **Status.** The drawing record is the only status shown to users. The job record is linked to it but internal.
-- **Workers.** N worker processes, each running one job at a time with models loaded once. N = 1 initially, set from Phase 4 measurements (OQ5).
+- **Workers.** One worker process (N = 1, set from Phase 4 measurements, OQ5), running one job at a time with models loaded once.
 - **Order.** Sessions take turns page by page: each new job gets a lower priority than the jobs its session already has waiting.
-- **Limits and failures.** 10 minutes per drawing; exceeded → Failed with "timed out". No automatic retry: the user chooses Retry or manual review (FR-21). A job interrupted by a crash or restart is detected when a worker starts and marked Failed (A4).
+- **Limits and failures.** 10 minutes per drawing; exceeded → Failed with "timed out". No automatic retry: the user chooses Retry or manual review (FR-21). A job interrupted by a crash or restart is detected through Procrastinate's worker heartbeat (at worker start and every 10 s) and its drawing is marked Failed (A4; 37 s in Phase 4). The time limit is enforced by a per-drawing watchdog that marks the drawing Failed and ends the worker process, which the process supervisor restarts (OQ10).
 - **Cleanup.** An hourly worker task deletes sessions inactive for 7 days, with their files (FR-23).
-- **Capacity.** One upload can contain up to 50 pages. With one worker and the provisional 3 minutes per page, that is about 2.5 hours of processing; turn-taking keeps other users' first pages moving. Real figures come from Phase 4.
+- **Capacity.** One upload can contain up to 50 pages. With one worker and the provisional 3 minutes per page, that is about 2.5 hours of processing; turn-taking keeps other users' first pages moving. *Phase 4:* measured pages took 0.55–0.76 min (A3) and 1.27 min (A1), so 50 A3 pages take about 30–40 minutes.
 
 ### B.5 Session Isolation
 
@@ -521,6 +542,7 @@ Endpoints and request/response schemas are defined in Section C (Phase 5).
 - *Amended (Phase 3, 2026-10-26):* the earlier assumption that most drawings are A3 or smaller holds for the ST drawings but not for the GT drawings. About half of the GT drawings are A1 or larger, scanned at about 400 DPI (D.1). Canonical images are about 17 MP for A3 and about 70 MP for A1, so the tiled display below is likely needed for A1 pages (OQ12).
 - At export, box coordinates are converted from pixels to PDF points (points = pixels × 72 ÷ DPI, with a correction for rotated pages), and the marks are drawn on a copy of the original PDF page.
 - If the full-resolution image proves too heavy for the browser (OQ12), the fallback is a set of image tiles rendered by PyMuPDF with the same coordinates. Coordinate accuracy is checked in Phase 4 (OQ16).
+- *Phase 4 result:* the round trip pixel → PDF point → pixel is accurate to 0.085 px, including a real 90° page and pages rotated 90/180/270° (OQ16). One full-resolution image of up to 98.6 MP stays at ≤ 0.93 GB renderer memory and 88–120 fps in Chrome on the host, so the tile fallback is not needed now and is kept for weaker client machines (OQ12).
 
 ## C. Interface and Communication Architecture
 
@@ -528,7 +550,7 @@ Endpoints and request/response schemas are defined in Section C (Phase 5).
 
 ## D. AI/ML Technical Architecture
 
-The AI pipeline is component C5. It runs in-process inside the worker (C4), one drawing per job, with models loaded once per worker (ADR-005). No model is trained (ADR-015). All model choices are **provisional until Technical Validation 1** (Section I). Values marked *estimate* are not measurements. The AI execution diagram is drawn in Phase 8.
+The AI pipeline is component C5. It runs in-process inside the worker (C4), one drawing per job, with models loaded once per worker (ADR-005). No model is trained (ADR-015). All model choices were **provisional until Technical Validation 1**; its results are summarised in D.11 and reported in Section I.1. Values marked *estimate* are not measurements. The AI execution diagram is drawn in Phase 8.
 
 ### D.1 Input Characteristics
 
@@ -542,14 +564,14 @@ A read-only metadata scan of the original drawings (2026-10-26) found:
 | About 6 GT drawings | A1 at 200 DPI; small pages at 123–150 DPI; one very large sheet at 96 DPI | 96–200 DPI |
 | About 11 drawings | No embedded scan identified (probably vector content); checked in Phase 4 | – |
 
-Several PDFs contain a text layer; its quality is checked in Phase 4 (OQ22).
+Several PDFs contain a text layer; its quality is checked in Phase 4 (OQ22). *Phase 4:* none of the five test drawings had a usable text layer (0–27 words per page). The metadata scan's DPI also misread pages whose scan is placed rotated (for example G1 is 300 DPI, not 425); the corrected inventory is in Technical Validation 1.
 
 ### D.2 Model Selection and Class Coverage
 
 | Candidate | Major equipment (pump, tank, heater, heat exchanger) | Valves | Instruments | Fittings | Usable without training | Decision |
 |---|---|---|---|---|---|---|
 | `dimtri009/rfdetr-pid-detector` (RF-DETR Base, 32 classes, Apache-2.0) | None | 10 types | Field, panel, aux panel | Blinds, reducer, flange | Yes | **Selected** for valves, fittings, instruments (ADR-016) |
-| OWLv2 one-shot (Apache-2.0) | Any type with example crops | – | – | – | Yes | **Selected** for major equipment (ADR-017) |
+| OWLv2 one-shot (Apache-2.0) | Any type with example crops | – | – | – | Yes | **Selected** for major equipment (ADR-017); failed Technical Validation 1 (D.11) |
 | Template matching (OpenCV) | Any type with example crops | – | – | – | Yes | Compared in Technical Validation 1 |
 | Local VLM grounding (Qwen3.5-9B / Qwen3-VL) | By prompt | – | – | – | Yes | Probe in Technical Validation 1 only (ADR-018) |
 | `DanielCerda/pid_yolov8`; Roboflow RF-DETR Small model | Pump only; heat exchanger only | 4–6 types | DCS, tag (Roboflow) | None | Partly | Rejected: too narrow |
@@ -592,10 +614,10 @@ The budgets fit inside the 10-minute job limit (ADR-004). The NFR-03 target of a
 |---|---|---|---|---|
 | Valve, fitting, instrument detection | `dimtri009/rfdetr-pid-detector` (RF-DETR Base, EMA checkpoint, 128 MB) | Hugging Face `bc41b7c`; `rfdetr` 1.11 | PyTorch 2.14, Apple MPS with CPU fallback | 3-channel tile → boxes, class ID, score |
 | Major-equipment detection | OWLv2 `google/owlv2-base-patch16-ensemble`, image-guided | Revision pinned at implementation; `transformers` 5.21 | PyTorch 2.14, MPS | 960 px tile + example crop → boxes, similarity score |
-| Example library | 3–5 crops per class from the 13 unmarked drawings | `exemplars_v1` (manifest hash) | – | – |
+| Example library | 24 crops (pump 5, motor 4, tank 4, filter 5, heater 3, heat exchanger 3) from the unmarked drawings, chosen by the AI assistant with the owner's permission | `exemplars_v1-e463b403e316` | – | – |
 | Text layer | PyMuPDF `get_text("words")` | 2.0 | CPU | PDF page → words with boxes |
-| OCR | PaddleOCR PP-OCRv5 server detection and recognition | PaddleOCR 3.7, PaddlePaddle 3.3 | CPU only | Tile (0° and 90°) → polygons, text, score |
-| OCR fallback | RapidOCR with the same models (ONNX) | 3.10, ONNX Runtime 1.31 | CPU | As above |
+| OCR | PP-OCRv5 mobile detection and recognition through RapidOCR (ONNX) — *amended in Phase 4* | RapidOCR 3.10, ONNX Runtime 1.31 | CPU | Tile (0° and 90°) → polygons, text, score |
+| OCR fallback | PP-OCRv5 server models through RapidOCR (slower: up to 323 s on an A1 page) | As above | CPU | As above |
 | Tag association | Hungarian matching | SciPy 1.18 | CPU | Cost matrix → links |
 | Stage 3 | Skeleton-graph line tracing | OpenCV 5.0, scikit-image 0.26, skan 0.13 | CPU | Binarised page + item boxes → branch evidence |
 
@@ -637,7 +659,7 @@ Starting values, part of the versioned configuration (C8), tuned only on the 13 
 | OWLv2 similarity | Per class, from the example library | Below → discarded |
 | NMS IoU; cross-detector conflict IoU | 0.5; 0.5 | Duplicates removed; different types overlapping → one item, Review (R23) |
 | OCR score used by rules; stored as candidate | 0.80; 0.50 | Below 0.80 not used by Stage 2; 0.50–0.80 shown to the user only |
-| Usable text layer | ≥ 20 words in the drawing area | Otherwise OCR |
+| Usable text layer | ≥ 20 words in the drawing area (*Phase 4:* would misfire on a 27-word page; to be replaced by a KKS-based rule) | Otherwise OCR |
 | Association maximum distance; ambiguity margin | 3 × symbol diagonal; 15% | Beyond → no link; second-best within margin → no automatic KKS |
 | Stage 3 snap distance | 0.5 × symbol diagonal | Not connected → Review |
 
@@ -683,6 +705,8 @@ Types with no detector (other relief/safety valves, solenoid and motor-operated 
 
 The method is deterministic, explainable and cannot invent equipment. Published classical pipelines report about 88–96% line recall/precision on P&IDs but only 65% on noisy scans, so reliability on the company drawings is tested in Phase 4 (OQ21). If unsatisfactory, a local VLM answering only from {main path, instrument branch, drain/vent end, Review}, or a hybrid accepting the VLM only when it agrees with the geometry, is explored under a new ADR.
 
+*Phase 4 result:* the method failed its gate (D.11); the next step is decided by the owner after the discussion with the course instructor.
+
 **Untrusted text and AI output.** Text from drawings is matched only against fixed patterns and never interpreted as instructions. No AI step can create rules. Every AI output is validated against its schema; invalid output is treated as a failure of that step.
 
 ### D.7 Fallback Behaviour and Human Correction
@@ -721,32 +745,42 @@ Cases needing context are the R04/R06/R07/R09 manual-valve rows and the R08/R10 
 | Set | Drawings | Use | Never used for |
 |---|---|---|---|
 | Pairs whose annotated copy has no marks (4 GT + 9 ST) | 13 | Example crops; Phase 4 test drawings | Evaluation |
-| Rule-development pairs (3 GT + 10 ST) | 13 | Rule regression tests; threshold tuning | Reported results |
+| Rule-development pairs (3 GT + 10 ST) | 13 | Rule regression tests; threshold tuning; Technical Validation 1 test drawings (*amended in Phase 4*, owner's decision) | Held-out results |
 | Remaining marked pairs (about 37 GT + 6 ST) | ~43 | Held-out evaluation only | Tuning, example crops, thresholds |
+
+*Phase 4 note:* a script found 11 of the 13 pairs whose annotated copy has no marks (no annotation objects); the example library was taken from them. Technical Validation 1 used five rule-development pairs because their marks give a reference.
 
 Example crops are confidential: they stay in the local data directory, and only their manifest (class, source drawing, box, DPI, SHA-256) is kept in Git. A change of the example library is versioned and evaluated like a model change.
 
-### D.10 Resources and Runtime (estimates, measured in Phase 4)
+### D.10 Resources and Runtime (measured in Phase 4)
 
-| Item | Estimate |
+Phase 3 estimates are kept in the phase documents; the measured values (one process, models loaded once, RapidOCR mobile) are:
+
+| Item | Measured |
 |---|---|
-| Memory per worker | About 3–6 GB (RF-DETR about 1 GB, OWLv2 about 1 GB, PaddleOCR about 1–2 GB, page images up to about 0.3 GB), within the 24 GB limit (NFR-12); N = 2–3 workers may be possible (OQ5) |
-| A3 page at 300 DPI (about 17 MP) | About 1 minute or less |
-| A1 page at 300 DPI (about 70 MP) | About 2–4 minutes; OCR on CPU is the largest part |
+| Model loading | 10.8 s; 1.1 GB after loading |
+| Peak memory per worker | 4.4 GB (limit 24 GB, NFR-12) |
+| A3 page at 300 DPI (17 MP), end to end | 0.55–0.76 min (render 0.1–0.2 s, RF-DETR 0.5–0.9 s, OWLv2 5.4–5.9 s, OCR 26–39 s, Stage 3 0.3–0.6 s) |
+| A1 page at 300 DPI (70 MP), end to end | 1.27 min (OCR 52.5 s, OWLv2 18.1 s, Stage 3 3.3 s) |
+| Two workers in parallel | 1.58–1.67 × slower per page → one worker (ADR-005) |
+| RF-DETR on MPS vs CPU | 0.4–1.9 s vs 2.2–9.0 s per page |
 
-The 3 min/page target (NFR-03) is plausible for A3 pages and uncertain for A1 pages (OQ20). Known runtime risks: some RF-DETR operations fall back from MPS to CPU, and PyTorch and PaddlePaddle may conflict in one process on macOS (OQ19, fallback RapidOCR). A local VLM is not part of the production pipeline, so no model server is needed and ADR-001 is unchanged.
+OCR is the largest part of the time. No model server is needed, and ADR-001 is unchanged.
 
-### D.11 Validation Plan for the AI Choices
+### D.11 Validation of the AI Choices (Phase 4)
 
-Technical Validation 1 (Section I) tests on 3–5 of the 13 unmarked drawings (at least one ST A3, one GT A3 and one GT A1):
+Technical Validation 1 tested the AI choices on five rule-development drawings (GT A3 rotated, GT A1 at 400 DPI, three ST A3), with the marks of the annotated copies as the reference and preregistered pass/fail gates. Full results are in Section I.1.
 
-- `dimtri009` on valves, fittings and instruments;
-- OWLv2, template matching and a VLM probe (Qwen3.5-9B or Qwen3-VL) on major equipment;
-- PP-OCRv5 and the text layer on KKS tags;
-- line tracing on a sample of manual valves;
-- time per page and step, peak memory, MPS vs CPU, and installation in one Python 3.13 environment.
+| Choice | Gate | Outcome |
+|---|---|---|
+| `dimtri009` RF-DETR (ADR-016) | D1 | Failed narrowly (recall 0.484; precision 0.622) |
+| OWLv2 + example library (ADR-017); template matching | D2 | Failed (precision ≈ 0 and 0.021) |
+| VLM not primary (ADR-018) | D3 | Confirmed (VLM precision 0.064) |
+| OCR (ADR-019) | D4 | Failed on coverage (0.567); time passes with RapidOCR mobile; runtime amended |
+| Stage 3 line tracing (ADR-021) | D5 | Failed (27% of marked valves Excluded) |
+| Time, memory, environment, coordinates | T, M, E, C | Passed; one worker |
 
-Decision gates: if `dimtri009` misses most visible valves, use OWLv2 example crops or the VLM for them; if OWLv2 is clearly weaker than an alternative, switch to it (revised ADR-017), or rely on Manual Add if all are weak; if line tracing is unreliable, explore the VLM or hybrid; if time is over budget, reduce tiling, use mobile OCR models or set a per-size target. Before release, every change of model, example library, threshold or rule set is evaluated on the held-out set (Section G).
+The owner decided on 2026-10-27 to run no further experiments before submission. ADR-016, ADR-017 and ADR-021 stay provisional with their measured results, to be revisited after discussion with the course instructor. Until then, the human-correction design (Manual Add, Review, type and KKS correction, approval check) is what covers missed or wrong AI output (D.7). Before release, every change of model, example library, threshold or rule set is evaluated on the held-out set (Section G).
 
 ## E. Data and Storage Architecture
 
@@ -766,7 +800,123 @@ Decision gates: if `dimtri009` misses most visible valves, use OWLv2 example cro
 
 ## I. Architecture Validation and Technical Feasibility
 
-*Not started (Phase 4).* The scope of Technical Validation 1 is defined in D.11. At least two small, reproducible experiments will be reported here with their question, setup, commands/code, observed results, limitations and design implications. Their files will be stored in `Technical_Validation_1/` and `Technical_Validation_2/`.
+Two technical validations were run on 2026-10-27 on the host machine (MacBook Pro, Apple M4 Max, 14 CPU cores, 36 GB, macOS). Their code, lock files, commands and raw result files are in `Technical_Validation_1/` and `Technical_Validation_2/`; each README gives the full report. **All numbers in this section are measured**, unless marked *estimate* or *what-if*. Pass/fail gates were fixed by the owner before any run. Failed tests are reported as failed.
+
+Confidentiality: drawings were processed only on the host; the deliverable contains numbers and drawing IDs (G1, G2, S2, S5, S8) only.
+
+| Experiment | Question | Gates passed | Gates failed |
+|---|---|---|---|
+| TV1 — AI on real drawings | Do the selected models find the required equipment on real scans, within time and memory? | Time (T), environment (E), coordinates (C); VLM decision confirmed (D3); worker count set (M) | Detector recall (D1), major equipment (D2), KKS coverage (D4), Stage 3 (D5) |
+| TV2 — Integration | Do API, database and job queue work together, including failures, exports and the browser display? | All: queue and recovery (Q), exports and latency (X), browser (B) | – |
+
+### I.1 Technical Validation 1 — AI Feasibility
+
+**Question.** Can the pretrained models selected in Phase 3 (D.2–D.6) find valves, instruments and major equipment, read KKS tags and decide context on the company's real scans, within NFR-03 and NFR-12?
+
+**Setup.**
+- Five rule-development drawings (tuning set, D.9): G1 (GT A3, rotated page), G2 (GT A1, 400 DPI), S2, S5, S8 (ST A3). The held-out set was not used.
+- Reference: the 240 marks of the annotated copies, extracted as PDF annotation objects. The ST annotated copies are vector redraws with a different page frame and were aligned to the originals by feature matching (correlation 0.92–1.00).
+- Marks were typed by the KKS unit code inside them: valve 61, instrument 61, major equipment 12, other 7, untyped 99.
+- Matching rule: a detection counts if its box centre falls inside the mark box expanded by 50% of its longer side.
+- Precision was judged in ten 1,920 px regions by the AI assistant, with the owner's permission (not by an engineer).
+- Example library for major equipment: 24 crops from the unmarked drawings.
+
+**Commands / code.** Python scripts in `Technical_Validation_1/` (`detect_rfdetr.py`, `detect_major.py`, `vlm_probe.py`, `run_ocr.py`, `stage3.py`, `pipeline.py`, `coords_roundtrip.py`, `evaluate.py`; full command list in its README).
+
+**Observed results.**
+
+| Part | Measured | Gate | Outcome |
+|---|---|---|---|
+| RF-DETR `dimtri009` (MPS, 1,280 px tiles) | Valve/instrument mark recall 59/122 = **0.484**; precision 79/127 = **0.622** (valves 0.66, instruments 0.25); 0 of 42 boxes correct on S2; Rupture_disk/Sight_glass classes 0 of 46 correct; 0.4–1.9 s per page, 2.0 GB | D1: recall ≥ 0.50 and precision ≥ 0.60 | **Failed** |
+| OWLv2 one-shot (two query methods) | 16,048–76,234 boxes per page (scores saturate, median 0.86–0.90); precision ≈ 0 (upper bound ≈ 0.005) | D2: recall ≥ 0.40, precision ≥ 0.50 | **Failed** |
+| Template matching | 487–1,182 boxes per page; precision 4/190 = 0.021; no pump matched; 35–138 s per page | D2 alternative | **Failed** |
+| VLM probe (Qwen3.5-9B, 22 tiles) | Valid JSON on all tiles; 6/10 major marks hit; precision 5/78 = 0.064; 3.3–11.2 s per tile (max 22.1 s); 9.65 GB | D3: must beat the detectors | Does not → **ADR-018 confirmed** |
+| OCR | PaddleOCR/PaddlePaddle: 515 s text step per A3 page. RapidOCR server: 104–181 s (A3), 323 s (A1). RapidOCR mobile: 25–37 s (A3), 50 s (A1), 2.6 GB. Full KKS inside a mark: 0.567 (GT 100%, S2 4/89) | D4: coverage ≥ 0.60 and ≤ 3 min | **Failed on coverage**; time passes with mobile models |
+| Stage 3 line tracing | 29 of 70 valves decided; 13/48 marked valves Excluded (0.271); 1 of 8 rated decisions correct | D5: ≥ 0.70 correct, ≤ 0.10 marked Excluded | **Failed** |
+| End to end (one process) | A3 0.55–0.76 min; A1 1.27 min; peak 4.4 GB | T: A3 ≤ 3 min, A1 ≤ 7 min | **Passed** |
+| Two workers in parallel | 1.58–1.67 × slower per page; 2.9 GB each | M: ≤ 1.5 × and ≤ 24 GB | **N = 1** |
+| PyTorch + PaddlePaddle in one process | Works in both import orders | E | **Passed** |
+| Pixel ↔ PDF-point round trip | ≤ 0.085 px at 0/90/180/270° (first run's 7.2 px came from overlapping test markers; corrected and kept on record) | C: ≤ 1 px | **Passed** |
+
+**Limitations.**
+- Five tuning drawings. Settings (thresholds, two-line tag merging) were tuned on them, so results are optimistic for unseen drawings.
+- Only 12 major-equipment marks, and 99 marks could not be typed.
+- Precision was judged by the AI assistant, and missed symbols were not counted.
+- OWLv2 was not recalibrated beyond the specified threshold rule.
+- The VLM was not tested as a Stage 3 method.
+
+**Design implication.**
+- The time and memory design holds with a large margin.
+- The OCR runtime was changed to RapidOCR mobile (ADR-019, owner's decision).
+- One worker (ADR-005).
+- The detection and context methods do not yet meet their accuracy gates. ADR-016, ADR-017 and ADR-021 stay provisional, with these results, until the owner has discussed them with the course instructor (A.11: OQ6, OQ7, OQ17, OQ21). Meanwhile, the human-correction workflow (Manual Add, Review, type and KKS correction, approval check) is what protects the output.
+- *What-if (not a gate):* without the two RF-DETR classes that produced no correct box, precision would rise from 0.456 to 0.58 on the same boxes.
+
+### I.2 Technical Validation 2 — API → Database → Background Job
+
+**Question.** Do FastAPI, PostgreSQL 18 and Procrastinate work together as designed in B.4 and B.5, including failure cases? Do synchronous exports slow other users (NFR-02, NFR-15)? Can the browser canvas hold a full-resolution page image (ADR-006, ADR-010)?
+
+**Setup.**
+- FastAPI 0.162.0, Uvicorn 0.54.0, SQLAlchemy 2.1.6, psycopg 3.3.6, Procrastinate 3.10.0 and PostgreSQL 18.6 (Homebrew, localhost only).
+- One API process and one worker (heartbeat 5 s, stalled after 30 s).
+- A stub pipeline renders the real page with PyMuPDF, then succeeds with 200 items, raises, hangs or sleeps (test mode only).
+- Load test: two real drawings (A3 S2, A1 G2) and six simulated sessions, with a real OCR process as AI load.
+- Browser test: React 19.3.1 with react-konva 19.3.2 and Konva 10.9.0 in Google Chrome. It uses synthetic page images with the real canonical pixel sizes, because decoded memory depends on size, not content.
+
+**Commands / code.** `PYTHONPATH=. uv run pytest tests` (scenarios), `load_test.py` (exports and latency) and `browser_bench.py` (canvas) in `Technical_Validation_2/`.
+
+**Observed results.**
+
+| Scenario | Measured | Outcome |
+|---|---|---|
+| Save and retrieve | 2-page PDF → 2 drawings In review, 200 items each, identical in database and API; job `succeeded` | Passed |
+| Atomic upload (OQ15) | Failure injected after deferring 3 jobs: drawings/jobs 3/4 before and after; file removed | Passed |
+| Invalid uploads | Not PDF 415; corrupt 422; 11 pages 422; > 20 MB 413; nothing stored | Passed |
+| Pipeline exception | Drawing Failed with message; still Failed 5 s later; 1 attempt (no automatic retry); user Retry → In review | Passed |
+| Hung step (OQ10) | Failed "timed out" 9.79 s after start (10 s test limit); worker exit 70; job closed 31.2 s after restart | Passed (gate ≤ 40 s) |
+| Worker killed with `kill -9` (OQ9) | Drawing Failed 37.1 s after worker restart; job `failed` | Passed (gate ≤ 120 s) |
+| Another session | Get, items, edit, retry, CSV and PDF export all 404; list empty | Passed |
+| Database stopped | 503; 200 after restart | Passed |
+| Exports (OQ11) | Annotated PDF p95 0.145 s (A3) / 0.118 s (A1); CSV 0.004 s | Passed (gate < 3 s) |
+| 6 sessions + AI process + continuous A1 exports | Interactive p95 **0.236 s** (idle: 0.018 s); concurrent exports p95 0.288 s | Passed (gate < 3 s) |
+| Browser canvas (OQ12) | 17.4 MP: 0.39 GB renderer, 120 fps; 69.7 MP: 0.72 GB, 120 fps; 98.6 MP: 0.93 GB, 120 fps | Passed (gate ≤ 2 GB, ≥ 30 fps) |
+
+9 of 9 scenario tests passed on the first run.
+
+**Limitations.**
+- The AI is a stub in this test.
+- One run per scenario.
+- 200 items per page.
+- One machine and one browser; classmates' laptops were not tested.
+
+**Design implication.**
+- Phase 2 choices confirmed: ADR-001 to ADR-004, ADR-008, ADR-009, ADR-012 and ADR-014.
+- Validated mechanisms adopted for Phases 5–6:
+  - deferral through the request's own connection;
+  - heartbeat-based recovery at worker start and every 10 s;
+  - a per-drawing watchdog plus a process supervisor that restarts the worker.
+- One Uvicorn process is enough for 6 sessions.
+- NFR-15 needs no separate export class for current drawings.
+- The single full-resolution image is enough on the host browser. The tile pyramid stays a fallback for weaker client machines.
+
+### I.3 Environment and Exact Versions
+
+| Item | TV1 | TV2 |
+|---|---|---|
+| Python, uv | 3.13.13, 0.13.5 | 3.13.13, 0.13.5 |
+| Key packages | torch 2.14.1, torchvision 0.29.1, rfdetr 1.11.2, transformers 5.21.0, rapidocr 3.10.0, onnxruntime 1.31.1, paddleocr 3.7.0 / paddlepaddle 3.3.1 (tested, then dropped), opencv-python-headless 5.0.0.93, scikit-image 0.26.0, skan 0.13.1, scipy 1.18.1, numpy 2.3.5, pymupdf 2.0, pydantic 2.14.1 | fastapi 0.162.0, uvicorn 0.54.0, sqlalchemy 2.1.6, psycopg 3.3.6, procrastinate 3.10.0, pymupdf 2.0, pydantic 2.14.1, playwright 1.64.1; React 19.3.1, react-konva 19.3.2, Konva 10.9.0, Vite 8.3.5, Node 24.18 |
+| Models | `dimtri009/rfdetr-pid-detector` revision `bc41b7c6c2df…` (SHA-256 `063a43b7…`); `google/owlv2-base-patch16-ensemble` revision `cfd3195ba4ea…`; PP-OCRv5 via RapidOCR; `qwen3.5:9b` (Ollama) | – |
+| Database | – | PostgreSQL 18.6 (Homebrew) |
+
+### I.4 Measured Results versus Phase 3 Estimates
+
+| Item | Phase 3 estimate | Measured |
+|---|---|---|
+| Peak memory per worker | 3–6 GB | 4.4 GB |
+| A3 page | About 1 minute or less | 0.55–0.76 min |
+| A1 page | 2–4 minutes | 1.27 min (with RapidOCR mobile) |
+| OCR per tile on CPU | 0.4–1 s | PaddlePaddle 7.4–8.3 s; RapidOCR server 1.1–2.6 s; RapidOCR mobile 0.17–0.53 s |
+| Parallel workers | 2–3 possible | 1 (CPU contention, not memory) |
 
 ---
 
@@ -788,7 +938,7 @@ Supporting diagram files will be stored in `figures/`.
 
 ## Proposal-to-Architecture Traceability Table
 
-The rows below cover the requirement-level changes made after the professor's feedback, and the technology and AI decisions of Phases 2–3. The technical artifact column will be extended as later sections are completed.
+The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, and the validation results of Phase 4. The technical artifact column will be extended as later sections are completed.
 
 | Proposal item | Architecture decision | Technical artifact | Change |
 |---|---|---|---|
@@ -824,5 +974,11 @@ The rows below cover the requirement-level changes made after the professor's fe
 | Optional local VLM for context-dependent items | Geometric line tracing as the context stage; a local VLM only as fallback and Phase 4 probe; VLM-only approach rejected | ADR-018, ADR-021, D.6.1 | Changed (professor's feedback, points 4 and 6; published evidence) |
 | Preprocessing and page rendering | Native scan resolution capped at 300 DPI; tiled inference | ADR-022, D.3 | Defined; A1 drawings identified |
 | Tuning part and held-out part of the evaluation data | 13 unmarked / 13 rule-development / ~43 held-out pairs | D.9 | Defined |
+| Technical validation (not in the proposal) | Two experiments with preregistered gates; failed tests reported | Section I; `Technical_Validation_1/`, `Technical_Validation_2/` | Added (rubric I) |
+| OCR with PaddleOCR | RapidOCR runtime with PP-OCRv5 mobile models | ADR-019 (amended), I.1 | Changed: PaddlePaddle took 515 s per A3 page on the host |
+| Background worker count "after runtime testing" | One worker process | ADR-005, I.1 | Decided from measurement |
+| Candidate detectors and one-shot major-equipment detection | Kept as designed; validation gates failed | ADR-016, ADR-017, I.1 | Open: to be discussed with the course instructor |
+| Context-aware method (line tracing) | Kept as designed; validation gate failed | ADR-021, I.1 | Open: to be discussed with the course instructor |
+| "<3 s" and AI time per page | Measured: interactive p95 0.24 s; A3 0.55–0.76 min; A1 1.27 min (A1 target 7 min) | A.6, I.1, I.2 | Confirmed; A1 target added |
 
 Unchanged from the proposal: no accounts or roles, local-only deployment, local-first data policy, the 60% target, the minimum prototype, and classmates as test users only.

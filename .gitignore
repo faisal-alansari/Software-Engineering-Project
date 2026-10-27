@@ -1,1 +1,6 @@
 .DS_Store
+.venv/
+__pycache__/
+node_modules/
+architecture_deliverable/Technical_Validation_2/browser_test/public/
+architecture_deliverable/Technical_Validation_2/browser_test/dist/

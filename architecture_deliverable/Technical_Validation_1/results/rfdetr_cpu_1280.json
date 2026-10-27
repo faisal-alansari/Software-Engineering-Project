@@ -1,0 +1,108 @@
+{
+  "accept": 0.6,
+  "device": "cpu",
+  "drawings": {
+    "G1": {
+      "accepted_ge_0_6": 52,
+      "by_project_type": {
+        "actuated_valve": 7,
+        "check_valve": 5,
+        "manual_valve": 60,
+        "panel_instrument": 2,
+        "pipe_fitting": 14,
+        "terminal_box": 17
+      },
+      "by_raw_class": {
+        "Box": 17,
+        "Check_valve": 5,
+        "Control_Valve": 7,
+        "Diaphragm_valve": 1,
+        "Flange_or_Nozzle": 13,
+        "Gate_Valve": 7,
+        "Gate_valve_NO": 38,
+        "Globe_valve_NO": 5,
+        "Instrument_Aux_Panel": 1,
+        "Instrument_Panel": 1,
+        "Paddle_blind": 1,
+        "Plug_valve": 9
+      },
+      "detections": 105,
+      "s_per_tile": 0.126,
+      "seconds": 2.5,
+      "tiles": 20
+    },
+    "G2": {
+      "accepted_ge_0_6": 19,
+      "by_project_type": {
+        "actuated_valve": 3,
+        "check_valve": 1,
+        "field_instrument": 2,
+        "manual_valve": 10,
+        "panel_instrument": 2,
+        "pipe_fitting": 9,
+        "relief_device": 9
+      },
+      "by_raw_class": {
+        "Check_valve": 1,
+        "Control_Valve": 3,
+        "Flange_or_Nozzle": 6,
+        "Gate_valve_NO": 6,
+        "Instrument_Aux_Panel": 1,
+        "Instrument_Field": 2,
+        "Instrument_Panel": 1,
+        "Paddle_blind": 1,
+        "Plug_valve": 2,
+        "Reducer": 2,
+        "Rotary_Valve": 2,
+        "Rupture_disk": 9
+      },
+      "detections": 36,
+      "s_per_tile": 0.128,
+      "seconds": 9.0,
+      "tiles": 70
+    },
+    "S2": {
+      "accepted_ge_0_6": 57,
+      "by_project_type": {
+        "actuated_valve": 2,
+        "field_instrument": 1,
+        "manual_valve": 27,
+        "panel_instrument": 6,
+        "pipe_fitting": 7,
+        "relief_device": 79,
+        "terminal_box": 2,
+        "unsupported": 9
+      },
+      "by_raw_class": {
+        "Ball_Valve": 5,
+        "Ball_valve_NC": 7,
+        "Box": 2,
+        "Butterfly_valve": 2,
+        "Control_Valve": 2,
+        "Diaphragm_valve": 2,
+        "Flange_or_Nozzle": 3,
+        "Gate_valve_NO": 3,
+        "Globe_valve_NO": 3,
+        "Half_Filled_Gate_Valve": 1,
+        "Instrument_Aux_Panel": 2,
+        "Instrument_Field": 1,
+        "Instrument_Panel": 4,
+        "Paddle_blind": 1,
+        "Plug_valve": 1,
+        "Reducer": 3,
+        "Rotary_Valve": 3,
+        "Rupture_disk": 79,
+        "Sight_glass": 9
+      },
+      "detections": 133,
+      "s_per_tile": 0.112,
+      "seconds": 2.2,
+      "tiles": 20
+    }
+  },
+  "keep": 0.3,
+  "model_load_s": 2.2,
+  "overlap": 0.2,
+  "peak_rss_gb": 2.781,
+  "tile": 1280
+}

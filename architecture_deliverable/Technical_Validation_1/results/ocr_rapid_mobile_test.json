@@ -1,0 +1,97 @@
+{
+  "drawings": {
+    "G1": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "ocr_kks_valid": 65,
+      "ocr_merged_tags": 61,
+      "ocr_s": 25.2,
+      "ocr_s_per_tile": 0.36,
+      "ocr_tiles": 70,
+      "ocr_tokens": 702,
+      "ocr_tokens_score_ge_0_8": 557,
+      "render_dpi": 300,
+      "render_s": 0.1,
+      "text_layer_kks_valid": 0,
+      "text_layer_rule_usable": false,
+      "text_layer_words": 3
+    },
+    "G2": {
+      "canonical_px": [
+        9935,
+        7017
+      ],
+      "ocr_kks_valid": 13,
+      "ocr_merged_tags": 13,
+      "ocr_s": 50.0,
+      "ocr_s_per_tile": 0.17,
+      "ocr_tiles": 300,
+      "ocr_tokens": 638,
+      "ocr_tokens_score_ge_0_8": 613,
+      "render_dpi": 300,
+      "render_s": 0.4,
+      "text_layer_kks_valid": 0,
+      "text_layer_rule_usable": true,
+      "text_layer_words": 27
+    },
+    "S2": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "ocr_kks_valid": 14,
+      "ocr_merged_tags": 1,
+      "ocr_s": 28.6,
+      "ocr_s_per_tile": 0.41,
+      "ocr_tiles": 70,
+      "ocr_tokens": 795,
+      "ocr_tokens_score_ge_0_8": 308,
+      "render_dpi": 300,
+      "render_s": 0.1,
+      "text_layer_kks_valid": 0,
+      "text_layer_rule_usable": false,
+      "text_layer_words": 0
+    },
+    "S5": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "ocr_kks_valid": 49,
+      "ocr_merged_tags": 7,
+      "ocr_s": 25.6,
+      "ocr_s_per_tile": 0.37,
+      "ocr_tiles": 70,
+      "ocr_tokens": 629,
+      "ocr_tokens_score_ge_0_8": 463,
+      "render_dpi": 300,
+      "render_s": 0.1,
+      "text_layer_kks_valid": 0,
+      "text_layer_rule_usable": false,
+      "text_layer_words": 0
+    },
+    "S8": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "ocr_kks_valid": 129,
+      "ocr_merged_tags": 35,
+      "ocr_s": 37.3,
+      "ocr_s_per_tile": 0.53,
+      "ocr_tiles": 70,
+      "ocr_tokens": 1026,
+      "ocr_tokens_score_ge_0_8": 851,
+      "render_dpi": 300,
+      "render_s": 0.1,
+      "text_layer_kks_valid": 0,
+      "text_layer_rule_usable": false,
+      "text_layer_words": 0
+    }
+  },
+  "engine": "rapid_mobile",
+  "model_load_s": 0.4,
+  "peak_rss_gb": 2.576
+}

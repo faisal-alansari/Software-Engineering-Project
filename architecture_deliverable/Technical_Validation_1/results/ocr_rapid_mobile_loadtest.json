@@ -1,0 +1,25 @@
+{
+  "drawings": {
+    "G2": {
+      "canonical_px": [
+        9935,
+        7017
+      ],
+      "ocr_kks_valid": 13,
+      "ocr_merged_tags": 13,
+      "ocr_s": 77.5,
+      "ocr_s_per_tile": 0.26,
+      "ocr_tiles": 300,
+      "ocr_tokens": 638,
+      "ocr_tokens_score_ge_0_8": 613,
+      "render_dpi": 300,
+      "render_s": 0.6,
+      "text_layer_kks_valid": 0,
+      "text_layer_rule_usable": true,
+      "text_layer_words": 27
+    }
+  },
+  "engine": "rapid_mobile",
+  "model_load_s": 0.3,
+  "peak_rss_gb": 2.519
+}

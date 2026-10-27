@@ -43,9 +43,9 @@
 
 **Goal:** Demonstrate that the key architectural choices are technically feasible before finalizing them.
 
-- [ ] **Technical Validation 1:** Test a detector on P&ID samples. Check class coverage, outputs, runtime, and resource usage.
-- [ ] **Technical Validation 2:** Run a small integration test, such as FastAPI → database → background job. Test saving/retrieving results and at least one failure case.
-- [ ] Document both experiments: setup, code/commands, actual results, measurements, limitations, and implications for the architecture.
+- [x] **Technical Validation 1:** Test a detector on P&ID samples. Check class coverage, outputs, runtime, and resource usage.
+- [x] **Technical Validation 2:** Run a small integration test, such as FastAPI → database → background job. Test saving/retrieving results and at least one failure case.
+- [x] Document both experiments: setup, code/commands, actual results, measurements, limitations, and implications for the architecture.
 
 *The rubric requires at least two small, real, reproducible technical experiments. These two examples suit this project, but the full application is not required at this stage.*
 
@@ -117,7 +117,7 @@
 
 - [x] **Start with Phase 1: Requirements & Scope.** Review requirements and decide how to address the professor's feedback, especially Manual Add Equipment, KKS correction, and context-dependent decisions.
 - [x] **Continue with Phases 2 and 3: Technology & AI Architecture.** Select the initial technical stack and AI design. Do not finalize the detector before testing its class coverage.
-- [ ] **Then complete Phase 4: Technical Validation.** Run the two small experiments. Use the observed results to confirm or revise architecture decisions.
+- [x] **Then complete Phase 4: Technical Validation.** Run the two small experiments. Use the observed results to confirm or revise architecture decisions.
 - [ ] **Finish with Phases 5–8: Detailed Design, Testing Plans, Diagrams & Report.** Complete the interfaces, data design, deployment, testing strategy, diagrams, and final rubric review.
 
 **End goal:** An implementation-ready technical architecture, not a completed application. Keep decisions consistent with the submitted proposal, address the professor's feedback, and avoid unnecessary complexity without evidence of need.

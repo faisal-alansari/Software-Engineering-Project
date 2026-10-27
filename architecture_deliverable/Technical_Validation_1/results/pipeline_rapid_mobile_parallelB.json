@@ -1,0 +1,53 @@
+{
+  "drawings": {
+    "G1": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "steps_s": {
+        "ocr": 45.6,
+        "owlv2": 6.0,
+        "render": 0.1,
+        "rfdetr": 0.5,
+        "stage3": 0.6
+      },
+      "total_min": 0.88,
+      "total_s": 52.7
+    },
+    "S2": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "steps_s": {
+        "ocr": 53.6,
+        "owlv2": 6.4,
+        "render": 0.2,
+        "rfdetr": 0.9,
+        "stage3": 0.5
+      },
+      "total_min": 1.03,
+      "total_s": 61.6
+    },
+    "S5": {
+      "canonical_px": [
+        4963,
+        3509
+      ],
+      "steps_s": {
+        "ocr": 45.1,
+        "owlv2": 6.1,
+        "render": 0.1,
+        "rfdetr": 0.5,
+        "stage3": 0.3
+      },
+      "total_min": 0.87,
+      "total_s": 52.2
+    }
+  },
+  "model_load_s": 16.6,
+  "ocr_engine": "rapid_mobile",
+  "peak_rss_gb": 2.873,
+  "rss_after_load_gb": 1.141
+}

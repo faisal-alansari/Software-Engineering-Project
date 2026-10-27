@@ -1,0 +1,23 @@
+[project]
+name = "technical-validation-2"
+version = "0.1.0"
+description = "TV2: FastAPI -> PostgreSQL -> Procrastinate worker integration, failure cases, export and browser tests"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "pydantic",
+    "sqlalchemy",
+    "psycopg[binary,pool]",
+    "procrastinate",
+    "pymupdf",
+    "psutil",
+    "httpx",
+    "pytest",
+    "playwright",
+    "numpy",
+]
+
+[tool.uv]
+package = false

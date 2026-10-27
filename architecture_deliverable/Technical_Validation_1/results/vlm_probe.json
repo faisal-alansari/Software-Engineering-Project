@@ -1,0 +1,58 @@
+{
+  "drawings": {
+    "G1": {
+      "items_returned": 11,
+      "major_marks_hit": 2,
+      "major_marks_in_tiles": 4,
+      "s_per_tile_max": 7.2,
+      "s_per_tile_mean": 4.1,
+      "tiles": 6,
+      "tiles_with_major_marks": 4,
+      "valid_json_tiles": 6
+    },
+    "G2": {
+      "items_returned": 5,
+      "major_marks_hit": 1,
+      "major_marks_in_tiles": 1,
+      "s_per_tile_max": 3.8,
+      "s_per_tile_mean": 3.3,
+      "tiles": 4,
+      "tiles_with_major_marks": 2,
+      "valid_json_tiles": 4
+    },
+    "S2": {
+      "items_returned": 76,
+      "major_marks_hit": 0,
+      "major_marks_in_tiles": 1,
+      "s_per_tile_max": 22.1,
+      "s_per_tile_mean": 11.2,
+      "tiles": 5,
+      "tiles_with_major_marks": 3,
+      "valid_json_tiles": 5
+    },
+    "S5": {
+      "items_returned": 4,
+      "major_marks_hit": 0,
+      "major_marks_in_tiles": 0,
+      "s_per_tile_max": 4.5,
+      "s_per_tile_mean": 4.2,
+      "tiles": 2,
+      "tiles_with_major_marks": 0,
+      "valid_json_tiles": 2
+    },
+    "S8": {
+      "items_returned": 12,
+      "major_marks_hit": 3,
+      "major_marks_in_tiles": 4,
+      "s_per_tile_max": 4.2,
+      "s_per_tile_mean": 3.8,
+      "tiles": 5,
+      "tiles_with_major_marks": 4,
+      "valid_json_tiles": 5
+    }
+  },
+  "first_call_includes_model_load": true,
+  "model": "qwen3.5:9b",
+  "peak_ollama_rss_gb": 9.65,
+  "prompt": "This image is a crop of a scanned piping and instrumentation diagram (P&ID). Find every symbol of these equipment types: pump, tank or vessel, heater, heat exchanger or cooler, filter or strainer, motor. Do not list valves, instruments, pipes or text. Return only JSON of the form {\"items\": [{\"class\": one of [\"pump\", \"tank\", \"heater\", \"heat_exchanger\", \"filter\", \"motor\"], \"box\": [x0, y0, x1, y1]}]} with box coordinates normalised to 0-1000 of this image. Return {\"items\": []} if there are none."
+}

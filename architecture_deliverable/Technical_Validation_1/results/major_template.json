@@ -1,0 +1,53 @@
+{
+  "drawings": {
+    "G1": {
+      "by_class": {
+        "filter": 212,
+        "tank": 275
+      },
+      "detections": 487,
+      "seconds": 35.6
+    },
+    "G2": {
+      "by_class": {
+        "filter": 332,
+        "tank": 850
+      },
+      "detections": 1182,
+      "seconds": 137.5
+    },
+    "S2": {
+      "by_class": {
+        "filter": 100,
+        "heat_exchanger": 6,
+        "motor": 15,
+        "tank": 494
+      },
+      "detections": 615,
+      "seconds": 35.0
+    },
+    "S5": {
+      "by_class": {
+        "filter": 144,
+        "heat_exchanger": 2,
+        "tank": 352
+      },
+      "detections": 498,
+      "seconds": 35.0
+    },
+    "S8": {
+      "by_class": {
+        "filter": 178,
+        "motor": 9,
+        "tank": 313
+      },
+      "detections": 500,
+      "seconds": 35.0
+    }
+  },
+  "exemplar_library": "exemplars_v1-e463b403e316",
+  "exemplars": 24,
+  "method": "template",
+  "peak_rss_gb": 1.599,
+  "setup_s": 0.0
+}

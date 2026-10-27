@@ -1,0 +1,86 @@
+{
+  "drawings": {
+    "G1": {
+      "decisions": {
+        "Exclude:R07": 10,
+        "Include:R04": 6,
+        "Review:None": 21
+      },
+      "end_types": {
+        "dashed_line": 4,
+        "equipment": 2,
+        "junction": 76,
+        "main_line": 22,
+        "open_end": 10
+      },
+      "manual_valves": 37,
+      "median_line_width_px": 1.91,
+      "peak_rss_gb": 0.704,
+      "seconds": 0.5
+    },
+    "G2": {
+      "decisions": {
+        "Exclude:R07": 1,
+        "Include:R04": 1,
+        "Review:None": 3
+      },
+      "end_types": {
+        "junction": 14,
+        "main_line": 4,
+        "open_end": 1
+      },
+      "manual_valves": 5,
+      "median_line_width_px": 3.82,
+      "peak_rss_gb": 2.058,
+      "seconds": 3.3
+    },
+    "S2": {
+      "decisions": {
+        "Exclude:R07": 4,
+        "Include:R04": 1,
+        "Review:None": 3
+      },
+      "end_types": {
+        "dashed_line": 9,
+        "junction": 7,
+        "main_line": 4,
+        "open_end": 7
+      },
+      "manual_valves": 8,
+      "median_line_width_px": 3.82,
+      "peak_rss_gb": 2.059,
+      "seconds": 0.5
+    },
+    "S5": {
+      "decisions": {
+        "Exclude:R07": 4,
+        "Review:None": 11
+      },
+      "end_types": {
+        "dashed_line": 8,
+        "junction": 27,
+        "open_end": 5
+      },
+      "manual_valves": 15,
+      "median_line_width_px": 3.82,
+      "peak_rss_gb": 2.081,
+      "seconds": 0.3
+    },
+    "S8": {
+      "decisions": {
+        "Exclude:R07": 2,
+        "Review:None": 3
+      },
+      "end_types": {
+        "dashed_line": 1,
+        "junction": 4,
+        "open_end": 3
+      },
+      "manual_valves": 5,
+      "median_line_width_px": 1.91,
+      "peak_rss_gb": 2.097,
+      "seconds": 0.6
+    }
+  },
+  "ocr_engine": "rapid_mobile"
+}

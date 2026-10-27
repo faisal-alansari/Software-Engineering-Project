@@ -1,0 +1,595 @@
+{
+  "D1": {
+    "cpu_1280": {
+      "all_marks_any_detection": {
+        "expand_100": {
+          "hit": 125,
+          "n": 163,
+          "recall": 0.767
+        },
+        "expand_25": {
+          "hit": 56,
+          "n": 163,
+          "recall": 0.344
+        },
+        "expand_50": {
+          "hit": 91,
+          "n": 163,
+          "recall": 0.558
+        }
+      },
+      "any_type": {
+        "expand_100": {
+          "hit": 64,
+          "n": 70,
+          "recall": 0.914
+        },
+        "expand_25": {
+          "hit": 35,
+          "n": 70,
+          "recall": 0.5
+        },
+        "expand_50": {
+          "hit": 54,
+          "n": 70,
+          "recall": 0.771
+        }
+      },
+      "per_drawing_type_consistent_50": {
+        "G1": {
+          "hit": 38,
+          "n": 54
+        },
+        "G2": {
+          "hit": 9,
+          "n": 13
+        },
+        "S2": {
+          "hit": 1,
+          "n": 3
+        }
+      },
+      "type_consistent": {
+        "expand_100": {
+          "hit": 57,
+          "n": 70,
+          "recall": 0.814
+        },
+        "expand_25": {
+          "hit": 16,
+          "n": 70,
+          "recall": 0.229
+        },
+        "expand_50": {
+          "hit": 48,
+          "n": 70,
+          "recall": 0.686
+        }
+      }
+    },
+    "mps_1280": {
+      "all_marks_any_detection": {
+        "expand_100": {
+          "hit": 200,
+          "n": 240,
+          "recall": 0.833
+        },
+        "expand_25": {
+          "hit": 89,
+          "n": 240,
+          "recall": 0.371
+        },
+        "expand_50": {
+          "hit": 142,
+          "n": 240,
+          "recall": 0.592
+        }
+      },
+      "any_type": {
+        "expand_100": {
+          "hit": 114,
+          "n": 122,
+          "recall": 0.934
+        },
+        "expand_25": {
+          "hit": 55,
+          "n": 122,
+          "recall": 0.451
+        },
+        "expand_50": {
+          "hit": 86,
+          "n": 122,
+          "recall": 0.705
+        }
+      },
+      "per_drawing_type_consistent_50": {
+        "G1": {
+          "hit": 38,
+          "n": 54
+        },
+        "G2": {
+          "hit": 9,
+          "n": 13
+        },
+        "S2": {
+          "hit": 1,
+          "n": 3
+        },
+        "S5": {
+          "hit": 3,
+          "n": 14
+        },
+        "S8": {
+          "hit": 8,
+          "n": 38
+        }
+      },
+      "type_consistent": {
+        "expand_100": {
+          "hit": 80,
+          "n": 122,
+          "recall": 0.656
+        },
+        "expand_25": {
+          "hit": 23,
+          "n": 122,
+          "recall": 0.189
+        },
+        "expand_50": {
+          "hit": 59,
+          "n": 122,
+          "recall": 0.484
+        }
+      }
+    },
+    "mps_640": {
+      "all_marks_any_detection": {
+        "expand_100": {
+          "hit": 222,
+          "n": 240,
+          "recall": 0.925
+        },
+        "expand_25": {
+          "hit": 118,
+          "n": 240,
+          "recall": 0.492
+        },
+        "expand_50": {
+          "hit": 176,
+          "n": 240,
+          "recall": 0.733
+        }
+      },
+      "any_type": {
+        "expand_100": {
+          "hit": 117,
+          "n": 122,
+          "recall": 0.959
+        },
+        "expand_25": {
+          "hit": 74,
+          "n": 122,
+          "recall": 0.607
+        },
+        "expand_50": {
+          "hit": 101,
+          "n": 122,
+          "recall": 0.828
+        }
+      },
+      "per_drawing_type_consistent_50": {
+        "G1": {
+          "hit": 34,
+          "n": 54
+        },
+        "G2": {
+          "hit": 9,
+          "n": 13
+        },
+        "S2": {
+          "hit": 1,
+          "n": 3
+        },
+        "S5": {
+          "hit": 2,
+          "n": 14
+        },
+        "S8": {
+          "hit": 0,
+          "n": 38
+        }
+      },
+      "type_consistent": {
+        "expand_100": {
+          "hit": 64,
+          "n": 122,
+          "recall": 0.525
+        },
+        "expand_25": {
+          "hit": 15,
+          "n": 122,
+          "recall": 0.123
+        },
+        "expand_50": {
+          "hit": 46,
+          "n": 122,
+          "recall": 0.377
+        }
+      }
+    }
+  },
+  "D2": {
+    "owlv2": {
+      "expand_100": {
+        "hit": 12,
+        "n": 12,
+        "recall": 1.0
+      },
+      "expand_25": {
+        "hit": 12,
+        "n": 12,
+        "recall": 1.0
+      },
+      "expand_50": {
+        "hit": 12,
+        "n": 12,
+        "recall": 1.0
+      }
+    },
+    "template": {
+      "expand_100": {
+        "hit": 12,
+        "n": 12,
+        "recall": 1.0
+      },
+      "expand_25": {
+        "hit": 12,
+        "n": 12,
+        "recall": 1.0
+      },
+      "expand_50": {
+        "hit": 12,
+        "n": 12,
+        "recall": 1.0
+      }
+    },
+    "vlm": {
+      "expand_100": {
+        "hit": 7,
+        "n": 10,
+        "recall": 0.7
+      },
+      "expand_25": {
+        "hit": 4,
+        "n": 10,
+        "recall": 0.4
+      },
+      "expand_50": {
+        "hit": 6,
+        "n": 10,
+        "recall": 0.6
+      }
+    }
+  },
+  "D4": {
+    "paddle_server": {
+      "kks_inside_rate": null,
+      "kks_within_100_rate": null,
+      "kks_within_50_rate": null,
+      "per_drawing": {},
+      "text_step_s": {
+        "S2": 514.9
+      }
+    },
+    "rapid_mobile": {
+      "kks_inside_rate": 0.567,
+      "kks_within_100_rate": 0.65,
+      "kks_within_50_rate": 0.6,
+      "per_drawing": {
+        "G1": {
+          "kks_inside": 60,
+          "kks_within_100": 60,
+          "kks_within_50": 60,
+          "marks": 60
+        },
+        "G2": {
+          "kks_inside": 13,
+          "kks_within_100": 14,
+          "kks_within_50": 13,
+          "marks": 14
+        },
+        "S2": {
+          "kks_inside": 4,
+          "kks_within_100": 9,
+          "kks_within_50": 6,
+          "marks": 89
+        },
+        "S5": {
+          "kks_inside": 13,
+          "kks_within_100": 24,
+          "kks_within_50": 19,
+          "marks": 26
+        },
+        "S8": {
+          "kks_inside": 46,
+          "kks_within_100": 49,
+          "kks_within_50": 46,
+          "marks": 51
+        }
+      },
+      "text_step_s": {
+        "G1": 25.2,
+        "G2": 50.0,
+        "S2": 28.6,
+        "S5": 25.6,
+        "S8": 37.3
+      }
+    },
+    "rapid_server": {
+      "kks_inside_rate": 0.562,
+      "kks_within_100_rate": 0.662,
+      "kks_within_50_rate": 0.629,
+      "per_drawing": {
+        "G1": {
+          "kks_inside": 60,
+          "kks_within_100": 60,
+          "kks_within_50": 60,
+          "marks": 60
+        },
+        "G2": {
+          "kks_inside": 14,
+          "kks_within_100": 14,
+          "kks_within_50": 14,
+          "marks": 14
+        },
+        "S2": {
+          "kks_inside": 3,
+          "kks_within_100": 10,
+          "kks_within_50": 8,
+          "marks": 89
+        },
+        "S5": {
+          "kks_inside": 13,
+          "kks_within_100": 24,
+          "kks_within_50": 20,
+          "marks": 26
+        },
+        "S8": {
+          "kks_inside": 45,
+          "kks_within_100": 51,
+          "kks_within_50": 49,
+          "marks": 51
+        }
+      },
+      "text_step_s": {
+        "G1": 141.5,
+        "G2": 323.2,
+        "S2": 104.4,
+        "S5": 131.4,
+        "S8": 180.8
+      }
+    }
+  },
+  "D5": {
+    "against_marks": {
+      "decided": {
+        "Exclude": 21,
+        "Include": 8,
+        "Review": 41
+      },
+      "marked_valves": 48,
+      "marked_valves_excluded": 13,
+      "marked_valves_excluded_rate": 0.271,
+      "marked_valves_included": 4
+    },
+    "review": {
+      "correct_rate": 0.125,
+      "rated": 8
+    }
+  },
+  "marks": {
+    "G1": {
+      "instrument": 6,
+      "major": 4,
+      "other": 2,
+      "valve": 48
+    },
+    "G2": {
+      "instrument": 4,
+      "major": 1,
+      "valve": 9
+    },
+    "S2": {
+      "instrument": 1,
+      "major": 1,
+      "other": 2,
+      "untyped": 83,
+      "valve": 2
+    },
+    "S5": {
+      "instrument": 12,
+      "untyped": 12,
+      "valve": 2
+    },
+    "S8": {
+      "instrument": 38,
+      "major": 6,
+      "other": 3,
+      "untyped": 4
+    },
+    "all": {
+      "instrument": 61,
+      "major": 12,
+      "other": 7,
+      "untyped": 99,
+      "valve": 61
+    }
+  },
+  "matching_rule": "detection box centre inside mark box expanded by 50% of its longer side (25% and 100% sensitivity)",
+  "precision_review": {
+    "judged_by": "AI assistant (Claude), with the owner's permission on 2026-10-27; not owner-judged",
+    "precision": {
+      "rfdetr": {
+        "correct": 98,
+        "judged": 215,
+        "localisation_precision": 0.674,
+        "precision": 0.456,
+        "real_symbol": 145
+      },
+      "rfdetr:instrument": {
+        "correct": 3,
+        "judged": 12,
+        "localisation_precision": 0.75,
+        "precision": 0.25,
+        "real_symbol": 9
+      },
+      "rfdetr:other": {
+        "correct": 19,
+        "judged": 88,
+        "localisation_precision": 0.443,
+        "precision": 0.216,
+        "real_symbol": 39
+      },
+      "rfdetr:valve": {
+        "correct": 76,
+        "judged": 115,
+        "localisation_precision": 0.843,
+        "precision": 0.661,
+        "real_symbol": 97
+      },
+      "rfdetr:valve+instrument": {
+        "correct": 79,
+        "judged": 127,
+        "localisation_precision": 0.835,
+        "precision": 0.622,
+        "real_symbol": 106
+      },
+      "rfdetr@G1": {
+        "correct": 39,
+        "judged": 68,
+        "localisation_precision": 0.75,
+        "precision": 0.574,
+        "real_symbol": 51
+      },
+      "rfdetr@G2": {
+        "correct": 4,
+        "judged": 5,
+        "localisation_precision": 1.0,
+        "precision": 0.8,
+        "real_symbol": 5
+      },
+      "rfdetr@S2": {
+        "correct": 0,
+        "judged": 42,
+        "localisation_precision": 0.095,
+        "precision": 0.0,
+        "real_symbol": 4
+      },
+      "rfdetr@S5": {
+        "correct": 16,
+        "judged": 42,
+        "localisation_precision": 0.762,
+        "precision": 0.381,
+        "real_symbol": 32
+      },
+      "rfdetr@S8": {
+        "correct": 39,
+        "judged": 58,
+        "localisation_precision": 0.914,
+        "precision": 0.672,
+        "real_symbol": 53
+      },
+      "template": {
+        "correct": 4,
+        "judged": 190,
+        "localisation_precision": 0.032,
+        "precision": 0.021,
+        "real_symbol": 6
+      },
+      "template@G1": {
+        "correct": 0,
+        "judged": 39,
+        "localisation_precision": 0.0,
+        "precision": 0.0,
+        "real_symbol": 0
+      },
+      "template@G2": {
+        "correct": 0,
+        "judged": 37,
+        "localisation_precision": 0.0,
+        "precision": 0.0,
+        "real_symbol": 0
+      },
+      "template@S2": {
+        "correct": 2,
+        "judged": 38,
+        "localisation_precision": 0.079,
+        "precision": 0.053,
+        "real_symbol": 3
+      },
+      "template@S5": {
+        "correct": 0,
+        "judged": 38,
+        "localisation_precision": 0.0,
+        "precision": 0.0,
+        "real_symbol": 0
+      },
+      "template@S8": {
+        "correct": 2,
+        "judged": 38,
+        "localisation_precision": 0.079,
+        "precision": 0.053,
+        "real_symbol": 3
+      },
+      "vlm": {
+        "correct": 5,
+        "judged": 78,
+        "localisation_precision": 0.09,
+        "precision": 0.064,
+        "real_symbol": 7
+      },
+      "vlm@G1": {
+        "correct": 0,
+        "judged": 6,
+        "localisation_precision": 0.333,
+        "precision": 0.0,
+        "real_symbol": 2
+      },
+      "vlm@G2": {
+        "correct": 1,
+        "judged": 2,
+        "localisation_precision": 0.5,
+        "precision": 0.5,
+        "real_symbol": 1
+      },
+      "vlm@S2": {
+        "correct": 1,
+        "judged": 55,
+        "localisation_precision": 0.018,
+        "precision": 0.018,
+        "real_symbol": 1
+      },
+      "vlm@S5": {
+        "correct": 1,
+        "judged": 4,
+        "localisation_precision": 0.25,
+        "precision": 0.25,
+        "real_symbol": 1
+      },
+      "vlm@S8": {
+        "correct": 2,
+        "judged": 11,
+        "localisation_precision": 0.182,
+        "precision": 0.182,
+        "real_symbol": 2
+      }
+    },
+    "regions": 10,
+    "stage3_verdicts": {
+      "?": 2,
+      "correct": 1,
+      "wrong": 7
+    }
+  },
+  "production_ocr_engine": "rapid_server"
+}

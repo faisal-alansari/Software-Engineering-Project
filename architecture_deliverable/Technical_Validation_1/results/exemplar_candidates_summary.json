@@ -1,0 +1,19 @@
+{
+  "candidates_per_class": {
+    "filter": 15,
+    "heat_exchanger": 7,
+    "heater": 12,
+    "pump": 14,
+    "tank": 13
+  },
+  "engine": "rapid_mobile",
+  "unmarked_drawings_used": [
+    "GT-33",
+    "GT-35",
+    "ST-05",
+    "ST-10",
+    "ST-11",
+    "ST-14",
+    "ST-15"
+  ]
+}

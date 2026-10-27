@@ -1,0 +1,85 @@
+{
+  "browser": "156.0.8078.48",
+  "images": {
+    "A1_300dpi": {
+      "frames": 951,
+      "height": 7017,
+      "loadMs": 6,
+      "maxFrameMs": 9.4,
+      "meanFps": 120,
+      "megapixels": 69.7,
+      "p95FrameMs": 8.6,
+      "peak_chrome_total_rss_gb": 1.936,
+      "peak_gpu_rss_gb": 0.383,
+      "peak_renderer_rss_gb": 0.717,
+      "pixels": [
+        9933,
+        7017
+      ],
+      "png_bytes": 625457,
+      "wall_s": 9.4,
+      "width": 9933
+    },
+    "A1_extended_300dpi": {
+      "frames": 945,
+      "height": 7017,
+      "loadMs": 3,
+      "maxFrameMs": 9.4,
+      "meanFps": 120,
+      "megapixels": 98.6,
+      "p95FrameMs": 8.8,
+      "peak_chrome_total_rss_gb": 1.993,
+      "peak_gpu_rss_gb": 0.492,
+      "peak_renderer_rss_gb": 0.931,
+      "pixels": [
+        14046,
+        7017
+      ],
+      "png_bytes": 764123,
+      "wall_s": 9.6,
+      "width": 14046
+    },
+    "A3_300dpi": {
+      "frames": 957,
+      "height": 3509,
+      "loadMs": 21,
+      "maxFrameMs": 9.3,
+      "meanFps": 120,
+      "megapixels": 17.4,
+      "p95FrameMs": 8.4,
+      "peak_chrome_total_rss_gb": 1.239,
+      "peak_gpu_rss_gb": 0.247,
+      "peak_renderer_rss_gb": 0.393,
+      "pixels": [
+        4963,
+        3509
+      ],
+      "png_bytes": 206057,
+      "wall_s": 9.5,
+      "width": 4963
+    },
+    "overview_4096": {
+      "frames": 663,
+      "height": 2894,
+      "loadMs": 21,
+      "maxFrameMs": 858.1,
+      "meanFps": 88.5,
+      "megapixels": 11.9,
+      "p95FrameMs": 9.3,
+      "peak_chrome_total_rss_gb": 1.114,
+      "peak_gpu_rss_gb": 0.212,
+      "peak_renderer_rss_gb": 0.33,
+      "pixels": [
+        4096,
+        2894
+      ],
+      "png_bytes": 150888,
+      "wall_s": 9.6,
+      "width": 4096
+    }
+  },
+  "viewport": [
+    1600,
+    1000
+  ]
+}

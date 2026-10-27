@@ -1,0 +1,1487 @@
+{
+  "G1": {
+    "annotated_added_objects": 120,
+    "annotated_annots": 60,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 90,
+      "scan_px": [
+        4962,
+        3505
+      ],
+      "text_words": 3
+    },
+    "role": "rule_dev"
+  },
+  "G2": {
+    "annotated_added_objects": 28,
+    "annotated_annots": 14,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 27
+    },
+    "role": "rule_dev"
+  },
+  "G3": {
+    "annotated_added_objects": 70,
+    "annotated_annots": 35,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 4,
+      "native_dpi": 300,
+      "page_pt": [
+        1672,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        6971,
+        3483
+      ],
+      "text_words": 3
+    },
+    "role": "rule_dev"
+  },
+  "GT-01": {
+    "annotated_added_objects": 357,
+    "annotated_annots": 61,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 200,
+      "page_pt": [
+        2398,
+        1698
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        6662,
+        4717
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-02": {
+    "annotated_added_objects": 52,
+    "annotated_annots": 26,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 90,
+      "scan_px": [
+        3497,
+        4950
+      ],
+      "text_words": 6
+    },
+    "role": "held_out"
+  },
+  "GT-03": {
+    "annotated_added_objects": 136,
+    "annotated_annots": 68,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 96,
+      "page_pt": [
+        14045,
+        7017
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        18727,
+        9356
+      ],
+      "text_words": 11
+    },
+    "role": "held_out"
+  },
+  "GT-04": {
+    "annotated_added_objects": null,
+    "annotated_annots": null,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 1,
+      "native_dpi": 400,
+      "page_pt": [
+        3371,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        18727,
+        9356
+      ],
+      "text_words": 26
+    },
+    "role": "held_out"
+  },
+  "GT-05": {
+    "annotated_added_objects": null,
+    "annotated_annots": null,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 400,
+      "page_pt": [
+        3371,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        18727,
+        9356
+      ],
+      "text_words": 27
+    },
+    "role": "held_out"
+  },
+  "GT-06": {
+    "annotated_added_objects": null,
+    "annotated_annots": null,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 1,
+      "native_dpi": 400,
+      "page_pt": [
+        3371,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        18727,
+        9356
+      ],
+      "text_words": 26
+    },
+    "role": "held_out"
+  },
+  "GT-07": {
+    "annotated_added_objects": 106,
+    "annotated_annots": 53,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 90,
+      "scan_px": [
+        4962,
+        3505
+      ],
+      "text_words": 3
+    },
+    "role": "held_out"
+  },
+  "GT-08": {
+    "annotated_added_objects": 182,
+    "annotated_annots": 91,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 14,
+      "native_dpi": 300,
+      "page_pt": [
+        1701,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        7014,
+        3505
+      ],
+      "text_words": 1
+    },
+    "role": "held_out"
+  },
+  "GT-09": {
+    "annotated_added_objects": 182,
+    "annotated_annots": 91,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 90,
+      "scan_px": [
+        4962,
+        3505
+      ],
+      "text_words": 3
+    },
+    "role": "held_out"
+  },
+  "GT-10": {
+    "annotated_added_objects": 96,
+    "annotated_annots": 48,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 90,
+      "scan_px": [
+        4962,
+        3505
+      ],
+      "text_words": 3
+    },
+    "role": "held_out"
+  },
+  "GT-11": {
+    "annotated_added_objects": 72,
+    "annotated_annots": 47,
+    "group": "GT",
+    "original": {
+      "annots": 11,
+      "drawings": 403,
+      "native_dpi": 345,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": [
+        1407,
+        2038
+      ],
+      "text_words": 16
+    },
+    "role": "held_out"
+  },
+  "GT-12": {
+    "annotated_added_objects": 92,
+    "annotated_annots": 46,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 90,
+      "scan_px": [
+        3503,
+        4962
+      ],
+      "text_words": 1
+    },
+    "role": "held_out"
+  },
+  "GT-13": {
+    "annotated_added_objects": 16,
+    "annotated_annots": 8,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 7993,
+      "native_dpi": null,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-14": {
+    "annotated_added_objects": 36,
+    "annotated_annots": 18,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 2,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 11
+    },
+    "role": "held_out"
+  },
+  "GT-15": {
+    "annotated_added_objects": 130,
+    "annotated_annots": 65,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 8169,
+      "native_dpi": null,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 2,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-16": {
+    "annotated_added_objects": 194,
+    "annotated_annots": 97,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 8056,
+      "native_dpi": null,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 3,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-17": {
+    "annotated_added_objects": 68,
+    "annotated_annots": 34,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 400,
+      "page_pt": [
+        3371,
+        1684
+      ],
+      "pages": 2,
+      "rotation": 0,
+      "scan_px": [
+        18727,
+        9356
+      ],
+      "text_words": 11
+    },
+    "role": "held_out"
+  },
+  "GT-18": {
+    "annotated_added_objects": 40,
+    "annotated_annots": 20,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 1,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 26
+    },
+    "role": "held_out"
+  },
+  "GT-19": {
+    "annotated_added_objects": 8,
+    "annotated_annots": 4,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 11
+    },
+    "role": "held_out"
+  },
+  "GT-20": {
+    "annotated_added_objects": 148,
+    "annotated_annots": 74,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 8632,
+      "native_dpi": null,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-21": {
+    "annotated_added_objects": 34,
+    "annotated_annots": 17,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 1,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 26
+    },
+    "role": "held_out"
+  },
+  "GT-22": {
+    "annotated_added_objects": 38,
+    "annotated_annots": 19,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 1,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 26
+    },
+    "role": "held_out"
+  },
+  "GT-23": {
+    "annotated_added_objects": 136,
+    "annotated_annots": 68,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 1,
+      "native_dpi": 400,
+      "page_pt": [
+        3371,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        18727,
+        9356
+      ],
+      "text_words": 26
+    },
+    "role": "held_out"
+  },
+  "GT-24": {
+    "annotated_added_objects": 32,
+    "annotated_annots": 16,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 11
+    },
+    "role": "held_out"
+  },
+  "GT-25": {
+    "annotated_added_objects": 264,
+    "annotated_annots": 132,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 9195,
+      "native_dpi": null,
+      "page_pt": [
+        842,
+        1191
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-26": {
+    "annotated_added_objects": 66,
+    "annotated_annots": 33,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 1,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 2,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 26
+    },
+    "role": "held_out"
+  },
+  "GT-27": {
+    "annotated_added_objects": 246,
+    "annotated_annots": 123,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 7987,
+      "native_dpi": null,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-28": {
+    "annotated_added_objects": 182,
+    "annotated_annots": 91,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 8231,
+      "native_dpi": null,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-29": {
+    "annotated_added_objects": 130,
+    "annotated_annots": 65,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 8359,
+      "native_dpi": null,
+      "page_pt": [
+        842,
+        1191
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-30": {
+    "annotated_added_objects": 28,
+    "annotated_annots": 14,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 400,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13246,
+        9356
+      ],
+      "text_words": 11
+    },
+    "role": "held_out"
+  },
+  "GT-31": {
+    "annotated_added_objects": 424,
+    "annotated_annots": 212,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 12466,
+      "native_dpi": null,
+      "page_pt": [
+        3368,
+        2381
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-32": {
+    "annotated_added_objects": 4,
+    "annotated_annots": 2,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 90,
+      "scan_px": [
+        3503,
+        4959
+      ],
+      "text_words": 1
+    },
+    "role": "held_out"
+  },
+  "GT-33": {
+    "annotated_added_objects": 0,
+    "annotated_annots": 0,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 4,
+      "native_dpi": 300,
+      "page_pt": [
+        3345,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        3480,
+        13928
+      ],
+      "text_words": 6
+    },
+    "role": "unmarked"
+  },
+  "GT-34": {
+    "annotated_added_objects": 164,
+    "annotated_annots": 82,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 2,
+      "native_dpi": 300,
+      "page_pt": [
+        2381,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        3503,
+        9917
+      ],
+      "text_words": 3
+    },
+    "role": "held_out"
+  },
+  "GT-35": {
+    "annotated_added_objects": 0,
+    "annotated_annots": 0,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 150,
+      "page_pt": [
+        3370,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        7021,
+        18
+      ],
+      "text_words": 10
+    },
+    "role": "unmarked"
+  },
+  "GT-36": {
+    "annotated_added_objects": 194,
+    "annotated_annots": 97,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 8456,
+      "native_dpi": null,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-37": {
+    "annotated_added_objects": 108,
+    "annotated_annots": 54,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 400,
+      "page_pt": [
+        3372,
+        2386
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        18735,
+        13254
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-38": {
+    "annotated_added_objects": 40,
+    "annotated_annots": 20,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 407,
+      "page_pt": [
+        3370,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        18881,
+        9512
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "GT-39": {
+    "annotated_added_objects": 34,
+    "annotated_annots": 21,
+    "group": "GT",
+    "original": {
+      "annots": 4,
+      "drawings": 4,
+      "native_dpi": 407,
+      "page_pt": [
+        2384,
+        1684
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        13401,
+        9512
+      ],
+      "text_words": 66
+    },
+    "role": "held_out"
+  },
+  "GT-40": {
+    "annotated_added_objects": 72,
+    "annotated_annots": 36,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 251,
+      "native_dpi": 200,
+      "page_pt": [
+        2389,
+        1687
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        6637,
+        4687
+      ],
+      "text_words": 694
+    },
+    "role": "held_out"
+  },
+  "GT-41": {
+    "annotated_added_objects": 60,
+    "annotated_annots": 30,
+    "group": "GT",
+    "original": {
+      "annots": 0,
+      "drawings": 264,
+      "native_dpi": 200,
+      "page_pt": [
+        2378,
+        1679
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        6606,
+        4664
+      ],
+      "text_words": 674
+    },
+    "role": "held_out"
+  },
+  "S1": {
+    "annotated_added_objects": 9253,
+    "annotated_annots": 67,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S10": {
+    "annotated_added_objects": 14123,
+    "annotated_annots": 21,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S2": {
+    "annotated_added_objects": 12278,
+    "annotated_annots": 89,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S3": {
+    "annotated_added_objects": 10097,
+    "annotated_annots": 64,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S4": {
+    "annotated_added_objects": 96,
+    "annotated_annots": 42,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S5": {
+    "annotated_added_objects": 12048,
+    "annotated_annots": 26,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S6": {
+    "annotated_added_objects": 18753,
+    "annotated_annots": 74,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S7": {
+    "annotated_added_objects": 18221,
+    "annotated_annots": 58,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S8": {
+    "annotated_added_objects": 4445,
+    "annotated_annots": 51,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "S9": {
+    "annotated_added_objects": 5165,
+    "annotated_annots": 18,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "rule_dev"
+  },
+  "ST-01": {
+    "annotated_added_objects": 56,
+    "annotated_annots": 28,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 36668,
+      "native_dpi": null,
+      "page_pt": [
+        3370,
+        2384
+      ],
+      "pages": 1,
+      "rotation": 270,
+      "scan_px": null,
+      "text_words": 14
+    },
+    "role": "held_out"
+  },
+  "ST-02": {
+    "annotated_added_objects": 8412,
+    "annotated_annots": 53,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "ST-03": {
+    "annotated_added_objects": 6573,
+    "annotated_annots": 12,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "ST-04": {
+    "annotated_added_objects": 6665,
+    "annotated_annots": 13,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "ST-05": {
+    "annotated_added_objects": 6885,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-06": {
+    "annotated_added_objects": 8157,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-07": {
+    "annotated_added_objects": 5320,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-08": {
+    "annotated_added_objects": 8923,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-09": {
+    "annotated_added_objects": 13450,
+    "annotated_annots": 6,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "ST-10": {
+    "annotated_added_objects": 42917,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-11": {
+    "annotated_added_objects": 5520,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-12": {
+    "annotated_added_objects": 26589,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-13": {
+    "annotated_added_objects": 8236,
+    "annotated_annots": 8,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "held_out"
+  },
+  "ST-14": {
+    "annotated_added_objects": 9392,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  },
+  "ST-15": {
+    "annotated_added_objects": 4355,
+    "annotated_annots": 0,
+    "group": "ST",
+    "original": {
+      "annots": 0,
+      "drawings": 0,
+      "native_dpi": 300,
+      "page_pt": [
+        1191,
+        842
+      ],
+      "pages": 1,
+      "rotation": 0,
+      "scan_px": [
+        4963,
+        3509
+      ],
+      "text_words": 0
+    },
+    "role": "unmarked"
+  }
+}

@@ -1,0 +1,28 @@
+[project]
+name = "technical-validation-1"
+version = "0.1.0"
+description = "TV1: AI feasibility of the selected detectors, OCR and Stage 3 on real P&ID drawings"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "rfdetr",
+    "torch",
+    "torchvision",
+    "transformers",
+    "huggingface-hub",
+    "paddlepaddle",
+    "paddleocr>=3.7",
+    "rapidocr",
+    "onnxruntime",
+    "opencv-python-headless",
+    "scikit-image",
+    "skan",
+    "scipy",
+    "numpy",
+    "pymupdf",
+    "psutil",
+    "pydantic",
+    "requests",
+]
+
+[tool.uv]
+package = false

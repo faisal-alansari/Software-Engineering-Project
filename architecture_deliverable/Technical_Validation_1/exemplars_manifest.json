@@ -1,0 +1,365 @@
+{
+ "entries": [
+  {
+   "name": "filter_00",
+   "class": "filter",
+   "drawing": "GT-33",
+   "page": 0,
+   "box_px": [
+    9355,
+    820,
+    9434,
+    891
+   ],
+   "render_dpi": 300,
+   "sha256_full": "c1628548f91007a8491919bca7466befc4ecb08d8c3d20c1c977dede9cb5dbb4",
+   "sha256_150": "f66285967c9e362c0e6ae372d2eaa9ea62c97725cb86c5e927d4bcc921081200"
+  },
+  {
+   "name": "filter_01",
+   "class": "filter",
+   "drawing": "GT-33",
+   "page": 0,
+   "box_px": [
+    2066,
+    1310,
+    2160,
+    1445
+   ],
+   "render_dpi": 300,
+   "sha256_full": "8ccac0e82456d269b0a9436a3b8fec4d8a89c8cce16133fdcecefe6a7b6a8214",
+   "sha256_150": "9528d8e11ab026914e8ca39756513e21b44102ecae6dfbd536985cc8b17dcc4a"
+  },
+  {
+   "name": "filter_02",
+   "class": "filter",
+   "drawing": "GT-33",
+   "page": 0,
+   "box_px": [
+    8409,
+    1309,
+    8561,
+    1401
+   ],
+   "render_dpi": 300,
+   "sha256_full": "314a3c85d01af744b16c3c51230e80c25e13ab0ba24ad5235fe06a9f81e855e5",
+   "sha256_150": "c5b3d6eac6d4ab751366dd2c4d4b069b8ef9bec087cdc5f581e94bfcc064d1fd"
+  },
+  {
+   "name": "filter_03",
+   "class": "filter",
+   "drawing": "GT-33",
+   "page": 0,
+   "box_px": [
+    4322,
+    1310,
+    4531,
+    1400
+   ],
+   "render_dpi": 300,
+   "sha256_full": "a73ce6af6d6c5756db76a148e4703ebe9476e88f1b16c497dad97573d888ac57",
+   "sha256_150": "80dbf2281ae26040b7365c086bf5677cbfaf2efd10b4caa5f8463693a422ea4b"
+  },
+  {
+   "name": "filter_04",
+   "class": "filter",
+   "drawing": "GT-33",
+   "page": 0,
+   "box_px": [
+    10197,
+    2921,
+    10291,
+    3058
+   ],
+   "render_dpi": 300,
+   "sha256_full": "2694ab19fdfcba19ffd92f6abd290d1744165e925140ea0ffa414667884bfb8e",
+   "sha256_150": "978bafcc993727639467f80a301b0a04cedf98bd7b9a51ca3e5bad8308b87742"
+  },
+  {
+   "name": "heat_exchanger_05",
+   "class": "heat_exchanger",
+   "drawing": "ST-05",
+   "page": 0,
+   "box_px": [
+    3332,
+    1214,
+    3381,
+    1421
+   ],
+   "render_dpi": 300,
+   "sha256_full": "0e5dd6f6dfa6e5f86f1811bdc2ce7d30a5e7316e8b41f6294a0739bc8d4f663d",
+   "sha256_150": "52369e6eb6f5e955e660dcb3042659c0be2f42931d1b27b564c6b3f3735fda00"
+  },
+  {
+   "name": "heat_exchanger_06",
+   "class": "heat_exchanger",
+   "drawing": "ST-15",
+   "page": 0,
+   "box_px": [
+    2948,
+    2728,
+    3530,
+    2815
+   ],
+   "render_dpi": 300,
+   "sha256_full": "c3ed99318ae2dea364224519494e8588ff178f5407b8692d4686b6e6a1b906ff",
+   "sha256_150": "0620f7acf75b7d06bbc17f388fc76bb6220d43099930119cb2d0912041d93be5"
+  },
+  {
+   "name": "heat_exchanger_07",
+   "class": "heat_exchanger",
+   "drawing": "ST-15",
+   "page": 0,
+   "box_px": [
+    1282,
+    2749,
+    1864,
+    2836
+   ],
+   "render_dpi": 300,
+   "sha256_full": "1e72de7eeabfcda578f9a0d8d203e6b89c4c4726a3d6466cea628838c855258b",
+   "sha256_150": "1941837bb6df13d748c26bf1678d91fa47a437d7a2f2d8e55597153e8984b8f0"
+  },
+  {
+   "name": "heater_08",
+   "class": "heater",
+   "drawing": "GT-35",
+   "page": 0,
+   "box_px": [
+    3064,
+    716,
+    3159,
+    864
+   ],
+   "render_dpi": 150,
+   "sha256_full": "ab6ffe4c518675651e6c55f8770cb0121a3c42d37deaba8c9bcbf108ef46dbbb",
+   "sha256_150": "ab6ffe4c518675651e6c55f8770cb0121a3c42d37deaba8c9bcbf108ef46dbbb"
+  },
+  {
+   "name": "heater_09",
+   "class": "heater",
+   "drawing": "GT-35",
+   "page": 0,
+   "box_px": [
+    4155,
+    1084,
+    4249,
+    1231
+   ],
+   "render_dpi": 150,
+   "sha256_full": "a27f0036964771c3ddedc29df7ba82d28916c8e0a9b3ed32167171fd560bd567",
+   "sha256_150": "a27f0036964771c3ddedc29df7ba82d28916c8e0a9b3ed32167171fd560bd567"
+  },
+  {
+   "name": "heater_10",
+   "class": "heater",
+   "drawing": "GT-35",
+   "page": 0,
+   "box_px": [
+    3063,
+    1821,
+    3158,
+    1968
+   ],
+   "render_dpi": 150,
+   "sha256_full": "11be06832c9a6c89597b72928b3518099a44f130b03e439a5734c1cf5c49fb69",
+   "sha256_150": "11be06832c9a6c89597b72928b3518099a44f130b03e439a5734c1cf5c49fb69"
+  },
+  {
+   "name": "motor_11",
+   "class": "motor",
+   "drawing": "ST-14",
+   "page": 0,
+   "box_px": [
+    682,
+    1920,
+    736,
+    1974
+   ],
+   "render_dpi": 300,
+   "sha256_full": "2281965f2afbb80f6338990c44305c16455356b4e0688a13cfb1f8745f988951",
+   "sha256_150": "c650cec80fd89d4f0a30f41ad8787eaf7f3d2cf27c98163da0ba8bbe2a40c798"
+  },
+  {
+   "name": "motor_12",
+   "class": "motor",
+   "drawing": "ST-14",
+   "page": 0,
+   "box_px": [
+    3517,
+    1924,
+    3567,
+    1976
+   ],
+   "render_dpi": 300,
+   "sha256_full": "7257ca34a9672285a9869d54537eef01996862fd8d6ce5cd4fea4f6fe7c04412",
+   "sha256_150": "33719b155cf6f7a477152c48669aca8fffbfdd7ca0b2691ad62d3a98ce77429a"
+  },
+  {
+   "name": "motor_13",
+   "class": "motor",
+   "drawing": "ST-14",
+   "page": 0,
+   "box_px": [
+    683,
+    1920,
+    735,
+    1972
+   ],
+   "render_dpi": 300,
+   "sha256_full": "7670989104cb71b746b0965d93c85af3fb128936ef86ce2f7e211806ff1bfada",
+   "sha256_150": "f5412283b89e5986c5ea2ecc89fb6cdfd3539a84a7b116bd59945c412181454e"
+  },
+  {
+   "name": "motor_14",
+   "class": "motor",
+   "drawing": "ST-15",
+   "page": 0,
+   "box_px": [
+    1186,
+    2249,
+    1238,
+    2301
+   ],
+   "render_dpi": 300,
+   "sha256_full": "5324e9ad153d657a6f0d54aaffb5b0e1fd653198aa3f21939686087657109710",
+   "sha256_150": "c15aa6ed7376ed0cd49b26542b67e22f3891b6169f2b48f4ffe0557352f832c3"
+  },
+  {
+   "name": "pump_15",
+   "class": "pump",
+   "drawing": "GT-35",
+   "page": 0,
+   "box_px": [
+    1719,
+    1524,
+    1815,
+    1619
+   ],
+   "render_dpi": 150,
+   "sha256_full": "91217ced6693f23ad20b05f3b982ea85e5644a952169cc5e55760ec125a5835f",
+   "sha256_150": "91217ced6693f23ad20b05f3b982ea85e5644a952169cc5e55760ec125a5835f"
+  },
+  {
+   "name": "pump_16",
+   "class": "pump",
+   "drawing": "GT-35",
+   "page": 0,
+   "box_px": [
+    995,
+    2321,
+    1092,
+    2419
+   ],
+   "render_dpi": 150,
+   "sha256_full": "db0b2dbf6c7883343fe0ab7e1633df76cb4c99d2161266396ac0ad49c1d93724",
+   "sha256_150": "db0b2dbf6c7883343fe0ab7e1633df76cb4c99d2161266396ac0ad49c1d93724"
+  },
+  {
+   "name": "pump_17",
+   "class": "pump",
+   "drawing": "ST-14",
+   "page": 0,
+   "box_px": [
+    674,
+    2002,
+    754,
+    2079
+   ],
+   "render_dpi": 300,
+   "sha256_full": "958b5fa8c9b66d9d1365f462c2fc0506ba11e6a4b36d7321763da3790d302b5f",
+   "sha256_150": "013467d792f709cb898fc78771638569357e9d02a950686c8e7949730a60a8f1"
+  },
+  {
+   "name": "pump_18",
+   "class": "pump",
+   "drawing": "ST-14",
+   "page": 0,
+   "box_px": [
+    3500,
+    2003,
+    3572,
+    2082
+   ],
+   "render_dpi": 300,
+   "sha256_full": "96b9fdee184960c37ca66667b23b78eb024c0d6c5e9dfcd6ba40dd885190325d",
+   "sha256_150": "ea80bd13ce724e12fbf8691db7c6383ef432c169160efeef8ad00cde973ff279"
+  },
+  {
+   "name": "pump_19",
+   "class": "pump",
+   "drawing": "ST-15",
+   "page": 0,
+   "box_px": [
+    1272,
+    2137,
+    1389,
+    2250
+   ],
+   "render_dpi": 300,
+   "sha256_full": "2cf45b31fe92d9649ba4963d39be95f64c9d33185238320b274cd759d93b30a7",
+   "sha256_150": "9186833041558e3fbd26cba9409f28f8ad8afb07fd79e72f0825f18544bcbcbc"
+  },
+  {
+   "name": "tank_20",
+   "class": "tank",
+   "drawing": "GT-35",
+   "page": 0,
+   "box_px": [
+    3593,
+    2234,
+    3687,
+    2388
+   ],
+   "render_dpi": 150,
+   "sha256_full": "79e59dc3128adc292df70a201bf1cb9bb4e227cdf2e2c122ae4ca61d3d221141",
+   "sha256_150": "79e59dc3128adc292df70a201bf1cb9bb4e227cdf2e2c122ae4ca61d3d221141"
+  },
+  {
+   "name": "tank_21",
+   "class": "tank",
+   "drawing": "GT-35",
+   "page": 0,
+   "box_px": [
+    3046,
+    2091,
+    3605,
+    2388
+   ],
+   "render_dpi": 150,
+   "sha256_full": "56705a34736cdceb653f3acd490ed76a26e2c1bd522315eec3d8f757bd96c869",
+   "sha256_150": "56705a34736cdceb653f3acd490ed76a26e2c1bd522315eec3d8f757bd96c869"
+  },
+  {
+   "name": "tank_22",
+   "class": "tank",
+   "drawing": "ST-05",
+   "page": 0,
+   "box_px": [
+    2569,
+    2902,
+    2617,
+    3109
+   ],
+   "render_dpi": 300,
+   "sha256_full": "74133ba21c9c8318b847f50854b99ef2d7ac862e68bbe3020fe00fce4b9e3b4b",
+   "sha256_150": "4972f3159a8655f32c011ccabb595d69e8cbd4ee2e82cbe7b9d513f56c408ee3"
+  },
+  {
+   "name": "tank_23",
+   "class": "tank",
+   "drawing": "ST-15",
+   "page": 0,
+   "box_px": [
+    1590,
+    1983,
+    1696,
+    2355
+   ],
+   "render_dpi": 300,
+   "sha256_full": "0097727db9fca7c9bd5d0f6b7e8e69cbf97213324a76cb4e9782b20da59dfadf",
+   "sha256_150": "f2db53c7dac761e60c2ac8aad4f1adcfddf1192cf2023138b45cf9bd86d92948"
+  }
+ ],
+ "version": "exemplars_v1-e463b403e316"
+}
