@@ -328,3 +328,38 @@
 **Reason:** Keeps the system simple to run and maintain on one laptop, while keeping confidential drawings off GitHub and making every release traceable and reversible.
 
 **Outcome / Next Direction:** Nothing is run yet, because the application is not built; setup and recovery are specified as planned tests. Phase 7 (testing and evaluation plan) not started.
+
+### 2026-10-27 | Evaluation and Study Design Decisions
+
+**Category:** Decision
+
+**Status:** Planned
+
+**Summary:**
+- The AI is evaluated over every item marked in the department's annotated copies, plus every detection that matches no mark (counted as Exclude). Equipment missed by both the annotation and the detector cannot be counted; this is stated as a limitation.
+- The maximum acceptable false-Exclude rate and the way to measure KKS accuracy stay open. They will be decided after discussing the Phase 4 test results with the professor.
+- The held-out evaluation, the three-approach comparison and the manual vs AI-assisted study run after the system is built.
+- In the study, the manual condition uses the same system with the AI turned off. The study uses two matched sets of 5 drawings.
+- The main web workflow gets automated browser tests.
+
+**Reason:** No labelling from scratch is needed, and the comparison stays fair because both study conditions use the same tool. Decisions that depend on the failed Phase 4 tests wait for the professor's input.
+
+**Outcome / Next Direction:** Detailed in the Phase 7 testing and evaluation plan.
+
+### 2026-10-27 | Phase 7 Testing and Evaluation Plan Approved
+
+**Category:** Decision
+
+**Status:** Planned
+
+**Summary:** The owner approved the plan for verifying the system:
+- Software tests at ten levels, including automated browser tests, failure and security tests, and a supervised session with classmates.
+- A held-out AI evaluation, in which each item gets one outcome (correct, false Include, false Exclude, Review or missed) and the 60% target applies to the final system.
+- A fair comparison of the three selection approaches on the same AI outputs.
+- The manual vs AI-assisted study with two matched sets of 5 drawings, done by the owner.
+- Results reported with confidence ranges per drawing.
+- In the study, the time spent correcting is measured from opening the review to approval.
+
+**Reason:** Gives clear, repeatable checks for every requirement and answers the professor's points 4 and 5, without presenting anything as a result before the system is built.
+
+**Outcome / Next Direction:** All evaluations run after implementation. The false-Exclude limit and the way to measure KKS accuracy stay open until after the professor discussion. The Phase 4 results show that the 60% target is at risk. Phase 8 (diagrams and final document) not started.

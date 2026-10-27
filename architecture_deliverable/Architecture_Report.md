@@ -16,11 +16,11 @@ This report is updated after each approved phase of the architecture work. Secti
 | D | AI/ML technical architecture | Design complete (Phase 3); Technical Validation 1 results added (Phase 4). OCR runtime revised. The detector (ADR-016), major-equipment method (ADR-017) and Stage 3 (ADR-021) failed their validation gates and stay provisional, pending the owner's discussion with the course instructor. AI execution diagram pending (Phase 8). |
 | E | Data and storage architecture | Complete (Phase 5): data categories, data flow, logical data model, transactions, retention, versioning, sensitive data. Data-flow and data-model diagrams pending (Phase 8). |
 | F | Deployment and infrastructure architecture | Complete (Phase 6): runtime topology, processes, ports, resources, storage, configuration, environments, setup, startup order, health checks, runbook. Specified, not yet run; deployment diagram pending (Phase 8). |
-| G | DevOps, MLOps and lifecycle architecture | DevOps, release, rollback and MLOps complete (Phase 6). Evaluation plan pending (Phase 7, G.4); lifecycle diagram pending (Phase 8). |
+| G | DevOps, MLOps and lifecycle architecture | Complete: DevOps, release, rollback and MLOps (Phase 6); testing and evaluation plan (Phase 7, G.4), specified as plans to run after implementation. Lifecycle diagram pending (Phase 8). |
 | H | Reliability, scalability, security and observability | Complete (Phase 6): workload, capacity, security with accepted risk, failure recovery, backup, metrics and thresholds |
 | I | Architecture validation and technical feasibility | Complete (Phase 4): two experiments with measured results, including failed tests |
 | – | Mandatory architecture diagrams | Not started (Phase 8, drafts earlier) |
-| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI, Phase 4 validation, Phase 5 interface and data, and Phase 6 deployment and lifecycle changes recorded |
+| – | Proposal-to-Architecture Traceability Table | Started: requirement-level, Phase 2 technology, Phase 3 AI, Phase 4 validation, Phase 5 interface and data, Phase 6 deployment and lifecycle, and Phase 7 testing and evaluation changes recorded |
 
 ## Introduction
 
@@ -233,7 +233,7 @@ Instrument symbols that are panel or auxiliary-panel mounted stay Review at Stag
 - **Manual vs AI-assisted review study:** done by the project owner on two comparable sets of drawings, matched by complexity. It measures total completion time, correction time, missed equipment, false exclusions and final output quality.
 - Classmates' actions are never used as labels or as evidence of AI accuracy.
 
-The detailed evaluation design is defined in Section G.
+The detailed evaluation design, including metric definitions, the comparison and the study, is in G.4.
 
 ### A.8 Deployment Constraints
 
@@ -281,7 +281,7 @@ The detailed evaluation design is defined in Section G.
 | OQ5 | *Closed (Phase 4):* one worker (two in parallel slow each page by 1.6×); 3 min/page confirmed for A3, 7 min for A1 | – |
 | OQ6 | Major-equipment detection. *Phase 4:* OWLv2, template matching and the VLM all failed (precision ≤ 0.06). Next step open. | Owner, after discussion with the course instructor |
 | OQ7 | Stage 3 method. *Phase 4:* line tracing failed its gate (OQ21). Next step open. | Owner, after discussion with the course instructor |
-| OQ8 | Maximum acceptable false-Exclude rate | After baseline testing |
+| OQ8 | Maximum acceptable false-Exclude rate. *Phase 7:* kept open; it is decided with the AI next steps and must be fixed before the final held-out run (G.4.2). Phase 4 evidence: line tracing Excluded 27% of marked valves. | Owner, after discussion with the course instructor |
 | OQ9 | *Closed (Phase 4):* works; a killed worker's job is detected 37 s after restart (heartbeat) | – |
 | OQ10 | *Closed (Phase 4):* per-drawing watchdog marks the drawing Failed and ends the worker, which is restarted by supervisord (ADR-023) | – |
 | OQ11 | *Closed (Phase 4):* all exports ≤ 0.15 s; interactive p95 0.236 s during exports and AI load | – |
@@ -301,8 +301,9 @@ The detailed evaluation design is defined in Section G.
 | OQ25 | *Closed (Phase 6):* no session-data backup; database dump before migrations (H.5, ADR-026) | – |
 | OQ26 | *Closed (Phase 6):* JSON log lines and a metrics file (H.6, ADR-027) | – |
 | OQ27 | *Closed (Phase 6):* `pid-admin delete-session` and `purge-all` (G.1) | – |
-| OQ28 | How total review time and correction time are derived from the study timing data (E20) | Phase 7 |
+| OQ28 | *Closed (Phase 7):* total completion time = upload → approval; correction time = first review opened → approval (G.4.4) | – |
 | OQ29 | Does the university Wi-Fi let devices reach the laptop (no client isolation)? Fallback: a phone hotspot. | Check before the first supervised session (F.5) |
+| OQ30 | Reference for KKS and tag-association accuracy (for example, owner-typed KKS on a subset of held-out drawings). Until decided, KKS coverage is reported (G.4.2). | Owner, after discussion with the course instructor |
 
 ### A.12 Architecture Decision Records (ADRs)
 
@@ -383,7 +384,7 @@ ADR-001 to ADR-022 were accepted on 2026-10-26, and ADR-023 to ADR-029 on 2026-1
 - *Decision:* the deterministic rules are a versioned Python library in the shared domain package, called by both the worker and the API.
 - *Alternatives:* rules only in the worker; a separate rules service.
 - *Rationale / trade-offs:* one rule set without drift; immediate rule re-suggestion after a type correction (FR-13); rule-set version recorded with every result (FR-25).
-- *Validation:* rule unit and regression tests on the 13 rule-development pairs (Section G).
+- *Validation:* rule unit and regression tests on the 13 rule-development pairs (G.4.1).
 
 **ADR-012 — Synchronous export generation.**
 - *Decision:* the API generates the annotated PDF and both CSV files when requested. Simple exports aim for under 3 s (NFR-02); large or complex annotated exports are measured separately (NFR-15).
@@ -448,13 +449,13 @@ The following ADRs were accepted on 2026-10-26 in Phase 3. ADRs marked *provisio
 - *Decision:* one-to-one matching of items and text (Hungarian algorithm) with a geometric cost, a maximum distance of 3 × the symbol diagonal and a 15% ambiguity margin; KKS pattern validation with position-based character correction. Ambiguous or invalid links fill no KKS automatically.
 - *Alternatives:* nearest text per symbol; leader-line tracing; VLM association.
 - *Rationale / trade-offs:* deterministic and explainable; prefers an empty KKS over a wrong one, which the user fills manually (FR-14).
-- *Validation:* association accuracy on the held-out set (Section G).
+- *Validation:* association accuracy on the held-out set (G.4.2; reference open, OQ30).
 
 **ADR-021 — Stage 3 by geometric line tracing (provisional, project owner's decision).**
 - *Decision:* trace the drawing's lines as a skeleton graph (OpenCV 5.0, scikit-image 0.26, skan 0.13) from each undecided valve and classify where its branches end (D.6.1), in-process in the worker.
 - *Alternatives:* local VLM on a crop with a fixed answer set (would need a local model service and a new ADR); hybrid geometry + VLM agreement; learned topology models (no released weights); nearest-neighbour heuristics.
 - *Rationale / trade-offs:* deterministic, explainable, cannot invent equipment, no new service. Scan noise and crossing lines can break traces; such items stay Review (OQ21). If Phase 4 results are not satisfactory, the VLM or hybrid alternative is explored.
-- *Validation:* Technical Validation 1; three-approach comparison (Section G).
+- *Validation:* Technical Validation 1; three-approach comparison (G.4.3).
 - *Phase 4 result:* **gate D5 failed** — 13 of 48 marked valves were Excluded (gate ≤ 10%) and 1 of 8 rated decisions was correct (gate ≥ 70%); typical errors were "drain end" on continuous lines and "main path" on normally-closed drain branches. Fast (0.3–3.3 s per page). **Status: provisional; no change decided** until the owner's discussion with the course instructor; the method stays the A3 configuration of the three-approach comparison.
 
 **ADR-022 — Render resolution min(native, 300 DPI) and tiled inference (project owner's decision).**
@@ -567,7 +568,7 @@ This report states major.minor versions. Exact versions are pinned in `uv.lock` 
 | C6 | Database | PostgreSQL 18 on the host | Application data and job-queue tables (schema in Section E) | SQL | – | If unavailable: API returns 503, workers wait |
 | C7 | File store | Local filesystem | Original PDFs (never modified), page images, exports; one directory per session | File I/O | – | Disk errors become controlled failures |
 | C8 | Configuration and versions | YAML files in Git, `.env` | Thresholds, resolution rule, tiling, stage on/off flags, step time budgets, model identifiers and revisions, example-library manifest hash, rule-set version, limits | – | – | Invalid configuration or a missing model file → the process does not start |
-| C9 | Evaluation harness | Offline command-line tool | Runs the AI pipeline and rules on the held-out set; reruns the four stage configurations on the same cached AI results (D.8); metrics (Section G) | Evaluation set → metrics, experiment logs | C3, C5, C8 | – |
+| C9 | Evaluation harness | Offline command-line tool | Runs the AI pipeline and rules on the held-out set; reruns the four stage configurations on the same cached AI results (D.8); metrics (G.4.2) | Evaluation set → metrics, experiment logs | C3, C5, C8 | – |
 | C10 | Logging and metrics | JSON log files, metrics file and `pid-admin` on the host (H.6) | Request and job logs, resource samples every 10 s, threshold summary | Events from C2, C4 → logs, metrics | – | – |
 
 ### B.3 Communication Paths
@@ -1044,7 +1045,7 @@ Stage on/off flags in the configuration (C8) let the evaluation harness (C9) run
 | A3 Context-aware | 1 + 3 | Added value of context, without text |
 | P Final system | 1 + 2 + 3 | The deployed progressive pipeline |
 
-Cases needing context are the R04/R06/R07/R09 manual-valve rows and the R08/R10 drain, bypass and recirculation rows. Metrics and the evaluation protocol are defined in Section G.
+Cases needing context are the R04/R06/R07/R09 manual-valve rows and the R08/R10 drain, bypass and recirculation rows. Metrics and the evaluation protocol are defined in G.4.2–G.4.3.
 
 ### D.9 Data Use
 
@@ -1086,7 +1087,7 @@ Technical Validation 1 tested the AI choices on five rule-development drawings (
 | Stage 3 line tracing (ADR-021) | D5 | Failed (27% of marked valves Excluded) |
 | Time, memory, environment, coordinates | T, M, E, C | Passed; one worker |
 
-The owner decided on 2026-10-27 to run no further experiments before submission. ADR-016, ADR-017 and ADR-021 stay provisional with their measured results, to be revisited after discussion with the course instructor. Until then, the human-correction design (Manual Add, Review, type and KKS correction, approval check) is what covers missed or wrong AI output (D.7). Before release, every change of model, example library, threshold or rule set is evaluated on the held-out set (Section G).
+The owner decided on 2026-10-27 to run no further experiments before submission. ADR-016, ADR-017 and ADR-021 stay provisional with their measured results, to be revisited after discussion with the course instructor. Until then, the human-correction design (Manual Add, Review, type and KKS correction, approval check) is what covers missed or wrong AI output (D.7). Before release, every change of model, example library, threshold or rule set is evaluated on the held-out set (G.2, G.4.2).
 
 ## E. Data and Storage Architecture
 
@@ -1343,7 +1344,7 @@ It needs no session and reveals no data.
 
 ## G. DevOps, MLOps and Lifecycle Architecture
 
-DevOps covers how software changes (code, database schema, UI) are tested and released. MLOps covers how changes to AI behaviour (models, exemplar library, thresholds, rule set) are versioned, evaluated and released. Both pass the same release gate and are identified by the same Git tag. The lifecycle diagram is drawn in Phase 8. The evaluation metrics and test plan are added in Phase 7.
+DevOps covers how software changes (code, database schema, UI) are tested and released. MLOps covers how changes to AI behaviour (models, exemplar library, thresholds, rule set) are versioned, evaluated and released. Both pass the same release gate and are identified by the same Git tag. The lifecycle diagram is drawn in Phase 8. The testing and evaluation plan is in G.4.
 
 ### G.1 DevOps: Tools and Responsibilities
 
@@ -1422,9 +1423,136 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 
 **Monitoring feedback.** Rising Review, correction or failure rates in live use (H.6) may indicate new drawing styles (data drift) or a regression. They lead to an investigation and a candidate change, never to an automatic change.
 
-### G.4 Evaluation Plan
+### G.4 Testing and Evaluation Plan
 
-*To be added in Phase 7:* the software testing plan, the held-out AI evaluation metrics and protocol, the three-approach comparison and the manual vs AI-assisted study.
+**Everything in G.4 is a plan.** The tests, the held-out evaluation, the three-approach comparison and the study run after implementation, and after the discussion with the course instructor about the failed Phase 4 AI gates. No expected outcome is stated as a result. The only measured numbers cited are from Technical Validations 1 and 2 (Section I). The full plan is in `Phase7_Testing_and_Evaluation.md`.
+
+#### G.4.1 Software Testing
+
+| Level | What is tested | Tool / where | Pass criterion |
+|---|---|---|---|
+| Unit | Every rule-table row (A.5), Stages 1–2, "later stages never overturn", re-suggestion; state machine and approval gate; item lifecycle; KKS parser; tag association; pixel ↔ PDF-point conversion incl. rotation; CSV and annotated-PDF content; upload validation; configuration and manifest checks | pytest; CI | All pass; every rule row, state transition and error code has a test; ≥ 80% line coverage for C2 and C3 |
+| Integration | Transactions T1–T10 (E.4); atomic upload and job deferral; file/row ordering; worker with a mocked pipeline incl. skipped stages → Review; cleanup task; heartbeat recovery | pytest + PostgreSQL 18; CI | All pass; no orphan rows |
+| API contract | Endpoints E1–E22, every error code (C.2), idempotency by state, change logging; OpenAPI schema snapshot | pytest; CI | All pass; schema changes intentional |
+| Workflow (end-to-end) | Upload → review edits (status, Manual Add, box, type, KKS, Not equipment) → blocked and successful approval → three exports → reopen; failed drawing → retry / manual review; Delete my data | Playwright (Chromium, WebKit); CI with mocked AI, local with the real worker | All pass; preview equals stored state after each step (FR-16) |
+| Failure | Pipeline exception; watchdog time-out + supervisord restart; `kill -9` + heartbeat recovery; database stopped; deletion during processing; full disk; invalid configuration or model hash; invalid AI output | pytest + fault injection (as in TV2); local | 100% controlled error or Review; API keeps running (NFR-06, NFR-13) |
+| Security | Cross-session isolation on every endpoint; CSRF; malformed and oversized PDFs; path-like file names; OCR text treated as data; the API never imports AI modules | pytest; CI | 0 cross-session leaks (NFR-05) |
+| Performance, multi-user | Scripted 6 and 10 sessions with the real worker; p95; queue waits vs H.2; peak memory; export times | Load script + metrics file; local demo setup | p95 < 3 s at 6 sessions; waits within H.2 ± 20%; ≤ 24 GB |
+| Supervised session | 6 classmates complete upload → export at the same time | Runbook (F.5) | All complete; no crash or restart |
+| AI smoke and rule regression | Full pipeline and rule regression on the 13 rule-development pairs; robustness cases (rotated pages, A1 at 400 DPI, noisy scans, empty pages, crowded regions, detector conflicts) | pytest + harness C9; local | Completes; no unexplained status changes; NFR-03 and NFR-12 met |
+| Setup | Fresh clone following F.4 | Manual; local | NFR-11 |
+
+**When tests run:**
+- On every push: the CI levels.
+- Before every release: all levels except the supervised session (G.2).
+- On any AI behaviour change: also the held-out evaluation and, if rules or Stage 3 changed, the comparison.
+
+Each requirement (FR-01 to FR-25, NFR-01 to NFR-15) is mapped to its tests in the Phase 7 plan.
+
+#### G.4.2 AI Evaluation
+
+**Dataset.** `eval_set_v1` is the held-out pairs of D.9: about 43 drawings, roughly 37 GT and 6 ST.
+- It is frozen as a manifest of drawing IDs before any run.
+- It never includes the 13 unmarked pairs or the 13 rule-development pairs.
+- Nothing is tuned on it.
+- A drawing used in development is moved out of it, and the move is logged.
+
+**Reference and item set:**
+- Marks are extracted from the annotated copies by the TV1 method (I.1) and typed by the KKS unit code where possible.
+- The matching rule is the TV1 rule: a detection's box centre lies inside the mark expanded by 50%, with 25% and 100% as a sensitivity check. If several detections match a mark, the highest-scoring one counts and the others are reported as duplicates.
+- The evaluated items are N = M ∪ U:
+  - M = every mark (reference Include)
+  - U = every detection that matches no mark (reference Exclude)
+- **Limitation:** unmarked equipment that the detector also missed is never counted.
+
+**Outcomes and metrics.** Each item gets exactly one outcome per configuration, and the shares add up to 100%:
+
+| Outcome | Item | Initial system status |
+|---|---|---|
+| Correct Include | Mark | Include |
+| Correct Exclude | Unmatched detection | Exclude |
+| False Exclude | Mark | Exclude |
+| False Include | Unmatched detection | Include |
+| Review | Either | Review |
+| Missed | Mark | No matching detection |
+
+| Metric | Definition |
+|---|---|
+| **Correctly assisted cases** | (Correct Include + Correct Exclude) ÷ \|N\|; **target ≥ 60% for the final system P** |
+| False Include, false Exclude, Review and missed rates | The outcome's count ÷ \|N\|. False Exclude and missed are also reported ÷ \|M\|. |
+| Correctly assisted on marks only | Correct Include ÷ \|M\| (shown next to the headline, so that Excluding non-equipment detections cannot inflate the result) |
+| Detection recall / precision | Matched marks ÷ \|M\|, per mark type. Precision is estimated from an owner-reviewed random sample of 100 unmatched detections. |
+| Annotation discrepancies | False Includes that the owner judges clearly supported by the criteria. They are listed with their rule ID and still counted (A.7). |
+| False Excludes | By rule ID, equipment type and stage. Conflicts between a rule and the annotation (for example R06 on a marked isolation valve) are labelled, but still counted. |
+| KKS | Coverage (share of matched marks with a valid KKS, as in TV1). How to measure accuracy is open (OQ30). |
+| Time and memory | Per page, against NFR-03 and NFR-12 |
+
+**Reporting:**
+- 95% bootstrap confidence intervals that resample whole drawings.
+- Breakdowns by GT/ST and A3/A1. The ST results are marked low-weight.
+- A per-drawing table.
+- One experiment record (G.3).
+
+**Protocol:**
+1. Freeze the versions, the evaluation set and the extracted reference.
+2. **Fix the false-Exclude cap (OQ8) before the run.**
+3. Run the harness once.
+4. The owner reviews the False-Include list and the precision sample.
+5. Compute the metrics.
+6. Write the experiment record.
+
+Acceptance for P: correctly assisted ≥ 60%, false Excludes within the cap, and time and memory within target. The result is reported as measured, whether it passes or fails.
+
+**Phase 4 evidence relevant to this target.** These were measured on 5 tuning drawings and are not predictions for the held-out set:
+- the detector found 48% of marked valves and instruments
+- no tested method found major equipment
+- line tracing Excluded 27% of marked valves
+
+So the 60% target is at risk (A.10, A.11).
+
+#### G.4.3 Three-Approach Comparison
+
+| Configuration | Stages | Question answered |
+|---|---|---|
+| A1 Type-only | 1 | What can equipment type alone decide? |
+| A2 Rules + nearby text | 1 + 2 | What does nearby text add? |
+| A3 Context-aware | 1 + 3 | What does process context add, without text? |
+| P Progressive system | 1 + 2 + 3 | The deployed system |
+
+**Fairness:**
+- Same drawings and the same extracted reference.
+- The AI pipeline runs once per drawing. All four configurations reuse the same cached detections, text, links and Stage 3 evidence (D.8), so they share the same detection and OCR errors.
+- Same item set, outcome table, metrics and rule-set version.
+- No tuning on the held-out set.
+
+**Analysis:**
+- All metrics per configuration, with confidence intervals.
+- Paired differences (A2 − A1, A3 − A1, P − A2, P − A3), with paired bootstrap confidence intervals over drawings.
+- The same metrics on the context-needed items (R04/R06/R07/R09, R08/R10).
+- Review rate per configuration, so that no configuration "wins" only by sending more items to Review.
+- For P: the share of items decided at Stage 1, 2 and 3 and left in Review, with the correctness of each. This answers which decisions need type alone, text or context.
+
+If Stage 3 is replaced after the instructor discussion, A3 and P use the new version, and the version is recorded.
+
+#### G.4.4 Manual vs AI-Assisted Review Study
+
+| Aspect | Design |
+|---|---|
+| Participant | The project owner (classmates do not take part). Limitation: a single participant who built the system. |
+| Drawings | 10 from `eval_set_v1`, in two sets of 5, matched in pairs by style, size and mark count (±20%). The annotated copies are not opened beforehand. |
+| AI condition | Full system (P). The owner checks and corrects the AI results, uses Manual Add for missed items, approves and exports. |
+| Manual condition | Same system and screen with AI processing turned off. The owner adds every item with Manual Add, approves and exports. |
+| Order | One practice drawing per condition first. Then each matched pair has one drawing per condition, and the condition that goes first alternates (ABBA). At most two sittings. |
+| Total completion time | Upload → approval (includes the AI wait in the AI condition) |
+| Correction time | First `review_opened` → approval, i.e. hands-on checking and correcting time; reported with the number and kind of edits |
+| Missed equipment | Reference marks with no visible Include in the final output |
+| False exclusions | Reference marks finally Excluded or hidden |
+| Final output quality | Precision, recall and F1 of the final Include set against the marks; share of Include items with a KKS; discrepancies listed |
+| Data | Study export (E20), downloaded after each sitting, plus the extracted reference; numbers and drawing IDs only |
+| Analysis | Per-drawing and per-pair (AI − manual) tables; medians and ranges. No significance claims (n = 5, one participant). |
+| Threats | Learning effect (matched pairs, alternating order, practice); prior knowledge (annotated copies unopened); incomplete annotations (discrepancies listed); manual condition differs from the department's PDF tool (chosen so both conditions use the same tool and timing) |
+
+The department's current time of about 10 minutes per drawing (proposal §1) is context, not a result of this study.
 
 ## H. Reliability, Scalability, Security and Observability
 
@@ -1703,7 +1831,7 @@ Supporting diagram files will be stored in `figures/`.
 
 ## Proposal-to-Architecture Traceability Table
 
-The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, the validation results of Phase 4, the interface and data decisions of Phase 5, and the deployment and lifecycle decisions of Phase 6. The technical artifact column will be extended as later sections are completed.
+The rows below cover the requirement-level changes made after the professor's feedback, the technology and AI decisions of Phases 2–3, the validation results of Phase 4, the interface and data decisions of Phase 5, the deployment and lifecycle decisions of Phase 6, and the testing and evaluation plan of Phase 7. The technical artifact column will be extended as later sections are completed.
 
 | Proposal item | Architecture decision | Technical artifact | Change |
 |---|---|---|---|
@@ -1761,5 +1889,9 @@ The rows below cover the requirement-level changes made after the professor's fe
 | Local MLflow "or a structured local experiment log" | JSON experiment record per run in Git | G.3, ADR-029 | Selected the simpler option |
 | Simple local monitoring with logs | JSON logs, a resource sampler and threshold summary with actions | H.6, ADR-027 | Defined |
 | Retention "as long as needed" (data protection) | No session-data backup; database dump only before migrations | H.5, ADR-026 | Defined |
+| Unit, integration, system and multi-user tests with pytest | Ten test levels including API contract, Playwright browser tests, failure and security tests; every requirement mapped to tests; CI vs local split | G.4.1 | Extended (browser tests, contract snapshot, coverage target) |
+| Correctly assisted ≥ 60%, false Include/Exclude and Review rates | Item set = marks + unmatched detections; six outcomes that sum to 100%; marks-only figure, detection precision sample and bootstrap intervals by drawing; false-Exclude cap fixed before the final run | G.4.2 | Defined; cap and KKS-accuracy reference still open (OQ8, OQ30) |
+| Three approaches compared (professor feedback, point 4) | A1, A2, A3 and P on the same cached AI outputs and items; paired differences; context-needed subset; stage shares | G.4.3, D.8 | Defined as a plan |
+| Manual vs AI-assisted study (professor feedback, point 5) | Owner, 2 × 5 matched drawings, manual condition = same system with AI off, alternating order, five measures defined | G.4.4 | Defined as a plan; runs after implementation |
 
 Unchanged from the proposal: no accounts or roles, local-only deployment, local-first data policy, the 60% target, the minimum prototype, and classmates as test users only.

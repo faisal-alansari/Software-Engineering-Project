@@ -77,10 +77,10 @@
 
 **Goal:** Define how to verify that the architecture and eventual system meet the project objectives.
 
-- [ ] Prepare a software testing plan covering unit, integration, API, workflow, failure, and multi-user tests.
-- [ ] Define the AI evaluation plan: held-out dataset, detection metrics, correctly assisted cases (60% initial target), false Include/Exclude rates, and Review rate.
-- [ ] Design a fair comparison of the three equipment-selection approaches using the same drawings and reference labels.
-- [ ] Design a manual vs. AI-assisted review study measuring total completion time, correction time, missed equipment, false exclusions, and final output quality.
+- [x] Prepare a software testing plan covering unit, integration, API, workflow, failure, and multi-user tests.
+- [x] Define the AI evaluation plan: held-out dataset, detection metrics, correctly assisted cases (60% initial target), false Include/Exclude rates, and Review rate.
+- [x] Design a fair comparison of the three equipment-selection approaches using the same drawings and reference labels.
+- [x] Design a manual vs. AI-assisted review study measuring total completion time, correction time, missed equipment, false exclusions, and final output quality.
 
 *For the Architecture Deliverable, specify these larger evaluations as plans unless they are part of experiments you have actually run. Do not present expected outcomes as measured results.*
 
