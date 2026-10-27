@@ -1,0 +1,4499 @@
+{
+ "meta": {
+  "judged_by": "AI assistant (Claude), with the owner's permission on 2026-10-27; not owner-judged",
+  "rule": "c = real symbol of the claimed type; t = real symbol, wrong type; w = not a symbol. Boxes shared by overlapping regions judged once. Missed symbols not counted."
+ },
+ "regions": [
+  {
+   "region": "G1_r1",
+   "drawing": "G1",
+   "boxes": [
+    {
+     "key": "rfdetr:0",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.95,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:3",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.93,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:4",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.92,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:7",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.92,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:16",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.89,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:19",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.87,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:29",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.74,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:35",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:37",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.7,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:38",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.67,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:39",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.66,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:43",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:45",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:46",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:53",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.58,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:59",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.57,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:62",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.54,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:66",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.5,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:67",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.49,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:68",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.48,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:69",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.47,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:75",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.45,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:77",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.44,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:83",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.4,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:86",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.38,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:88",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.37,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:94",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.34,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:97",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:100",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.32,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:101",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.32,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:102",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.32,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:108",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.31,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:1",
+     "src": "template",
+     "type": "tank",
+     "score": 0.76,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:65",
+     "src": "template",
+     "type": "filter",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:84",
+     "src": "template",
+     "type": "filter",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:97",
+     "src": "template",
+     "type": "tank",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:178",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:182",
+     "src": "template",
+     "type": "tank",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:200",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:201",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:207",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:240",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:241",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:252",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:274",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:295",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:314",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:364",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:372",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:402",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:437",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:463",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:0",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:1",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [
+    {
+     "key": "s3:0",
+     "status": "Exclude",
+     "rule": "R07",
+     "verdict": "wrong"
+    },
+    {
+     "key": "s3:3",
+     "status": "Exclude",
+     "rule": "R07",
+     "verdict": "?"
+    },
+    {
+     "key": "s3:19",
+     "status": "Include",
+     "rule": "R04",
+     "verdict": "wrong"
+    },
+    {
+     "key": "s3:27",
+     "status": "Include",
+     "rule": "R04",
+     "verdict": "wrong"
+    },
+    {
+     "key": "s3:32",
+     "status": "Include",
+     "rule": "R04",
+     "verdict": "wrong"
+    }
+   ],
+   "missed": null
+  },
+  {
+   "region": "G1_r2",
+   "drawing": "G1",
+   "boxes": [
+    {
+     "key": "rfdetr:6",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.92,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:10",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.91,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:15",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.9,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:21",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.85,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:22",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.83,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:25",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.79,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:26",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.79,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:27",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.76,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:28",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.74,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:33",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.72,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:34",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.71,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:36",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.7,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:41",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:47",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.62,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:48",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:50",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.59,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:57",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.58,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:58",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.57,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:63",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.54,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:65",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.5,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:70",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.47,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:71",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.47,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:72",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.47,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:78",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.44,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:81",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.42,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:82",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.42,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:84",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.4,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:85",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.39,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:89",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.36,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:90",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.36,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:91",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.36,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:95",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.34,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:103",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.32,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:105",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.31,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:109",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.3,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:110",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.3,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "template:8",
+     "src": "template",
+     "type": "tank",
+     "score": 0.74,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:36",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:78",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:82",
+     "src": "template",
+     "type": "filter",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:94",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:101",
+     "src": "template",
+     "type": "filter",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:105",
+     "src": "template",
+     "type": "tank",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:110",
+     "src": "template",
+     "type": "tank",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:127",
+     "src": "template",
+     "type": "tank",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:143",
+     "src": "template",
+     "type": "filter",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:177",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:236",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:287",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:289",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:293",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:312",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:347",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:378",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:379",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:2",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "vlm:3",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "vlm:7",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:8",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [
+    {
+     "key": "s3:6",
+     "status": "Include",
+     "rule": "R04",
+     "verdict": "?"
+    },
+    {
+     "key": "s3:10",
+     "status": "Exclude",
+     "rule": "R07",
+     "verdict": "wrong"
+    },
+    {
+     "key": "s3:30",
+     "status": "Exclude",
+     "rule": "R07",
+     "verdict": "wrong"
+    }
+   ],
+   "missed": null
+  },
+  {
+   "region": "G2_r1",
+   "drawing": "G2",
+   "boxes": [
+    {
+     "key": "rfdetr:0",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.97,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:2",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.96,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:8",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.81,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:9",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.78,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:27",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.41,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "template:175",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:232",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:247",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:309",
+     "src": "template",
+     "type": "tank",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:534",
+     "src": "template",
+     "type": "tank",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:538",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:625",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:702",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:733",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:744",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:762",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:853",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:932",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:933",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:950",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:995",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:1034",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:1040",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:1086",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:1110",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:0",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "vlm:1",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [
+    {
+     "key": "s3:0",
+     "status": "Include",
+     "rule": "R04",
+     "verdict": "correct"
+    }
+   ],
+   "missed": null
+  },
+  {
+   "region": "G2_r2",
+   "drawing": "G2",
+   "boxes": [
+    {
+     "key": "template:291",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:364",
+     "src": "template",
+     "type": "tank",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:405",
+     "src": "template",
+     "type": "filter",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:434",
+     "src": "template",
+     "type": "tank",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:536",
+     "src": "template",
+     "type": "tank",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:605",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:615",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:655",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:764",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:766",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:831",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:897",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:902",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:904",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:965",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:974",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:999",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [],
+   "missed": null
+  },
+  {
+   "region": "S2_r1",
+   "drawing": "S2",
+   "boxes": [
+    {
+     "key": "rfdetr:10",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.86,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:15",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.83,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:19",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.81,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:28",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.76,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:29",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.74,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:32",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.73,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:34",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:36",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:40",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:45",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:46",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:47",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:49",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:51",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:52",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:54",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:61",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.58,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:64",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.57,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:65",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.56,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:66",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.56,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:71",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.53,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:72",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.52,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:77",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.49,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:80",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.47,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:87",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.44,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:91",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.39,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:94",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.38,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:103",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.36,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:107",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.35,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:109",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.35,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:110",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.35,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:116",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:117",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:119",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:120",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:121",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:122",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:123",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.32,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:127",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.32,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:129",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.31,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:130",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.31,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:131",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.3,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:31",
+     "src": "template",
+     "type": "tank",
+     "score": 0.72,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:55",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:60",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:65",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:114",
+     "src": "template",
+     "type": "tank",
+     "score": 0.69,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:137",
+     "src": "template",
+     "type": "tank",
+     "score": 0.69,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:180",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:199",
+     "src": "template",
+     "type": "motor",
+     "score": 0.67,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "template:203",
+     "src": "template",
+     "type": "tank",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:224",
+     "src": "template",
+     "type": "tank",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:271",
+     "src": "template",
+     "type": "tank",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:291",
+     "src": "template",
+     "type": "motor",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "template:298",
+     "src": "template",
+     "type": "tank",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:335",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:350",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:466",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:504",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:536",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:555",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:596",
+     "src": "template",
+     "type": "filter",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:6",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:7",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:8",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:9",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:10",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:11",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:12",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:13",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:14",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:15",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:16",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:17",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:18",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:19",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:20",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:21",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:22",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:23",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:24",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:25",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:26",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:27",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:28",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:29",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:30",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:31",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:32",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:33",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:34",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:35",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:36",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:37",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:38",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:39",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:40",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:41",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:42",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:43",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:44",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:45",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:46",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:47",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:48",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:49",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:50",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:51",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:52",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:53",
+     "src": "vlm",
+     "type": "motor",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:54",
+     "src": "vlm",
+     "type": "motor",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:55",
+     "src": "vlm",
+     "type": "motor",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:56",
+     "src": "vlm",
+     "type": "motor",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:57",
+     "src": "vlm",
+     "type": "motor",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:68",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:69",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "vlm:70",
+     "src": "vlm",
+     "type": "heater",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [
+    {
+     "key": "s3:0",
+     "status": "Exclude",
+     "rule": "R07",
+     "verdict": "wrong"
+    }
+   ],
+   "missed": null
+  },
+  {
+   "region": "S2_r2",
+   "drawing": "S2",
+   "boxes": [
+    {
+     "key": "template:12",
+     "src": "template",
+     "type": "tank",
+     "score": 0.74,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:16",
+     "src": "template",
+     "type": "tank",
+     "score": 0.74,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:74",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:98",
+     "src": "template",
+     "type": "motor",
+     "score": 0.7,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "template:103",
+     "src": "template",
+     "type": "tank",
+     "score": 0.69,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:170",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:233",
+     "src": "template",
+     "type": "tank",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:251",
+     "src": "template",
+     "type": "tank",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:258",
+     "src": "template",
+     "type": "tank",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:317",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:321",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:336",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:364",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:366",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:384",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:456",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:542",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:592",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [],
+   "missed": null
+  },
+  {
+   "region": "S5_r1",
+   "drawing": "S5",
+   "boxes": [
+    {
+     "key": "rfdetr:0",
+     "src": "rfdetr",
+     "type": "unsupported",
+     "score": 0.94,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:1",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.94,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:3",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.92,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:9",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.81,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:10",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.79,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:11",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.77,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:12",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.75,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:13",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.75,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:14",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.73,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:17",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.7,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:21",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:22",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:24",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:26",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:29",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.62,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:31",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.58,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:32",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.58,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:33",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.58,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:36",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.56,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:39",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.51,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:40",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.51,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:43",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.51,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:45",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.5,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:46",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.48,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:47",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.48,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:53",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.44,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:55",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.41,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:56",
+     "src": "rfdetr",
+     "type": "field_instrument",
+     "score": 0.4,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:57",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.39,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:58",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.39,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:59",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.39,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:61",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.38,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:63",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.37,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:64",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.37,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:65",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.37,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:67",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.37,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:68",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.37,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:71",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.35,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:72",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.34,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:74",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:75",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.32,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:76",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.31,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "template:3",
+     "src": "template",
+     "type": "tank",
+     "score": 0.76,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:91",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:93",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:212",
+     "src": "template",
+     "type": "tank",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:222",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:230",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:234",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:261",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:269",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:277",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:303",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:329",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:335",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:357",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:394",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:440",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:445",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:453",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:477",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:479",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:0",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "vlm:1",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:2",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:3",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [],
+   "missed": null
+  },
+  {
+   "region": "S5_r2",
+   "drawing": "S5",
+   "boxes": [
+    {
+     "key": "template:18",
+     "src": "template",
+     "type": "tank",
+     "score": 0.73,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:38",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:68",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:74",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:79",
+     "src": "template",
+     "type": "tank",
+     "score": 0.71,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:95",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:137",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:177",
+     "src": "template",
+     "type": "tank",
+     "score": 0.68,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:275",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:289",
+     "src": "template",
+     "type": "tank",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:312",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:317",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:324",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:348",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:414",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:438",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:494",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:497",
+     "src": "template",
+     "type": "filter",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [],
+   "missed": null
+  },
+  {
+   "region": "S8_r1",
+   "drawing": "S8",
+   "boxes": [
+    {
+     "key": "rfdetr:4",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.9,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:6",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.9,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:8",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.89,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:19",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.75,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:22",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.73,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:26",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.68,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:32",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:33",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.59,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:50",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.53,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:52",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.53,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:53",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.53,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:65",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.46,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:78",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.4,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:79",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.39,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:82",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.39,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:85",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.38,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:86",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.38,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:91",
+     "src": "rfdetr",
+     "type": "field_instrument",
+     "score": 0.37,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:92",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.37,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:99",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.36,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:100",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.36,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:101",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.36,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:103",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.35,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:117",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.33,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:120",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.32,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:133",
+     "src": "rfdetr",
+     "type": "actuated_valve",
+     "score": 0.31,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:134",
+     "src": "rfdetr",
+     "type": "field_instrument",
+     "score": 0.31,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:135",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.3,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:141",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.3,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "template:181",
+     "src": "template",
+     "type": "filter",
+     "score": 0.67,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:184",
+     "src": "template",
+     "type": "tank",
+     "score": 0.67,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "template:192",
+     "src": "template",
+     "type": "filter",
+     "score": 0.66,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:217",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:218",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:224",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:228",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:229",
+     "src": "template",
+     "type": "tank",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:234",
+     "src": "template",
+     "type": "filter",
+     "score": 0.65,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:243",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:244",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:248",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:260",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:268",
+     "src": "template",
+     "type": "tank",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:367",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:376",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:381",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:422",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:446",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:465",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:0",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:1",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "vlm:4",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:7",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:8",
+     "src": "vlm",
+     "type": "motor",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:9",
+     "src": "vlm",
+     "type": "heat_exchanger",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [],
+   "missed": null
+  },
+  {
+   "region": "S8_r2",
+   "drawing": "S8",
+   "boxes": [
+    {
+     "key": "rfdetr:0",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.92,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:1",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.92,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:5",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.9,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:10",
+     "src": "rfdetr",
+     "type": "terminal_box",
+     "score": 0.84,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:12",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.82,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:14",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.78,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:18",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.75,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:21",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.73,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:23",
+     "src": "rfdetr",
+     "type": "pipe_fitting",
+     "score": 0.7,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:30",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.63,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:38",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.58,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:39",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.57,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:45",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.55,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:49",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.53,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:51",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.53,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:59",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.48,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:60",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.48,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:61",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.48,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:66",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.45,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:67",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.44,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:74",
+     "src": "rfdetr",
+     "type": "check_valve",
+     "score": 0.4,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:81",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.39,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:87",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.38,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:88",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.38,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:97",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.36,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:105",
+     "src": "rfdetr",
+     "type": "manual_valve",
+     "score": 0.35,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "rfdetr:118",
+     "src": "rfdetr",
+     "type": "panel_instrument",
+     "score": 0.33,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:137",
+     "src": "rfdetr",
+     "type": "relief_device",
+     "score": 0.3,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "rfdetr:140",
+     "src": "rfdetr",
+     "type": "field_instrument",
+     "score": 0.3,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "template:21",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:32",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:42",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:59",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:67",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "template:72",
+     "src": "template",
+     "type": "tank",
+     "score": 0.7,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:255",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:263",
+     "src": "template",
+     "type": "filter",
+     "score": 0.64,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:323",
+     "src": "template",
+     "type": "filter",
+     "score": 0.63,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": true
+    },
+    {
+     "key": "template:358",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:361",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:365",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:369",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:380",
+     "src": "template",
+     "type": "filter",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:385",
+     "src": "template",
+     "type": "tank",
+     "score": 0.62,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:416",
+     "src": "template",
+     "type": "filter",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:431",
+     "src": "template",
+     "type": "tank",
+     "score": 0.61,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "template:478",
+     "src": "template",
+     "type": "tank",
+     "score": 0.6,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:2",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:3",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:5",
+     "src": "vlm",
+     "type": "pump",
+     "score": 1.0,
+     "shown": true,
+     "wrong": false,
+     "real_symbol": true
+    },
+    {
+     "key": "vlm:6",
+     "src": "vlm",
+     "type": "tank",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    },
+    {
+     "key": "vlm:11",
+     "src": "vlm",
+     "type": "filter",
+     "score": 1.0,
+     "shown": true,
+     "wrong": true,
+     "real_symbol": false
+    }
+   ],
+   "stage3": [],
+   "missed": null
+  }
+ ]
+}

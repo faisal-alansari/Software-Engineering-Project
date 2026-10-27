@@ -363,3 +363,21 @@
 **Reason:** Gives clear, repeatable checks for every requirement and answers the professor's points 4 and 5, without presenting anything as a result before the system is built.
 
 **Outcome / Next Direction:** All evaluations run after implementation. The false-Exclude limit and the way to measure KKS accuracy stay open until after the professor discussion. The Phase 4 results show that the 60% target is at risk. Phase 8 (diagrams and final document) not started.
+
+### 2026-10-27 | Fixes After an External Review of the Architecture
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** An independent review of the Phase 8 draft found design gaps and reproducibility problems. The owner asked for all of them to be fixed, except the open AI decisions that wait for the professor. The main changes:
+- "Not installed" text or a KKS–type conflict now sends even an already-decided item (for example a pump) to Review, instead of being ignored.
+- The 60% target must also be met on the marked equipment alone, so Excluding false detections cannot pass it.
+- The time-limit guard now always stops a stuck worker, even if the database is down.
+- An upload can now skip the AI, which the manual condition of the review study needs.
+- After restoring a database backup, a new check removes references to files that no longer exist.
+- The held-out set is 45 drawings, not about 43.
+
+**Reason:** These gaps would have made the design inconsistent or the validation hard to repeat.
+
+**Outcome / Next Direction:** The second validation was run again on a brand-new database after its two code fixes: all 10 tests passed. Phase 8 still awaits approval; the PDF and submission zip are not built yet.

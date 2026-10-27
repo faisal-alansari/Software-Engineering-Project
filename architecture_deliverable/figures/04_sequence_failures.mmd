@@ -21,8 +21,8 @@ sequenceDiagram
         U->>API: POST /drawings/{id}/retry (or /manual-review)
         API->>DB: T9: Failed → Queued + new job (or → In review, no items)
     else Step hangs beyond the 10-minute limit
-        W->>DB: watchdog: drawing → Failed "timed out"
-        W->>W: worker process exits (code 70)
+        W->>DB: watchdog: drawing → Failed "timed out"<br/>(if the database is down: heartbeat recovery after restart)
+        W->>W: worker process always exits (code 70)
         S->>W: restart worker
     else Worker crashes (kill -9)
         S->>W: restart worker

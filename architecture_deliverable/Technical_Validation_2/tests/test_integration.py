@@ -161,3 +161,18 @@ def test_database_down_returns_503(client, worker):
     up = client.get("/api/drawings").status_code
     assert down == 503 and up == 200
     METRICS["database_down"] = {"passed": True, "while_down": down, "after_restart": up}
+
+
+def test_watchdog_exits_even_if_status_update_fails(monkeypatch):
+    """Added after review: with the database down (or the drawing deleted) the watchdog must still
+    end the worker process, so a hung pipeline cannot keep the only worker busy."""
+    from tv2app import jobs
+
+    def db_down(*args):
+        raise RuntimeError("database unavailable")
+
+    exits = []
+    monkeypatch.setattr(jobs, "set_status", db_down)
+    monkeypatch.setattr(jobs.os, "_exit", exits.append)
+    jobs.Watchdog("drawing", 1)._expire("drawing")
+    assert exits == [70]

@@ -51,7 +51,7 @@
 
 - **Transactional deferral (Q2):** the API inserts the drawing rows with SQLAlchemy and defers each job with `process_drawing.configure(connection=<the same psycopg connection>).defer(...)`. Both are committed or rolled back together.
 - **Stalled jobs (Q3):** a job is stalled when its worker has sent no heartbeat for 30 s (`get_stalled_jobs`). The worker checks at startup and every 10 s, marks the drawing Failed ("worker stopped during processing") and closes the job as `failed`.
-- **Time limit (Q4):** a synchronous Python step cannot be interrupted safely from another thread. A watchdog timer therefore marks the drawing Failed ("timed out") when the limit expires and ends the worker process (exit code 70). The process supervisor restarts it, and stalled-job recovery closes the job. For the test the limit is 10 s instead of 600 s.
+- **Time limit (Q4):** a synchronous Python step cannot be interrupted safely from another thread. A watchdog timer therefore marks the drawing Failed ("timed out") when the limit expires and ends the worker process (exit code 70). The exit happens even if marking the drawing fails (database down or drawing deleted); heartbeat recovery then marks it Failed after the restart. The process supervisor restarts it, and stalled-job recovery closes the job. For the test the limit is 10 s instead of 600 s.
 
 ## 4. Commands (clean checkout)
 
@@ -63,6 +63,7 @@ cd architecture_deliverable/Technical_Validation_2
 uv sync
 PYTHONPATH=. uv run procrastinate --app=tv2app.jobs.app schema --apply
 PYTHONPATH=. uv run pytest tests -q -p no:cacheprovider        # Q1–Q5 -> results/tv2_scenarios.json
+# Another database or result file: TV2_DB=<name> TV2_RESULTS_FILE=<file>.json (prefix the two commands above)
 ```
 
 ```bash
@@ -127,6 +128,15 @@ Google Chrome 1600 × 1000 viewport, one page PNG in a react-konva `Image` plus 
 | Extended A1 at 300 DPI (largest GT sheet) | 14,046 × 7,017 (98.6 MP) | 120 | 8.8 ms | 0.93 GB | 0.49 GB | 1.99 GB |
 
 **Gate B: passed for every size** (renderer ≤ 0.93 GB ≤ 2 GB; ≥ 88 fps ≥ 30 fps). The first overview run includes one 858 ms warm-up frame.
+
+### 5.4 Re-run after the external review (`results/tv2_scenarios_rerun_2026-10-27.json`)
+
+An external code review on 2026-10-27 found two defects. Both were fixed, and the scenarios were run again:
+
+- **Fresh database:** the test fixture emptied the application tables before the API had created them, so the documented clean-checkout run failed on a new database. The fixture now creates the tables first. The re-run used a brand-new database (`pid_tv2_fresh`) following Section 4.
+- **Watchdog:** if marking the drawing Failed raised an error (database down or drawing deleted), the worker process was never ended, and a hung pipeline kept the only worker busy. The exit now always happens (`tv2app/jobs.py`), and a new test (`test_watchdog_exits_even_if_status_update_fails`) checks it.
+
+Result: **10 of 10 tests passed** (the 9 original scenarios and the new watchdog test) in 97 s. The original measurements in `tv2_scenarios.json` are kept unchanged.
 
 ## 6. Limitations
 

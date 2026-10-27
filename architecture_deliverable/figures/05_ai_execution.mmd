@@ -11,7 +11,7 @@ flowchart TB
     a["6 Tag association — SciPy Hungarian matching<br/>ambiguity margin 15%<br/><i>text budget 3 min</i>"]
     g{"7 Confidence gate<br/>score ≥ 0.60 and class mapped?"}
     s1["8 Stage 1 — type rules (C3 rule engine)"]
-    s2["9 Stage 2 — type + nearby text rules<br/>(only items still Review)"]
+    s2["9 Stage 2 — conflict checks on ALL items:<br/>not installed / optional, KKS–type conflict → Review<br/>+ text rules for items still Review"]
     s3["10 Stage 3 — geometric line tracing<br/>(scikit-image, skan; only items still Review)<br/><b>provisional — gate D5 failed</b><br/><i>budget 2 min</i>"]
     v["Pydantic validation of every step's output<br/>(invalid output = failure of that step)"]
     o(["11 PipelineResult + version set → C4 stores items<br/>drawing → In review → human review (Section C)"])
@@ -26,9 +26,8 @@ flowchart TB
     m --> t --> k --> a --> g
     g -- "yes" --> s1
     g -- "0.30–0.60 or unmapped (R22)" --> review
-    s1 -- "Include / Exclude: final initial decision" --> v
-    s1 -- "Review" --> s2
-    s2 -- "decided" --> v
+    s1 -- "all items (Include / Exclude / Review)" --> s2
+    s2 -- "decided, or Stage 1 decision kept" --> v
     s2 -- "still Review, needs context" --> s3
     s3 --> v
     v --> o

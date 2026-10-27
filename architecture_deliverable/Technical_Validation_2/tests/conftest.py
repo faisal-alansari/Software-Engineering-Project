@@ -12,11 +12,14 @@ import httpx
 import psycopg
 import pytest
 
+from tv2app.config import CONNINFO
+from tv2app.db import create_all
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+RESULTS_FILE = os.environ.get("TV2_RESULTS_FILE", "tv2_scenarios.json")
 PORT = 8765
 BASE = f"http://127.0.0.1:{PORT}"
-CONNINFO = "postgresql://localhost:5432/pid_tv2"
 ENV = {**os.environ, "PYTHONPATH": str(ROOT), "TV2_TEST_MODE": "1", "TV2_TIME_LIMIT_S": "10",
        "TV2_STALL_HEARTBEAT_S": "30"}
 METRICS = {}
@@ -65,6 +68,7 @@ class Worker:
 
 @pytest.fixture(scope="session", autouse=True)
 def stack():
+    create_all()    # on a fresh database the application tables must exist before they are emptied
     sql("truncate change_log, item, drawing, user_session cascade")
     sql("delete from procrastinate_jobs")
     sql("delete from procrastinate_workers")
@@ -82,7 +86,7 @@ def stack():
     worker.stop()
     api.terminate()
     api.wait()
-    (RESULTS / "tv2_scenarios.json").write_text(json.dumps(METRICS, indent=2, sort_keys=True))
+    (RESULTS / RESULTS_FILE).write_text(json.dumps(METRICS, indent=2, sort_keys=True))
 
 
 @pytest.fixture

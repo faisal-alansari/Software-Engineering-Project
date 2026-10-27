@@ -31,6 +31,7 @@ erDiagram
         uuid file_id FK
         int page_no "UNIQUE (file_id, page_no)"
         text status "Queued..Exported (CHECK)"
+        text processing_mode "ai | manual"
         bigint job_id "indexed"
         int render_dpi
         uuid latest_run_id FK

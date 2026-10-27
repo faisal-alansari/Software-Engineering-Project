@@ -132,6 +132,28 @@ The table records whether each criterion's required content is present and where
 
 **Zip:** `Architecture_Deliverable_Faisal_Alansari.zip` in the project root, excluded from Git. The expected size is about 3–6 MB, including the PDF.
 
-## 7. Decision Log (2026-10-27)
+## 7. Fixes After the External Review (2026-10-27)
+
+An independent review by Codex of commit `39cfc18` found 8 issues and 4 smaller inconsistencies. The owner asked for all of them to be fixed, except the open AI decisions, which wait for the professor discussion (failed AI gates, the false-Exclude limit OQ8, the KKS accuracy reference OQ30).
+
+| # | Finding | Fix | Where |
+|---|---|---|---|
+| R1 | "Not installed" text could not override a Stage 1 Include (for example a pump) | Conflict checks (R20/R31 not-installed text, R23 KKS–type conflict) run on every item. A conflicting Stage 1 decision goes to Review, never flips Include ↔ Exclude. | FR-06, A.5, D.6, Figure 5, G.4.1 |
+| R2 | The 60% metric could be reached by Excluding false detections | Acceptance also needs ≥ 60% correctly assisted on the marked equipment alone; the release gate checks both | A.7, G.4.2, G.2 |
+| R3 | The watchdog did not end the worker when marking the drawing failed | The exit always happens. New test; TV2 suite re-run on a brand-new database: 10/10 passed | `tv2app/jobs.py`, tests, TV2 README §5.4, B.4, C.7, H.4, I.2, Figure 4 |
+| R4 | The documented TV2 test run failed on a fresh database | The fixture creates the tables before emptying them; the database name comes from the configuration | `tests/conftest.py`, TV2 README |
+| R5 | TV1 not reproducible: the rule-development ID file was missing and model revisions were not pinned | Local data files documented (the ID file stays local because it contains drawing titles); exemplar selection and review verdicts copied into `results/` (IDs, boxes, verdicts only); `download_models.py` pins both revisions and checks the RF-DETR hash | TV1 README §4, `download_models.py`, `results/` |
+| R6 | Restoring a database dump could leave references to deleted files | New step `pid-admin reconcile` after any restore | G.1, G.2, H.5, Figure 9 |
+| R7 | The study's manual condition had no API path | `processing=manual` on upload: render only, no AI, then In review with no items; `drawing.processing_mode` column | C.3 (E1), C.6, E.3, G.4.4, Figure 7 |
+| R8 | Held-out count stated as about 43 | 45 held-out (39 GT + 6 ST) and 11 unmarked, as in the inventory | D.9, G.4.2 |
+| R9 | No way to reject a wrong OCR tag and leave KKS empty | `kks: ""` = explicitly no KKS | C.3, E.3 |
+| R10 | "End-to-end" timing omitted tag association and Stages 1–2 | Wording corrected to "full pipeline" with a footnote; these are pure-Python steps with a 0.5-min budget | D.10, I.1, OQ20, ADR-022, TV1 README |
+| R11 | NFR-07 said no drawing leaves the host, although browsers receive images | Reworded: processing and storage on the host; drawings leave it only to the user's own browser session on the local network | A.6 |
+
+Also fixed: the OWLv2 revision is now stated as pinned (`cfd3195`) in D.4. All changes appear in the report's "Changes During the Architecture Work" table.
+
+**Verification:** the TV2 suite ran on a new database (`pid_tv2_fresh`, dropped afterwards) and passed 10/10. The original `tv2_scenarios.json` is unchanged. PostgreSQL was stopped again afterwards. The changed TV1 script was syntax-checked but not run, to avoid re-downloading the models.
+
+## 8. Decision Log (2026-10-27)
 
 P8-D1 Mermaid + SVG/PNG · P8-D2 nine diagrams · P8-D3 clean final text + changes table · P8-D4 Markdown + PDF · P8-D5 zip without environments · P8-D6 no rubric map · P8-D7 title unchanged · P8-D8 to P8-D12 assistant proposals, for owner review.

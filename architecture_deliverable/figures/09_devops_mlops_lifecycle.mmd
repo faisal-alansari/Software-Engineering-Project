@@ -17,7 +17,7 @@ flowchart TB
     tag["Tag demo-vX.Y"]
     deploy["Demo worktree at the tag<br/>pg_dump → alembic upgrade → make up<br/>→ /health 200"]
     mon["Monitoring (pid-admin metrics)<br/>p95 latency, queue wait, memory,<br/>failures, Review / correction rates"]
-    rb["Rollback<br/>previous tag + its config +<br/>pg_restore of the dump"]
+    rb["Rollback<br/>previous tag + its config +<br/>pg_restore of the dump +<br/>pid-admin reconcile (DB ↔ files)"]
 
     fb -- "git push" --> ci -- "green" --> main --> local
     cand --> dev --> heldout

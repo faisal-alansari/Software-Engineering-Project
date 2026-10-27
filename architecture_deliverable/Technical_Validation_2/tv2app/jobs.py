@@ -31,8 +31,12 @@ class Watchdog:
         self._timer.daemon = True
 
     def _expire(self, drawing_id):
-        set_status(drawing_id, "Failed", "timed out")
-        os._exit(70)
+        try:
+            set_status(drawing_id, "Failed", "timed out")
+        except Exception:
+            pass    # database down or drawing deleted: heartbeat recovery marks it Failed after restart
+        finally:
+            os._exit(70)
 
     def __enter__(self):
         self._timer.start()

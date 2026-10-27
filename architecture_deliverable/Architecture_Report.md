@@ -143,7 +143,7 @@ Upload → Queued → Processing → In review → Approved (verified) → Expor
 | FR-03 | Processing runs in the background. The user sees the job status: Queued, Processing, Done, or Failed with a message. | Proposal |
 | FR-04 | Detect equipment, with type, bounding box and confidence for each item. | Proposal |
 | FR-05 | Extract KKS/tag text and associate it with items where feasible. Store the OCR value and its confidence. | Proposal |
-| FR-06 | Apply progressive selection: Stage 1 type rules, then Stage 2 nearby text/OCR, then Stage 3 context-aware method. Only items still in Review move to the next stage. A later stage never overturns an earlier Include or Exclude. Unresolved items stay Review. | Professor feedback (point 4) |
+| FR-06 | Apply progressive selection: Stage 1 type rules, then Stage 2 nearby text/OCR, then Stage 3 context-aware method. Only items still in Review move to the next stage. A later stage never turns an earlier Include into Exclude or the reverse. Conflict checks run on every item: "not installed"/"optional" text (R20/R31) or a KKS–type conflict (R23) moves an item already decided at Stage 1 to Review, with the reason. Unresolved items stay Review. | Professor feedback (point 4) |
 | FR-07 | Store and show, for every item, the initial system status, the deciding stage, the rule ID(s), and the reason or missing evidence. | New |
 | FR-08 | If Stage 2 or Stage 3 fails or is unavailable, the job still completes and affected items stay Review with the reason. Any AI failure ends in a controlled error or Review, never a crash. | Proposal; refined |
 | FR-09 | The user can change any item's status (Include↔Exclude, Review→Include, Review→Exclude). The initial system status is kept. | Proposal |
@@ -177,7 +177,7 @@ The table defines which decisions can be made from the equipment type alone and 
 
 | Item (rule) | Stage 1 | Stage 2 | Stage 3 | If still unresolved |
 |---|---|---|---|---|
-| Pump, tank, expansion tank, vessel, heater, heat exchanger/cooler (R02) | Include | – | – | – |
+| Pump, tank, expansion tank, vessel, heater, heat exchanger/cooler (R02) | Include | Conflict check: "not installed"/"optional" text or KKS–type conflict → Review (R20/R31, R23) | – | – |
 | Operating filter, strainer or purifier (R26) | Review | Include if text confirms an operating unit | – | Review |
 | Field instrument (R03) | Review: the symbol alone is not enough (see D.6) | Field codes (PT, LT, TT, FT, PI, TI, LI, FE, …) → Include. Controller, alarm or switch codes (PIC, FIC, PA, HOS, ZSC, GS, …) → Review (R24) | – | Review |
 | Confirmed DCS, logic or signal symbol (R01) | Exclude | – | – | Review if ambiguous |
@@ -211,7 +211,7 @@ Instrument symbols that are panel or auxiliary-panel mounted stay Review at Stag
 | NFR-04 | Background processing | AI jobs never block non-AI actions. Jobs beyond the safe parallel limit wait in a queue. | Decided; limit set in Phase 4: one worker (ADR-005) |
 | NFR-05 | Session isolation | 0 cross-session file, job or result mix-ups | Decided |
 | NFR-06 | Failure handling | 100% of AI and processing failures end in a controlled error or Review, and the application keeps running | Decided |
-| NFR-07 | Data locality | No drawing or result leaves the host machine. No external AI services are used. | Decided |
+| NFR-07 | Data locality | All processing and storage happen on the host machine. Drawings and results leave it only to the user's own browser session on the local network. No external AI services are used. | Decided |
 | NFR-08 | Retention | Automatic deletion after 7 days of inactivity; user deletion is immediate | Decided |
 | NFR-09 | Correctness | 100% of predefined status-update, annotation-synchronization and export (Include-only) tests pass | Decided |
 | NFR-10 | Traceability | 100% of results record the model, rule-set and configuration versions | Decided |
@@ -228,7 +228,7 @@ Instrument symbols that are panel or auxiliary-panel mounted stay Review at Stag
   - Some items are clearly supported by the criteria but unmarked in the annotation, such as an unmarked pump. These are reported separately as annotation discrepancies. They are not hidden and not relabelled.
 - **Held-out set:** about 40–50 drawing pairs. The 13 pairs used to develop the updated criteria are excluded and are used only for rule development and regression tests.
 - **Metrics:**
-  - correctly assisted equipment cases, with a target of at least 60% for the final progressive system,
+  - correctly assisted equipment cases, with a target of at least 60% for the final progressive system, both over all evaluated items and over the marked equipment alone (G.4.2),
   - false Include rate, false Exclude rate and Review rate,
   - detection precision and recall,
   - OCR/KKS accuracy and tag-association accuracy, where implemented.
@@ -297,7 +297,7 @@ The detailed evaluation design, including metric definitions, the comparison and
 | OQ17 | `dimtri009` on real scans. *Phase 4:* valve precision 0.66, valve/instrument mark recall 0.48; fails on one ST style. Next step open. | Owner, after discussion with the course instructor |
 | OQ18 | Exact KKS pattern used in the company's drawings | Rule-engine implementation, from the 13 rule-development pairs |
 | OQ19 | *Closed (Phase 4):* both run in one process, but PaddlePaddle is too slow on this Mac; RapidOCR selected (ADR-019) | – |
-| OQ20 | *Closed (Phase 4):* A1 page 1.27 min end to end; separate A1 target of 7 min (NFR-03) | – |
+| OQ20 | *Closed (Phase 4):* A1 page 1.27 min for the full pipeline (D.10); separate A1 target of 7 min (NFR-03) | – |
 | OQ21 | Line-tracing reliability. *Phase 4:* not reliable (27% of marked valves Excluded; 1 of 8 rated decisions correct) | Owner, after discussion with the course instructor |
 | OQ22 | *Answered (Phase 4):* no usable text layer on the test drawings; the "≥ 20 words" rule must be replaced by a KKS-based rule at implementation | Implementation |
 | OQ23 | *Closed (Phase 6):* custom header and origin check on write requests (H.3) | – |
@@ -466,7 +466,7 @@ The following ADRs were accepted on 2026-10-26 in Phase 3. ADRs marked *provisio
 - *Alternatives:* fixed 200 DPI (small KKS text about 24 px high, risking OCR); native resolution (A1 pages of 124–175 MP).
 - *Rationale / trade-offs:* 3 mm text stays about 35 px high for OCR. A1 pages remain about 70 MP, so time per page (OQ20) and browser display (OQ12) are checked in Phase 4.
 - *Validation:* Technical Validation 1 timing on A3 and A1 pages; Phase 4 browser test.
-- *Phase 4 result:* confirmed — end-to-end 0.55–0.76 min per A3 page and 1.27 min per A1 page (9,935 × 7,017 px); the browser handles the full-resolution image (I.1, I.2).
+- *Phase 4 result:* confirmed — 0.55–0.76 min per A3 page and 1.27 min per A1 page (9,935 × 7,017 px); the browser handles the full-resolution image (I.1, I.2).
 
 The following ADRs were accepted on 2026-10-27 in Phase 6.
 
@@ -598,7 +598,7 @@ Endpoints, request/response schemas, timeouts, retries and error handling for th
 - **Status.** The drawing record is the only status shown to users. The job record is linked to it but internal.
 - **Workers.** One worker process (N = 1, set from Phase 4 measurements, OQ5), running one job at a time with models loaded once.
 - **Order.** First in, first out. Each session has at most one drawing Queued or Processing (FR-01), so sessions automatically take turns.
-- **Limits and failures.** 10 minutes per drawing; exceeded → Failed with "timed out". No automatic retry: the user chooses Retry or manual review (FR-21). A job interrupted by a crash or restart is detected through Procrastinate's worker heartbeat (at worker start and every 10 s) and its drawing is marked Failed (A4; 37 s in Phase 4). The time limit is enforced by a per-drawing watchdog that marks the drawing Failed and ends the worker process, which the process supervisor restarts (OQ10).
+- **Limits and failures.** 10 minutes per drawing; exceeded → Failed with "timed out". No automatic retry: the user chooses Retry or manual review (FR-21). A job interrupted by a crash or restart is detected through Procrastinate's worker heartbeat (at worker start and every 10 s) and its drawing is marked Failed (A4; 37 s in Phase 4). The time limit is enforced by a per-drawing watchdog that marks the drawing Failed and ends the worker process, which the process supervisor restarts (OQ10). The process always ends, even if marking the drawing fails (database down or drawing deleted); heartbeat recovery then marks it Failed after the restart.
 - **Cleanup.** An hourly worker task deletes sessions inactive for 7 days, with their files (FR-23).
 - **Capacity.** At most one page per session is waiting. With the measured 0.55–0.76 min (A3) and 1.27 min (A1) per page, the last of 6 users waits about 4.6 min (A3) or 7.6 min (A1), and the last of 10 users about 12.7 min (A1). These waits are calculated from the measurements (H.2).
 
@@ -675,7 +675,7 @@ Caller: C1 Web UI. Every endpoint can also return 503 and 500.
 
 | # | Method and path | Module | Request | Success response | Specific errors | Req. |
 |---|---|---|---|---|---|---|
-| E1 | `POST /files` | C2.2 | One `file`: a single-page PDF | 201 `{files: [FileOut]}`, with its one drawing Queued | 413, 415, 422, 409 `upload_in_progress`. A rejected upload stores nothing. | FR-01, FR-02 |
+| E1 | `POST /files` | C2.2 | One `file`: a single-page PDF; optional `processing` = `ai` (default) or `manual` | 201 `{files: [FileOut]}`, with its one drawing Queued | 413, 415, 422, 409 `upload_in_progress`. A rejected upload stores nothing. | FR-01, FR-02 |
 | E2 | `GET /files` | C2.2 | – | 200 `FileOut[]` | – | – |
 | E3 | `DELETE /files/{file_id}` | C2.6 | – | 204; queued jobs cancelled, rows and files deleted | 404 | FR-22 |
 | E4 | `GET /drawings` | C2.4 | – | 200 `{active, drawings: DrawingSummary[]}`; the UI polls while `active` is true | – | FR-03 |
@@ -712,7 +712,9 @@ Caller: C1 Web UI. Every endpoint can also return 503 and 500.
 - A `status` change sets `status_source = user`.
 - A `type` change keeps the detected type and runs rule Stages 1–2 for the new type in the API, using the item's stored text evidence. The result is applied with `status_source = resuggested`, together with its new rule ID and reason, and the user can change it. Stage 3 is not re-run, so a case that needs context becomes Review.
 - `bbox_px` keeps the original box.
-- `kks: null` clears the user value and falls back to the OCR value.
+- `kks: null` clears the user value and falls back to the OCR value. `kks: ""` (empty string) records that the item has no KKS: the OCR value is kept for traceability but not used, and the effective KKS is empty.
+
+**Manual uploads (`processing=manual`).** The job only renders the page images and stores no AI result. The drawing goes to In review with no detected items, and the reviewer adds every item with Manual Add. This is the manual condition of the review study (G.4.4), and a way to keep working when the AI pipeline is unavailable.
 - `hidden` ("Not equipment") hides or restores an item. It also removes user-added items; items are never hard-deleted.
 
 **Approval gate (E12):**
@@ -814,7 +816,7 @@ Users see only drawing states. The drawing row is the source of truth.
 |---|---|---|---|---|
 | – | Upload (E1) | Queued | API | All files valid; job deferred in the same transaction |
 | Queued | Job starts | Processing | Worker | Only if the drawing still exists and is Queued |
-| Processing | Pipeline done | In review | Worker | Items stored with versions (FR-25) |
+| Processing | Pipeline done | In review | Worker | Items stored with versions (FR-25); with `processing=manual`, render only and no items |
 | Processing | Exception, time-out or worker crash | Failed | Worker / recovery task | Error code and message |
 | Failed | Retry (E14) | Queued | API | New job and run attempt |
 | Failed | Manual review (E15) | In review | API | Page image must exist; no detected items |
@@ -840,7 +842,7 @@ Figure 4 (in C.8) shows these failures as a sequence.
 |---|---|---|
 | Invalid upload | 413/415/422; nothing stored | TV2 |
 | Pipeline exception | Drawing Failed; no automatic retry; the user retries or reviews manually | TV2 |
-| Step hangs | Watchdog marks the drawing Failed and ends the worker; the supervisor restarts it | TV2 (9.79 s for a 10 s limit) |
+| Step hangs | Watchdog marks the drawing Failed and always ends the worker, even if the database is down; the supervisor restarts it | TV2 (9.79 s for a 10 s limit; exit with the database down tested after the review, I.2) |
 | Worker crash | Heartbeat recovery marks the drawing Failed after restart | TV2 (37 s) |
 | Stage 2 or 3 fails or runs out of time | Job succeeds; affected items stay Review with a reason | D.7 |
 | Approval with Review items | 409 `approval_blocked` with the item IDs | Design |
@@ -940,7 +942,7 @@ The budgets fit inside the 10-minute job limit (ADR-004). The NFR-03 target of a
 | Role | Model / algorithm | Version / revision | Runtime | Input → output |
 |---|---|---|---|---|
 | Valve, fitting, instrument detection | `dimtri009/rfdetr-pid-detector` (RF-DETR Base, EMA checkpoint, 128 MB) | Hugging Face `bc41b7c`; `rfdetr` 1.11 | PyTorch 2.14, Apple MPS with CPU fallback | 3-channel tile → boxes, class ID, score |
-| Major-equipment detection | OWLv2 `google/owlv2-base-patch16-ensemble`, image-guided | Revision pinned at implementation; `transformers` 5.21 | PyTorch 2.14, MPS | 960 px tile + example crop → boxes, similarity score |
+| Major-equipment detection | OWLv2 `google/owlv2-base-patch16-ensemble`, image-guided | Revision `cfd3195` (pinned); `transformers` 5.21 | PyTorch 2.14, MPS | 960 px tile + example crop → boxes, similarity score |
 | Example library | 24 crops (pump 5, motor 4, tank 4, filter 5, heater 3, heat exchanger 3) from the unmarked drawings, chosen by the AI assistant with the owner's permission | `exemplars_v1-e463b403e316` | – | – |
 | Text layer | PyMuPDF `get_text("words")` | 2.0 | CPU | PDF page → words with boxes |
 | OCR | PP-OCRv5 mobile detection and recognition through RapidOCR (ONNX) | RapidOCR 3.10, ONNX Runtime 1.31 | CPU | Tile (0° and 90°) → polygons, text, score |
@@ -1015,11 +1017,13 @@ Types with no detector (other relief/safety valves, solenoid and motor-operated 
 | Stage | Evidence | Rules decided |
 |---|---|---|
 | 1. Type | Project type, score | R02, R05 Include; R12 Exclude; R16/R17 no record; R01 only for confirmed DCS symbols; all instruments and everything else Review |
-| 2. Type + nearby text | Linked text (score ≥ 0.80) | R03 Include (field codes such as PT, LT, TT, FT); R24 Review (controller, alarm, switch codes); R20/R31 "not installed" → Exclude; R26 Include if text confirms an operating unit; R23 Review on KKS–type conflict |
+| 2. Type + nearby text | Linked text (score ≥ 0.80) | **Conflict checks on every item, including Stage 1 decisions:** "not installed"/"optional" text (R20/R31) or a KKS–type conflict (R23) → Review. **Items still Review:** R03 Include (field codes such as PT, LT, TT, FT); R24 Review (controller, alarm, switch codes); R20/R31 "not installed" → Exclude; R26 Include if text confirms an operating unit; R23 Review on KKS–type conflict |
 | 3. Context | Line-tracing evidence | R04 Include; R06 Exclude; R07 Exclude; R08/R10 Include only if the role is established; otherwise Review |
 | Engineer | – | R11, R23, R25, R27, R28, R29, R30: always Review |
 
 **Instrument handling (owner's decision, 2026-10-26).** Instrument symbols stay Review at Stage 1, because a Stage 1 Include could never be moved to Review by a controller code read at Stage 2 (FR-06). Stage 2 decides from the code in the bubble.
+
+**Rule precedence.** No stage ever turns an Include into an Exclude or the reverse on its own. Stage 2's conflict checks are the only rules that act on items already decided at Stage 1, and they can only send an item to Review. For example, a pump (R02, Include at Stage 1) with "NOT INSTALLED" next to it becomes Review with the reason "not-installed text conflicts with the type rule", and the user decides. For items still in Review, "not installed" text gives Exclude (R20/R31) as in A.5.
 
 #### D.6.1 Stage 3: geometric line tracing (provisional)
 
@@ -1071,11 +1075,11 @@ Cases needing context are the R04/R06/R07/R09 manual-valve rows and the R08/R10 
 
 | Set | Drawings | Use | Never used for |
 |---|---|---|---|
-| Pairs whose annotated copy has no marks (4 GT + 9 ST) | 13 | Example crops; Phase 4 test drawings | Evaluation |
+| Pairs whose annotated copy has no marks (2 GT + 9 ST) | 11 | Example crops; Phase 4 test drawings | Evaluation |
 | Rule-development pairs (3 GT + 10 ST) | 13 | Rule regression tests; threshold tuning; Technical Validation 1 test drawings (owner's decision) | Held-out results |
-| Remaining marked pairs (about 37 GT + 6 ST) | ~43 | Held-out evaluation only | Tuning, example crops, thresholds |
+| Remaining marked pairs (39 GT + 6 ST) | 45 | Held-out evaluation only | Tuning, example crops, thresholds |
 
-*Phase 4 note:* a script found 11 of the 13 pairs whose annotated copy has no marks (no annotation objects); the example library was taken from them. Technical Validation 1 used five rule-development pairs because their marks give a reference.
+*Phase 4 note:* the owner first counted 13 unmarked pairs. The inventory script found that 2 of the GT pairs do have marks, so 11 pairs are unmarked and 45 are held out (`Technical_Validation_1/results/inventory.json`). The example library was taken from the 11 unmarked pairs. Technical Validation 1 used five rule-development pairs because their marks give a reference.
 
 Example crops are confidential: they stay in the local data directory, and only their manifest (class, source drawing, box, DPI, SHA-256) is kept in Git. A change of the example library is versioned and evaluated like a model change.
 
@@ -1087,8 +1091,10 @@ The measured values (one process, models loaded once, RapidOCR mobile) replace t
 |---|---|
 | Model loading | 10.8 s; 1.1 GB after loading |
 | Peak memory per worker | 4.4 GB (limit 24 GB, NFR-12) |
-| A3 page at 300 DPI (17 MP), end to end | 0.55–0.76 min (render 0.1–0.2 s, RF-DETR 0.5–0.9 s, OWLv2 5.4–5.9 s, OCR 26–39 s, Stage 3 0.3–0.6 s) |
-| A1 page at 300 DPI (70 MP), end to end | 1.27 min (OCR 52.5 s, OWLv2 18.1 s, Stage 3 3.3 s) |
+| A3 page at 300 DPI (17 MP), full pipeline* | 0.55–0.76 min (render 0.1–0.2 s, RF-DETR 0.5–0.9 s, OWLv2 5.4–5.9 s, OCR 26–39 s, Stage 3 0.3–0.6 s) |
+| A1 page at 300 DPI (70 MP), full pipeline* | 1.27 min (OCR 52.5 s, OWLv2 18.1 s, Stage 3 3.3 s) |
+
+\* Rendering, both detectors, OCR and Stage 3. KKS parsing, tag association and rule Stages 1–2 were not part of the timing run. They are pure-Python steps with a 0.5-minute budget (D.3), so the measured totals cover the heavy steps, not every step.
 | Two workers in parallel | 1.58–1.67 × slower per page → one worker (ADR-005) |
 | RF-DETR on MPS vs CPU | 0.4–1.9 s vs 2.2–9.0 s per page |
 
@@ -1175,10 +1181,10 @@ The root paths and their environment variables are set in F.3.
 |---|---|---|
 | `user_session` | `id`, `token_hash` (SHA-256 of the cookie token), `created_at`, `last_activity` | UNIQUE `token_hash`; index `last_activity` (cleanup) |
 | `source_file` | `id`, `session_id`, `original_name` (metadata only), `stored_path`, `sha256`, `size_bytes`, `page_count`, `uploaded_at` | Index `session_id` |
-| `drawing` | `id`, `session_id`, `file_id`, `page_no`, `status`, `error_code`, `error_message`, `job_id`, `render_dpi`, `width_px`, `height_px`, image paths and hashes, `overview_scale`, `latest_run_id`, `created_at`, `updated_at` | CHECK `status` in the six states; UNIQUE (`file_id`, `page_no`); index (`session_id`, `status`) for polling; index `job_id` for stalled-job recovery |
+| `drawing` | `id`, `session_id`, `file_id`, `page_no`, `status`, `error_code`, `error_message`, `processing_mode` (`ai` / `manual`), `job_id`, `render_dpi`, `width_px`, `height_px`, image paths and hashes, `overview_scale`, `latest_run_id`, `created_at`, `updated_at` | CHECK `status` in the six states; CHECK `processing_mode`; UNIQUE (`file_id`, `page_no`); index (`session_id`, `status`) for polling; index `job_id` for stalled-job recovery |
 | `version_set` | `detector`, `major_detector`, `exemplars`, `ocr`, `rule_set`, `config`, `pipeline_code` (each `identifier@revision#sha256`), `set_hash` | UNIQUE `set_hash`; shared by runs with identical versions |
 | `pipeline_run` | `id`, `drawing_id`, `attempt`, `version_set_id`, `status` (running / succeeded / failed), `started_at`, `finished_at`, `timings`, `skipped_steps` (jsonb), `error`, `result_path`, `result_sha256` | UNIQUE (`drawing_id`, `attempt`) |
-| `item` | `id`, `drawing_id`, `pipeline_run_id`, `source`, `detected_type`, `corrected_type`, `score`, `bbox_original`, `bbox_user`, `kks_ocr`, `kks_ocr_score`, `kks_ambiguous`, `kks_user`, `tag_bbox`, `text_evidence` (jsonb, used to re-suggest), `initial_status`, `initial_stage`, `initial_rule_ids`, `initial_reason`, `initial_missing_evidence`, `status`, `status_source`, `stage`, `rule_ids`, `reason`, `missing_evidence`, `rule_set_version`, `hidden`, `changed_by_user`, timestamps | CHECK user-added items are never Review; CHECK detected items have an original box and an initial status; partial index (`drawing_id`, `status`) WHERE NOT `hidden` (approval gate, counts) |
+| `item` | `id`, `drawing_id`, `pipeline_run_id`, `source`, `detected_type`, `corrected_type`, `score`, `bbox_original`, `bbox_user`, `kks_ocr`, `kks_ocr_score`, `kks_ambiguous`, `kks_user` (empty string = explicitly no KKS), `tag_bbox`, `text_evidence` (jsonb, used to re-suggest), `initial_status`, `initial_stage`, `initial_rule_ids`, `initial_reason`, `initial_missing_evidence`, `status`, `status_source`, `stage`, `rule_ids`, `reason`, `missing_evidence`, `rule_set_version`, `hidden`, `changed_by_user`, timestamps | CHECK user-added items are never Review; CHECK detected items have an original box and an initial status; partial index (`drawing_id`, `status`) WHERE NOT `hidden` (approval gate, counts) |
 | `change_log` | `id`, `item_id`, `drawing_id`, `field` (created / status / bbox / type / kks / hidden), `old_value`, `new_value` (jsonb), `at` | Index `item_id`; index (`drawing_id`, `at`) for counters and study timing |
 | `drawing_event` | `id`, `drawing_id`, `kind` (queued, processing_started, failed, retried, manual_review, review_opened, approved, reopened, exported), `details` (jsonb: acknowledgements, error code), `at` | Index (`drawing_id`, `at`) |
 | `export` | `id`, `drawing_id`, `kind`, `status` (current / outdated), `file_path` (null once outdated), `file_name`, `sha256`, `size_bytes`, `item_count`, `csv_layout_version`, `created_at`, `outdated_at` | UNIQUE (`drawing_id`, `kind`) WHERE `status = 'current'` |
@@ -1390,7 +1396,7 @@ DevOps covers how software changes (code, database schema, UI) are tested and re
 | Continuous integration | GitHub Actions (ADR-028) | On every push and pull request: ruff, mypy, pytest with a PostgreSQL 18 service container, UI lint and build. AI outputs are mocked and only synthetic PDFs are used, so no drawing, crop or model leaves the laptop. |
 | Local-only checks | pytest and the evaluation harness (C9) | AI pipeline smoke test, held-out evaluation, performance and multi-user tests. These need confidential data, the GPU and the model files. |
 | Process management | supervisord | F.1 |
-| Operations | `pid-admin` | `status`, `metrics`, `delete-session <id>`, `purge-all`, `check-models`, `download-models`, `db-dump` |
+| Operations | `pid-admin` | `status`, `metrics`, `delete-session <id>`, `purge-all`, `check-models`, `download-models`, `db-dump`, `reconcile` (database ↔ files, after a restore) |
 
 ### G.2 Release and Rollback
 
@@ -1412,7 +1418,7 @@ DevOps covers how software changes (code, database schema, UI) are tested and re
 | Check | Required for |
 |---|---|
 | CI passes and all local tests pass | Every release |
-| Held-out evaluation: correctly assisted cases not lower and false-Exclude rate not higher than the current release (metrics in G.4.2) | Any change to a model, exemplar library, threshold, configuration, preprocessing or rule set |
+| Held-out evaluation: correctly assisted cases (over all items and on marks only) not lower, and false-Exclude rate not higher, than the current release (metrics in G.4.2) | Any change to a model, exemplar library, threshold, configuration, preprocessing or rule set |
 | Time per page and peak memory within NFR-03 and NFR-12 | Any change to the AI pipeline |
 | Smoke test: one drawing from upload to export, and `/health` returns 200 | Every release |
 | Owner's approval, recorded in the tag message | Every release |
@@ -1421,7 +1427,11 @@ DevOps covers how software changes (code, database schema, UI) are tested and re
 1. `make down`.
 2. Check out the previous tag in the demo worktree. Its configuration, rule set and model manifest come with it.
 3. If the schema changed, restore the pre-migration dump (or run the Alembic downgrade).
-4. `make up`.
+4. Run `pid-admin reconcile`, because session files are not part of the dump. Files may have been deleted after the dump was taken. The command:
+   - deletes files and sessions whose original PDF is missing (T10)
+   - marks export records whose file is missing as outdated
+   - removes files that have no database row
+5. `make up`.
 
 Earlier model revisions stay in the shared model folder, so rolling back needs no download.
 
@@ -1467,7 +1477,7 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 
 | Level | What is tested | Tool / where | Pass criterion |
 |---|---|---|---|
-| Unit | Every rule-table row (A.5), Stages 1–2, "later stages never overturn", re-suggestion; state machine and approval gate; item lifecycle; KKS parser; tag association; pixel ↔ PDF-point conversion incl. rotation; CSV and annotated-PDF content; upload validation; configuration and manifest checks | pytest; CI | All pass; every rule row, state transition and error code has a test; ≥ 80% line coverage for C2 and C3 |
+| Unit | Every rule-table row (A.5), Stages 1–2, no Include↔Exclude flip by a later stage, conflict checks on Stage 1 decisions, re-suggestion; state machine and approval gate; item lifecycle; KKS parser; tag association; pixel ↔ PDF-point conversion incl. rotation; CSV and annotated-PDF content; upload validation; configuration and manifest checks | pytest; CI | All pass; every rule row, state transition and error code has a test; ≥ 80% line coverage for C2 and C3 |
 | Integration | Transactions T1–T10 (E.4); atomic upload and job deferral; file/row ordering; worker with a mocked pipeline incl. skipped stages → Review; cleanup task; heartbeat recovery | pytest + PostgreSQL 18; CI | All pass; no orphan rows |
 | API contract | Endpoints E1–E22, every error code (C.2), idempotency by state, change logging; OpenAPI schema snapshot | pytest; CI | All pass; schema changes intentional |
 | Workflow (end-to-end) | Upload → review edits (status, Manual Add, box, type, KKS, Not equipment) → blocked and successful approval → three exports → reopen; failed drawing → retry / manual review; Delete my data | Playwright (Chromium, WebKit); CI with mocked AI, local with the real worker | All pass; preview equals stored state after each step (FR-16) |
@@ -1490,7 +1500,7 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 | FR-01, FR-02 | Unit (upload validation); API (E1 codes, `upload_in_progress`); E2E |
 | FR-03 | Integration (states); E2E (polling) |
 | FR-04, FR-05 | AI smoke; held-out evaluation (detection recall, KKS) |
-| FR-06, FR-07, FR-08 | Unit (rule engine, no overturn); integration (Stage 2/3 skipped → Review); held-out evaluation |
+| FR-06, FR-07, FR-08 | Unit (rule engine, no flip, conflict checks); integration (Stage 2/3 skipped → Review); held-out evaluation |
 | FR-09 to FR-15 | Unit (item lifecycle); API (E9–E11); E2E |
 | FR-16 | E2E (preview equals stored state after each step) |
 | FR-17 to FR-19, FR-21 | Unit (state machine, gate); API (E12–E15); E2E |
@@ -1511,7 +1521,7 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 
 #### G.4.2 AI Evaluation
 
-**Dataset.** `eval_set_v1` is the held-out pairs of D.9: about 43 drawings, roughly 37 GT and 6 ST.
+**Dataset.** `eval_set_v1` is the held-out pairs of D.9: 45 drawings (39 GT and 6 ST).
 - It is frozen as a manifest of drawing IDs before any run.
 - It never includes the 13 unmarked pairs or the 13 rule-development pairs.
 - Nothing is tuned on it.
@@ -1540,7 +1550,7 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 |---|---|
 | **Correctly assisted cases** | (Correct Include + Correct Exclude) ÷ \|N\|; **target ≥ 60% for the final system P** |
 | False Include, false Exclude, Review and missed rates | The outcome's count ÷ \|N\|. False Exclude and missed are also reported ÷ \|M\|. |
-| Correctly assisted on marks only | Correct Include ÷ \|M\| (shown next to the headline, so that Excluding non-equipment detections cannot inflate the result) |
+| **Correctly assisted on marks only** | Correct Include ÷ \|M\|; **target ≥ 60% for P as well**. Without it, a system that misses real equipment but Excludes many false detections could pass the headline figure (100 marks missed + 200 false detections Excluded = 66.7%). |
 | Detection recall / precision | Matched marks ÷ \|M\|, per mark type. Precision is estimated from an owner-reviewed random sample of 100 unmatched detections. |
 | Annotation discrepancies | False Includes that the owner judges clearly supported by the criteria. They are listed with their rule ID and still counted (A.7). |
 | False Excludes | By rule ID, equipment type and stage. Conflicts between a rule and the annotation (for example R06 on a marked isolation valve) are labelled, but still counted. |
@@ -1561,7 +1571,7 @@ Technical Validation 1 already used this format. Only numbers and drawing IDs ar
 5. Compute the metrics.
 6. Write the experiment record.
 
-Acceptance for P: correctly assisted ≥ 60%, false Excludes within the cap, and time and memory within target. The result is reported as measured, whether it passes or fails.
+Acceptance for P: correctly assisted ≥ 60% over all items **and** ≥ 60% on marks only, false Excludes within the cap, and time and memory within target. The result is reported as measured, whether it passes or fails.
 
 **Phase 4 evidence relevant to this target.** These were measured on 5 tuning drawings and are not predictions for the held-out set:
 - the detector found 48% of marked valves and instruments
@@ -1601,7 +1611,7 @@ If Stage 3 is replaced after the instructor discussion, A3 and P use the new ver
 | Participant | The project owner (classmates do not take part). Limitation: a single participant who built the system. |
 | Drawings | 10 from `eval_set_v1`, in two sets of 5, matched in pairs by style, size and mark count (±20%). The annotated copies are not opened beforehand. |
 | AI condition | Full system (P). The owner checks and corrects the AI results, uses Manual Add for missed items, approves and exports. |
-| Manual condition | Same system and screen with AI processing turned off. The owner adds every item with Manual Add, approves and exports. |
+| Manual condition | Same system and screen, uploaded with `processing=manual` (E1): the page is rendered but no AI runs. The owner adds every item with Manual Add, approves and exports. |
 | Order | One practice drawing per condition first. Then each matched pair has one drawing per condition, and the condition that goes first alternates (ABBA). At most two sittings. |
 | Total completion time | Upload → approval (includes the AI wait in the AI condition) |
 | Correction time | First `review_opened` → approval, i.e. hands-on checking and correcting time; reported with the number and kind of edits |
@@ -1705,7 +1715,7 @@ HTTPS with a self-signed certificate is the documented upgrade: one certificate 
 |---|---|---|---|---|
 | API process crashes | supervisord | Restart within seconds | Read `api.out.log` | None; the browser retries GETs (C.2) |
 | Worker crashes | supervisord; heartbeat check at restart | Restart; the interrupted drawing is marked Failed (37 s in TV2) | – | The user retries (FR-21) |
-| Page exceeds 10 minutes | Watchdog | Drawing Failed "timed out"; the worker exits and is restarted | Investigate if repeated | Retry or manual review |
+| Page exceeds 10 minutes | Watchdog | Drawing Failed "timed out" (or by heartbeat recovery if the database was down); the worker always exits and is restarted | Investigate if repeated | Retry or manual review |
 | PostgreSQL stops | `/health`; API errors | API returns 503; the worker waits and reconnects | `brew services restart postgresql@18` | Committed data is kept; unfinished edits are rolled back |
 | Disk nearly full | Metrics sampler (< 10 GB free) | Warning in `pid-admin metrics` | `purge-all` or free space | A full disk makes uploads fail cleanly (E.4) |
 | Laptop sleeps or reboots | Runbook (`caffeinate`); `pid-admin status` | Nothing starts until `make up` | `make up ENV=demo` | An interrupted page is marked Failed; a long sleep during a job can trigger the watchdog |
@@ -1718,7 +1728,7 @@ HTTPS with a self-signed certificate is the documented upgrade: one certificate 
 |---|---|---|
 | Session data | **None**, by design. It is temporary (7 days), the originals are the owner's, and a backup would keep confidential data beyond the retention rule. | The user uploads again |
 | Code, configuration, rules, manifests, experiment records | Private GitHub repository | Clone or check out a tag |
-| Database before a schema migration | `pid-admin db-dump` (`pg_dump -Fc`) to `~/pid-backups/<env>/`; the latest 3 are kept, and none older than 7 days | `pg_restore --clean` with the matching code tag (G.2) |
+| Database before a schema migration | `pid-admin db-dump` (`pg_dump -Fc`) to `~/pid-backups/<env>/`; the latest 3 are kept, and none older than 7 days | `pg_restore --clean` with the matching code tag, then `pid-admin reconcile` to remove references to files deleted after the dump (G.2) |
 | Model weights | Not needed: public and pinned | `pid-admin download-models` |
 | Exemplars and evaluation drawings | The owner's own copies | Copy back |
 
@@ -1786,7 +1796,7 @@ Confidentiality: drawings were processed only on the host; the deliverable conta
 | VLM probe (Qwen3.5-9B, 22 tiles) | Valid JSON on all tiles; 6/10 major marks hit; precision 5/78 = 0.064; 3.3–11.2 s per tile (max 22.1 s); 9.65 GB | D3: must beat the detectors | Does not → **ADR-018 confirmed** |
 | OCR | PaddleOCR/PaddlePaddle: 515 s text step per A3 page. RapidOCR server: 104–181 s (A3), 323 s (A1). RapidOCR mobile: 25–37 s (A3), 50 s (A1), 2.6 GB. Full KKS inside a mark: 0.567 (GT 100%, S2 4/89) | D4: coverage ≥ 0.60 and ≤ 3 min | **Failed on coverage**; time passes with mobile models |
 | Stage 3 line tracing | 29 of 70 valves decided; 13/48 marked valves Excluded (0.271); 1 of 8 rated decisions correct | D5: ≥ 0.70 correct, ≤ 0.10 marked Excluded | **Failed** |
-| End to end (one process) | A3 0.55–0.76 min; A1 1.27 min; peak 4.4 GB | T: A3 ≤ 3 min, A1 ≤ 7 min | **Passed** |
+| Full pipeline except the light pure-Python steps (one process, D.10) | A3 0.55–0.76 min; A1 1.27 min; peak 4.4 GB | T: A3 ≤ 3 min, A1 ≤ 7 min | **Passed** |
 | Two workers in parallel | 1.58–1.67 × slower per page; 2.9 GB each | M: ≤ 1.5 × and ≤ 24 GB | **N = 1** |
 | PyTorch + PaddlePaddle in one process | Works in both import orders | E | **Passed** |
 | Pixel ↔ PDF-point round trip | ≤ 0.085 px at 0/90/180/270° (first run's 7.2 px came from overlapping test markers; corrected and kept on record) | C: ≤ 1 px | **Passed** |
@@ -1852,6 +1862,12 @@ Confidentiality: drawings were processed only on the host; the deliverable conta
 - NFR-15 needs no separate export class for current drawings.
 - The single full-resolution image is enough on the host browser. The tile pyramid stays a fallback for weaker client machines.
 
+**Re-run after an external code review (2026-10-27).** The review found two defects in the TV2 code:
+- On a brand-new database, the test fixture emptied tables before the API had created them.
+- The watchdog did not end the worker if marking the drawing Failed raised an error, for example with the database down.
+
+Both were fixed. A new test checks the watchdog exit with the database unavailable. The full suite was run again on a brand-new database following the README: **10 of 10 tests passed** in 97 s (`results/tv2_scenarios_rerun_2026-10-27.json`). The original measurements are unchanged.
+
 ### I.3 Environment and Exact Versions
 
 | Item | TV1 | TV2 |
@@ -1906,7 +1922,7 @@ Each row links an item of the submitted proposal (section number in brackets) to
 | Upload of scanned PDF or image files (§3, §6) | One single-page PDF per user at a time, ≤ 20 MB; no image files | A.4 (FR-01), C.3 (E1), ADR-010 | Narrowed: all department drawings are single-page PDFs; keeps the shared queue short |
 | Adding missed equipment was future work (§6) | Manual Add, box move/resize, "Not equipment", type correction with rule re-suggestion | A.4 (FR-10 to FR-13), C.3 (E9, E10) | Added (**FB-6**) |
 | KKS extraction optional, OCR only (§6) | Manual KKS entry or correction on any item; OCR value kept separately; missing KKS = approval warning | A.4 (FR-14), C.3, E.3 | Added (**FB-7**); what the VR team minimally needs is still open (OQ1) |
-| Optional VLM or topology analysis (§6) | Required progressive three-stage selection (type → text → context); later stages never overturn earlier decisions | A.4 (FR-06), A.5, D.6 | Changed from optional to required (**FB-4**) |
+| Optional VLM or topology analysis (§6) | Required progressive three-stage selection (type → text → context); later stages never flip an earlier Include or Exclude, and conflicting text sends it to Review | A.4 (FR-06), A.5, D.6 | Changed from optional to required (**FB-4**) |
 | Original equipment-selection criteria (§6) | Simplified updated draft; rule ID, reason and missing evidence stored per item; instrument symbols decided by their bubble code | A.5, A.4 (FR-07), D.6 | Refined after drawing analysis; still a draft needing engineering validation |
 | Approval when no Review items remain (§6) | Approval also needs acknowledged warnings (missed equipment, missing KKS); save for later; reopen with outdated exports | A.3, A.4 (FR-17 to FR-19), C.6 | Extended |
 | Annotated P&ID export (§3, §6) | Per-drawing annotated PDF, CSV of all items, CSV of Include items | A.4 (FR-20), C.3 | Extended |
@@ -1959,3 +1975,7 @@ Requirements and assumptions that changed after they were first approved. The bo
 | Drawing states (A.3) | Uploaded, Saved for later and Reopened as states | Six stored states; Reopen is an action | Phase 5 | Drawing and job are created together; every edit is saved immediately |
 | Queue order (B.4, ADR-004) | Per-session decreasing priority | First in, first out | Phase 6 | Each session has at most one waiting job |
 | Session cookie (ADR-008) | `HttpOnly; SameSite=Lax` | Unchanged, but cannot be `Secure` over plain HTTP; CSRF header added | Phase 6 | Plain HTTP on the local network |
+| Later stages vs earlier decisions (FR-06) | A later stage never changes an earlier Include or Exclude | Never flips Include ↔ Exclude, but conflict checks ("not installed", KKS–type conflict) send a Stage 1 decision to Review | Final review | A pump marked "not installed" would otherwise stay Include |
+| 60% acceptance (A.7, G.4.2) | Over all evaluated items | Over all items **and** over the marked equipment alone | Final review | Excluding false detections alone could otherwise reach 60% |
+| Upload (E1) | AI processing always runs | Optional `processing=manual`: render only, no AI | Final review | The manual condition of the review study needs it |
+| Data split (D.9) | 13 unmarked, about 43 held-out pairs | 11 unmarked, 45 held-out pairs | Final review | The inventory found marks on 2 GT pairs counted as unmarked |
