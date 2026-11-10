@@ -1,0 +1,17 @@
+Dear Faisal, 
+
+Great work. Please find the feedback on the proposal and I will be happy to discuss.  The score will be finalized after receiving Asif’s input and discussing it with you.
+
+1. This is a well-structured proposal addressing a genuine industrial engineering problem: identifying equipment in scanned Piping and Instrumentation Diagrams (P&IDs), determining which equipment belongs in a Virtual Reality (VR) project, and generating annotated drawings for engineering review. You demonstrate a good  understanding of software engineering, AI limitations, deployment, testing, and human oversight. Particularly positive is the recognition that AI should support engineering decisions rather than replace domain expertise.
+
+2. You correctly recognize that a candidate RF-DETR detector may not support critical classes such as pumps, tanks, vessels and heaters. This is an important technical observation rather than an assumption that a pretrained model will work
+
+3. I like your MLOps discussion as well e.g., your proposal includes Git versioning, model checkpoints, configuration tracking, evaluation datasets, experiment logs and rollback.
+
+4. You  propose an optional VLM or topology analysis, but this may actually be essential for resolving a substantial proportion of equipment-selection decisions. I suggest that you formally define which decisions can be made from equipment type alone and which require process context, neighboring symbols, piping connections or engineering metadata. You should compare three approaches: deterministic equipment-type rules, rules plus nearby textual information, and a context-aware method.
+
+5. I also suggest that you measure the actual engineering workflow i.e., compare manual review with AI-assisted review using the same or comparable drawings, and report total completion time, correction time, missed equipment, false exclusions and final output quality. You should establish whether the AI actually helps engineers work faster and more reliably.
+
+6. Section 6 acknowledges that the detector may miss equipment. You propose that users visually inspect drawings for missing items, but manually adding bounding boxes is considered future work. This creates a functional gap. The system allows users to change the status of detected items, but it does not clearly allow them to add an item that the detector failed to detect. As a result, the proposed review workflow cannot fully correct the most important class of detection error. I suggest that you implement a basic manual Add Equipment function. The user should be able to select a region on the drawing, create an equipment record, assign its type and status, and include it in the final annotation. This functionality may provide more practical value than adding a sophisticated VLM.
+
+7. The real engineering workflow depends on identifying equipment and its KKS/tag number. However, KKS extraction and tag association are optional in the minimum prototype and conditional in the full system. This raises an important question: can the resulting annotated P&ID be useful to the VR implementation team if equipment identities are missing or incorrectly associated? I suggest defining the minimum information required by the downstream VR workflow. If KKS is essential, the final system should support manual tag entry or correction even when automatic OCR fails.

@@ -393,3 +393,99 @@
 **Reason:** One picture file per diagram keeps the submission simple; the PDF was not needed.
 
 **Outcome / Next Direction:** The zip was built and checked (88 files, about 0.5 MB, no confidential files). Phase 8 still awaits approval.
+
+### 2026-11-08 | Per-Model Study on One Simple Drawing
+
+**Category:** Experiment
+
+**Status:** Planned
+
+**Summary:** The owner decided to study each AI model in the project on its own, by testing it on one simple P&ID, to see how accurate each one is (for example, how often the OCR reads the KKS numbers).
+
+**Reason:** The models did not work well in the Phase 4 tests, and it was not clear which model caused which errors.
+
+**Outcome / Next Direction:** How the study is run is being discussed. No tests run yet.
+
+### 2026-11-09 | OCR Tested Alone on G2 Against a KKS Answer Key
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** The first per-model test checked only the OCR on drawing G2 (Drainage System), against an answer key of 17 KKS boxes (14 equipment tags, 3 title-block system fields). The OCR found all 14 equipment tags and read every character correctly. 13 of 14 came out as one complete KKS; for the last one, both lines were read correctly but not joined, because the two lines are slightly offset. No wrong KKS was produced anywhere on the page.
+
+**Reason:** To see whether the OCR itself was responsible for the weak Phase 4 KKS result.
+
+**Outcome / Next Direction:** On G2, reading KKS is not the problem; the remaining gap is joining two-line tags. G2 was also a Phase 4 drawing, so this result is optimistic. The next models are still to be tested.
+
+### 2026-11-09 | RF-DETR Tested Alone on G2 Against a Symbol Answer Key
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** The valve/instrument detector was tested on G2 against an answer key of 9 valves and 4 instruments. With the Phase 4 settings it found 8 of 9 valves and none of the 4 instruments, with 4 false boxes. Image size turned out to matter: valves are found well on a sharper image, while instruments (larger round symbols) are only found on a smaller copy of the page. Running the detector twice (one setting for valves, one for instruments) found all 13 symbols with 2 false boxes. Fittings were not counted, and the detector labels all instruments as panel-mounted, which was not verified.
+
+**Reason:** To see whether the detector itself caused the weak Phase 4 detection result, and whether settings alone can improve it.
+
+**Outcome / Next Direction:** Promising, but the settings were chosen on this same drawing, so they must be confirmed on another drawing before they are trusted.
+
+### 2026-11-09 | RF-DETR Settings From G2 Checked on G3
+
+**Category:** Result
+
+**Status:** Inconclusive
+
+**Summary:** The two-pass detector settings tuned on G2 were checked on G3 (Fuel Oil System, page 5), using the department's 35 marks as a rough reference because G3 has no answer key yet. On G2 this rough reference gave the same numbers as the owner's answer key. On G3 the tuned settings found 17 of 21 valves and 5 of 9 instruments, against 18 of 21 and 3 of 9 with the Phase 4 settings. The gain seen on G2 mostly did not carry over.
+
+**Reason:** To check whether settings chosen on one drawing work on another.
+
+**Outcome / Next Direction:** Instruments remain the main weakness of the detector; valve detection is reasonable on both drawings. Settings should be chosen across several drawings, not one.
+
+### 2026-11-10 | Single Final Equipment-Selection Criteria
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The original criteria and the updated 31-rule draft were merged into one final version, `equipment_selection_criteria_final.md`, which is now the only criteria for the project. The project owner decided every conflict between the two versions. Main changes: relief and safety valves, physical field switches, sight glasses and hydraulic trip valves are Include. Check valves, terminal boxes, alarms/controllers and not-installed, optional or spare items are Exclude. Drain, vent and bypass valves are Exclude unless an operating role is clearly shown, even when actuated. Instrument isolation valves are Exclude with no GT exception. Motors and built-in heaters belong to their parent item. An item that would be Include but has no readable tag goes to Review. The equipment type is taken from the KKS code first, then from the symbol, and a disagreement goes to Review. Marks are one colour, around the tag block only. The criteria are no longer labelled as a draft.
+
+**Reason:** The two versions disagreed in many places, and the project needs one clear set of criteria with exactly one status for every item.
+
+**Outcome / Next Direction:** The two old criteria files are superseded and will be removed by the owner. The report, phase documents and validation code still use the old rules; the required updates are listed in `criteria_final_change_list.md` and are a separate step.
+
+### 2026-11-10 | Scope Change Considered: Public P&IDs With an LLM-Only Approach
+
+**Category:** Proposal
+
+**Status:** Proposed
+
+**Summary:** For the implementation phase, the owner is considering moving to the public P&ID folder (12 OPEN100 power-plant drawings and 500 synthetic drawings, each with a graph file of symbol boxes and connections) and using only an LLM to read each drawing, follow its connections and apply the final criteria. The owner is also considering marking around the equipment symbol instead of the tag. A sample check found no KKS tags in these drawings: OPEN100 uses ISA-style tags (e.g. PT, TE, TCV, PSV), and the synthetic tags are random.
+
+**Reason:** Public drawings can be shared and processed freely, and the implementation rubric is the next deliverable. The architecture deliverable is already graded and will not be changed.
+
+**Outcome / Next Direction:** Not decided. The LLM is not chosen yet, and LLM-only reading of a full drawing has not been tested.
+
+### 2026-11-10 | Use of the Two Public P&ID Sets Decided
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The 500 synthetic drawings will be used only to test whether an LLM can find the symbols, place their boxes and read the connections, checked against their graph files. The 12 OPEN100 drawings will be used to measure the actual Include/Exclude decisions made with the final criteria. The criteria file stays unchanged for now.
+
+**Reason:** The synthetic drawings have random tags and no pumps or tanks (none in all 500), so the criteria cannot be judged on them. They do provide exact symbol boxes and connections. OPEN100 contains real power-plant systems where the criteria apply.
+
+**Outcome / Next Direction:** The owner will first run LLM-only tests. Moving to an LLM-only approach is still a proposal until those tests are done.
+
+### 2026-11-10 | Five-Day Implementation Plan and Model Selection Approach
+
+**Category:** Decision
+
+**Status:** Planned
+
+**Summary:** The implementation deliverable will be completed in five days (11–15 November 2026), following `Implementation_Checklist.md`. Models will be tested through the API from the cheapest upward, and the weakest model that meets the agreed targets will be chosen. Accuracy, time per page and cost per page are recorded for each model.
+
+**Reason:** To avoid both an overpowered, costly model and a model too weak to give reliable results, and to finish everything the implementation rubric requires before the deadline.
+
+**Outcome / Next Direction:** Testing starts on 11 November.
