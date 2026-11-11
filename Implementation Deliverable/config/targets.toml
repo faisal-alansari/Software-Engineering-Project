@@ -1,0 +1,9 @@
+# Pass targets for the reading test, set before any model was run (2026-11-11).
+# A model passes only if it meets every target.
+
+symbol_recall = 0.85        # share of real symbols found (box overlap >= 50%)
+symbol_precision = 0.85     # share of found boxes that are real symbols
+class_accuracy = 0.90       # correct class among matched symbols
+connection_recall = 0.70    # share of real symbol-to-symbol connections found
+max_seconds_per_page = 180  # architecture target: 3 minutes per page
+max_cost_per_page = 0.10    # US dollars

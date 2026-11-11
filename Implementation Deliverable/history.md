@@ -501,3 +501,141 @@
 **Reason:** A detector trained on the synthetic drawings may not work as well on real drawings. Its training labels are also coarse ("valve", "instrumentation") and would need relabelling into the finer types the criteria require (e.g. actuated, relief, check). A detector would also cover only symbol finding. Tags, connections and decisions would still need separate components, and those performed poorly in the architecture tests.
 
 **Outcome / Next Direction:** An LLM-based approach is being tested instead, because one component may handle all of these steps.
+
+### 2026-11-11 | Model Reading Test Planned on Synthetic Drawings
+
+**Category:** Experiment
+
+**Status:** Planned
+
+**Summary:** Five models will be tested for reading drawings (finding symbols, placing boxes, reading tags and connections), all through one OpenRouter account, from cheapest to most expensive: Qwen3.5 Flash, GPT-6 Luna, Qwen3-VL-30B, Gemini 3.8 Flash, and Claude Sonnet 5.5 as a ceiling model on a few drawings only. The pass targets were set before any test: at least 85% of real symbols found, at least 85% of found boxes correct, at least 90% correct class, at least 70% of connections found, at most 3 minutes and $0.10 per page. The test drawings are a fixed random sample of the synthetic set.
+
+**Reason:** To choose the weakest model that still meets the targets, avoiding both overpaying and a model too weak to be reliable.
+
+**Outcome / Next Direction:** First a one-drawing trial with the cheapest model, then the full model ladder.
+
+### 2026-11-11 | Qwen3.5 Flash Fails the First Reading Trial
+
+**Category:** Result
+
+**Status:** Failed
+
+**Summary:** On one synthetic drawing (227, 189 symbols), the cheapest model, Qwen3.5 Flash, ran without errors at about $0.01 and 100 seconds per page, but placed its boxes in the wrong positions. Only 5% of the real symbols were matched, and many boxes were invented, including a long row of repeated boxes. A second run with a different box-coordinate format scored 0%, so the low score comes from the model, not from the coordinate format.
+
+**Reason:** First step of the model ladder: test the cheapest model first.
+
+**Outcome / Next Direction:** Qwen3.5 Flash is ruled out. The next model on the ladder is GPT-6 Luna.
+
+### 2026-11-11 | GPT-6 Luna Fails the Reading Trial
+
+**Category:** Result
+
+**Status:** Failed
+
+**Summary:** On the same drawing (227), GPT-6 Luna found 53% of the real symbols, but only 33% of its boxes were correct, and it found 11% of the connections. When it named a matched symbol, the class was right 94% of the time. It cost under $0.01 and took 33 seconds per page. A fault in our reply reading had first lost one tile; it was fixed before this result.
+
+**Reason:** Second step of the model ladder.
+
+**Outcome / Next Direction:** Clearly better than Qwen3.5 Flash, but far from the targets. The next model is Qwen3-VL-30B, which is built for locating objects.
+
+### 2026-11-11 | Remaining Ladder Models Fail the Reading Trial
+
+**Category:** Result
+
+**Status:** Failed
+
+**Summary:** On the same drawing (227, 189 symbols, default settings: page at half size, 6 tiles):
+- **Qwen3-VL-30B** failed on all 6 tiles. It took 11 minutes and cost about $0.06, most likely because its replies ran on without stopping.
+- **Gemini 3.8 Flash** at first lost 4 of its 6 tiles: tags with inch marks (e.g. `4"-US-5949`) broke its JSON replies. With a fixed reply format required, it found 50% of symbols, 52% of its boxes were correct, and it found 19% of connections, at $0.08 and 31 seconds per page.
+- **Claude Sonnet 5.5** (ceiling model) did best: 68% of symbols found, 65% of boxes correct, 18% of connections, at $0.16 and 19 seconds per page.
+
+**Reason:** Completing the first round of the model ladder.
+
+**Outcome / Next Direction:** No model meets the targets on this drawing; even the ceiling model is well below them. This points at how the drawing is shown to the models (page size, tile size) as much as at the models themselves. GPT-6 Luna and Claude were run before the fixed reply format was added.
+
+### 2026-11-11 | Larger Image and Smaller Tiles Raise Reading Accuracy Sharply
+
+**Category:** Result
+
+**Status:** Inconclusive
+
+**Summary:** On drawing 227, showing the drawing at a larger size in smaller pieces (1,024-pixel tiles instead of 1,536, page at 75% or 100% instead of 50%) improved every model tested:
+- **Gemini 3.8 Flash at 75%:** 96% of symbols found, 97% of boxes correct, 96% correct class, 57% of connections, 25 seconds and $0.09 per page. It meets every target except connections (target 70%).
+- **Gemini at 100%:** similar accuracy, but $0.14 per page, over the cost target.
+- **GPT-6 Luna** rose from 53% to 83% of symbols found (at 100%, $0.03 per page), still below target.
+
+**Reason:** The first round suggested that symbols were too small for the models at half size.
+
+**Outcome / Next Direction:** How the drawing is shown to the model matters as much as which model is used. The Gemini result is from one drawing only and must be confirmed on the full 5-drawing sample. Connections remain below target for all models and may need a separate approach.
+
+### 2026-11-11 | Gemini 3.8 Flash Confirmed for Symbol Reading on Five Drawings
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** On the fixed sample of 5 synthetic drawings (640 symbols in total), Gemini 3.8 Flash with the page at 75% size and 1,024-pixel tiles found 94% of the symbols. 91% of its boxes were correct and 92% had the correct class, at 27 seconds and $0.08 per page, with no failed calls. Every symbol target was met. Connections reached only 40% (target 70%). On the weakest drawing (495, 77% found), many symbols were found but boxed together with their tag text, so the boxes did not overlap the answer key enough to count.
+
+**Reason:** To confirm the one-drawing result on more drawings before choosing a model.
+
+**Outcome / Next Direction:** Gemini 3.8 Flash at these settings is the leading candidate for finding symbols. Connections need a separate solution. Tighter boxes (symbol only, without the tag text) may raise accuracy further.
+
+### 2026-11-11 | Gemini 3.8 Flash Selected for Finding Symbols
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Gemini 3.8 Flash, with the page at 75% size and cut into 1,024-pixel tiles, is selected for finding symbols, their boxes, classes and tags. Connections will be handled separately, possibly with a stronger model.
+
+**Reason:** It met every symbol target on 5 synthetic drawings (94% of symbols found, 91% of boxes correct, 92% correct class) at 27 seconds and $0.08 per page. No cheaper model met the targets.
+
+**Outcome / Next Direction:** Find an approach for connections that reaches the 70% target. Check later that the symbol result holds on real (OPEN100) drawings.
+
+### 2026-11-11 | Bigger Tiles Do Not Improve Gemini Flash Connections
+
+**Category:** Experiment
+
+**Status:** Failed
+
+**Summary:** To keep more lines whole, drawing 227 was read with bigger, more overlapping tiles (15 instead of 28; 84% of the true connections fit inside one tile). Gemini 3.8 Flash found 47% of the connections, compared with 54% on the same drawing with the smaller tiles. Symbol accuracy stayed high (92% found, 86% correct) at $0.09 and 28 seconds.
+
+**Reason:** To test whether connections were low because lines were cut between tiles.
+
+**Outcome / Next Direction:** Cut lines are not the main cause. Gemini Flash itself does not trace lines well enough. Connections need a stronger model or line tracing in code.
+
+### 2026-11-11 | Opus 5.5 Nearly Reaches the Connection Target With Numbered Symbols
+
+**Category:** Result
+
+**Status:** Inconclusive
+
+**Summary:** A new connection step was tested: the known symbols are marked on the drawing with boxes and numbers, and the model is asked only which numbers are joined by a line. Using the answer-key symbols on drawing 227, Claude Opus 5.5 found 68% of the true connections (target 70%), and 86% of the pairs it gave were correct, in 10 seconds and $0.13 per drawing. Connections along a single line with no branch were all found (53 of 53). Connections through a branching point (a T-junction) were found 60% of the time, so the misses come almost entirely from branching lines.
+
+**Reason:** Gemini 3.8 Flash could not follow lines well, so a stronger model was tested on lines alone.
+
+**Outcome / Next Direction:** A model can follow these lines, but needs help at branching points. A clearer instruction about branches may close the gap. Cheaper models will be tried once the step works.
+
+### 2026-11-11 | Clearer Branch Instruction Lifts Opus Above the Connection Target
+
+**Category:** Result
+
+**Status:** Inconclusive
+
+**Summary:** A clearer instruction was added to the connection prompt: every symbol on the branches of a split line counts as connected. On drawing 227, Claude Opus 5.5 then found 72% of the true connections (target 70%, up from 68%). 80% of its pairs were correct (down from 86%), at 11 seconds and $0.13 per drawing.
+
+**Reason:** The misses came almost entirely from branching lines.
+
+**Outcome / Next Direction:** It passes on one drawing. It must be confirmed on the 5-drawing sample before cheaper models are tried with the same step.
+
+### 2026-11-11 | Opus 5.5 Passes the Connection Target on Five Drawings, Narrowly
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** On the 5-drawing sample (answer-key symbols, branch instruction in the prompt), Claude Opus 5.5 found 70.4% of the true connections, just over the 70% target. 72% of its pairs were correct, at 30 seconds and $0.21 per drawing. Results varied by drawing, from 51% (drawing 452, which has large branching networks) to 80%. Connections along a single unbranched line were found 99% of the time (172 of 173). Through branching points the rate was 66% (702 of 1,069).
+
+**Reason:** To confirm the one-drawing result before relying on it.
+
+**Outcome / Next Direction:** A model can meet the target, but only just, and at $0.21 per drawing; with symbol reading the total is about $0.29, above the $0.10 cost target. Since the misses are concentrated on branching networks, asking the model to list the symbols on each line network (with code forming the pairs) may raise accuracy and lower cost. Cheaper models are to be tried afterwards.

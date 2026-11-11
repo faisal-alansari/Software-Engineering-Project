@@ -1,0 +1,36 @@
+# Settings for reading a drawing. Change values here, not in the code.
+
+[image]
+# The page is resized by this factor before tiling (1.0 = original size).
+# Smaller is cheaper and faster, but small symbols and tags get harder to see.
+scale = 0.5
+# Tile edge length in pixels (after resizing). Each tile is one model call.
+tile_size = 1536
+# Overlap between neighbouring tiles, so a symbol on a tile edge is seen whole in at least one tile.
+tile_overlap = 192
+# Resolution used when a PDF page is turned into an image.
+pdf_dpi = 200
+
+[reading]
+# How many tiles are sent to the model at the same time.
+max_parallel_calls = 10
+# Give up on one model call after this many seconds.
+request_timeout_seconds = 240
+# Upper limit on the length of one model reply. A normal tile reply is 2,000-5,000 tokens;
+# the limit stops a model that gets stuck repeating itself from wasting time and money.
+max_output_tokens = 10000
+# Two boxes of the same class from different tiles are treated as the same symbol above this overlap.
+merge_iou = 0.5
+
+[connections]
+# Finding lines between already-known symbols. Bigger pieces than for reading
+# symbols, so most lines are seen whole (about 96% at these values on the test drawings).
+scale = 0.5
+tile_size = 1536
+tile_overlap = 384
+
+[paths]
+# Relative to the "Implementation Deliverable" folder.
+public_pid_dir = "Public P&ID"
+read_prompt = "prompts/read_drawing.md"
+connection_prompt = "prompts/read_connections.md"
