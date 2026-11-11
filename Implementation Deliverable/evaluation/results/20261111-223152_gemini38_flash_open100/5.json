@@ -1,0 +1,1937 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 90.112,
+    "ymin": 374.784,
+    "xmax": 312.32,
+    "ymax": 421.888
+   },
+   "tag": "PID 120-1 (D-1) RHRS"
+  },
+  {
+   "id": 2,
+   "item_class": "valve",
+   "box": {
+    "xmin": 709.632,
+    "ymin": 418.816,
+    "xmax": 728.064,
+    "ymax": 454.656
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 3,
+   "item_class": "valve",
+   "box": {
+    "xmin": 708.608,
+    "ymin": 532.48,
+    "xmax": 727.04,
+    "ymax": 565.248
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 4,
+   "item_class": "tank",
+   "box": {
+    "xmin": 707.584,
+    "ymin": 653.312,
+    "xmax": 1024.0,
+    "ymax": 1012.736
+   },
+   "tag": "RCS-XR-100"
+  },
+  {
+   "id": 5,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 933.6320000000001,
+    "ymin": 584.704,
+    "xmax": 980.736,
+    "ymax": 631.808
+   },
+   "tag": "TE 1001A"
+  },
+  {
+   "id": 6,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 962.304,
+    "ymin": 550.912,
+    "xmax": 1009.408,
+    "ymax": 598.016
+   },
+   "tag": "TE 1001B"
+  },
+  {
+   "id": 7,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 433.152,
+    "ymin": 765.952,
+    "xmax": 479.232,
+    "ymax": 812.032
+   },
+   "tag": "LE 1006A"
+  },
+  {
+   "id": 8,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 433.152,
+    "ymin": 854.016,
+    "xmax": 480.256,
+    "ymax": 900.096
+   },
+   "tag": "LE 1006B"
+  },
+  {
+   "id": 9,
+   "item_class": "valve",
+   "box": {
+    "xmin": 527.36,
+    "ymin": 825.344,
+    "xmax": 553.984,
+    "ymax": 841.728
+   },
+   "tag": "V-A-100X"
+  },
+  {
+   "id": 10,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 519.168,
+    "ymin": 743.424,
+    "xmax": 564.224,
+    "ymax": 789.504
+   },
+   "tag": "TE 1004B"
+  },
+  {
+   "id": 11,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 564.224,
+    "ymin": 743.424,
+    "xmax": 609.28,
+    "ymax": 789.504
+   },
+   "tag": "TE 1004A"
+  },
+  {
+   "id": 12,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 563.2,
+    "ymin": 876.544,
+    "xmax": 609.28,
+    "ymax": 922.624
+   },
+   "tag": "TE 1005B"
+  },
+  {
+   "id": 13,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 608.256,
+    "ymin": 876.544,
+    "xmax": 653.312,
+    "ymax": 922.624
+   },
+   "tag": "TE 1005A"
+  },
+  {
+   "id": 14,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1599.232,
+    "ymin": 293.888,
+    "xmax": 1613.568,
+    "ymax": 338.944
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 15,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1537.792,
+    "ymin": 258.048,
+    "xmax": 1583.8719999999998,
+    "ymax": 304.128
+   },
+   "tag": "PT 1007A"
+  },
+  {
+   "id": 16,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1626.88,
+    "ymin": 258.048,
+    "xmax": 1672.96,
+    "ymax": 304.128
+   },
+   "tag": "PT 1007B"
+  },
+  {
+   "id": 17,
+   "item_class": "general",
+   "box": {
+    "xmin": 1776.384,
+    "ymin": 357.376,
+    "xmax": 1788.672,
+    "ymax": 370.688
+   },
+   "tag": ""
+  },
+  {
+   "id": 18,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1759.744,
+    "ymin": 279.552,
+    "xmax": 1806.848,
+    "ymax": 327.68
+   },
+   "tag": "TE 1008A"
+  },
+  {
+   "id": 19,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1804.8,
+    "ymin": 280.576,
+    "xmax": 1850.88,
+    "ymax": 327.68
+   },
+   "tag": "TE 1008B"
+  },
+  {
+   "id": 20,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1129.216,
+    "ymin": 515.072,
+    "xmax": 1153.792,
+    "ymax": 529.408
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 21,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1210.112,
+    "ymin": 464.896,
+    "xmax": 1256.192,
+    "ymax": 510.976
+   },
+   "tag": "LE 1003A"
+  },
+  {
+   "id": 22,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1210.112,
+    "ymin": 532.48,
+    "xmax": 1256.192,
+    "ymax": 577.536
+   },
+   "tag": "LE 1003B"
+  },
+  {
+   "id": 23,
+   "item_class": "general",
+   "box": {
+    "xmin": 1007.36,
+    "ymin": 638.976,
+    "xmax": 1019.648,
+    "ymax": 651.264
+   },
+   "tag": ""
+  },
+  {
+   "id": 24,
+   "item_class": "general",
+   "box": {
+    "xmin": 1040.128,
+    "ymin": 613.376,
+    "xmax": 1051.392,
+    "ymax": 622.592
+   },
+   "tag": ""
+  },
+  {
+   "id": 25,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1123.0720000000001,
+    "ymin": 594.944,
+    "xmax": 1169.152,
+    "ymax": 641.024
+   },
+   "tag": "TE 1002B"
+  },
+  {
+   "id": 26,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1095.424,
+    "ymin": 628.736,
+    "xmax": 1141.504,
+    "ymax": 674.816
+   },
+   "tag": "TE 1002A"
+  },
+  {
+   "id": 27,
+   "item_class": "general",
+   "box": {
+    "xmin": 880.384,
+    "ymin": 635.904,
+    "xmax": 892.672,
+    "ymax": 653.312
+   },
+   "tag": "N1"
+  },
+  {
+   "id": 28,
+   "item_class": "general",
+   "box": {
+    "xmin": 982.016,
+    "ymin": 973.568,
+    "xmax": 1007.616,
+    "ymax": 1004.288
+   },
+   "tag": "N3"
+  },
+  {
+   "id": 29,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2497.024,
+    "ymin": 73.728,
+    "xmax": 2721.2799999999997,
+    "ymax": 120.832
+   },
+   "tag": "RES. HEAT REMOVAL SYSTEM RHRS PID-120-01"
+  },
+  {
+   "id": 30,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2492.928,
+    "ymin": 172.032,
+    "xmax": 2717.184,
+    "ymax": 219.136
+   },
+   "tag": "WSS PID 290-1 WATER SAMPLE SYSTEM"
+  },
+  {
+   "id": 31,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2492.704,
+    "ymin": 417.792,
+    "xmax": 2716.96,
+    "ymax": 463.872
+   },
+   "tag": "REACTOR COOLANT SYSTEM RCS-PID-100-2"
+  },
+  {
+   "id": 32,
+   "item_class": "tank",
+   "box": {
+    "xmin": 2196.992,
+    "ymin": 616.448,
+    "xmax": 2350.592,
+    "ymax": 1021.952
+   },
+   "tag": "RCS-SG-101"
+  },
+  {
+   "id": 33,
+   "item_class": "general",
+   "box": {
+    "xmin": 722.944,
+    "ymin": 934.656,
+    "xmax": 746.496,
+    "ymax": 958.208
+   },
+   "tag": "N2"
+  },
+  {
+   "id": 34,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 89.088,
+    "ymin": 1062.656,
+    "xmax": 312.32,
+    "ymax": 1109.76
+   },
+   "tag": "PID 110-1 (H-12) CVCS"
+  },
+  {
+   "id": 35,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 89.088,
+    "ymin": 1129.216,
+    "xmax": 312.32,
+    "ymax": 1176.32
+   },
+   "tag": "PID 120-1 (E-1) RHRS"
+  },
+  {
+   "id": 36,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 89.088,
+    "ymin": 1240.144,
+    "xmax": 312.32,
+    "ymax": 1287.248
+   },
+   "tag": "PID 110-1 (G-12) CVCS"
+  },
+  {
+   "id": 37,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 89.088,
+    "ymin": 1306.368,
+    "xmax": 312.32,
+    "ymax": 1353.472
+   },
+   "tag": "PID 120-1 (C-1) RHRS"
+  },
+  {
+   "id": 38,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 739.328,
+    "ymin": 1572.608,
+    "xmax": 786.432,
+    "ymax": 1618.688
+   },
+   "tag": "TE 10216A"
+  },
+  {
+   "id": 39,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 788.48,
+    "ymin": 1572.608,
+    "xmax": 835.584,
+    "ymax": 1618.688
+   },
+   "tag": "TE 10216B"
+  },
+  {
+   "id": 40,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 849.92,
+    "ymin": 1572.608,
+    "xmax": 896.0,
+    "ymax": 1618.688
+   },
+   "tag": "TE 10215A"
+  },
+  {
+   "id": 41,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 900.864,
+    "ymin": 1571.5839999999998,
+    "xmax": 947.968,
+    "ymax": 1618.688
+   },
+   "tag": "TE 10215B"
+  },
+  {
+   "id": 42,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 982.784,
+    "ymin": 1571.5839999999998,
+    "xmax": 1029.888,
+    "ymax": 1618.688
+   },
+   "tag": "PT 10214A"
+  },
+  {
+   "id": 43,
+   "item_class": "valve",
+   "box": {
+    "xmin": 947.2,
+    "ymin": 1694.464,
+    "xmax": 971.776,
+    "ymax": 1714.944
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 44,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1095.424,
+    "ymin": 1128.528,
+    "xmax": 1141.504,
+    "ymax": 1175.632
+   },
+   "tag": "TE 10211A"
+  },
+  {
+   "id": 45,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1143.5520000000001,
+    "ymin": 1128.528,
+    "xmax": 1190.656,
+    "ymax": 1175.632
+   },
+   "tag": "TE 10211B"
+  },
+  {
+   "id": 46,
+   "item_class": "general",
+   "box": {
+    "xmin": 1110.784,
+    "ymin": 1227.52,
+    "xmax": 1122.048,
+    "ymax": 1238.784
+   },
+   "tag": ""
+  },
+  {
+   "id": 47,
+   "item_class": "general",
+   "box": {
+    "xmin": 1067.776,
+    "ymin": 1240.8319999999999,
+    "xmax": 1079.04,
+    "ymax": 1250.048
+   },
+   "tag": ""
+  },
+  {
+   "id": 48,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1051.392,
+    "ymin": 1306.704,
+    "xmax": 1096.448,
+    "ymax": 1352.784
+   },
+   "tag": "TE 10212A"
+  },
+  {
+   "id": 49,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1097.472,
+    "ymin": 1306.704,
+    "xmax": 1143.5520000000001,
+    "ymax": 1352.784
+   },
+   "tag": "TE 10212B"
+  },
+  {
+   "id": 50,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1204.992,
+    "ymin": 1127.504,
+    "xmax": 1252.096,
+    "ymax": 1174.608
+   },
+   "tag": "PT 10210A"
+  },
+  {
+   "id": 51,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1293.056,
+    "ymin": 1127.504,
+    "xmax": 1340.16,
+    "ymax": 1174.608
+   },
+   "tag": "PT 10210B"
+  },
+  {
+   "id": 52,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1264.384,
+    "ymin": 1186.896,
+    "xmax": 1281.792,
+    "ymax": 1218.64
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 53,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1172.224,
+    "ymin": 1227.856,
+    "xmax": 1195.776,
+    "ymax": 1246.288
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 54,
+   "item_class": "pump",
+   "box": {
+    "xmin": 1444.608,
+    "ymin": 1174.272,
+    "xmax": 1500.9279999999999,
+    "ymax": 1363.712
+   },
+   "tag": "RCS-PU-102A"
+  },
+  {
+   "id": 55,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1449.728,
+    "ymin": 1061.632,
+    "xmax": 1495.808,
+    "ymax": 1107.712
+   },
+   "tag": "PT 1009A"
+  },
+  {
+   "id": 56,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1537.792,
+    "ymin": 1061.632,
+    "xmax": 1583.8719999999998,
+    "ymax": 1107.712
+   },
+   "tag": "PT 1009B"
+  },
+  {
+   "id": 57,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1510.144,
+    "ymin": 1112.144,
+    "xmax": 1525.504,
+    "ymax": 1144.912
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 58,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1604.3519999999999,
+    "ymin": 1038.08,
+    "xmax": 1650.432,
+    "ymax": 1088.256
+   },
+   "tag": "FE FT-1011"
+  },
+  {
+   "id": 59,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1620.7359999999999,
+    "ymin": 1106.0,
+    "xmax": 1636.096,
+    "ymax": 1137.744
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 60,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1693.44,
+    "ymin": 1036.032,
+    "xmax": 1740.5439999999999,
+    "ymax": 1088.256
+   },
+   "tag": "FE FT-1012"
+  },
+  {
+   "id": 61,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1709.824,
+    "ymin": 1110.784,
+    "xmax": 1724.1599999999999,
+    "ymax": 1137.408
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 62,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1781.248,
+    "ymin": 1036.032,
+    "xmax": 1829.376,
+    "ymax": 1089.28
+   },
+   "tag": "FE FT-1013"
+  },
+  {
+   "id": 63,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1798.656,
+    "ymin": 1101.568,
+    "xmax": 1821.184,
+    "ymax": 1137.408
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 64,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1791.488,
+    "ymin": 1210.112,
+    "xmax": 1820.16,
+    "ymax": 1225.472
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 65,
+   "item_class": "general",
+   "box": {
+    "xmin": 1529.6,
+    "ymin": 1313.872,
+    "xmax": 1586.944,
+    "ymax": 1365.0720000000001
+   },
+   "tag": "DET A SHT 2"
+  },
+  {
+   "id": 66,
+   "item_class": "general",
+   "box": {
+    "xmin": 868.096,
+    "ymin": 1696.512,
+    "xmax": 878.336,
+    "ymax": 1705.728
+   },
+   "tag": "DET B SHT 2"
+  },
+  {
+   "id": 67,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1071.872,
+    "ymin": 1571.92,
+    "xmax": 1118.976,
+    "ymax": 1619.024
+   },
+   "tag": "PT 10214B"
+  },
+  {
+   "id": 68,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1043.2,
+    "ymin": 1627.216,
+    "xmax": 1059.584,
+    "ymax": 1652.816
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 69,
+   "item_class": "pump",
+   "box": {
+    "xmin": 1222.4,
+    "ymin": 1652.48,
+    "xmax": 1279.7440000000001,
+    "ymax": 1830.656
+   },
+   "tag": "RCS-PU-102B"
+  },
+  {
+   "id": 70,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1250.048,
+    "ymin": 1513.5520000000001,
+    "xmax": 1296.128,
+    "ymax": 1560.656
+   },
+   "tag": "PT 10013A"
+  },
+  {
+   "id": 71,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1339.136,
+    "ymin": 1513.5520000000001,
+    "xmax": 1385.216,
+    "ymax": 1560.656
+   },
+   "tag": "PT 10013B"
+  },
+  {
+   "id": 72,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1308.416,
+    "ymin": 1569.872,
+    "xmax": 1325.824,
+    "ymax": 1594.4479999999999
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 73,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1405.696,
+    "ymin": 1477.712,
+    "xmax": 1451.7759999999998,
+    "ymax": 1530.96
+   },
+   "tag": "FE FT-1014"
+  },
+  {
+   "id": 74,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1421.056,
+    "ymin": 1559.632,
+    "xmax": 1437.44,
+    "ymax": 1587.28
+   },
+   "tag": "V-1-1013"
+  },
+  {
+   "id": 75,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1471.232,
+    "ymin": 1476.688,
+    "xmax": 1517.312,
+    "ymax": 1530.96
+   },
+   "tag": "FE FT-1015"
+  },
+  {
+   "id": 76,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1486.592,
+    "ymin": 1558.272,
+    "xmax": 1502.976,
+    "ymax": 1586.944
+   },
+   "tag": "V-1-1012"
+  },
+  {
+   "id": 77,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1536.768,
+    "ymin": 1476.688,
+    "xmax": 1583.8719999999998,
+    "ymax": 1530.96
+   },
+   "tag": "FE FT-1016"
+  },
+  {
+   "id": 78,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1553.152,
+    "ymin": 1559.632,
+    "xmax": 1569.536,
+    "ymax": 1587.28
+   },
+   "tag": "V-1-1011"
+  },
+  {
+   "id": 79,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1548.0320000000002,
+    "ymin": 1655.5520000000001,
+    "xmax": 1574.656,
+    "ymax": 1670.912
+   },
+   "tag": "V-1-1014"
+  },
+  {
+   "id": 80,
+   "item_class": "general",
+   "box": {
+    "xmin": 1350.4,
+    "ymin": 1804.368,
+    "xmax": 1408.768,
+    "ymax": 1855.568
+   },
+   "tag": "DET B SHT 2"
+  },
+  {
+   "id": 81,
+   "item_class": "general",
+   "box": {
+    "xmin": 2210.304,
+    "ymin": 1023.744,
+    "xmax": 2242.048,
+    "ymax": 1050.368
+   },
+   "tag": "N4"
+  },
+  {
+   "id": 82,
+   "item_class": "general",
+   "box": {
+    "xmin": 2301.44,
+    "ymin": 1022.72,
+    "xmax": 2330.112,
+    "ymax": 1049.344
+   },
+   "tag": "N3"
+  },
+  {
+   "id": 83,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2275.84,
+    "ymin": 1178.368,
+    "xmax": 2339.328,
+    "ymax": 1192.704
+   },
+   "tag": "SIZE-RCS-101006-SPEC-HC-X"
+  },
+  {
+   "id": 84,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2492.928,
+    "ymin": 1159.248,
+    "xmax": 2717.184,
+    "ymax": 1206.352
+   },
+   "tag": "REACTOR COOLANT SYSTEM RC-PID-100-2"
+  },
+  {
+   "id": 85,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2329.0879999999997,
+    "ymin": 1298.176,
+    "xmax": 2352.64,
+    "ymax": 1313.536
+   },
+   "tag": "SIZE-CVCS-101022-SPEC-HC-X"
+  },
+  {
+   "id": 86,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2491.904,
+    "ymin": 1283.152,
+    "xmax": 2715.136,
+    "ymax": 1330.256
+   },
+   "tag": "CHEMICAL & VOLUME CONTROL CVCS-PID-110-1"
+  },
+  {
+   "id": 87,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2303.4880000000003,
+    "ymin": 1411.152,
+    "xmax": 2330.112,
+    "ymax": 1426.512
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 88,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2414.08,
+    "ymin": 1410.128,
+    "xmax": 2440.7039999999997,
+    "ymax": 1426.512
+   },
+   "tag": "V-1-100X"
+  },
+  {
+   "id": 89,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2492.928,
+    "ymin": 1394.432,
+    "xmax": 2717.184,
+    "ymax": 1441.536
+   },
+   "tag": "WSS PID 290-1 WATER SAMPLE SYSTEM"
+  },
+  {
+   "id": 90,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2492.928,
+    "ymin": 1482.496,
+    "xmax": 2717.184,
+    "ymax": 1529.6
+   },
+   "tag": "REACTOR COOLANT SYSTEM RCS-PID-100-2"
+  },
+  {
+   "id": 91,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 89.088,
+    "ymin": 1106.0,
+    "xmax": 293.888,
+    "ymax": 1112.144
+   },
+   "tag": "PID 120-1 (E-1) RHRS"
+  },
+  {
+   "id": 92,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1720.0639999999999,
+    "ymin": 1106.0,
+    "xmax": 1735.424,
+    "ymax": 1137.744
+   },
+   "tag": "V-1-10"
+  }
+ ],
+ "connections": [
+  [
+   1,
+   4
+  ],
+  [
+   1,
+   14
+  ],
+  [
+   1,
+   17
+  ],
+  [
+   1,
+   27
+  ],
+  [
+   1,
+   29
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   30
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   4,
+   13
+  ],
+  [
+   4,
+   14
+  ],
+  [
+   4,
+   17
+  ],
+  [
+   4,
+   27
+  ],
+  [
+   4,
+   29
+  ],
+  [
+   4,
+   36
+  ],
+  [
+   4,
+   37
+  ],
+  [
+   4,
+   38
+  ],
+  [
+   4,
+   43
+  ],
+  [
+   4,
+   90
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   7,
+   10
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   9,
+   11
+  ],
+  [
+   9,
+   13
+  ],
+  [
+   11,
+   13
+  ],
+  [
+   14,
+   17
+  ],
+  [
+   14,
+   27
+  ],
+  [
+   14,
+   29
+  ],
+  [
+   15,
+   16
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   17,
+   27
+  ],
+  [
+   17,
+   29
+  ],
+  [
+   20,
+   22
+  ],
+  [
+   27,
+   29
+  ],
+  [
+   31,
+   35
+  ],
+  [
+   31,
+   53
+  ],
+  [
+   35,
+   53
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   36,
+   38
+  ],
+  [
+   36,
+   43
+  ],
+  [
+   36,
+   90
+  ],
+  [
+   37,
+   38
+  ],
+  [
+   37,
+   43
+  ],
+  [
+   37,
+   90
+  ],
+  [
+   38,
+   43
+  ],
+  [
+   38,
+   90
+  ],
+  [
+   40,
+   66
+  ],
+  [
+   43,
+   68
+  ],
+  [
+   43,
+   69
+  ],
+  [
+   43,
+   90
+  ],
+  [
+   44,
+   46
+  ],
+  [
+   47,
+   48
+  ],
+  [
+   52,
+   53
+  ],
+  [
+   52,
+   54
+  ],
+  [
+   53,
+   54
+  ],
+  [
+   54,
+   57
+  ],
+  [
+   54,
+   59
+  ],
+  [
+   54,
+   61
+  ],
+  [
+   54,
+   63
+  ],
+  [
+   54,
+   64
+  ],
+  [
+   54,
+   69
+  ],
+  [
+   54,
+   72
+  ],
+  [
+   54,
+   74
+  ],
+  [
+   54,
+   76
+  ],
+  [
+   54,
+   78
+  ],
+  [
+   54,
+   79
+  ],
+  [
+   54,
+   83
+  ],
+  [
+   54,
+   85
+  ],
+  [
+   54,
+   87
+  ],
+  [
+   54,
+   92
+  ],
+  [
+   55,
+   56
+  ],
+  [
+   55,
+   57
+  ],
+  [
+   56,
+   57
+  ],
+  [
+   57,
+   59
+  ],
+  [
+   57,
+   61
+  ],
+  [
+   57,
+   63
+  ],
+  [
+   57,
+   64
+  ],
+  [
+   57,
+   69
+  ],
+  [
+   57,
+   72
+  ],
+  [
+   57,
+   74
+  ],
+  [
+   57,
+   76
+  ],
+  [
+   57,
+   78
+  ],
+  [
+   57,
+   79
+  ],
+  [
+   57,
+   83
+  ],
+  [
+   57,
+   85
+  ],
+  [
+   57,
+   87
+  ],
+  [
+   57,
+   92
+  ],
+  [
+   58,
+   59
+  ],
+  [
+   58,
+   60
+  ],
+  [
+   58,
+   62
+  ],
+  [
+   58,
+   64
+  ],
+  [
+   59,
+   61
+  ],
+  [
+   59,
+   63
+  ],
+  [
+   59,
+   64
+  ],
+  [
+   59,
+   69
+  ],
+  [
+   59,
+   72
+  ],
+  [
+   59,
+   74
+  ],
+  [
+   59,
+   76
+  ],
+  [
+   59,
+   78
+  ],
+  [
+   59,
+   79
+  ],
+  [
+   59,
+   83
+  ],
+  [
+   59,
+   85
+  ],
+  [
+   59,
+   87
+  ],
+  [
+   59,
+   92
+  ],
+  [
+   60,
+   61
+  ],
+  [
+   60,
+   62
+  ],
+  [
+   60,
+   64
+  ],
+  [
+   60,
+   92
+  ],
+  [
+   61,
+   63
+  ],
+  [
+   61,
+   64
+  ],
+  [
+   61,
+   69
+  ],
+  [
+   61,
+   72
+  ],
+  [
+   61,
+   74
+  ],
+  [
+   61,
+   76
+  ],
+  [
+   61,
+   78
+  ],
+  [
+   61,
+   79
+  ],
+  [
+   61,
+   83
+  ],
+  [
+   61,
+   85
+  ],
+  [
+   61,
+   87
+  ],
+  [
+   61,
+   92
+  ],
+  [
+   62,
+   64
+  ],
+  [
+   63,
+   64
+  ],
+  [
+   63,
+   69
+  ],
+  [
+   63,
+   72
+  ],
+  [
+   63,
+   74
+  ],
+  [
+   63,
+   76
+  ],
+  [
+   63,
+   78
+  ],
+  [
+   63,
+   79
+  ],
+  [
+   63,
+   83
+  ],
+  [
+   63,
+   85
+  ],
+  [
+   63,
+   87
+  ],
+  [
+   63,
+   92
+  ],
+  [
+   64,
+   69
+  ],
+  [
+   64,
+   72
+  ],
+  [
+   64,
+   74
+  ],
+  [
+   64,
+   76
+  ],
+  [
+   64,
+   78
+  ],
+  [
+   64,
+   79
+  ],
+  [
+   64,
+   83
+  ],
+  [
+   64,
+   85
+  ],
+  [
+   64,
+   87
+  ],
+  [
+   64,
+   92
+  ],
+  [
+   68,
+   69
+  ],
+  [
+   69,
+   72
+  ],
+  [
+   69,
+   74
+  ],
+  [
+   69,
+   76
+  ],
+  [
+   69,
+   78
+  ],
+  [
+   69,
+   79
+  ],
+  [
+   69,
+   83
+  ],
+  [
+   69,
+   85
+  ],
+  [
+   69,
+   87
+  ],
+  [
+   69,
+   92
+  ],
+  [
+   72,
+   74
+  ],
+  [
+   72,
+   76
+  ],
+  [
+   72,
+   78
+  ],
+  [
+   72,
+   79
+  ],
+  [
+   72,
+   83
+  ],
+  [
+   72,
+   85
+  ],
+  [
+   72,
+   87
+  ],
+  [
+   72,
+   92
+  ],
+  [
+   73,
+   74
+  ],
+  [
+   73,
+   75
+  ],
+  [
+   73,
+   77
+  ],
+  [
+   73,
+   79
+  ],
+  [
+   74,
+   76
+  ],
+  [
+   74,
+   78
+  ],
+  [
+   74,
+   79
+  ],
+  [
+   74,
+   83
+  ],
+  [
+   74,
+   85
+  ],
+  [
+   74,
+   87
+  ],
+  [
+   74,
+   92
+  ],
+  [
+   75,
+   76
+  ],
+  [
+   75,
+   77
+  ],
+  [
+   75,
+   79
+  ],
+  [
+   76,
+   78
+  ],
+  [
+   76,
+   79
+  ],
+  [
+   76,
+   83
+  ],
+  [
+   76,
+   85
+  ],
+  [
+   76,
+   87
+  ],
+  [
+   76,
+   92
+  ],
+  [
+   77,
+   78
+  ],
+  [
+   77,
+   79
+  ],
+  [
+   78,
+   79
+  ],
+  [
+   78,
+   83
+  ],
+  [
+   78,
+   85
+  ],
+  [
+   78,
+   87
+  ],
+  [
+   78,
+   92
+  ],
+  [
+   79,
+   83
+  ],
+  [
+   79,
+   85
+  ],
+  [
+   79,
+   87
+  ],
+  [
+   79,
+   92
+  ],
+  [
+   81,
+   82
+  ],
+  [
+   83,
+   84
+  ],
+  [
+   83,
+   85
+  ],
+  [
+   83,
+   87
+  ],
+  [
+   83,
+   92
+  ],
+  [
+   85,
+   86
+  ],
+  [
+   85,
+   87
+  ],
+  [
+   85,
+   92
+  ],
+  [
+   87,
+   88
+  ],
+  [
+   87,
+   92
+  ],
+  [
+   88,
+   89
+  ]
+ ],
+ "calls": [
+  {
+   "model": "gemini38_flash",
+   "seconds": 7.638630000001285,
+   "input_tokens": 1887,
+   "output_tokens": 743,
+   "cost_usd": 0.0042015,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 9.557782666990533,
+   "input_tokens": 1887,
+   "output_tokens": 942,
+   "cost_usd": 0.00494775,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.75294874998508,
+   "input_tokens": 1887,
+   "output_tokens": 413,
+   "cost_usd": 0.002964,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.2715991669974755,
+   "input_tokens": 1887,
+   "output_tokens": 232,
+   "cost_usd": 0.00228525,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 6.874204749998171,
+   "input_tokens": 1887,
+   "output_tokens": 843,
+   "cost_usd": 0.0045765,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 12.720145041996147,
+   "input_tokens": 1887,
+   "output_tokens": 2293,
+   "cost_usd": 0.010014,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 7.780899417004548,
+   "input_tokens": 1887,
+   "output_tokens": 761,
+   "cost_usd": 0.004269,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 6.33946683301474,
+   "input_tokens": 1887,
+   "output_tokens": 470,
+   "cost_usd": 0.00317775,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 13.836818082985701,
+   "input_tokens": 1887,
+   "output_tokens": 513,
+   "cost_usd": 0.003339,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 11.076394625008106,
+   "input_tokens": 1887,
+   "output_tokens": 1829,
+   "cost_usd": 0.008274,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 5.0195556249818765,
+   "input_tokens": 1887,
+   "output_tokens": 454,
+   "cost_usd": 0.00311775,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 5.487131500005489,
+   "input_tokens": 1887,
+   "output_tokens": 447,
+   "cost_usd": 0.0030915,
+   "provider": "Google",
+   "error": ""
+  }
+ ],
+ "seconds": 13.869053542002803
+}

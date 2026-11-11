@@ -9,3 +9,4 @@ run,model,openrouter_id,dataset,pages,symbols_from,scale,tile_size,tile_overlap,
 20261111-212128_connections_claude_opus55_thinking_synthetic,claude_opus55_thinking,anthropic/claude-opus-5.5,synthetic,227 452,answer key,0.5,1536,384,0.6698,0.6515,32.8,0.2298,0,12,0.4595,False,"improvement 1: thinking 4000, no fixed reply format"
 20261111-213714_connections_code_synthetic,code,,synthetic,227 452 495 137 176,answer key,0.5,1536,384,0.9018,0.9622,0.9,0.0,0,0,0.0,True,"code tracing, first version"
 20261111-213803_connections_code_synthetic,code,,synthetic,227 452 495 137 176,answer key,0.5,1536,384,0.9018,0.9589,1.0,0.0,0,0,0.0,True,"code tracing, reach straight ahead at line ends"
+20261111-223056_connections_code_open100,code,,open100,5 0,answer key,0.5,1536,384,0.6985,0.8926,0.2,0.0,0,0,0.0,False,"code tracing, answer-key symbols, OPEN100"

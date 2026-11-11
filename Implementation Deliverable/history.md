@@ -769,3 +769,19 @@
 **Reason:** On 5 new synthetic drawings this setup met every target (connections 84% found and 89% correct), compared with 70% and 72% for Opus. It costs about $0.07 per drawing instead of about $0.29, and gives the same result every time for the same symbols.
 
 **Outcome / Next Direction:** Test on real (OPEN100) drawings. The code does not yet follow diagonal lines.
+
+### 2026-11-11 | Full Chain Falls Short on Real (OPEN100) Drawings
+
+**Category:** Result
+
+**Status:** Failed
+
+**Summary:** The full chain was run on OPEN100 drawings 5 and 0. These pages are much smaller (about 2,600–3,200 pixels wide) than the synthetic ones (7,168), so the selected 75% page size made symbols too small: 73% found and 12% of connections. At full page size: symbols 87% found, 85% of boxes correct, 93% correct class. Connections were 39% found and 57% correct, at 17 seconds and $0.05 per drawing. Line tracing alone (answer-key symbols) reached 70% found and 89% correct, against 90% and 96% on synthetic drawings. Causes seen:
+- the answer key counts many tiny "general" items (equipment nozzles, line tap points) that carry connections; Gemini found only 44% of the "general" class;
+- these drawings have diagonal lines, which the code does not follow.
+
+Valves (89%), instruments, pumps, tanks and off-page connectors (all 100%) were found well.
+
+**Reason:** To check the setup chosen on synthetic drawings against real drawings.
+
+**Outcome / Next Direction:** The fixed 75% page size should become a size based on the drawing (similar symbol size in pixels for every drawing). The tracer needs diagonal lines. Whether tiny nozzles and tap points matter for the Include/Exclude decisions is still to be judged.
