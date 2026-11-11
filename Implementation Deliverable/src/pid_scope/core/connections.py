@@ -5,6 +5,11 @@ in tests). Each one is marked on the drawing with a box and a number, and the
 model is asked only which numbers are joined by a line. It no longer has to
 find symbols, so it can focus on following lines.
 
+The model lists line networks (all symbols one branching line touches), not
+pairs. Code then turns each network into pairs. A network of 8 symbols is 8
+numbers for the model instead of 28 pairs, which is easier to get right and
+gives shorter, cheaper replies.
+
 Bigger pieces are used here than for reading symbols, so that most lines are
 seen whole inside one piece. The numbers are the same on every piece, so a
 line seen in two pieces is still counted once.
@@ -23,9 +28,9 @@ MARK_COLOUR = (220, 0, 0)
 REPLY_SCHEMA = {
     "type": "object",
     "properties": {
-        "connections": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}},
+        "networks": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}},
     },
-    "required": ["connections"],
+    "required": ["networks"],
     "additionalProperties": False,
 }
 
@@ -71,18 +76,11 @@ def find_connections(page: Image.Image, items: list[Item], spec: ModelSpec, sett
         except ModelCallError as error:
             return set(), CallStats(model=spec.name, seconds=0.0, error=str(error))
         try:
-            pairs = parse_json_reply(text).get("connections", [])
+            networks = parse_json_reply(text).get("networks", [])
         except ValueError as error:
             stats.error = f"unreadable reply: {error}"
             return set(), stats
-        # Keep only pairs of numbers that are really visible in this piece.
-        found = set()
-        for pair in pairs:
-            if isinstance(pair, list) and len(pair) == 2 and all(isinstance(n, int) for n in pair):
-                a, b = pair
-                if a != b and a in visible and b in visible:
-                    found.add((min(a, b), max(a, b)))
-        return found, stats
+        return networks_to_pairs(networks, visible), stats
 
     with ThreadPoolExecutor(max_workers=settings.max_parallel_calls) as pool:
         outputs = list(pool.map(read_one, tiles))
@@ -90,6 +88,23 @@ def find_connections(page: Image.Image, items: list[Item], spec: ModelSpec, sett
     connections = set().union(*(found for found, _ in outputs)) if outputs else set()
     calls = [stats for _, stats in outputs if stats is not None]
     return sorted(connections), calls
+
+
+def networks_to_pairs(networks: list, visible: set[int]) -> set[tuple[int, int]]:
+    """Every two symbols on the same line network are connected (smaller id first).
+
+    Numbers not visible in the piece are dropped, so a misread number cannot
+    create a connection to a symbol the model never saw.
+    """
+    pairs = set()
+    for network in networks:
+        if not isinstance(network, list):
+            continue
+        members = sorted({n for n in network if isinstance(n, int) and n in visible})
+        for i, a in enumerate(members):
+            for b in members[i + 1:]:
+                pairs.add((a, b))
+    return pairs
 
 
 def _items_in_tile(items: list[Item], tile: Tile, scale: float) -> set[int]:

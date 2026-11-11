@@ -639,3 +639,15 @@
 **Reason:** To confirm the one-drawing result before relying on it.
 
 **Outcome / Next Direction:** A model can meet the target, but only just, and at $0.21 per drawing; with symbol reading the total is about $0.29, above the $0.10 cost target. Since the misses are concentrated on branching networks, asking the model to list the symbols on each line network (with code forming the pairs) may raise accuracy and lower cost. Cheaper models are to be tried afterwards.
+
+### 2026-11-11 | Line Networks Find More Connections but Add Many Wrong Ones
+
+**Category:** Experiment
+
+**Status:** Inconclusive
+
+**Summary:** On drawing 227, Opus 5.5 was asked to list the symbols on each line network, with code forming the pairs, instead of listing pairs itself. It found 90% of the true connections (73–72% with pairs), but only 62% of its pairs were correct (75–80% with pairs). One wrong symbol in a network creates several wrong pairs. Replies were also longer, not shorter: 57 seconds and $0.24 per drawing, against 11 seconds and $0.13.
+
+**Reason:** The misses with pairs were concentrated on branching networks.
+
+**Outcome / Next Direction:** More connections found, but more wrong ones and higher cost. Overall it is not clearly better than pairs. Choosing between the two depends on how much wrong connections matter; no precision target has been set yet.
