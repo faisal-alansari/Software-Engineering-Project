@@ -489,3 +489,15 @@
 **Reason:** To avoid both an overpowered, costly model and a model too weak to give reliable results, and to finish everything the implementation rubric requires before the deadline.
 
 **Outcome / Next Direction:** Testing starts on 11 November.
+
+### 2026-11-10 | Fine-Tuned Object Detector Not Chosen; LLM Approach Tested Instead
+
+**Category:** Decision
+
+**Status:** Rejected
+
+**Summary:** A specialized object detector fine-tuned on P&ID symbols is a valid and often more accurate option for finding symbols and placing boxes, and training data is available in the public datasets. It was not chosen.
+
+**Reason:** A detector trained on the synthetic drawings may not work as well on real drawings. Its training labels are also coarse ("valve", "instrumentation") and would need relabelling into the finer types the criteria require (e.g. actuated, relief, check). A detector would also cover only symbol finding. Tags, connections and decisions would still need separate components, and those performed poorly in the architecture tests.
+
+**Outcome / Next Direction:** An LLM-based approach is being tested instead, because one component may handle all of these steps.

@@ -34,6 +34,40 @@ The goal is that the owner can follow **the decisions step by step**, not every 
 
 Prefer simple, readable structure over clever or compact code.
 
+### Recommended folder structure (a guide, not fixed)
+
+Follow this general layout. File and folder names can be changed, added or removed when the work shows a better fit (for example, if tests show a step is not needed). Keep the main ideas: one package, core separate from web, and tests, evaluation, prompts, docs and data in their own folders.
+
+```
+Implementation Deliverable/
+├── src/
+│   └── pid_scope/                 ← the application package
+│       ├── core/                  ← the AI pipeline (owner understands this)
+│       │   ├── pipeline.py        ← main function: calls the steps in order
+│       │   ├── prepare_image.py   ← load image/PDF, PDF pages → images, rotation, tiling
+│       │   ├── read_drawing.py    ← model finds items, boxes, tags
+│       │   ├── merge_items.py     ← merge duplicates from overlapping tiles
+│       │   ├── connections.py     ← local line facts per item
+│       │   ├── criteria_rules.py  ← rules S01–S27 → Include/Exclude/Review
+│       │   ├── escalate.py        ← uncertain items → stronger model or Review
+│       │   ├── marking_export.py  ← marks K01–K06, annotated drawing, CSV
+│       │   ├── model_adapter.py   ← one way to call any LLM provider
+│       │   └── models.py          ← data shapes (Item, Box, Result)
+│       ├── web/                   ← the website; may use core, never the reverse
+│       └── config.py              ← settings from .env / config file
+├── tests/                         ← automated tests, mirroring the package (core/, web/)
+├── evaluation/                    ← model-ladder and accuracy experiments, with results
+├── prompts/                       ← prompt texts kept as files
+├── docs/                          ← core guide, architecture diagram, report material
+├── data/                          ← local drawings and labels (ignored by git)
+├── .env.example                   ← setting names without real keys
+├── pyproject.toml                 ← dependencies and versions
+└── README.md                      ← install, configure, run, test
+```
+
+- `tests/` checks that code works (pass/fail). `evaluation/` measures how good the models are (accuracy, time, cost). Keep them apart.
+- The app accepts images (PNG, JPG) and PDFs. Each PDF page becomes one image (one drawing). Keep the image-to-page scale and rotation, so export marks land correctly on the original PDF.
+
 ### 2. Website part (the owner does not need to understand it in depth)
 Pages, upload and review screens, server routes, job handling and storage. It calls the core and shows its results. It must still be clean, organized, tested and meet the rubric's quality standards, because all code is graded and can be asked about in the defense.
 
