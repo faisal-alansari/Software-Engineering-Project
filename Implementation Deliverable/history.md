@@ -651,3 +651,121 @@
 **Reason:** The misses with pairs were concentrated on branching networks.
 
 **Outcome / Next Direction:** More connections found, but more wrong ones and higher cost. Overall it is not clearly better than pairs. Choosing between the two depends on how much wrong connections matter; no precision target has been set yet.
+
+### 2026-11-11 | Correct-Connection Target Added; Pair Method Kept for Connections
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** A second connection target was added: at least 70% of the connections the system reports must be correct, alongside the existing target of finding at least 70% of the real ones. Under both targets, the pair method (the model lists joined pairs, with the branch instruction) is kept, and the line-network method is set aside. On 5 drawings, Opus 5.5 with pairs meets both targets narrowly (70% found, 72% correct). Line networks found 90% but only 62% were correct.
+
+**Reason:** Wrong connections can lead the criteria rules to wrong Include/Exclude decisions, for example treating a main-line valve as an instrument isolation valve.
+
+**Outcome / Next Direction:** Try cheaper models than Opus with the pair method, to find the weakest one that meets both targets.
+
+### 2026-11-11 | Sonnet 5.5 Fails the Connection Test and Is Not Cheaper
+
+**Category:** Result
+
+**Status:** Failed
+
+**Summary:** With the pair method on drawing 227, Claude Sonnet 5.5 found 63% of the true connections (target 70%), and 88% of its pairs were correct. It cost $0.13, about the same as Opus 5.5 on the same drawing ($0.14), because it wrote about three times as much output. It took 33 seconds.
+
+**Reason:** To find a cheaper model than Opus for the connection step.
+
+**Outcome / Next Direction:** Sonnet is weaker and no cheaper in practice, so Opus 5.5 remains the only model that meets the connection targets.
+
+### 2026-11-11 | Opus 5.5 Selected for Connections
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Claude Opus 5.5, using the numbered-symbols pair method, is selected for finding connections. On 5 drawings it found 70% of the real connections and 72% of its reported connections were correct. Together with Gemini 3.8 Flash for symbols, the expected cost is about $0.29 per drawing, above the original $0.10 cost target.
+
+**Reason:** It is the only tested model that meets both connection targets. Sonnet 5.5 was weaker and cost about the same.
+
+**Outcome / Next Direction:** The 70% targets stay unchanged. Connection accuracy will be improved further, because wrong or missed connections directly affect Include/Exclude decisions.
+
+### 2026-11-11 | Thinking Mode Gives Opus Only a Small Connection Gain
+
+**Category:** Experiment
+
+**Status:** Failed
+
+**Summary:** Opus 5.5 was tested with thinking turned on before answering, on drawings 227 and 452. The first two attempts did not actually switch thinking on: the fixed JSON reply format (added earlier for Gemini) turns off Claude's thinking on OpenRouter, so it was disabled for this model. With thinking on, the two drawings together reached 67% of connections found and 65% correct, compared with 63% and 63% without thinking. That is a small gain, within the normal run-to-run variation. Drawing 452 stayed at 51% found. Cost rose slightly, to $0.23 per drawing.
+
+**Reason:** To help the model trace branching lines step by step.
+
+**Outcome / Next Direction:** Thinking is not enough. The next option is for code to trace the clear lines and use Opus only for unclear ones.
+
+### 2026-11-11 | Line Tracing by Code Far Outperforms the Models on Connections
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** Connections were found by code that follows the drawn lines: symbols are painted out, long horizontal and vertical line pieces are kept, pieces meeting at corners and T-junctions are joined, "+" crossings are kept apart, and dashed lines are bridged. Using the answer-key symbols on the 5 synthetic drawings, it found 90% of the real connections, and 96% of its connections were correct, in about 1 second per drawing at no cost. Opus 5.5 reached 70% and 72% at $0.21 per drawing. Per drawing, between 78% and 98% of connections were found.
+
+**Reason:** All models were weak at following branching lines. Code follows lines exactly on clean drawings.
+
+**Outcome / Next Direction:** Code tracing is the strongest connection method so far. It has not yet been tested with Gemini's symbol boxes instead of the answer key, or on real (OPEN100) drawings. Diagonal lines are not followed.
+
+### 2026-11-11 | Full Chain Meets All Targets on a New Drawing, Narrowly
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** The full chain was tested on synthetic drawing 107, picked at random and not used before: Gemini 3.8 Flash finds the symbols, then code traces the lines between Gemini's own boxes. Symbols: 92% found, 85% of boxes correct, 97% correct class. Connections: 71% found and 70% correct. It took 26 seconds and cost $0.08, with no failed calls. Every target was met, the connection targets only just. Of the connections whose two symbols Gemini found, code traced 84%; 15% of connections were lost because Gemini missed a symbol at one end. About a quarter of the reported connections attach to Gemini boxes that did not match the answer key, often boxes drawn around the symbol together with its tag text.
+
+**Reason:** To check the chosen combination end to end, on a drawing not used in development.
+
+**Outcome / Next Direction:** The combination works without Opus, at about $0.08 per drawing. Connection accuracy is now limited mainly by symbol finding. Tighter symbol boxes (the symbol only, without its tag text) are the most promising improvement. This is one drawing; OPEN100 is still to be tested.
+
+### 2026-11-11 | Tighter Symbol Boxes Improve the Full Chain
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** One line was added to the symbol-reading prompt: box only the symbol's own shape, without its tag text or the pipe lines. On drawing 107, the full chain (Gemini 3.8 Flash for symbols, code for connections) improved on every measure. Symbols found rose from 92% to 97%, symbol boxes correct from 85% to 87%, and correct class from 97% to 98%. Connections found rose from 71% to 80%, and connections correct from 70% to 73%. It took 28 seconds and cost $0.07.
+
+**Reason:** Gemini often boxed symbols together with their tag text, so those boxes did not match and their connections counted as wrong.
+
+**Outcome / Next Direction:** The prompt change is kept. The gain is from one drawing and should be confirmed on more new drawings.
+
+### 2026-11-11 | Full Chain Confirmed on Five New Drawings
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** The full chain (Gemini 3.8 Flash with the tight-box prompt for symbols, code for connections) was run on 5 new random synthetic drawings (91, 9, 431, 66, 189; 505 symbols). Symbols: 98% found, 95% of boxes correct, 96% correct class. Connections: 84% found, 89% correct. It took 18 seconds and $0.07 per drawing, with no failed calls out of 140. Every target was met on the combined result. Per drawing, connections found ranged from 75% to 92%.
+
+**Reason:** To confirm the one-drawing result on drawings not used during development.
+
+**Outcome / Next Direction:** Gemini 3.8 Flash plus code tracing meets all targets on synthetic drawings at about $0.07 per drawing, with no need for Opus. Testing on real (OPEN100) drawings is still to come.
+
+### 2026-11-11 | Survey of Existing P&ID Models and Products
+
+**Category:** Result
+
+**Summary:** A web research survey looked for ready-to-use models and commercial products for equipment detection and connection tracing on P&IDs. No verified solution does both on scanned drawings without training or human review. The best published connection result (a Relationformer, 75% edge mAP on the 12 OPEN100 plans) has no released code or weights. The one downloadable detector found covers valves and instruments only, with no pumps, tanks, vessels or heat exchangers. The Microsoft and AWS samples build a connection graph but are cloud-bound and unmeasured or weak on connections. Cognite traces connections on vector files only. Published tests of vision LLMs show good tag reading but weak connections when the model is asked to do everything in one step.
+
+**Reason:** To check whether an existing solution could replace or strengthen the project's own reading and connection steps.
+
+**Outcome / Next Direction:** Nothing found is a ready replacement. All published figures come from clean or synthetic drawings, none from scans. Pricing and hardware needs could not be verified. No change to the project's approach has been decided from this survey.
+
+### 2026-11-11 | Code Line Tracing Selected for Connections; Opus Selection Superseded
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Connections will be found by code that traces the drawn lines between the symbols Gemini 3.8 Flash finds. This replaces the earlier selection of Claude Opus 5.5 for connections, which is now Superseded. The selected setup is Gemini 3.8 Flash (page at 75%, 1,024-pixel tiles, tight-box prompt) for symbols, then code tracing for connections.
+
+**Reason:** On 5 new synthetic drawings this setup met every target (connections 84% found and 89% correct), compared with 70% and 72% for Opus. It costs about $0.07 per drawing instead of about $0.29, and gives the same result every time for the same symbols.
+
+**Outcome / Next Direction:** Test on real (OPEN100) drawings. The code does not yet follow diagonal lines.

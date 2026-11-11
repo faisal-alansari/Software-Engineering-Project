@@ -42,7 +42,8 @@ def load_settings() -> Settings:
 def load_models() -> dict[str, ModelSpec]:
     return {
         name: ModelSpec(name=name, openrouter_id=entry["openrouter_id"],
-                        box_format=entry["box_format"], reasoning=entry.get("reasoning"))
+                        box_format=entry["box_format"], reasoning=entry.get("reasoning"),
+                        structured_output=entry.get("structured_output", True))
         for name, entry in _read_toml("models.toml").items()
     }
 

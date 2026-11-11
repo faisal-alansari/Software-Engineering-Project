@@ -50,7 +50,7 @@ def ask_model(spec: ModelSpec, prompt: str, image: Image.Image, api_key: str,
     }
     if spec.reasoning is not None:
         payload["reasoning"] = spec.reasoning
-    if reply_schema is not None:
+    if reply_schema is not None and spec.structured_output:
         payload["response_format"] = {
             "type": "json_schema",
             "json_schema": {"name": "reply", "strict": True, "schema": reply_schema},

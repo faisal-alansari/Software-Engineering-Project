@@ -34,3 +34,9 @@ box_format = "norm1000_xyxy"
 [claude_opus55]         # $4 / $20 - strongest model, tested for following lines (connections)
 openrouter_id = "anthropic/claude-opus-5.5"
 box_format = "norm1000_xyxy"
+
+[claude_opus55_thinking]  # same model, with thinking turned on before answering (billed as output)
+openrouter_id = "anthropic/claude-opus-5.5"
+box_format = "norm1000_xyxy"
+reasoning = { max_tokens = 4000 }
+structured_output = false   # the fixed JSON reply format switches Claude's thinking off

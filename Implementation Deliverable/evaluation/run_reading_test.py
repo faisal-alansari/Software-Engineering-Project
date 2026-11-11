@@ -27,6 +27,7 @@ from pid_scope.config import get_api_key, load_models, load_prompt, load_setting
 from pid_scope.core.models import ITEM_CLASSES
 from pid_scope.core.pipeline import read_page
 from pid_scope.core.prepare_image import load_pages, make_tiles, resize
+from pid_scope.core.trace_lines import networks_to_pairs, trace_connections
 
 DATASETS = {"synthetic": "Dataset PID", "open100": "PID2Graph OPEN100"}
 RESULTS_DIR = Path(__file__).parent / "results"
@@ -71,6 +72,9 @@ def main() -> None:
     parser.add_argument("--scale", type=float, help="try a different image scale than settings.toml")
     parser.add_argument("--tile-size", type=int, help="try a different tile size than settings.toml")
     parser.add_argument("--tile-overlap", type=int, help="try a different tile overlap than settings.toml")
+    parser.add_argument("--connections", choices=("model", "code"), default="model",
+                        help="model = connections from the reading model; code = trace lines with code "
+                             "between the symbols the model found (the full chain)")
     parser.add_argument("--dry-run", action="store_true", help="show what would be sent; no API calls")
     args = parser.parse_args()
 
@@ -107,6 +111,9 @@ def main() -> None:
         page = load_pages(path, settings.pdf_dpi)[0]
         key = load_answer_key(path.with_suffix(".graphml"))
         result = read_page(page, spec, settings, prompt, api_key)
+        if args.connections == "code":
+            # Full chain: the model's own symbol boxes, then code follows the lines between them.
+            result.connections = networks_to_pairs(trace_connections(page, result.items))
         counts = count_page(result.items, result.connections, key)
         total.add(counts)
         seconds.append(result.seconds)
@@ -141,6 +148,7 @@ def main() -> None:
         "symbol_precision": summary["symbol_precision"] >= targets["symbol_precision"],
         "class_accuracy": summary["class_accuracy"] >= targets["class_accuracy"],
         "connection_recall": summary["connection_recall"] >= targets["connection_recall"],
+        "connection_precision": summary["connection_precision"] >= targets["connection_precision"],
         "seconds_per_page": summary["seconds_per_page"] <= targets["max_seconds_per_page"],
         "cost_per_page": summary["cost_per_page"] <= targets["max_cost_per_page"],
     }

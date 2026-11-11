@@ -74,6 +74,9 @@ class ModelSpec:
     openrouter_id: str
     box_format: str
     reasoning: dict | None = None
+    # Ask the provider for a fixed JSON reply shape. Off for models where it
+    # blocks thinking (found with Claude on OpenRouter).
+    structured_output: bool = True
 
 
 @dataclass

@@ -3,7 +3,7 @@
 import pytest
 from PIL import Image
 
-from pid_scope.core.connections import _items_in_tile, draw_numbered_marks, networks_to_pairs
+from pid_scope.core.connections import _items_in_tile, draw_numbered_marks
 from pid_scope.core.merge_items import merge_tiles
 from pid_scope.core.model_adapter import parse_json_reply, to_pixel_box
 from pid_scope.core.models import Box, Item, Tile
@@ -89,11 +89,6 @@ def test_only_items_centred_in_a_piece_are_listed_for_it():
     items = [Item(1, "valve", Box(220, 20, 260, 60)),   # centre 240,40 -> 120,20 at half size: inside
              Item(2, "valve", Box(20, 20, 60, 60))]     # centre 40,40 -> 20,20: outside
     assert _items_in_tile(items, tile, scale=0.5) == {1}
-
-
-def test_networks_become_all_pairs_of_visible_symbols():
-    pairs = networks_to_pairs([[3, 1, 2], [2, 9], [5], "bad"], visible={1, 2, 3, 5})
-    assert pairs == {(1, 2), (1, 3), (2, 3)}  # 9 is not visible; [5] alone has no pair
 
 
 def test_merge_removes_tile_overlap_duplicates_and_renumbers_connections():

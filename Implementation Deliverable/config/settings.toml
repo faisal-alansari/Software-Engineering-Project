@@ -3,11 +3,12 @@
 [image]
 # The page is resized by this factor before tiling (1.0 = original size).
 # Smaller is cheaper and faster, but small symbols and tags get harder to see.
-scale = 0.5
+# Selected 2026-11-11 with Gemini 3.8 Flash (94% of symbols found on 5 test drawings).
+scale = 0.75
 # Tile edge length in pixels (after resizing). Each tile is one model call.
-tile_size = 1536
+tile_size = 1024
 # Overlap between neighbouring tiles, so a symbol on a tile edge is seen whole in at least one tile.
-tile_overlap = 192
+tile_overlap = 160
 # Resolution used when a PDF page is turned into an image.
 pdf_dpi = 200
 

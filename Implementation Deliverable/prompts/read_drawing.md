@@ -15,7 +15,7 @@ Do not list: plain lines, line junctions, flow-direction arrows, free text that 
 For each symbol give:
 - "id": a number, starting at 1
 - "class": one of the classes above
-- "box": {box_instruction}
+- "box": {box_instruction}. Draw the box tightly around the symbol's own shape only. Do NOT include the tag text written next to the symbol, and do not include the pipe lines leading into it. (For an instrument bubble, the box is the bubble itself, with the text inside it.)
 - "tag": the tag text written inside or right next to the symbol, exactly as written, or "" if none is readable
 
 Connections: give a pair of ids [a, b] when symbol a and symbol b are joined by a line directly. The line may bend or pass through junctions, but not through another symbol. Use only symbols from your list.
