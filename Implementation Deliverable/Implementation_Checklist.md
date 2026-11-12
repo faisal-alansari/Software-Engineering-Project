@@ -1,39 +1,40 @@
 # Implementation Checklist (5 Days)
 
 **Start:** Wednesday 11 November 2026 · **Due:** Sunday 15 November 2026, 11:30 PM
-**Base:** `Architecture_Report.md` (starting base, can change) · `equipment_selection_criteria_final.md` · `Implementation_Context.md`
+**Base:** `Architecture_Report.md` (starting base; not updated, decided 12 Nov) · `equipment_selection_criteria_final.md` · `New_Chat_Instructions.md`
+**Status (end of 12 Nov):** Days 1–2 done; Day 3 export done early. Changes since the plan: synthetic drawings only (OPEN100 dropped, 12 Nov); no connections; no strong-model escalation. Ticks mark completed items; ⛔ marks dropped items.
 
 **Model rule for every test:** start with the cheapest model and move up only if it fails the target. Pick the **weakest model that passes**: not overkill, not too weak. Run all tests **through the API**, with the same prompt, tiles and settings the app will use. Record **accuracy, time per page and cost per page** for every run.
 
 ---
 
 ## Day 1: Wed 11 Nov · Test setup and model ladder (reading)
-- [ ] Set up API access (key in an environment variable, never in code) and a small test script.
-- [ ] Pick the test drawings: a few synthetic drawings and 2 OPEN100 drawings.
-- [ ] Label Include/Exclude on the 2 OPEN100 drawings with the final criteria (my answer key).
-- [ ] Set the pass targets **before** testing (symbols found, box accuracy, connections, time and cost per page).
-- [ ] Synthetic test (symbols, boxes, connections vs the graph files): run the model ladder from cheapest to strongest. Try tiles and image size.
-- [ ] Write down which models pass, with their time and cost. Record the result in `history.md`.
+- [x] Set up API access (key in an environment variable, never in code) and a small test script.
+- [x] Pick the test drawings: a few synthetic drawings and 2 OPEN100 drawings. *(OPEN100 later dropped.)*
+- [ ] ⛔ Label Include/Exclude on the 2 OPEN100 drawings with the final criteria (my answer key). *Replaced by synthetic truth labels for drawings 91, 111, 412 (owner to confirm the check sheets).*
+- [x] Set the pass targets **before** testing (symbols found, box accuracy, connections, time and cost per page). *(Connection targets removed 12 Nov.)*
+- [x] Synthetic test (symbols, boxes, connections vs the graph files): run the model ladder from cheapest to strongest. Try tiles and image size.
+- [x] Write down which models pass, with their time and cost. Record the result in `history.md`.
 
 ## Day 2: Thu 12 Nov · Decision test, final choices, start building
-- [ ] OPEN100 test: the LLM extracts facts, the rules code applies the criteria. Compare with my labels.
-- [ ] Test "cheap model first, strong model only for uncertain items" against a single model.
-- [ ] Choose the model setup (weakest that passes).
-- [ ] Decide: marking around the symbol or the tag; ISA tags instead of KKS; placeholder tags; thermowells.
-- [ ] Update the criteria and the architecture base with the adopted changes. List each deviation and its reason. Record in `history.md`.
-- [ ] Start the code: project structure, configuration, model adapter, rules engine, first unit tests.
-- [ ] Continue labelling the remaining OPEN100 drawings (spread over Days 2–3).
+- [x] OPEN100 test: the LLM extracts facts, the rules code applies the criteria. Compare with my labels. *(Done on synthetic drawings 91, 111, 412 instead.)*
+- [ ] ⛔ Test "cheap model first, strong model only for uncertain items" against a single model. *(Dropped 12 Nov: uncertain items go to Review.)*
+- [x] Choose the model setup (weakest that passes). *(Gemini 3.8 Flash; prompt without connections.)*
+- [x] Decide: marking around the symbol or the tag; ISA tags instead of KKS; placeholder tags; thermowells. *(Symbol; tag-prefix table. Placeholder tags and thermowells do not occur on the synthetic drawings.)*
+- [x] Update the criteria and the architecture base with the adopted changes. List each deviation and its reason. Record in `history.md`. *(Criteria and history updated; the architecture report is not updated, by decision.)*
+- [x] Start the code: project structure, configuration, model adapter, rules engine, first unit tests.
+- [ ] ⛔ Continue labelling the remaining OPEN100 drawings (spread over Days 2–3). *(OPEN100 out of scope.)*
 
 ## Day 3: Fri 13 Nov · Build the working system end to end
-- [ ] Upload → background processing → LLM pipeline → Include/Exclude/Review statuses.
+- [ ] Upload → background processing → LLM pipeline → Include/Exclude/Review statuses. *(Pipeline done; upload and background processing come with the website.)*
 - [ ] Review screen: change any status, resolve Review, approve the drawing.
-- [ ] Export: annotated drawing (Include only) and CSV files.
+- [x] Export: annotated drawing (Include only) and CSV files. *(Done 12 Nov, core; the website still has to call it.)*
 - [ ] Error handling: invalid or large files, API failure or timeout, bad model output → controlled error or Review. Add logging.
 - [ ] Unit and integration tests for the main parts. Commit often with clear messages.
 
 ## Day 4: Sat 14 Nov · Testing, evaluation, reproducibility
 - [ ] Complete the tests: unit, integration, end-to-end, negative (bad input, API down), performance.
-- [ ] Full evaluation: synthetic set (reading) and all labelled OPEN100 drawings (decisions). Measure accuracy, false Excludes, Review rate, time and cost per page.
+- [ ] Full evaluation: synthetic set (reading) and all labelled OPEN100 drawings (decisions). Measure accuracy, false Excludes, Review rate, time and cost per page. *(Now: new synthetic drawings for both; fix the false-Exclude cap first.)*
 - [ ] Fix the main bugs found.
 - [ ] README: install, configure (API key), run, test, examples, troubleshooting. Add a `.env.example` and locked dependencies (and Docker if time allows).
 - [ ] Draw the updated architecture diagram of the system as actually built.
