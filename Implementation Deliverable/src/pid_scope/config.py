@@ -1,5 +1,6 @@
 """Load settings, model list and the API key from files, not from code."""
 
+import csv
 import os
 import tomllib
 from pathlib import Path
@@ -50,6 +51,13 @@ def load_models() -> dict[str, ModelSpec]:
 
 def load_targets() -> dict[str, float]:
     return {key: float(value) for key, value in _read_toml("targets.toml").items()}
+
+
+def load_tag_prefixes() -> dict[str, tuple[str, str]]:
+    """{prefix: (item_class, kind)} from config/tag_prefixes.csv. Lines starting with # are notes."""
+    with open(CONFIG_DIR / "tag_prefixes.csv", encoding="utf-8") as file:
+        lines = [line for line in file if not line.startswith("#")]
+    return {row["prefix"].upper(): (row["item_class"], row["kind"]) for row in csv.DictReader(lines)}
 
 
 def path_setting(key: str) -> Path:

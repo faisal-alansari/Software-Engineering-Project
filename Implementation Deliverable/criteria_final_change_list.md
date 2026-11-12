@@ -87,3 +87,21 @@ Every section of the original criteria (A1–A13) is covered: A1/A10/A11 → P01
 | `project_proposal.md` | Wording "provided by the department and validated by domain experts". Decide whether to keep it (the proposal is already submitted). |
 | `architecture_deliverable/Technical_Validation_1/` (`stage3.py`, `inventory.py`, README) | Old R-IDs. The measured results were produced under the old rules and stay as recorded. |
 | `architecture_deliverable/Technical_Validation_2/tv2app/jobs.py` | Old R-IDs. |
+
+---
+
+## 4. Adjustments to the Synthetic Drawings (from 2026-11-12)
+
+The project now uses only the synthetic drawings (no KKS, random tags). The final criteria are being adjusted point by point, after each point is agreed with the owner.
+
+| Date | Point | What changed in the criteria |
+|---|---|---|
+| 2026-11-12 | 1. Type identification | Section 3: symbol shape first, tag prefix second (as a check only), Review if they disagree. The KKS code table was removed. S25 and step 10 now say "readable tag" instead of "readable KKS tag". S26 is now "symbol shape and tag prefix disagree". E33 and E46 reworded. Glossary: KKS and equipment-unit code replaced by tag prefix and bubble type. Item 13 in Section 2 above is superseded. |
+| 2026-11-12 | 2. Rules that cannot be tested on synthetic drawings | Kept as policy and marked *Not tested on synthetic drawings*: S03, S04, S05, S07, S11, S24 and P05. A note at the start of Section 4 explains the mark (checked by unit tests with made-up items only). Section 7 says worked examples that use these rules are unit-test cases only. |
+| 2026-11-12 | 3. Valve rules | Option A selected: on synthetic drawings valves are decided by shape only. New table in Section 3 lists the valve shapes and tag prefixes. Section 4.4 says S12–S17 and S22 are not applied there and every valve counts as on the main process path, so relief → Include (S19), check → Exclude (S18), actuated → Include (S20), all other valves → Include (S21). S12–S17 and S22 marked *Not tested on synthetic drawings*. Decision step 5 notes the skipped sub-steps. |
+| 2026-11-12 | 4. Instrument rules | Section 4.3: on synthetic drawings instruments are decided by bubble type. Plain circle (GI, GRI, GLR) → Include (S06); plain circle RO-10 → Exclude (S23, restriction orifice); single-line (SDL), double-line (DDL) and circle-in-square (ZLC, ZLO) → Exclude (S09); plain square (STA) and LG-10 box → Review (S27). S08 and S10 marked *Not tested on synthetic drawings* (no physical field switches). Decision step 6 points to the table. The idea of using dashed lines as signal lines was dropped (drawing note 24: dashed lines are alternate lines). |
+| 2026-11-12 | 5. General items | Section 4.5: table of the synthetic "general" items. Untagged fittings (end caps, flanges, drain/vent/sample connections, reducers, insulated sections) → Exclude (S23); tagged `OP-` triangles and `CS-` zigzag boxes → Review (S27); flow arrows → Exclude (S01). Pipe-size text is not a tag. Background areas are drawing information (S01). |
+| 2026-11-12 | 6. Random tags | S25 kept as it is (Include item with no readable tag → Review). Note added: on synthetic drawings a tag is only the item's name, with no register or format check; its only other use is the prefix check (S26). |
+| 2026-11-12 | 1 (revised). Type identification | Section 3: the symbol shape gives the class; the tag prefix gives the kind inside the class from a fixed prefix table (`config/tag_prefixes.csv`). S26 is now "class from shape and class from prefix disagree"; an unknown prefix → S27. Replaces "tag as a check only". |
+| 2026-11-12 | 7. Marking | Section 6: on synthetic drawings the mark goes around the item's symbol (as K04). K03 and K06 marked *Not tested on synthetic drawings*. |
+| 2026-11-12 | S26 extended | S26 also covers a symbol the model read as two classes when the tag prefix cannot tell which is right (found on drawing 91: an LG box read both as an off-page connector and as a fitting). |

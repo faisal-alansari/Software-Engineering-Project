@@ -1,0 +1,110 @@
+drawing,node_id,true_class,true_kind,true_status,found_class,tag,status,rules,outcome
+91,general101,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general103,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general105,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general107,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general109,general,fitting,Exclude,general,blind,Exclude,S23,correct_exclude
+91,general111,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general113,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general115,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general117,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general119,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,instrumentation121,instrumentation,lg_box,Review,general,175 LG-10 917,Review,S26,correct_review
+91,valve124,valve,bars_open_circle,Include,valve,DV-161,Include,S21,correct_include
+91,valve127,valve,check_z,Exclude,valve,KL-79352,Exclude,S18,correct_exclude
+91,valve130,valve,bowtie_step,Include,valve,MN-85862,Include,S21,correct_include
+91,general133,general,op_triangle,Review,general,OP-54069,Review,S27,correct_review
+91,instrumentation136,instrumentation,circle_in_square,Exclude,instrumentation,"ZLC
+445",Exclude,S09,correct_exclude
+91,general139,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general142,general,op_triangle,Review,valve,OP-78072,Review,S26,correct_review
+91,instrumentation145,instrumentation,circle_in_square,Exclude,instrumentation,ZLO-2051,Exclude,S09,correct_exclude
+91,general148,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,valve151,valve,bowtie_half_filled,Include,valve,UV-58604,Include,S21,correct_include
+91,valve154,valve,bowtie_ball,Include,valve,IJ-39160,Include,S21,correct_include
+91,general157,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,instrumentation160,instrumentation,double_line,Exclude,instrumentation,DDL 807,Exclude,S09,correct_exclude
+91,valve163,valve,bowtie_filled,Include,valve,WX-76760,Include,S21,correct_include
+91,general169,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,instrumentation172,instrumentation,double_line,Exclude,instrumentation,DDL 309,Exclude,S09,correct_exclude
+91,valve175,valve,bowtie_ball,Include,valve,IJ-87873,Include,S21,correct_include
+91,valve178,valve,circle_x,Include,valve,ERV-2-79,Include,S19,correct_include
+91,valve181,valve,bowtie_filled,Include,valve,WX-64323,Include,S21,correct_include
+91,valve184,valve,bowtie_half_filled,Include,valve,UV-10058,Include,S21,correct_include
+91,valve187,valve,bowtie_flag,Include,valve,ST-59943,Include,S21,correct_include
+91,valve190,valve,bars_filled_circle,Include,valve,RV-91754,Include,S19,correct_include
+91,valve193,valve,bars_filled_circle,Include,valve,RV-06258,Include,S19,correct_include
+91,instrumentation196,instrumentation,plain_circle,Include,instrumentation,GRI 781,Include,S06,correct_include
+91,valve199,valve,check_z,Exclude,valve,KL-81978,Exclude,S18,correct_exclude
+91,valve202,valve,check_z,Exclude,valve,KL-38488,Exclude,S18,correct_exclude
+91,general205,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,valve208,valve,control_diaphragm,Include,valve,CV-29218,Include,S20,correct_include
+91,valve211,valve,bowtie_open,Include,valve,GH-47776,Include,S21,correct_include
+91,valve214,valve,bowtie_open,Include,valve,GH-36856,Include,S21,correct_include
+91,valve217,valve,bars_open_circle,Include,valve,DV-784,Include,S21,correct_include
+91,valve220,valve,bars_filled_circle,Include,valve,RV-82898,Include,S19,correct_include
+91,instrumentation223,instrumentation,circle_in_square,Exclude,instrumentation,ZLC 601,Exclude,S09,correct_exclude
+91,valve226,valve,bowtie_filled,Include,valve,WX-69301,Include,S21,correct_include
+91,valve229,valve,check_z,Exclude,valve,KL-29674,Exclude,S18,correct_exclude
+91,instrumentation232,instrumentation,plain_square,Review,instrumentation,STA,Review,S27,correct_review
+91,general235,general,fitting,Exclude,general,"6""x4""",Exclude,S23,correct_exclude
+91,valve238,valve,circle_x,Include,valve,ERV-8-38,Include,S19,correct_include
+91,valve241,valve,circle_x,Include,valve,ERV-1-31,Include,S19,correct_include
+91,valve244,valve,bowtie_dot,Include,valve,EF-19157,Include,S21,correct_include
+91,general247,general,op_triangle,Review,valve,OP-75696,Review,S26,correct_review
+91,general250,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general253,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,valve256,valve,check_z,Exclude,valve,KL-89153,Exclude,S18,correct_exclude
+91,valve262,valve,bars_open_circle,Include,valve,DV-92246,Include,S21,correct_include
+91,valve265,valve,bowtie_open,Include,valve,GH-96209,Include,S21,correct_include
+91,general268,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,instrumentation271,instrumentation,single_line,Exclude,instrumentation,"SDL
+858",Exclude,S09,correct_exclude
+91,valve274,valve,control_diaphragm,Include,valve,CV-59355,Include,S20,correct_include
+91,instrumentation277,instrumentation,single_line,Exclude,instrumentation,SDL 721,Exclude,S09,correct_exclude
+91,valve280,valve,bowtie_step,Include,valve,MN-69887,Include,S21,correct_include
+91,general283,general,fitting,Exclude,general,"16""",Exclude,S23,correct_exclude
+91,instrumentation286,instrumentation,single_line,Exclude,instrumentation,SDL-593,Exclude,S09,correct_exclude
+91,valve289,valve,control_diaphragm,Include,valve,CV-11320,Include,S20,correct_include
+91,valve292,valve,bowtie_half_filled,Include,valve,UV-14,Include,S21,correct_include
+91,valve295,valve,bowtie_circle_x,Include,valve,CD-04902,Include,S21,correct_include
+91,instrumentation298,instrumentation,restriction_orifice,Exclude,instrumentation,RO-10 556,Exclude,S23,correct_exclude
+91,valve301,valve,bowtie_arc,Include,valve,QR-58433,Include,S21,correct_include
+91,valve304,valve,circle_x,Include,valve,ERV-6-57,Include,S19,correct_include
+91,instrumentation307,instrumentation,plain_circle,Include,instrumentation,GI 285,Include,S06,correct_include
+91,general310,general,fitting,Exclude,general,"6""",Exclude,S23,correct_exclude
+91,instrumentation313,instrumentation,plain_square,Review,general,STA,Review,S26,correct_review
+91,valve316,valve,bowtie_filled_dot,Include,valve,AV-97103,Include,S21,correct_include
+91,valve319,valve,bowtie_ball,Include,valve,IJ-16393,Include,S21,correct_include
+91,valve322,valve,bowtie_filled,Include,valve,WX-385,Include,S21,correct_include
+91,instrumentation325,instrumentation,lg_box,Review,inlet/outlet,221 LG-10 995,Exclude,S01,decided_a_review_item
+91,general328,general,op_triangle,Review,general,OP-70433,Review,S27,correct_review
+91,general331,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,general334,general,cs_zigzag,Review,general,CS-40,Review,S27,correct_review
+91,instrumentation337,instrumentation,plain_circle,Include,instrumentation,GI 135,Include,S06,correct_include
+91,valve340,valve,control_diaphragm,Include,valve,CV-75697,Include,S20,correct_include
+91,valve343,valve,bowtie_ball,Include,valve,IJ-41331,Include,S21,correct_include
+91,valve346,valve,bowtie_half_filled,Include,valve,UV-73633,Include,S21,correct_include
+91,general349,general,op_triangle,Review,valve,OP-38203,Review,S26,correct_review
+91,valve352,valve,bowtie_ball,Include,valve,IJ-92,Include,S21,correct_include
+91,instrumentation355,instrumentation,restriction_orifice,Exclude,instrumentation,RO-10922,Exclude,S23,correct_exclude
+91,general358,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,instrumentation361,instrumentation,double_line,Exclude,instrumentation,DDL 966,Exclude,S09,correct_exclude
+91,general364,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,valve367,valve,bowtie_filled_dot,Include,valve,AV-59090,Include,S21,correct_include
+91,valve370,valve,bowtie_circle_x,Include,valve,CD-70133,Include,S21,correct_include
+91,general373,general,fitting,Exclude,general,,Exclude,S23,correct_exclude
+91,valve376,valve,check_z,Exclude,valve,KL-86438,Exclude,S18,correct_exclude
+91,valve379,valve,bars_open_circle,Include,valve,DV-18929,Include,S21,correct_include
+91,general382,general,fitting,Exclude,general,"13""",Exclude,S23,correct_exclude
+91,valve385,valve,bowtie_dot,Include,valve,EF-12989,Include,S21,correct_include
+91,valve388,valve,control_diaphragm,Include,valve,CV-62976,Include,S20,correct_include
+91,instrumentation391,instrumentation,double_line,Exclude,instrumentation,"DDL
+329",Exclude,S09,correct_exclude
+91,valve394,valve,bowtie_filled,Include,valve,WX-81226,Include,S21,correct_include
+91,,none,,Exclude,valve,,Review,S25,review
+91,,none,,Exclude,valve,RV-82898,Include,S19,false_include
+91,,none,,Exclude,inlet/outlet,,Exclude,S01,correct_exclude
+91,,none,,Exclude,tank,,Review,S04 S25,review
+91,,none,,Exclude,inlet/outlet,175 LG-10 917,Exclude,S01,correct_exclude
+91,,none,,Exclude,general,LG-10 995,Review,S26,review

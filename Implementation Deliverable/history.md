@@ -985,3 +985,171 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** The OPEN100 changes were made for real drawings, which are now out of scope.
 
 **Outcome / Next Direction:** Next work continues from `LLM-test-selection`.
+
+### 2026-11-12 | Criteria Point 1: Type Found From Symbol Shape, Not KKS
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** First adjustment of the final criteria to the synthetic drawings. The equipment type now comes from the symbol shape first. The tag prefix is used only to confirm the shape, and the item is Review if the two disagree (S26). KKS was removed from the criteria.
+
+**Reason:** The synthetic drawings have no KKS and their tags are random. A look at drawings 91, 9 and 431 showed that valve kinds and instrument bubble types can be told apart by shape, and each shape seems to keep the same tag prefix (e.g. `CV-` control valves with an actuator, `KL-` check valves).
+
+**Outcome / Next Direction:** Criteria file and change list updated. The same look also found that dashed lines are marked "alternate" lines on the drawings, not signal lines, and that the drawing layout is random (no real main path, drains or bypasses). These affect points 3 and 4. Next: point 2 (rules that cannot be tested on synthetic drawings).
+
+### 2026-11-12 | Criteria Point 2: Untestable Rules Kept and Marked
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Rules for items that do not appear on the synthetic drawings (S03 not installed, S04 major equipment, S05 parts of a parent, S07 sight glasses, S11 one tag drawn several times, S24 electrical boxes, P05 supplier boundaries) stay in the criteria and are marked "Not tested on synthetic drawings".
+
+**Reason:** They keep the system usable for real drawings later and keep the criteria in line with the architecture. They can still be checked by unit tests with made-up items; only their accuracy on drawings cannot be measured. Removing them was the alternative.
+
+**Outcome / Next Direction:** Criteria file and change list updated. Next: point 3 (valve rules).
+
+### 2026-11-12 | Criteria Point 3: Valves Decided by Shape Only
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** On the synthetic drawings, valves are decided by symbol shape only: check valve → Exclude, relief, actuated and every other valve → Include. The valve function rules (instrument isolation, drain/vent, bypass, and "function cannot be seen" → Review) stay in the policy but are marked not tested on synthetic drawings.
+
+**Reason:** The synthetic layouts are random, so no valve has a real function the drawing can show. Keeping the function rules would have sent almost every manual valve to Review. Deciding by shape is simple, fully testable and keeps the Review rate low. Rejected alternative: defining the function rules from the traced connections (more work, uncertain on random layouts).
+
+**Outcome / Next Direction:** Criteria updated, including a table of valve shapes and tag prefixes checked on 5 drawings. Only the check-valve shape changes a valve's status; treating `ERV-`/`RV-` shapes as relief valves rests on the tag prefix alone but does not change the result. Next: point 4 (instrument rules).
+
+### 2026-11-12 | Criteria Point 4: Instruments Decided by Bubble Type
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** On the synthetic drawings, instruments are decided by the ISA bubble type. Field-mounted plain circles → Include; RO (restriction orifice) → Exclude; control-room, panel and DCS bubbles (single line, double line, circle in square) → Exclude; the two non-standard square shapes (STA, LG-10 box) → Review. The physical-switch rules are marked not tested on synthetic drawings.
+
+**Reason:** The bubble letters on the synthetic drawings are mostly fixed by the generator, while the bubble type keeps the original idea of the criteria: field devices in, control-system functions out.
+
+**Outcome / Next Direction:** Criteria updated. Using dashed lines to find signal lines was dropped, because the drawings state that dashed lines are alternate lines. Next: point 5 ("general" items).
+
+### 2026-11-12 | Criteria Point 5: "General" Items Are Fittings Unless Tagged
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** On the synthetic drawings, untagged "general" items (end caps, flanges, small connections, reducers, insulated sections) → Exclude as fittings; the two tagged kinds with unclear meaning (`OP-` triangles, `CS-` zigzag boxes) → Review; flow arrows → Exclude as drawing information.
+
+**Reason:** A look at about 90 general items on drawings 66, 189 and 431 showed they are almost all pipe fittings. The tagged kinds could be equipment (a heater, a flow element), so the system does not guess (P02).
+
+**Outcome / Next Direction:** Criteria updated. Next: points 6 (random tags) and 7 (marking).
+
+### 2026-11-12 | Criteria Point 6: Missing-Tag Rule Kept, Tags Used Only as Names
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** S25 stays: an item that would be Include but has no readable tag → Review. On the synthetic drawings, the random tag is only the item's name; it is not checked against a register or a format, and is otherwise used only for the prefix check (S26).
+
+**Reason:** The synthetic tags are random, so only their presence and prefix carry information.
+
+**Outcome / Next Direction:** Criteria updated. The answer keys have no tags, so tag reading can only be checked by hand on a few drawings. Next: point 7 (marking).
+
+### 2026-11-12 | Check: Do the Adjusted Criteria Fit the Selected Reading Setup?
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** The saved Gemini answers on the 5 test drawings (no new model calls) were checked against what the adjusted criteria need. Yesterday's measured results are not affected: the scoring and answer keys did not change, and code line tracing is no longer used by any decision rule. Tags were read for 99% of valves and 97% of instruments. But Gemini does not yet report the two shape facts the criteria now use (check valve or not; instrument bubble type). Half of the "general" items got a "tag" that is really pipe-size or insulation text (e.g. `6"x4"`, `INS (-20°C)`). Nine `OP-` items were called valves.
+
+**Reason:** To make sure the criteria changes made today can be applied to the reading output.
+
+**Outcome / Next Direction:** The criteria need either an extra shape field from the model (with a re-run of the reading test) or the tag prefix as the source of the shape facts. Owner to decide.
+
+### 2026-11-12 | Shape Test on Drawing 91: Tag Table (C) vs Shape Matching (D)
+
+**Category:** Experiment
+
+**Status:** In Progress
+
+**Summary:** Two free ways to find the valve kind and instrument bubble type were tested on drawing 91 (68 valves and instruments), using yesterday's saved Gemini answers. C looks up the tag prefix in a table (e.g. `KL` → check valve). D compares the cut-out symbol with reference pictures taken from drawings 9 and 66. C found a known prefix for all 68 symbols. C and D agreed on 90% with answer-key boxes and 85% with Gemini's boxes. In every disagreement C looks right; D mixed up similar valve shapes (ball / dot / circle-X, open bowtie / bowtie with a bar) and once called a relief valve a check valve, which would have caused a wrong Exclude. Trying other picture sizes, blur and sliding the reference around the box did not improve D.
+
+**Reason:** The adjusted criteria need the check-valve and bubble-type facts, and the owner chose to test C and D before any paid prompt change.
+
+**Outcome / Next Direction:** Waiting for the owner to confirm the true shapes on the check sheet. Then validate on 5 new drawings, which needs a new Gemini reading run (about $0.37).
+
+### 2026-11-12 | Tag Table Selected for Valve Kind and Bubble Type; Shape Matching Rejected
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The kind inside a class (valve kind, instrument bubble type) now comes from the tag prefix table (option C). The class still comes from the symbol shape as read by Gemini; if the two classes disagree, the item is Review (S26). Shape matching by code (option D) was rejected. Gemini's prompt and the tested reading setup stay unchanged. This revises point 1, where the tag was only a check.
+
+**Reason:** On drawing 91, C was right in all 10 cases where C and D disagreed; D confused similar valve shapes and once turned a relief valve into a check valve (a wrong Exclude). C is free and needs no new model test.
+
+**Outcome / Next Direction:** Criteria and change list updated. The owner's check of the drawing-91 shape sheet will serve as the answer key for the Include/Exclude decisions. The 5-drawing validation is moved into the final end-to-end evaluation, so the model run is paid once.
+
+### 2026-11-12 | Criteria Point 7: Marks Go Around the Symbol
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** On the synthetic drawings, the export mark goes around the item's symbol, not its tag block. K03 (tag block) and K06 stay as policy and are marked not tested on synthetic drawings.
+
+**Reason:** The reading step returns symbol boxes but no tag boxes, and the answer keys hold symbol boxes, so symbol marks can be checked directly.
+
+**Outcome / Next Direction:** All seven criteria points are settled. Next: the rules engine.
+
+### 2026-11-12 | Rules Engine Built and Tested on Drawing 91
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** The adjusted criteria now run as code, with a rule ID and reason for every item. On drawing 91, using yesterday's saved Gemini answers (no new model cost), against truth labels drafted from the tag table (owner confirmation pending): 106 items; correctly assisted cases 86.8% (target ≥ 60%); every real Include item was Included (46 of 46); false Exclude 0%; false Include 0.9% (1 item: a duplicate box of a relief valve); Review 11.3%, mostly items the criteria send to Review on purpose (STA squares, LG boxes, OP- and CS- items). A false "tank" and a flow arrow read as a valve both went to Review, not Include.
+
+**Reason:** To check the whole chain (Gemini reading → tag table → rules) on real model output before building marking and the website.
+
+**Outcome / Next Direction:** The rules engine is part of the core pipeline. The false-Exclude cap (architecture OQ8) is still open. Next: marking and export.
+
+### 2026-11-12 | Connection Tracing Taken Out of the Pipeline
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** Code line tracing is no longer part of the processing flow, which is now: Gemini reads the symbols, then the criteria rules decide. The tracing code, its tests and its measured result (84% of connections found, 89% correct) are kept as a record.
+
+**Reason:** Since valves on synthetic drawings are decided by shape only, no criteria rule uses connections. Tracing was the architecture's Stage 3 method for valve function (drain, vent, bypass), which cannot be applied to the random synthetic layouts.
+
+**Outcome / Next Direction:** Tracing would serve the valve-function rules on real drawings in future.
+
+### 2026-11-12 | Full Loop on Two New Drawings (111, 412)
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** Two drawings never used before, picked at random, went through Gemini reading and the rules engine ($0.15 in total). Reading: symbols found 98.6%, precision 92.9%, correct class 91.4%, 23 s and $0.075 per drawing (all pass). Decisions on 228 items, against truth labels drafted from the tag table and corrected by eye (owner confirmation pending): correctly assisted 77.2% (target ≥ 60%), real Include items Included 95.7%, false Exclude 1 item (0.4%), false Include 4 items (1.8%), Review 18.0%, missed 1.3%.
+
+**Reason:** An honest end-to-end check on unseen drawings before building marking and export.
+
+**Outcome / Next Direction:** Main error sources: (1) a new instrument prefix `GRP` not in the tag table sent 3 field instruments to Review; (2) Gemini sometimes reports one symbol twice with different classes or shifted boxes, which caused the only false Exclude (a relief valve also read as a fitting) and most false Includes; (3) zigzag boxes without a readable tag were Excluded as fittings instead of going to Review; (4) tags were sometimes attached to a neighbouring fitting, which sent it to Review (safe). Model connections were not scored, as connections are no longer used.
+
+### 2026-11-12 | Two Fixes After the New-Drawing Test: GRP Prefix and Copy Removal
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** (1) `GRP` was added to the tag table as a plain-circle field instrument. (2) A new core step removes symbols the model reported twice: across classes the copy whose class agrees with its tag prefix is kept; within a class a cut-off copy is removed; if the tag cannot settle two classes, the item goes to Review (S26). A third idea, treating two same-class boxes with the same tag as one symbol, was tried and dropped: on drawing 91 it kept a wrong box and lost the correct one. Re-scored on saved answers (no model cost): drawings 111 + 412 — correctly assisted 77.2% → 80.3%, real Include items Included 95.7% → 100%, false Exclude 1 → 0, false Include 4 → 1, Review 18.0% → 16.6%. Drawing 91 unchanged (86.7%, 100% of Includes, 0 false Excludes).
+
+**Reason:** These were the two main error sources in the test on drawings 111 and 412.
+
+**Outcome / Next Direction:** Kept. Because the fixes were found on drawings 111 and 412, they must be confirmed on new drawings in the final evaluation. Remaining known error: zigzag boxes with no readable tag are Excluded as fittings instead of going to Review. Next: marking and export.

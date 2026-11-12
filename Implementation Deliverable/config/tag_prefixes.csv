@@ -1,0 +1,34 @@
+# Tag prefix -> class and kind, for the synthetic drawings (criteria Section 3).
+# Each prefix always goes with one symbol shape on these drawings (checked on drawings 9, 66, 91, 189, 431).
+prefix,item_class,kind
+KL,valve,check_z
+CV,valve,control_diaphragm
+ERV,valve,circle_x
+RV,valve,bars_filled_circle
+DV,valve,bars_open_circle
+GH,valve,bowtie_open
+IJ,valve,bowtie_ball
+EF,valve,bowtie_dot
+AV,valve,bowtie_filled_dot
+CD,valve,bowtie_circle_x
+UV,valve,bowtie_half_filled
+WX,valve,bowtie_filled
+ST,valve,bowtie_flag
+MN,valve,bowtie_step
+QR,valve,bowtie_arc
+OR,valve,bowtie_arc
+AB,valve,bowtie_bar
+GI,instrumentation,plain_circle
+GRI,instrumentation,plain_circle
+GLR,instrumentation,plain_circle
+GRO,instrumentation,plain_circle
+GRP,instrumentation,plain_circle
+RO,instrumentation,restriction_orifice
+SDL,instrumentation,single_line
+DDL,instrumentation,double_line
+ZLC,instrumentation,circle_in_square
+ZLO,instrumentation,circle_in_square
+STA,instrumentation,plain_square
+LG,instrumentation,lg_box
+OP,general,op_triangle
+CS,general,cs_zigzag

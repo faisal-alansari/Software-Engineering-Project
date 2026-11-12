@@ -51,6 +51,23 @@ class Item:
     item_class: str
     box: Box
     tag: str = ""
+    # Set when the model also read this same symbol as another class and the
+    # tag could not tell which reading is right (see remove_duplicates.py).
+    other_class: str = ""
+
+
+@dataclass(frozen=True)
+class Decision:
+    """The criteria result for one item: a suggested status the user can change.
+
+    rule_ids name the rules in equipment_selection_criteria_final.md that gave
+    the status, so the reason on screen and in the export can be traced back.
+    """
+
+    status: str  # "Include", "Exclude" or "Review"
+    rule_ids: tuple[str, ...]
+    reason: str
+    kind: str = ""  # kind inside the class, from the tag prefix (e.g. "check_z")
 
 
 @dataclass
@@ -117,6 +134,7 @@ class ReadResult:
     connections: list[tuple[int, int]]
     calls: list[CallStats] = field(default_factory=list)
     seconds: float = 0.0
+    decisions: dict[int, Decision] = field(default_factory=dict)  # item id -> criteria result
 
     @property
     def cost_usd(self) -> float:

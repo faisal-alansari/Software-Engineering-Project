@@ -1,0 +1,72 @@
+drawing,node_id,item_class,xmin,ymin,xmax,ymax,tag,shape_c,shape_d,score_d
+91,instrumentation121,instrumentation,3863,3303,3986,3426,175 LG-10 917,lg_box,lg_box,0.442
+91,valve124,valve,3596,3054,3656,3110,DV-161,bars_open_circle,bars_open_circle,0.755
+91,valve127,valve,3297,3054,3400,3110,KL-79352,check_z,check_z,0.893
+91,valve130,valve,3737,2862,3807,2933,MN-85862,bowtie_step,bowtie_step,0.716
+91,instrumentation136,instrumentation,3721,2299,3840,2420,"ZLC
+445",circle_in_square,circle_in_square,0.583
+91,instrumentation145,instrumentation,2443,1878,2566,2000,ZLO-2051,circle_in_square,circle_in_square,0.57
+91,valve151,valve,2039,2016,2098,2125,UV-58604,bowtie_half_filled,bowtie_half_filled,0.923
+91,valve154,valve,2327,2598,2383,2685,IJ-39160,bowtie_ball,bowtie_ball,0.795
+91,instrumentation160,instrumentation,2583,2014,2699,2132,DDL 807,double_line,double_line,0.816
+91,valve163,valve,2610,1795,2671,1873,WX-76760,bowtie_filled,bowtie_filled,0.964
+91,instrumentation172,instrumentation,2134,740,2261,856,DDL 309,double_line,double_line,0.8
+91,valve175,valve,1902,766,1997,827,IJ-87873,bowtie_ball,bowtie_circle_x,0.698
+91,valve178,valve,1566,758,1648,838,ERV-2-79,circle_x,circle_x,0.785
+91,valve181,valve,3181,943,3238,1020,WX-64323,bowtie_filled,bowtie_filled,0.926
+91,valve184,valve,3181,1218,3241,1312,UV-10058,bowtie_half_filled,bowtie_half_filled,0.939
+91,valve187,valve,3303,1317,3413,1398,ST-59943,bowtie_flag,bowtie_flag,0.904
+91,valve190,valve,4107,4194,4163,4247,RV-91754,bars_filled_circle,bars_filled_circle,0.681
+91,valve193,valve,4039,3997,4094,4056,RV-06258,bars_filled_circle,bars_filled_circle,0.737
+91,instrumentation196,instrumentation,4446,3880,4569,3991,GRI 781,plain_circle,plain_circle,0.303
+91,valve199,valve,3317,3907,3407,3962,KL-81978,check_z,check_z,0.79
+91,valve202,valve,2733,3907,2815,3963,KL-38488,check_z,check_z,0.795
+91,valve208,valve,4436,1342,4539,1462,CV-29218,control_diaphragm,control_diaphragm,0.769
+91,valve211,valve,4124,1342,4232,1395,GH-47776,bowtie_open,bowtie_bar,0.747
+91,valve214,valve,4039,1461,4092,1556,GH-36856,bowtie_open,bowtie_bar,0.77
+91,valve217,valve,3605,1626,3668,1682,DV-784,bars_open_circle,bars_open_circle,0.879
+91,valve220,valve,3916,1340,3975,1395,RV-82898,bars_filled_circle,bars_filled_circle,0.857
+91,instrumentation223,instrumentation,4294,3159,4409,3272,ZLC 601,circle_in_square,lg_box,0.289
+91,valve226,valve,4324,2598,4376,2703,WX-69301,bowtie_filled,bowtie_filled,0.901
+91,valve229,valve,4322,2023,4376,2104,KL-29674,check_z,check_z,0.834
+91,instrumentation232,instrumentation,1598,3890,1691,3981,STA,plain_square,plain_square,0.458
+91,valve238,valve,1466,2382,1534,2450,ERV-8-38,circle_x,circle_x,0.756
+91,valve241,valve,1452,2014,1547,2108,ERV-1-31,circle_x,check_z,0.719
+91,valve244,valve,1626,1908,1698,1966,EF-19157,bowtie_dot,bowtie_dot,0.856
+91,valve256,valve,2201,1342,2278,1398,KL-89153,check_z,check_z,0.827
+91,valve262,valve,4496,3337,4554,3394,DV-92246,bars_open_circle,bars_open_circle,0.668
+91,valve265,valve,4895,2901,4949,2998,GH-96209,bowtie_open,bowtie_bar,0.682
+91,instrumentation271,instrumentation,4292,1727,4410,1852,"SDL
+858",single_line,single_line,0.643
+91,valve274,valve,1122,1469,1242,1589,CV-59355,control_diaphragm,control_diaphragm,0.855
+91,instrumentation277,instrumentation,1155,874,1276,1002,SDL 721,single_line,single_line,0.84
+91,valve280,valve,778,773,877,841,MN-69887,bowtie_step,bowtie_step,0.787
+91,instrumentation286,instrumentation,1873,2454,1979,2566,SDL-593,single_line,single_line,0.469
+91,valve289,valve,1593,2483,1704,2602,CV-11320,control_diaphragm,control_diaphragm,0.802
+91,valve292,valve,1282,2479,1365,2539,UV-14,bowtie_half_filled,bowtie_half_filled,0.983
+91,valve295,valve,1001,2481,1107,2539,CD-04902,bowtie_circle_x,bowtie_circle_x,0.867
+91,instrumentation298,instrumentation,2011,3159,2131,3284,RO-10 556,plain_circle,plain_circle,0.589
+91,valve301,valve,1843,3044,1936,3107,QR-58433,bowtie_arc,bowtie_open,0.502
+91,valve304,valve,2209,3332,2277,3399,ERV-6-57,circle_x,bowtie_open,0.614
+91,instrumentation307,instrumentation,3298,3306,3410,3421,GI 285,plain_circle,plain_circle,0.459
+91,instrumentation313,instrumentation,4013,3454,4117,3555,STA,plain_square,plain_square,0.456
+91,valve316,valve,5049,1057,5158,1111,AV-97103,bowtie_filled_dot,bowtie_filled_dot,0.928
+91,valve319,valve,4895,3460,4948,3548,IJ-16393,bowtie_ball,bowtie_ball,0.731
+91,valve322,valve,4738,3907,4835,3962,WX-385,bowtie_filled,bowtie_filled,0.943
+91,instrumentation325,instrumentation,4578,3159,4693,3272,221 LG-10 995,lg_box,lg_box,0.495
+91,instrumentation337,instrumentation,1158,4030,1271,4154,GI 135,plain_circle,plain_circle,0.503
+91,valve340,valve,1122,2578,1240,2684,CV-75697,control_diaphragm,control_diaphragm,0.715
+91,valve343,valve,1186,2024,1245,2117,IJ-41331,bowtie_ball,bowtie_dot,0.803
+91,valve346,valve,1182,1716,1242,1809,UV-73633,bowtie_half_filled,bowtie_half_filled,0.925
+91,valve352,valve,1281,3332,1365,3391,IJ-92,bowtie_ball,bowtie_open,0.728
+91,instrumentation355,instrumentation,586,883,703,1002,RO-10922,plain_circle,plain_circle,0.549
+91,instrumentation361,instrumentation,726,1881,852,1999,DDL 966,double_line,double_line,0.736
+91,valve367,valve,2894,1488,2955,1575,AV-59090,bowtie_filled_dot,bowtie_filled_dot,0.929
+91,valve370,valve,4608,1760,4663,1843,CD-70133,bowtie_circle_x,bowtie_circle_x,0.764
+91,valve376,valve,898,2623,960,2725,KL-86438,check_z,check_z,0.892
+91,valve379,valve,2613,2304,2669,2387,DV-18929,bars_open_circle,bars_open_circle,0.278
+91,valve385,valve,900,2892,958,2973,EF-12989,bowtie_dot,bowtie_dot,0.919
+91,valve388,valve,4828,1781,4947,1878,CV-62976,control_diaphragm,control_diaphragm,0.812
+91,instrumentation391,instrumentation,4710,1594,4825,1713,"DDL
+329",double_line,double_line,0.681
+91,valve394,valve,4895,1994,4947,2091,WX-81226,bowtie_filled,bowtie_filled,0.869
