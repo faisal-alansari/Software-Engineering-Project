@@ -23,6 +23,16 @@ max_output_tokens = 10000
 # Two boxes of the same class from different tiles are treated as the same symbol above this overlap.
 merge_iou = 0.5
 
+[export]
+# Marks on the exported drawing (criteria K01-K06). One colour for all marks (K02);
+# the colour has no meaning (K05). RGB, each value from 0 to 1.
+mark_colour = [0.85, 0.0, 0.0]
+# Line width of a mark, in PDF points (1 point = 1/72 inch).
+mark_width_pt = 2.0
+# Space between the symbol and its mark, in pixels of the page image the model read,
+# so the mark goes around the symbol without touching it.
+mark_padding_px = 8
+
 [paths]
 # Relative to the "Implementation Deliverable" folder.
 public_pid_dir = "Public P&ID"

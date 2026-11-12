@@ -1213,3 +1213,35 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** The owner asked to keep only what the final path uses before merging into `main`.
 
 **Outcome / Next Direction:** Checked: 45 automated tests pass, every module loads, the dry run works, and drawings 91, 111 and 412 re-score to exactly the same decisions. The work is merged into `main`. Next: marking and export.
+
+### 2026-11-12 | Marking and Export Built
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** An approved drawing can now be exported: a copy of the original page as a PDF with one red mark around the symbol of every Include item, plus a CSV of all items and a CSV of Include items (file name, page, type, kind, tag, final status, position in PDF points). Export is refused while any item is still Review. Marks land correctly on PDF pages stored rotated, and image uploads become a one-page PDF. Example on drawing 111 (Review items resolved as the owner's labels say): 51 of 116 items marked, export time 0.8 s (target: under 3 s).
+
+**Reason:** The export is the system's final output for the user (FR-20, criteria Section 6).
+
+**Outcome / Next Direction:** Following today's decisions, the CSV has a tag column instead of KKS and marks go around the symbol. The website (upload, review, approve, export) is next.
+
+### 2026-11-12 | Strong Model for Uncertain Items Dropped
+
+**Category:** Decision
+
+**Status:** Rejected
+
+**Summary:** The planned test of "cheap model first, strong model only for uncertain items" was dropped. Uncertain items go to Review for the user to decide.
+
+**Reason:** The owner no longer needs it: the selected setup meets all targets, and the rules already send unclear items to Review.
+
+### 2026-11-12 | Architecture Report Not Updated
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** `Architecture_Report.md` will not be updated with the implementation changes. The changes are recorded in `history.md`.
+
+**Reason:** The architecture phase is finished; the implementation report will explain the differences.

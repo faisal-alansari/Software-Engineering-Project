@@ -2,7 +2,7 @@
 
 AI-assisted identification of P&ID equipment for the VR scope.
 
-> **Current stage:** the core reads a drawing with Gemini 3.8 Flash and applies the equipment-selection criteria (Include / Exclude / Review). Marking, export and the website come next. Experiment code from model selection is kept in the git tag `experiments-final`.
+> **Current stage:** the core reads a drawing with Gemini 3.8 Flash, applies the equipment-selection criteria (Include / Exclude / Review) and exports an approved drawing (annotated PDF + CSV files). The website comes next. Experiment code from model selection is kept in the git tag `experiments-final`.
 
 ## Setup
 

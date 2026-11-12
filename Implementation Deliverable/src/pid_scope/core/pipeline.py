@@ -2,7 +2,8 @@
 
 process_page() runs the whole flow for one drawing page:
   read the symbols (model) -> remove copies (code) -> apply the criteria
-  (code). Marking and export will be added as the next steps.
+  (code). The user then reviews the suggested statuses; after approval,
+  marking_export.export_drawing() writes the annotated PDF and the CSV files.
 
 Connections are not part of the flow: on the synthetic drawings no criteria
 rule uses them (valves are decided by shape only), so the model is not asked

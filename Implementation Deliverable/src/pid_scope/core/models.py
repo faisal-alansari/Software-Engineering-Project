@@ -71,6 +71,19 @@ class Decision:
 
 
 @dataclass
+class FinalItem:
+    """One item as approved by the user, ready for export.
+
+    status is the final, user-confirmed status ("Include" or "Exclude").
+    kind is the kind inside the class (e.g. "check_z"), if known.
+    """
+
+    item: Item
+    status: str
+    kind: str = ""
+
+
+@dataclass
 class Tile:
     """A piece of the page sent to the model on its own.
 
@@ -108,6 +121,9 @@ class Settings:
     request_timeout_seconds: float
     max_output_tokens: int
     merge_iou: float
+    mark_colour: tuple[float, float, float]
+    mark_width_pt: float
+    mark_padding_px: float
 
 
 @dataclass

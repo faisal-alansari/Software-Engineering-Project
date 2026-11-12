@@ -24,7 +24,7 @@ def _read_toml(name: str) -> dict:
 
 def load_settings() -> Settings:
     data = _read_toml("settings.toml")
-    image, reading = data["image"], data["reading"]
+    image, reading, export = data["image"], data["reading"], data["export"]
     return Settings(
         image_scale=float(image["scale"]),
         tile_size=int(image["tile_size"]),
@@ -34,6 +34,9 @@ def load_settings() -> Settings:
         request_timeout_seconds=float(reading["request_timeout_seconds"]),
         max_output_tokens=int(reading["max_output_tokens"]),
         merge_iou=float(reading["merge_iou"]),
+        mark_colour=tuple(float(value) for value in export["mark_colour"]),
+        mark_width_pt=float(export["mark_width_pt"]),
+        mark_padding_px=float(export["mark_padding_px"]),
     )
 
 
