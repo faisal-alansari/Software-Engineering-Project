@@ -108,9 +108,6 @@ class Settings:
     request_timeout_seconds: float
     max_output_tokens: int
     merge_iou: float
-    connection_scale: float
-    connection_tile_size: int
-    connection_tile_overlap: int
 
 
 @dataclass
@@ -131,7 +128,6 @@ class ReadResult:
     """The outcome of reading one page."""
 
     items: list[Item]
-    connections: list[tuple[int, int]]
     calls: list[CallStats] = field(default_factory=list)
     seconds: float = 0.0
     decisions: dict[int, Decision] = field(default_factory=dict)  # item id -> criteria result

@@ -1153,3 +1153,63 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** These were the two main error sources in the test on drawings 111 and 412.
 
 **Outcome / Next Direction:** Kept. Because the fixes were found on drawings 111 and 412, they must be confirmed on new drawings in the final evaluation. Remaining known error: zigzag boxes with no readable tag are Excluded as fittings instead of going to Review. Next: marking and export.
+
+### 2026-11-12 | Experiment Code Removed; Final Path Kept
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** With the final path chosen (Gemini reading → copy removal → criteria rules), the code used only for experiments was removed: model-based connections, code line tracing, the connection test, the shape test (tag table vs shape matching), the OPEN100 label sheets, and the settings of the rejected models. Everything was first committed and kept under the git tag `experiments-final`. All results, summary tables and this history stay unchanged for the report.
+
+**Reason:** To keep the maintained code small and organised.
+
+**Outcome / Next Direction:** Checked after the cleanup: 46 automated tests pass, the reading test runs in dry-run mode, and re-scoring drawings 91, 111 and 412 from saved answers gives exactly the same decisions as before. Not yet merged into `main` (owner's separate step). Next: test the reading prompt without the request for connections.
+
+### 2026-11-12 | Reading Prompt Without the Request for Connections
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** The sentence asking Gemini which symbols are joined by lines was removed from the reading prompt (and from the reply format), since no rule uses connections. Tested on the same drawings as before (111, 412; $0.14). Old prompt → new prompt: symbols found 98.6% → 99.5%, precision 92.9% → 93.0%, correct class 91.4% → 92.4%, time 22.7 s → 20.2 s, cost $0.075 → $0.068 per drawing. Decisions (with today's fixes): correctly assisted 80.3% → 79.9%, real Include items Included 100% → 98.9% (one valve with no readable tag went to Review), false Exclude 0 → 0, false Include 1 → 0, Review 16.6% → 17.0%.
+
+**Reason:** The sentence was unnecessary, and the owner wanted to check that removing it does not make the results worse.
+
+**Outcome / Next Direction:** No clear change in accuracy (differences are within the normal run-to-run variation of the model), and each drawing is about 9% cheaper and 2.5 s faster. The new prompt is in place; the owner decides whether to keep it. The reading test still reports connection targets, which now always fail because no connections are asked for.
+
+### 2026-11-12 | New Reading Prompt Kept
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner kept the reading prompt without the request for connections.
+
+**Reason:** Same accuracy as the old prompt on drawings 111 and 412, about 9% cheaper and 2.5 s faster per drawing.
+
+**Outcome / Next Direction:** The connection targets in the reading test (connection recall and precision) no longer apply; removing them is the owner's decision.
+
+### 2026-11-12 | Connection Targets Removed From the Reading Test
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner removed the two connection targets (connection recall and precision, 0.70 each) from the reading test. Connection scoring and the leftover connection handling in the reading step were removed with them. The reading summary table keeps its connection columns, empty for new runs, so earlier rows stay readable.
+
+**Reason:** No criteria rule uses connections and the model is no longer asked for them, so these targets would always fail without meaning anything.
+
+**Outcome / Next Direction:** The reading test now checks symbols found, found boxes that are real, correct class, time and cost. Checked: 45 automated tests pass, the dry run works, and drawings 111 and 412 re-score to the same results. Next: marking and export.
+
+### 2026-11-12 | Final Folder Cleanup Before Merging
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** A check of the whole folder found only two more unused parts, which were removed: the OPEN100 option of the reading test and two code libraries no longer used after line tracing was removed. All results, labels, the criteria and the project documents were kept.
+
+**Reason:** The owner asked to keep only what the final path uses before merging into `main`.
+
+**Outcome / Next Direction:** Checked: 45 automated tests pass, every module loads, the dry run works, and drawings 91, 111 and 412 re-score to exactly the same decisions. The work is merged into `main`. Next: marking and export.

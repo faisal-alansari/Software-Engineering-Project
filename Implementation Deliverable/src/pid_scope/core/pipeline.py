@@ -5,9 +5,9 @@ process_page() runs the whole flow for one drawing page:
   (code). Marking and export will be added as the next steps.
 
 Connections are not part of the flow: on the synthetic drawings no criteria
-rule uses them (valves are decided by shape only). Code line tracing
-(trace_lines.py) was built and measured, and is kept for the valve-function
-rules on real drawings.
+rule uses them (valves are decided by shape only), so the model is not asked
+for them. The connection methods that were tested are kept in the git tag
+experiments-final.
 """
 
 import time
@@ -59,17 +59,16 @@ def read_page(page: Image.Image, spec: ModelSpec, settings: Settings, prompt_tem
     # 2. Ask the model about every tile at the same time, to keep the wait short.
     def read_one(tile):
         try:
-            items, connections, stats = read_tile(tile, spec, prompt_template, api_key, settings)
+            return read_tile(tile, spec, prompt_template, api_key, settings)
         except ModelCallError as error:
             # One failed tile must not stop the page; it is recorded and reported.
-            return [], [], CallStats(model=spec.name, seconds=0.0, error=str(error))
-        return items, connections, stats
+            return [], CallStats(model=spec.name, seconds=0.0, error=str(error))
 
     with ThreadPoolExecutor(max_workers=settings.max_parallel_calls) as pool:
         tile_outputs = list(pool.map(read_one, tiles))
 
     # 3. Join the tiles into one page result and remove duplicates from overlaps.
-    items, connections = merge_tiles([(items, conns) for items, conns, _ in tile_outputs], settings.merge_iou)
+    items = merge_tiles([items for items, _ in tile_outputs], settings.merge_iou)
 
     # 4. Move boxes back from the shrunken page to the original page size.
     back_to_original = 1 / settings.image_scale
@@ -77,7 +76,6 @@ def read_page(page: Image.Image, spec: ModelSpec, settings: Settings, prompt_tem
 
     return ReadResult(
         items=items,
-        connections=connections,
-        calls=[stats for _, _, stats in tile_outputs],
+        calls=[stats for _, stats in tile_outputs],
         seconds=time.monotonic() - started,
     )

@@ -23,15 +23,7 @@ max_output_tokens = 10000
 # Two boxes of the same class from different tiles are treated as the same symbol above this overlap.
 merge_iou = 0.5
 
-[connections]
-# Finding lines between already-known symbols. Bigger pieces than for reading
-# symbols, so most lines are seen whole (about 96% at these values on the test drawings).
-scale = 0.5
-tile_size = 1536
-tile_overlap = 384
-
 [paths]
 # Relative to the "Implementation Deliverable" folder.
 public_pid_dir = "Public P&ID"
 read_prompt = "prompts/read_drawing.md"
-connection_prompt = "prompts/read_connections.md"

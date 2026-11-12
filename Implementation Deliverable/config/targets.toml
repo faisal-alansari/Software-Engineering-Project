@@ -4,8 +4,7 @@
 symbol_recall = 0.85        # share of real symbols found (box overlap >= 50%)
 symbol_precision = 0.85     # share of found boxes that are real symbols
 class_accuracy = 0.90       # correct class among matched symbols
-connection_recall = 0.70    # share of real symbol-to-symbol connections found
-connection_precision = 0.70 # share of reported connections that are real (added 2026-11-11:
-                            # wrong connections can lead the criteria rules to wrong decisions)
+# connection_recall and connection_precision (0.70 each) were removed on 2026-11-12:
+# no criteria rule uses connections, and the model is no longer asked for them.
 max_seconds_per_page = 180  # architecture target: 3 minutes per page
 max_cost_per_page = 0.10    # US dollars

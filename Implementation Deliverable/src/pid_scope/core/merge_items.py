@@ -14,35 +14,23 @@ from pid_scope.core.models import Item
 CONTAINED_SHARE = 0.7
 
 
-def merge_tiles(tile_results: list[tuple[list[Item], list[tuple[int, int]]]],
-                merge_iou: float) -> tuple[list[Item], list[tuple[int, int]]]:
-    """Return page items with new unique ids, and connections using those ids."""
+def merge_tiles(tile_results: list[list[Item]], merge_iou: float) -> list[Item]:
+    """Return the page items with new unique ids."""
     kept: list[Item] = []
-    connections: set[tuple[int, int]] = set()
 
-    for tile_items, tile_connections in tile_results:
-        local_to_page: dict[int, int] = {}
+    for tile_items in tile_results:
         for item in tile_items:
             duplicate = _find_duplicate(item, kept, merge_iou)
             if duplicate is None:
                 new_item = Item(id=len(kept) + 1, item_class=item.item_class, box=item.box, tag=item.tag)
                 kept.append(new_item)
-                local_to_page[item.id] = new_item.id
             else:
                 if item.box.area() > duplicate.box.area():
                     duplicate.box = item.box
                 if not duplicate.tag and item.tag:
                     duplicate.tag = item.tag
-                local_to_page[item.id] = duplicate.id
 
-        # Re-number connections from tile ids to page ids. Pairs are stored
-        # smallest id first, so the same connection seen in two tiles counts once.
-        for a, b in tile_connections:
-            page_a, page_b = local_to_page.get(a), local_to_page.get(b)
-            if page_a and page_b and page_a != page_b:
-                connections.add((min(page_a, page_b), max(page_a, page_b)))
-
-    return kept, sorted(connections)
+    return kept
 
 
 def _find_duplicate(item: Item, kept: list[Item], merge_iou: float) -> Item | None:

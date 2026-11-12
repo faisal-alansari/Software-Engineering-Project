@@ -1,9 +1,8 @@
 """Run the reading test for one model on a sample of public drawings.
 
 Examples (run from the "Implementation Deliverable" folder):
-    uv run python -m evaluation.run_reading_test --model qwen35_flash --count 1 --dry-run
-    uv run python -m evaluation.run_reading_test --model qwen35_flash --count 1
-    uv run python -m evaluation.run_reading_test --model gpt6_luna --count 5
+    uv run python -m evaluation.run_reading_test --model gemini38_flash --count 1 --dry-run
+    uv run python -m evaluation.run_reading_test --model gemini38_flash --pages 111,412
 
 The same drawings are picked every time for the same --seed and --count, so
 all models are compared on identical pages. Each run saves the raw model
@@ -27,16 +26,17 @@ from pid_scope.config import get_api_key, load_models, load_prompt, load_setting
 from pid_scope.core.models import ITEM_CLASSES
 from pid_scope.core.pipeline import read_page
 from pid_scope.core.prepare_image import load_pages, make_tiles, resize
-from pid_scope.core.trace_lines import networks_to_pairs, trace_connections
 
-DATASETS = {"synthetic": "Dataset PID", "open100": "PID2Graph OPEN100"}
+# The synthetic public drawings with answer keys (the only dataset in scope since 2026-11-12).
+DATASET = "synthetic"
+DATASET_FOLDER = "Dataset PID"
 RESULTS_DIR = Path(__file__).parent / "results"
 SUMMARY_FILE = RESULTS_DIR / "reading_summary.csv"
 DEFAULT_SEED = 20261111
 
 
-def pick_pages(dataset: str, count: int, seed: int, pages: str | None) -> list[Path]:
-    folder = path_setting("public_pid_dir") / DATASETS[dataset]
+def pick_pages(count: int, seed: int, pages: str | None) -> list[Path]:
+    folder = path_setting("public_pid_dir") / DATASET_FOLDER
     if pages:
         return [folder / f"{name.strip()}.png" for name in pages.split(",")]
     all_pages = sorted(folder.glob("*.png"), key=lambda p: int(p.stem))
@@ -62,7 +62,6 @@ def save_overlay(image: Image.Image, key: AnswerKey, found, matches: dict, out_p
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model", required=True, help="a name from config/models.toml")
-    parser.add_argument("--dataset", choices=DATASETS, default="synthetic")
     parser.add_argument("--count", type=int, default=1, help="number of drawings to test")
     parser.add_argument("--pages", help="exact drawing numbers instead of a random sample, e.g. 348,412")
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
@@ -72,9 +71,6 @@ def main() -> None:
     parser.add_argument("--scale", type=float, help="try a different image scale than settings.toml")
     parser.add_argument("--tile-size", type=int, help="try a different tile size than settings.toml")
     parser.add_argument("--tile-overlap", type=int, help="try a different tile overlap than settings.toml")
-    parser.add_argument("--connections", choices=("model", "code"), default="model",
-                        help="model = connections from the reading model; code = trace lines with code "
-                             "between the symbols the model found (the full chain)")
     parser.add_argument("--dry-run", action="store_true", help="show what would be sent; no API calls")
     args = parser.parse_args()
 
@@ -89,7 +85,7 @@ def main() -> None:
         settings.tile_size = args.tile_size
     if args.tile_overlap:
         settings.tile_overlap = args.tile_overlap
-    page_paths = pick_pages(args.dataset, args.count, args.seed, args.pages)
+    page_paths = pick_pages(args.count, args.seed, args.pages)
 
     if args.dry_run:
         for path in page_paths:
@@ -97,12 +93,12 @@ def main() -> None:
             tiles = make_tiles(resize(page, settings.image_scale), settings.tile_size, settings.tile_overlap)
             key = load_answer_key(path.with_suffix(".graphml"))
             print(f"{path.name}: {page.width}x{page.height} px -> {len(tiles)} tiles, "
-                  f"{len(key.symbols)} key symbols, {len(key.connections)} key connections")
+                  f"{len(key.symbols)} key symbols")
         print(f"Model: {spec.name} ({spec.openrouter_id}), box format {spec.box_format}. No calls made.")
         return
 
     api_key = get_api_key()
-    run_dir = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}_{spec.name}_{args.dataset}"
+    run_dir = RESULTS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}_{spec.name}_{DATASET}"
     run_dir.mkdir(parents=True)
     total = PageCounts()
     seconds, cost, calls, failed = [], 0.0, 0, 0
@@ -111,10 +107,7 @@ def main() -> None:
         page = load_pages(path, settings.pdf_dpi)[0]
         key = load_answer_key(path.with_suffix(".graphml"))
         result = read_page(page, spec, settings, prompt, api_key)
-        if args.connections == "code":
-            # Full chain: the model's own symbol boxes, then code follows the lines between them.
-            result.connections = networks_to_pairs(trace_connections(page, result.items))
-        counts = count_page(result.items, result.connections, key)
+        counts = count_page(result.items, key)
         total.add(counts)
         seconds.append(result.seconds)
         cost += result.cost_usd
@@ -124,11 +117,10 @@ def main() -> None:
         page_rates = rates(counts)
         print(f"{path.name}: found {counts.found_items}/{counts.key_symbols} key symbols, "
               f"recall {page_rates['symbol_recall']:.0%}, precision {page_rates['symbol_precision']:.0%}, "
-              f"connections {page_rates['connection_recall']:.0%}, {result.seconds:.0f} s, "
+              f"{result.seconds:.0f} s, "
               f"${result.cost_usd:.4f}, failed calls {result.failed_calls}/{len(result.calls)}")
         (run_dir / f"{path.stem}.json").write_text(json.dumps({
             "items": [asdict(item) for item in result.items],
-            "connections": result.connections,
             "calls": [asdict(call) for call in result.calls],
             "seconds": result.seconds,
         }, indent=1))
@@ -147,14 +139,12 @@ def main() -> None:
         "symbol_recall": summary["symbol_recall"] >= targets["symbol_recall"],
         "symbol_precision": summary["symbol_precision"] >= targets["symbol_precision"],
         "class_accuracy": summary["class_accuracy"] >= targets["class_accuracy"],
-        "connection_recall": summary["connection_recall"] >= targets["connection_recall"],
-        "connection_precision": summary["connection_precision"] >= targets["connection_precision"],
         "seconds_per_page": summary["seconds_per_page"] <= targets["max_seconds_per_page"],
         "cost_per_page": summary["cost_per_page"] <= targets["max_cost_per_page"],
     }
     passed = all(checks.values()) and failed == 0
 
-    print(f"\n== {spec.name} on {pages_done} {args.dataset} page(s) ==")
+    print(f"\n== {spec.name} on {pages_done} {DATASET} page(s) ==")
     for name, value in summary.items():
         mark = "" if name not in checks else ("  PASS" if checks[name] else "  FAIL")
         print(f"  {name:28s} {value:.3f}{mark}")
@@ -163,10 +153,13 @@ def main() -> None:
 
     row = {
         "run": run_dir.name, "model": spec.name, "openrouter_id": spec.openrouter_id,
-        "dataset": args.dataset, "pages": " ".join(p.stem for p in page_paths[:pages_done]),
+        "dataset": DATASET, "pages": " ".join(p.stem for p in page_paths[:pages_done]),
         "image_scale": settings.image_scale, "tile_size": settings.tile_size,
         "tile_overlap": settings.tile_overlap,
-        **{name: round(value, 4) for name, value in summary.items() if not name.startswith("recall_")},
+        **{name: round(summary[name], 4) for name in ("symbol_recall", "symbol_precision", "class_accuracy", "mean_iou")},
+        # Connections are no longer scored; the empty columns keep the CSV layout of earlier rows.
+        "connection_recall": "", "connection_precision": "",
+        **{name: round(summary[name], 4) for name in ("seconds_per_page", "cost_per_page")},
         # Fixed columns per class, so every row of the CSV has the same layout.
         **{f"recall_{c}": round(summary[f"recall_{c}"], 4) if f"recall_{c}" in summary else ""
            for c in ITEM_CLASSES},

@@ -1,4 +1,4 @@
-"""Step 2: ask the model what symbols, tags and connections it sees in one tile.
+"""Step 2: ask the model what symbols and tags it sees in one tile.
 
 The model only reports what it sees. It makes no Include/Exclude decision;
 that is done later by the criteria rules.
@@ -35,9 +35,8 @@ REPLY_SCHEMA = {
                 "additionalProperties": False,
             },
         },
-        "connections": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}}},
     },
-    "required": ["items", "connections"],
+    "required": ["items"],
     "additionalProperties": False,
 }
 
@@ -52,7 +51,7 @@ def build_prompt(template: str, box_format: str, width: int, height: int) -> str
 
 
 def read_tile(tile: Tile, spec: ModelSpec, prompt_template: str, api_key: str,
-              settings: Settings) -> tuple[list[Item], list[tuple[int, int]], CallStats]:
+              settings: Settings) -> tuple[list[Item], CallStats]:
     """Read one tile. Returned boxes are already in page pixels (tile offset added)."""
     width, height = tile.image.size
     prompt = build_prompt(prompt_template, spec.box_format, width, height)
@@ -64,16 +63,9 @@ def read_tile(tile: Tile, spec: ModelSpec, prompt_template: str, api_key: str,
     except ValueError as error:
         # A reply we cannot read counts as a failed call; the tile adds nothing.
         stats.error = f"unreadable reply: {error}"
-        return [], [], stats
+        return [], stats
 
-    items = _items_from_reply(reply, spec.box_format, tile)
-    known_ids = {item.id for item in items}
-    connections = [
-        (int(pair[0]), int(pair[1]))
-        for pair in reply.get("connections", [])
-        if _is_valid_pair(pair) and int(pair[0]) in known_ids and int(pair[1]) in known_ids
-    ]
-    return items, connections, stats
+    return _items_from_reply(reply, spec.box_format, tile), stats
 
 
 def _items_from_reply(reply: dict, box_format: str, tile: Tile) -> list[Item]:
@@ -91,10 +83,3 @@ def _items_from_reply(reply: dict, box_format: str, tile: Tile) -> list[Item]:
         page_box = box.shifted(tile.x_offset, tile.y_offset)
         items.append(Item(id=item_id, item_class=item_class, box=page_box, tag=str(raw.get("tag", "")).strip()))
     return items
-
-
-def _is_valid_pair(pair) -> bool:
-    try:
-        return len(pair) == 2 and int(pair[0]) != int(pair[1])
-    except (TypeError, ValueError):
-        return False

@@ -3,10 +3,9 @@
 import pytest
 from PIL import Image
 
-from pid_scope.core.connections import _items_in_tile, draw_numbered_marks
 from pid_scope.core.merge_items import merge_tiles
 from pid_scope.core.model_adapter import parse_json_reply, to_pixel_box
-from pid_scope.core.models import Box, Item, Tile
+from pid_scope.core.models import Box, Item
 from pid_scope.core.prepare_image import UnsupportedFileError, load_pages, make_tiles, resize
 from pid_scope.core.read_drawing import build_prompt
 
@@ -76,26 +75,10 @@ def test_prompt_keeps_json_braces_and_fills_placeholders():
     assert "640x480" in prompt and '{"items": []}' in prompt and "{box_instruction}" not in prompt
 
 
-def test_numbered_marks_keep_page_size_and_draw_on_a_copy():
-    page = Image.new("RGB", (2000, 1000), "white")
-    marked = draw_numbered_marks(page, [Item(7, "valve", Box(100, 100, 140, 140))])
-    assert marked.size == page.size
-    assert page.getpixel((100, 120)) == (255, 255, 255)  # original untouched
-    assert marked.getpixel((100, 120)) != (255, 255, 255)  # box drawn on the copy
-
-
-def test_only_items_centred_in_a_piece_are_listed_for_it():
-    tile = Tile(image=Image.new("RGB", (100, 100)), x_offset=100, y_offset=0)
-    items = [Item(1, "valve", Box(220, 20, 260, 60)),   # centre 240,40 -> 120,20 at half size: inside
-             Item(2, "valve", Box(20, 20, 60, 60))]     # centre 40,40 -> 20,20: outside
-    assert _items_in_tile(items, tile, scale=0.5) == {1}
-
-
-def test_merge_removes_tile_overlap_duplicates_and_renumbers_connections():
-    tile_a = ([Item(1, "valve", Box(0, 0, 10, 10)), Item(2, "pump", Box(50, 50, 80, 80))], [(1, 2)])
+def test_merge_removes_tile_overlap_duplicates_and_renumbers_items():
+    tile_a = [Item(1, "valve", Box(0, 0, 10, 10)), Item(2, "pump", Box(50, 50, 80, 80))]
     # The same valve seen again from a neighbouring tile, cut off at the tile edge.
-    tile_b = ([Item(1, "valve", Box(2, 0, 10, 10), tag="V-1"), Item(2, "tank", Box(200, 200, 260, 260))], [(1, 2)])
-    items, connections = merge_tiles([tile_a, tile_b], merge_iou=0.5)
-    assert [item.item_class for item in items] == ["valve", "pump", "tank"]
+    tile_b = [Item(1, "valve", Box(2, 0, 10, 10), tag="V-1"), Item(2, "tank", Box(200, 200, 260, 260))]
+    items = merge_tiles([tile_a, tile_b], merge_iou=0.5)
+    assert [(item.id, item.item_class) for item in items] == [(1, "valve"), (2, "pump"), (3, "tank")]
     assert items[0].tag == "V-1" and items[0].box == Box(0, 0, 10, 10)
-    assert connections == [(1, 2), (1, 3)]

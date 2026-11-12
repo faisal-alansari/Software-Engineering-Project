@@ -1,5 +1,6 @@
-# Models tested for reading drawings, all called through OpenRouter.
-# Listed from cheapest to most expensive (price per 1M tokens, input / output, on 2026-11-11).
+# The model that reads the drawings, called through OpenRouter (selected 2026-11-11).
+# The other models tested are listed in history.md and evaluation/results/reading_summary.csv;
+# their settings are kept in the git tag experiments-final.
 #
 # box_format = how the model is asked to give box positions:
 #   "norm1000_xyxy" -> [x_min, y_min, x_max, y_max] scaled 0-1000
@@ -8,35 +9,7 @@
 # reasoning = OpenRouter's reasoning setting. Reading a drawing needs no long thinking,
 #   and thinking is billed as output, so it is kept off or low.
 
-[qwen35_flash]          # $0.065 / $0.26
-openrouter_id = "qwen/qwen3.5-flash-02-23"
-box_format = "norm1000_xyxy"
-reasoning = { enabled = false }
-
-[gpt6_luna]             # $0.10 / $0.50
-openrouter_id = "openai/gpt-6-luna"
-box_format = "norm1000_xyxy"
-reasoning = { effort = "low" }
-
-[qwen3_vl_30b]          # $0.15 / $0.60
-openrouter_id = "qwen/qwen3-vl-30b-a3b-instruct"
-box_format = "norm1000_xyxy"
-
 [gemini38_flash]        # $0.825 / $4.125 (introductory price)
 openrouter_id = "google/gemini-3.8-flash"
 box_format = "norm1000_yxyx"
 reasoning = { effort = "low" }
-
-[claude_sonnet55]       # $2 / $10 - ceiling model, run on a few drawings only
-openrouter_id = "anthropic/claude-sonnet-5.5"
-box_format = "norm1000_xyxy"
-
-[claude_opus55]         # $4 / $20 - strongest model, tested for following lines (connections)
-openrouter_id = "anthropic/claude-opus-5.5"
-box_format = "norm1000_xyxy"
-
-[claude_opus55_thinking]  # same model, with thinking turned on before answering (billed as output)
-openrouter_id = "anthropic/claude-opus-5.5"
-box_format = "norm1000_xyxy"
-reasoning = { max_tokens = 4000 }
-structured_output = false   # the fixed JSON reply format switches Claude's thinking off
