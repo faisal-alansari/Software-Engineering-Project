@@ -785,3 +785,203 @@ Valves (89%), instruments, pumps, tanks and off-page connectors (all 100%) were 
 **Reason:** To check the setup chosen on synthetic drawings against real drawings.
 
 **Outcome / Next Direction:** The fixed 75% page size should become a size based on the drawing (similar symbol size in pixels for every drawing). The tracer needs diagonal lines. Whether tiny nozzles and tap points matter for the Include/Exclude decisions is still to be judged.
+
+### 2026-11-11 | Sizing Each Drawing to a Standard Width Improves OPEN100 Results
+
+**Category:** Result
+
+**Status:** Inconclusive
+
+**Summary:** Instead of shrinking every page by a fixed 75%, each page is now resized to a standard width of 5,376 pixels (the synthetic drawings at 75%), so smaller drawings are enlarged. Valves and instruments are about 64 pixels on synthetic pages at the old setting but only about 39 pixels on OPEN100 pages at full size. On OPEN100 drawings 5 and 0, compared with full page size:
+- symbols found rose from 87% to 92%, and correct class was 94%;
+- connections found rose from 39% to 61%, and connections correct from 57% to 61%;
+- symbol boxes correct fell from 85% to 79%.
+
+It took 22 seconds and $0.07 per drawing. Drawing 0 reached 93% of symbols found and 94% correct. Drawing 5 had many extra boxes: large symbols split where tiles cut them, and small items the answer key does not count or boxes differently (thermowell taps, equipment nozzles). Valves, instruments and pumps were all found.
+
+**Reason:** OPEN100 pages are less than half as wide as the synthetic ones, so a fixed shrink made their symbols too small.
+
+**Outcome / Next Direction:** The standard-width setting is kept. Open issues on real drawings: joining large symbols split between tiles, diagonal lines in the tracer, and differences in how the answer key counts tiny items.
+
+### 2026-11-12 | OPEN100 Autofix: Time-Boxed Improvement Run Started
+
+**Category:** Experiment
+
+**Status:** In Progress
+
+**Summary:** A time-boxed run to bring OPEN100 drawings 0 and 5 close to the synthetic results, limited to 1 hour or $3, on branch `open100-autofix`. The scoring and targets are unchanged. Gemini's per-tile answers are now saved with each run, so changes to tile joining and line tracing can be re-scored without new model calls. Baseline for this run (standard page width, cached answers): symbols 93% found, 85% of boxes correct, 95% correct class; connections 42% found, 62% correct.
+
+**Reason:** OPEN100 results were well below the synthetic results.
+
+**Outcome / Next Direction:** Each experiment below is recorded as it is done.
+
+### 2026-11-12 | Autofix 1: Missed Symbols Are Not the Main Cause
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** On drawing 0, missed symbols explained only 38 of 359 lost connections; most were lost in line tracing. Tracing with the answer-key boxes found 71% of connections, but only 43% with Gemini's boxes, and changing tracer settings made little difference. Pictures of the lost connections showed that Gemini sometimes boxes empty pipe junctions; painting those boxes out cuts the pipe network in two.
+
+**Reason:** To find where the connection errors come from before fixing anything.
+
+**Outcome / Next Direction:** Remove boxes that hold no symbol drawing.
+
+### 2026-11-12 | Autofix 2: Dropping Empty Junction Boxes
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** A new step drops a box when it is small, has no tag, and contains only straight line ink. The first version, without the tag and size conditions, also dropped the two pumps (drawn with straight lines) and labelled nozzles. With the conditions, on cached answers for drawings 0 and 5, connections rose from 42% to 55% found and from 62% to 67% correct. Symbols: 92% found, 87% of boxes correct.
+
+**Reason:** Gemini's boxes on empty junctions were cutting pipe networks.
+
+**Outcome / Next Direction:** Kept. Next: improve the line tracer itself, which reaches only about 71% even with the answer-key boxes on these drawings.
+
+### 2026-11-12 | Autofix 3: Light-Grey Lines and Touching Symbols in the Tracer
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** With the answer-key boxes, the tracer missed two kinds of connection on OPEN100:
+- thin light-grey instrument lines, lighter than the fixed ink limit;
+- symbols drawn directly against each other (a nozzle on a vessel, adjacent bubbles), which the answer key counts as connected.
+
+A fixed lighter ink limit worked on OPEN100 but broke synthetic drawing 452, whose background is mid-grey (about 192). Ink is therefore now defined as clearly darker than each drawing's own background. Touching symbols (boxes within 3 pixels) are connected. With answer-key boxes, tracing went from 70% to 90% found on OPEN100 (89% correct), with synthetic unchanged (90% / 96%). On cached Gemini answers, OPEN100 connections rose to 68% found and 67% correct.
+
+**Reason:** The tracer reached only about 70% on OPEN100 even with perfect boxes.
+
+**Outcome / Next Direction:** Kept.
+
+### 2026-11-12 | Autofix 4: Joining Large Symbols Cut by Tile Edges
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** Large symbols, such as the off-page connector boxes, were reported as two halves where a tile edge cut them. The joining step now combines two same-class boxes that overlap in the tiles' shared strip and line up in the same row or column. On cached answers: symbols 90% found and 90% correct (from 91% and 86%); connections 65% found and 70% correct.
+
+**Reason:** Duplicate halves lowered symbol precision on drawing 5.
+
+**Outcome / Next Direction:** Kept.
+
+### 2026-11-12 | Autofix 5: Prompt Hints for Small Pipe Items Make Results Worse
+
+**Category:** Experiment
+
+**Status:** Failed
+
+**Summary:** Hints were added to the symbol prompt for small items drawn on pipes (rectangles across the pipe, half-circle items, nozzle stubs), plus "give touching symbols separate boxes". In a new Gemini run on drawings 0 and 5, Gemini listed many more small items the answer key does not count. Symbol boxes correct fell to 80% and connections to 55% found and 63% correct.
+
+**Reason:** The symbols Gemini missed were mostly such small pipe items.
+
+**Outcome / Next Direction:** Prompt reverted. The box-cleaning step is now part of the real pipeline, not only the re-scoring script.
+
+### 2026-11-12 | Autofix 6: Page Size and Tile Overlap Compared
+
+**Category:** Experiment
+
+**Status:** Inconclusive
+
+**Summary:** With all fixes so far, on OPEN100 drawings 0 and 5:
+- width 5,376 (the synthetic setting) gave symbols 92–95% found and 86–89% correct;
+- width 4,300 (symbols the same size in pixels as on synthetic) gave about 90% found and 90–91% correct, with similar or better connections, at $0.06 per drawing;
+- a larger tile overlap did not help.
+
+Repeat runs of the same setting differed by several points. On synthetic, however, width 4,300 was clearly worse (89% of symbols found, 74% of connections), and on 2 unseen OPEN100 drawings it was slightly worse than 5,376. Estimating each drawing's symbol size from line thickness or text height was too unreliable.
+
+**Reason:** OPEN100 symbols are smaller relative to the page than synthetic ones.
+
+**Outcome / Next Direction:** Width 5,376 is kept as the single setting.
+
+### 2026-11-12 | Autofix 7: More Gemini Thinking Is Worse and Costly
+
+**Category:** Experiment
+
+**Status:** Failed
+
+**Summary:** Gemini 3.8 Flash with medium reasoning (width 4,300) found only 70% of symbols on drawings 0 and 5. Several replies ran out of length, and it cost $0.30 per drawing.
+
+**Reason:** To see if more careful reading finds the small symbols Gemini misses.
+
+**Outcome / Next Direction:** Rejected.
+
+### 2026-11-12 | Autofix 8: Box-Cleaning Step Removed
+
+**Category:** Experiment
+
+**Status:** Superseded
+
+**Summary:** A synthetic check showed the empty-box cleaning step (Autofix 2) dropping real synthetic flanges, which are drawn only with straight bars. Synthetic symbols found fell from 99% to 89%. A refined version (keep boxes with line pieces that start and end inside them) still dropped some. After the tracer improvements of Autofix 3, the step no longer helped OPEN100 either.
+
+**Reason:** Regression check on synthetic drawings.
+
+**Outcome / Next Direction:** The step was removed from the pipeline. Synthetic is back to 99% / 95% symbols.
+
+### 2026-11-12 | Autofix 9: Unseen OPEN100 Drawings Reveal Over-Connection
+
+**Category:** Result
+
+**Status:** Inconclusive
+
+**Summary:** The setup was tested on 2 unseen OPEN100 drawings (4 and 10, picked at random). Gemini found only 77% of symbols (86% correct); tiny nozzle and tap items ("general") were found only about 29% of the time, while valves, instruments, tanks and off-page connectors were found 92–100% of the time. Even with answer-key boxes, the tracer reported many wrong connections there (61% correct). Pictures showed pipe ends linked both to a small nozzle and to the vessel just behind it. A border-frame removal step was also added (the frame touched several off-page connectors); it helped only slightly.
+
+**Reason:** To check whether the fixes made on drawings 0 and 5 generalise.
+
+**Outcome / Next Direction:** A line end should belong to one symbol only.
+
+### 2026-11-12 | Autofix 10: A Line End Belongs to the Nearest Symbol Only
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** When several symbols are within reach of a line end, only the nearest now counts. With answer-key boxes, tracing correctness rose on OPEN100 0+5 from 89% to 95% (90% found), and on unseen 4+10 from 62% to 80% (found fell from 89% to 78%). Synthetic stayed at 90% / 96%. Tests were added for this and for touching symbols, the border frame, grey backgrounds and split-symbol joining (27 tests pass).
+
+**Reason:** Pipes were joined to vessels past their nozzles.
+
+**Outcome / Next Direction:** Kept.
+
+### 2026-11-12 | OPEN100 Autofix: Final Result of the Time-Boxed Run
+
+**Category:** Result
+
+**Status:** Inconclusive
+
+**Summary:** About 30 minutes and $2.52 of the 1-hour / $3 limits were used, stopping early because a further model experiment would have broken the $0.10-per-drawing cost target. Final setup: Gemini 3.8 Flash at width 5,376, split-symbol joining, and the improved tracer (background-relative ink, touching symbols, border removal, nearest symbol per line end). Re-scored on saved Gemini answers:
+
+| Drawings | Symbols found / correct | Connections found / correct |
+|---|---|---|
+| OPEN100 0 + 5 | 94% / 88% (from 93% / 85%) | 74% / 83% (from 42% / 62%) |
+| OPEN100 4 + 10, unseen | 77% / 86% | 48% / 50% |
+| Synthetic, 5 drawings | 99% / 95% (from 98% / 95%) | 85% / 92% (from 84% / 89%) |
+
+**Reason:** Bring OPEN100 near the synthetic results without changing the scoring.
+
+**Outcome / Next Direction:** Drawings 0 and 5 came much closer, mainly in connections, and synthetic improved slightly. The unseen drawings remain far below, mainly because Gemini misses tiny nozzle and tap items, which carry many connections in the answer key. Diagonal lines are still not followed.
+
+### 2026-11-12 | Project to Depend Only on the Synthetic Drawings
+
+**Category:** Scope Change
+
+**Status:** Selected
+
+**Summary:** The owner informed the doctor by email that the project will depend only on the synthetic drawings (the 500 public synthetic P&IDs with answer keys). OPEN100 is no longer used for the Include/Exclude decision tests; those tests move to synthetic drawings. The final equipment-selection criteria will be adjusted to fit the synthetic drawings.
+
+**Reason:** The selected reading setup meets every target on synthetic drawings, while results on the real OPEN100 drawings stayed well below them.
+
+**Outcome / Next Direction:** First, adjust the final criteria to the synthetic drawings (no KKS, random ISA-style tags, no pumps or tanks, valves not split by kind in the answer key, symbol boxes instead of tag boxes). Then the owner labels Include/Exclude on a few synthetic drawings, and the rules engine is built and tested against those labels.
+
+### 2026-11-12 | Return to the Setup Selected on Synthetic Drawings
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** With the project now on synthetic drawings only, the owner returned the work to branch `LLM-test-selection`: the setup selected on synthetic drawings before any OPEN100 work (Gemini 3.8 Flash for symbols at 75% page size, code line tracing for connections). Its synthetic result: symbols 98% found, 95% of boxes correct, 96% correct class; connections 84% found, 89% correct; 18 seconds and $0.07 per drawing. The OPEN100 branches are kept for the record but are not the base.
+
+**Reason:** The OPEN100 changes were made for real drawings, which are now out of scope.
+
+**Outcome / Next Direction:** Next work continues from `LLM-test-selection`.

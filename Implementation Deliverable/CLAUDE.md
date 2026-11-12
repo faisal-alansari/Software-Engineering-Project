@@ -1,6 +1,8 @@
 ## Start Here
 
-Before working on the implementation deliverable, read `Implementation_Context.md`. It records the decisions and open tests from the end of the architecture phase (final criteria, public P&ID datasets, LLM-heavy approach under testing).
+Before working on the implementation deliverable, read `New_Chat_Instructions.md` first. It says where the project stands now, the newest decisions (synthetic drawings only, from 12 Nov 2026) and the next steps in order.
+
+`Implementation_Context.md` is older background from the end of the architecture phase (final criteria, public P&ID datasets, early ideas). Where the two differ, `New_Chat_Instructions.md` wins.
 
 ## Status of the Architecture Report
 

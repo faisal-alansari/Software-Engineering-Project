@@ -3,6 +3,8 @@
 **Last updated:** 2026-11-10
 **Purpose:** A starting point for any new chat about the implementation deliverable. It records what was discussed and decided after `equipment_selection_criteria_final.md` was created.
 
+> **Update (12 Nov 2026):** This file is older background. For the current state and next steps, read `New_Chat_Instructions.md`. The project now depends **only on the synthetic drawings**; the OPEN100 plan in Sections 4.2 and 7 is replaced.
+
 > **Important:** The implementation approach is in a **testing stage**. Nothing below has been tested or proven yet. Only items marked **Decided** are the owner's decisions. Everything marked **Testing**, **Considering** or **Suggestion** is still open.
 
 ---
