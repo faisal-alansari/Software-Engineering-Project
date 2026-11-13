@@ -43,8 +43,13 @@ class ExportFiles:
 
 
 def export_drawing(source: Path, page_no: int, items: list[FinalItem], settings: Settings,
-                   out_dir: Path) -> ExportFiles:
-    """Write the annotated PDF and the CSV file for one page of an uploaded file."""
+                   out_dir: Path, file_name: str | None = None) -> ExportFiles:
+    """Write the annotated PDF and the CSV file for one page of an uploaded file.
+
+    file_name: the name the user knows the file by, for the CSV. The caller
+    may store the upload under another name; by default the source's own
+    name is used.
+    """
     unresolved = [entry.item.id for entry in items if entry.status not in (INCLUDE, EXCLUDE)]
     if unresolved:
         raise ExportError(f"items not resolved to Include or Exclude: {unresolved}")
@@ -66,7 +71,7 @@ def export_drawing(source: Path, page_no: int, items: list[FinalItem], settings:
     document.save(files.annotated_pdf, garbage=3, deflate=True)
     document.close()
 
-    _write_csv(files.csv, [_csv_row(source.name, page_no, entry) for entry in items])
+    _write_csv(files.csv, [_csv_row(file_name or source.name, page_no, entry) for entry in items])
     return files
 
 

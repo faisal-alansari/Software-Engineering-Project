@@ -75,6 +75,7 @@ def test_export_files_contain_only_visible_items_and_mark_include(client, drawin
     assert "drawing_page1_items.csv" in items_csv.headers["content-disposition"]
     rows = list(csv.DictReader(items_csv.text.splitlines()))
     assert list(rows[0]) == ["file_name", "page_no", "type", "tag", "status"]
+    assert {row["file_name"] for row in rows} == {"drawing.png"}  # the user's name, not the stored "original.png"
     assert [(row["tag"], row["status"]) for row in rows] == [("HV-101", "Include"), ("", "Exclude")]
     assert client.get(f"/drawings/{drawing['id']}/export/include").status_code == 404  # no second CSV
 

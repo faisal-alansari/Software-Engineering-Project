@@ -140,7 +140,7 @@ def export(db: Session, session_id: str, drawing_id: int, core_settings: Setting
     out_dir = files.export_dir(Path(drawing.page_image), drawing.page_no)
     try:
         result = export_drawing(Path(drawing.upload.stored_path), drawing.page_no, final_items, core_settings,
-                                out_dir)
+                                out_dir, file_name=drawing.upload.file_name)
     except ExportError as error:
         raise ActionError(f"Export failed: {error}") from error
     drawing.exported_at, drawing.export_outdated = now(), False
