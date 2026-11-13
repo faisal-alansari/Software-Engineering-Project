@@ -1245,3 +1245,33 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Summary:** `Architecture_Report.md` will not be updated with the implementation changes. The changes are recorded in `history.md`.
 
 **Reason:** The architecture phase is finished; the implementation report will explain the differences.
+
+### 2026-11-13 | Cloud Hosting Allowed; Supabase PostgreSQL Selected
+
+**Category:** Scope Change
+
+**Status:** Selected
+
+**Summary:** The system no longer has to run on the owner's laptop. The owner chose PostgreSQL hosted on Supabase as the database. The hosting platform for the website is not decided yet (Railway and Vercel under discussion).
+
+**Reason:** The local-only rule (NFR-07) existed because the drawings were real and confidential. The project now uses only public synthetic drawings, so cloud hosting is allowed. PostgreSQL keeps the architecture's database choice (ADR-003).
+
+**Outcome / Next Direction:** Choose the hosting platform, then build the website.
+
+### 2026-11-13 | Website Scope, Hosting and Technology
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner approved the website plan:
+- **Hosting:** Railway (one app container), database PostgreSQL on Supabase, files (uploads, page images, exports) on a Railway disk.
+- **Access:** one shared access code protects the site, so strangers cannot spend the model credit.
+- **Build:** server-made pages with a small script instead of React; one background worker inside the app instead of the Procrastinate job queue.
+- **Requirements kept:** background processing with status, rule and reason per item, change any status, tag editing, change log, "not equipment", approval gate, reopen, export, retry of failed drawings, "delete my data", per-drawing counts, version record per result.
+- **Simplified:** one rules step (no stages), only Retry for failed drawings (no manual-only review), old data deleted by the app itself after 7 days.
+- **Dropped for now:** drawing a new box by hand (FR-10) and moving or resizing boxes (FR-11). Changing an item's type (FR-13) only if time allows.
+
+**Reason:** The website must be finished in one day and be easy to explain. Gemini runs in the cloud, so the server needs little power; the hosted link makes the demo and grading easy.
+
+**Outcome / Next Direction:** Build and test the website locally, then deploy to Railway.

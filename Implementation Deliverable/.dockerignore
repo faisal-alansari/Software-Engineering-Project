@@ -1,0 +1,11 @@
+.venv
+.env
+.git
+.pytest_cache
+__pycache__
+data
+evaluation
+Public P&ID
+tests
+*.md
+!README.md

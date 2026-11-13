@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Review · {{ drawing.upload.file_name }} · P&amp;ID Scope{% endblock %}
+{% block main_class %}review-page{% endblock %}
+{% block content %}
+<div class="review-bar">
+  <a href="/">← My drawings</a>
+  <strong>{{ drawing.upload.file_name }}</strong> <span class="muted">page {{ drawing.page_no }}</span>
+  <span id="state" class="state"></span>
+  <span id="counts" class="counts"></span>
+</div>
+
+<div class="review" id="review" data-id="{{ drawing.id }}">
+  <div class="viewer">
+    <div class="zoom-tools">
+      <button id="zoom-out" title="Zoom out">−</button>
+      <button id="zoom-fit" title="Fit width">Fit</button>
+      <button id="zoom-in" title="Zoom in">+</button>
+      <span class="legend"><i class="sw Include"></i>Include <i class="sw Exclude"></i>Exclude
+        <i class="sw Review"></i>Review</span>
+    </div>
+    <div class="canvas" id="canvas">
+      <div class="sheet" id="sheet">
+        <img id="page" src="/drawings/{{ drawing.id }}/image" alt="Drawing page">
+        <svg id="boxes" viewBox="0 0 {{ drawing.width }} {{ drawing.height }}" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="filters">
+      <label><input type="radio" name="filter" value="all" checked> All</label>
+      <label><input type="radio" name="filter" value="Review"> Review</label>
+      <label><input type="radio" name="filter" value="Include"> Include</label>
+      <label><input type="radio" name="filter" value="Exclude"> Exclude</label>
+      <label><input type="radio" name="filter" value="hidden"> Not equipment</label>
+    </div>
+    <div class="items" id="items"></div>
+
+    <div class="detail" id="detail" hidden>
+      <h3 id="detail-title"></h3>
+      <p class="muted" id="detail-system"></p>
+      <div class="row">
+        <button data-status="Include" class="status-button">Include</button>
+        <button data-status="Exclude" class="status-button">Exclude</button>
+      </div>
+      <label class="field">Tag
+        <span class="row"><input id="tag-input" maxlength="120"><button id="tag-save">Save tag</button></span>
+      </label>
+      <p class="muted small" id="tag-model"></p>
+      <button id="hide-toggle"></button>
+      <details id="history"><summary>Change history</summary><ul id="history-list"></ul></details>
+    </div>
+
+    <div class="approve" id="approve-box">
+      <label><input type="checkbox" id="missed-checked"> I checked the drawing for equipment the system missed.</label>
+      <button id="approve" class="primary">Approve drawing</button>
+    </div>
+    <div class="approve" id="approved-box" hidden>
+      <p><strong>Approved.</strong> <span id="outdated"></span></p>
+      <div class="row">
+        <button id="export" class="primary">Export</button>
+        <button id="reopen">Reopen</button>
+      </div>
+      <ul class="downloads" id="downloads" hidden>
+        <li><a href="/drawings/{{ drawing.id }}/export/pdf">Annotated PDF</a></li>
+        <li><a href="/drawings/{{ drawing.id }}/export/all">CSV: all items</a></li>
+        <li><a href="/drawings/{{ drawing.id }}/export/include">CSV: Include items</a></li>
+      </ul>
+    </div>
+    <p class="alert" id="message" hidden></p>
+    <p class="muted small" id="versions"></p>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/review.js"></script>{% endblock %}

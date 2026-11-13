@@ -2,7 +2,9 @@
 
 import csv
 import os
+import secrets
 import tomllib
+from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -74,3 +76,47 @@ def get_api_key() -> str:
     if not key:
         raise ConfigError("OPENROUTER_API_KEY is not set. Copy .env.example to .env and add your key.")
     return key
+
+
+@dataclass(frozen=True)
+class WebSettings:
+    """Settings of the website. Limits come from config/settings.toml [web];
+    secrets and deployment values come from environment variables."""
+
+    database_url: str
+    data_dir: Path
+    access_code: str  # empty = no access code (local use only)
+    session_secret: str
+    max_upload_mb: int
+    max_pages: int
+    retention_days: int
+    cleanup_interval_seconds: int
+    model: str
+
+
+def load_web_settings() -> WebSettings:
+    load_dotenv(PROJECT_DIR / ".env")
+    web = _read_toml("settings.toml")["web"]
+    data_dir = Path(os.environ.get("DATA_DIR", "") or PROJECT_DIR / "data" / "web")
+    database_url = os.environ.get("DATABASE_URL", "").strip() or f"sqlite:///{data_dir / 'app.db'}"
+    # Supabase and Railway give "postgresql://..."; SQLAlchemy needs the driver name (psycopg 3).
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url.removeprefix("postgres://")
+    if database_url.startswith("postgresql://"):
+        database_url = "postgresql+psycopg://" + database_url.removeprefix("postgresql://")
+    access_code = os.environ.get("ACCESS_CODE", "").strip()
+    session_secret = os.environ.get("SESSION_SECRET", "").strip()
+    if access_code and not session_secret:
+        raise ConfigError("SESSION_SECRET must be set when ACCESS_CODE is set.")
+    return WebSettings(
+        database_url=database_url,
+        data_dir=data_dir,
+        access_code=access_code,
+        # Without a fixed secret, sessions end when the app restarts (fine for local use).
+        session_secret=session_secret or secrets.token_hex(32),
+        max_upload_mb=int(web["max_upload_mb"]),
+        max_pages=int(web["max_pages"]),
+        retention_days=int(web["retention_days"]),
+        cleanup_interval_seconds=int(web["cleanup_interval_seconds"]),
+        model=str(web["model"]),
+    )

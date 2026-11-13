@@ -33,6 +33,19 @@ mark_width_pt = 2.0
 # so the mark goes around the symbol without touching it.
 mark_padding_px = 8
 
+[web]
+# Website limits. Secrets and deployment values (database address, access code,
+# data folder) are environment variables, see .env.example.
+max_upload_mb = 20
+# A PDF with more pages is rejected; each page becomes one drawing (FR-02).
+max_pages = 10
+# Data of a session with no activity for this many days is deleted (FR-23).
+retention_days = 7
+# How often the background worker looks for old sessions to delete, in seconds.
+cleanup_interval_seconds = 3600
+# The model used by the website (a name from config/models.toml).
+model = "gemini38_flash"
+
 [paths]
 # Relative to the "Implementation Deliverable" folder.
 public_pid_dir = "Public P&ID"
