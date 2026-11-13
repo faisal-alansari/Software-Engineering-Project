@@ -1275,3 +1275,13 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** The website must be finished in one day and be easy to explain. Gemini runs in the cloud, so the server needs little power; the hosted link makes the demo and grading easy.
 
 **Outcome / Next Direction:** Build and test the website locally, then deploy to Railway.
+
+### 2026-11-13 | Website Built and First Live Run
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** The website works end to end on the owner's computer: upload, background processing, review, approval and export. After testing it, the owner asked for three changes, which were made: zoom with the mouse wheel and trackpad, centring of the selected item, and one CSV export with only file name, page, type, tag and status (kind and coordinates removed). The first live run with the real model on drawing 111 took 27 s and cost $0.069: 120 items (51 Include, 43 Exclude, 26 Review, a Review rate of 22%). Error cases (bad or large file, API down, timeout, bad key, missing key, unreadable model reply) end in a clear message instead of a crash, and are covered by automated tests.
+
+**Outcome / Next Direction:** Deployment to Railway is optional and still open. Day 4: testing and the final evaluation on new drawings.

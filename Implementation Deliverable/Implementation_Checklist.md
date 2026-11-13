@@ -26,11 +26,11 @@
 - [ ] ⛔ Continue labelling the remaining OPEN100 drawings (spread over Days 2–3). *(OPEN100 out of scope.)*
 
 ## Day 3: Fri 13 Nov · Build the working system end to end
-- [ ] Upload → background processing → LLM pipeline → Include/Exclude/Review statuses. *(Pipeline done; upload and background processing come with the website.)*
-- [ ] Review screen: change any status, resolve Review, approve the drawing.
-- [x] Export: annotated drawing (Include only) and CSV files. *(Done 12 Nov, core; the website still has to call it.)*
-- [ ] Error handling: invalid or large files, API failure or timeout, bad model output → controlled error or Review. Add logging.
-- [ ] Unit and integration tests for the main parts. Commit often with clear messages.
+- [x] Upload → background processing → LLM pipeline → Include/Exclude/Review statuses. *(Website done 13 Nov; one live run on drawing 111: 27 s, $0.069.)*
+- [x] Review screen: change any status, resolve Review, approve the drawing. *(Plus wheel/pinch zoom and centring of the selected item.)*
+- [x] Export: annotated drawing (Include only) and CSV file. *(Core 12 Nov; called by the website 13 Nov; one CSV of all items.)*
+- [x] Error handling: invalid or large files, API failure or timeout, bad model output → controlled error or Review. Add logging.
+- [x] Unit and integration tests for the main parts. Commit often with clear messages. *(81 tests, all passing.)*
 
 ## Day 4: Sat 14 Nov · Testing, evaluation, reproducibility
 - [ ] Complete the tests: unit, integration, end-to-end, negative (bad input, API down), performance.

@@ -1,10 +1,14 @@
 """Upload, background processing and failures (FR-01 to FR-03, FR-08, FR-21 to FR-23)."""
 
+from dataclasses import replace
 from datetime import timedelta
 
+import httpx
 import pymupdf
+import pytest
 from fastapi.testclient import TestClient
 
+from pid_scope.core import model_adapter
 from pid_scope.core.models import CallStats, ReadResult
 from pid_scope.web.app import create_app
 from pid_scope.web.db import FAILED, PROCESSING, Drawing, UserSession, now
@@ -126,3 +130,35 @@ def test_inactive_sessions_are_deleted(client, drawing, settings):
         db.commit()
         assert delete_old_sessions(db, settings.data_dir, retention_days=7) == 1
         assert db.query(Drawing).count() == 0
+
+
+def test_real_reader_with_api_down_fails_the_drawing(settings, monkeypatch):
+    # The real core pipeline, with the network replaced: every call is refused.
+
+    def refused(url, **kwargs):
+        raise httpx.ConnectError("connection refused")
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setattr(model_adapter.httpx, "post", refused)
+    monkeypatch.setattr(model_adapter.time, "sleep", lambda seconds: None)
+    app = create_app(make_settings_for_real_model(settings), worker_class=InlineWorker)
+    with TestClient(app) as client:
+        upload_png(client)
+        drawing = client.get("/api/drawings").json()[0]
+    assert drawing["state"] == "failed" and "could not read" in drawing["error"]
+    assert "connection refused" in drawing["error"]
+
+
+def test_missing_api_key_fails_the_drawing_with_a_clear_message(settings, monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")  # an empty value is not replaced by .env
+    monkeypatch.setattr(model_adapter.httpx, "post", lambda *a, **k: pytest.fail("no call without a key"))
+    app = create_app(make_settings_for_real_model(settings), worker_class=InlineWorker)
+    with TestClient(app) as client:
+        upload_png(client)
+        drawing = client.get("/api/drawings").json()[0]
+        assert client.get("/health").json() == {"status": "ok"}
+    assert drawing["state"] == "failed" and "OPENROUTER_API_KEY is not set" in drawing["error"]
+
+
+def make_settings_for_real_model(settings):
+    return replace(settings, model="gemini38_flash")
