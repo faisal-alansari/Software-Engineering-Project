@@ -73,20 +73,19 @@ def test_review_items_block_the_export(tmp_path):
         export_drawing(source, 1, items, SETTINGS, tmp_path / "out")
 
 
-def test_csv_files_list_all_items_and_include_items(tmp_path):
+def test_csv_lists_all_items_without_kind_or_coordinates(tmp_path):
     source = tmp_path / "drawing.png"
     Image.new("RGB", (400, 400), "white").save(source)
     items = [FinalItem(Item(1, "valve", Box(20, 40, 60, 80), "CV-1"), "Include", "control_diaphragm"),
              FinalItem(Item(2, "general", Box(100, 100, 120, 110)), "Exclude", "")]
     files = export_drawing(source, 1, items, SETTINGS, tmp_path / "out")
 
-    all_rows = list(csv.DictReader(open(files.csv_all)))
-    include_rows = list(csv.DictReader(open(files.csv_include)))
-    assert [r["status"] for r in all_rows] == ["Include", "Exclude"]
-    assert [r["tag"] for r in include_rows] == ["CV-1"]
-    # 144 dpi: 2 pixels per point.
-    assert (include_rows[0]["x0_pt"], include_rows[0]["y1_pt"]) == ("10.0", "40.0")
-    assert include_rows[0]["kind"] == "control_diaphragm" and include_rows[0]["file_name"] == "drawing.png"
+    with open(files.csv) as file:
+        reader = csv.DictReader(file)
+        rows = list(reader)
+    assert reader.fieldnames == ["file_name", "page_no", "type", "tag", "status"]
+    assert [(r["type"], r["tag"], r["status"]) for r in rows] == [("valve", "CV-1", "Include"), ("general", "", "Exclude")]
+    assert rows[0]["file_name"] == "drawing.png" and rows[0]["page_no"] == "1"
 
 
 def test_missing_page_is_an_error(tmp_path):

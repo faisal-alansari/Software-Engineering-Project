@@ -47,15 +47,17 @@ td.actions { text-align: right; white-space: nowrap; }
 .state-approved { background: #dcf5e4; color: #146c34; }
 .state-failed { background: #fdecea; color: #8a1c13; }
 
-/* Review screen */
-.review-page { padding: 0; }
+/* Review screen: the page itself never scrolls. The drawing area fills the
+   screen below the bars and scrolls on its own, so "centre this item" works. */
+.review-body { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.review-page { padding: 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .review-bar { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; padding: .5rem 1rem; background: #fff; border-bottom: 1px solid var(--line); }
 .counts { color: var(--muted); font-size: .88rem; margin-left: auto; }
-.review { display: grid; grid-template-columns: 1fr 360px; height: calc(100vh - 92px); }
-.viewer { display: flex; flex-direction: column; min-width: 0; }
+.review { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 360px; grid-template-rows: minmax(0, 1fr); }
+.viewer { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .zoom-tools { display: flex; gap: .4rem; align-items: center; padding: .4rem .6rem; background: #fff; border-bottom: 1px solid var(--line); }
 .legend { margin-left: auto; font-size: .85rem; color: var(--muted); }
-.canvas { flex: 1; overflow: auto; background: #e6e8ec; }
+.canvas { flex: 1; min-height: 0; overflow: auto; background: #e6e8ec; overscroll-behavior: contain; }
 .sheet { position: relative; }
 .sheet img { display: block; width: 100%; height: auto; }
 .sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -83,6 +85,7 @@ td.actions { text-align: right; white-space: nowrap; }
 .downloads { margin: 0; padding-left: 1.1rem; }
 
 @media (max-width: 900px) {
-  .review { grid-template-columns: 1fr; height: auto; }
+  .review-body { height: auto; overflow: visible; }
+  .review { grid-template-columns: 1fr; grid-template-rows: auto; }
   .canvas { height: 60vh; }
 }

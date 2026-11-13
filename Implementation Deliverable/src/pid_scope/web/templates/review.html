@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Review · {{ drawing.upload.file_name }} · P&amp;ID Scope{% endblock %}
 {% block main_class %}review-page{% endblock %}
+{% block body_class %}review-body{% endblock %}
 {% block content %}
 <div class="review-bar">
   <a href="/">← My drawings</a>
@@ -63,8 +64,7 @@
       </div>
       <ul class="downloads" id="downloads" hidden>
         <li><a href="/drawings/{{ drawing.id }}/export/pdf">Annotated PDF</a></li>
-        <li><a href="/drawings/{{ drawing.id }}/export/all">CSV: all items</a></li>
-        <li><a href="/drawings/{{ drawing.id }}/export/include">CSV: Include items</a></li>
+        <li><a href="/drawings/{{ drawing.id }}/export/csv">CSV: all items</a></li>
       </ul>
     </div>
     <p class="alert" id="message" hidden></p>

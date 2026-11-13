@@ -70,13 +70,13 @@ def test_export_files_contain_only_visible_items_and_mark_include(client, drawin
     approve(client, drawing)
     assert client.post(f"/api/drawings/{drawing['id']}/export").json()["exported"]
 
-    all_items = client.get(f"/drawings/{drawing['id']}/export/all")
-    assert all_items.status_code == 200
-    assert "drawing_page1_all_items.csv" in all_items.headers["content-disposition"]
-    rows = list(csv.DictReader(all_items.text.splitlines()))
+    items_csv = client.get(f"/drawings/{drawing['id']}/export/csv")
+    assert items_csv.status_code == 200
+    assert "drawing_page1_items.csv" in items_csv.headers["content-disposition"]
+    rows = list(csv.DictReader(items_csv.text.splitlines()))
+    assert list(rows[0]) == ["file_name", "page_no", "type", "tag", "status"]
     assert [(row["tag"], row["status"]) for row in rows] == [("HV-101", "Include"), ("", "Exclude")]
-    include_rows = list(csv.DictReader(client.get(f"/drawings/{drawing['id']}/export/include").text.splitlines()))
-    assert [row["tag"] for row in include_rows] == ["HV-101"]
+    assert client.get(f"/drawings/{drawing['id']}/export/include").status_code == 404  # no second CSV
 
     pdf = pymupdf.open(stream=client.get(f"/drawings/{drawing['id']}/export/pdf").content, filetype="pdf")
     assert len(pdf[0].get_drawings()) == 1  # one mark: the one Include item

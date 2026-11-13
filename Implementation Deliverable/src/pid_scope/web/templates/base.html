@@ -6,7 +6,7 @@
   <title>{% block title %}P&amp;ID Scope{% endblock %}</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="top">
     <a class="brand" href="/">P&amp;ID Scope</a>
     <span class="subtitle">Equipment scope review for P&amp;ID drawings</span>

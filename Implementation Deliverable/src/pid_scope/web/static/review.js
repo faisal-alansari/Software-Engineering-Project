@@ -154,21 +154,99 @@ async function select(itemId, scrollDrawing) {
 }
 
 // ---------- zoom ----------
+// The sheet (image + SVG boxes) is resized by changing its width; the boxes
+// use the image's own pixel coordinates, so they stay on their equipment at
+// every zoom. After each resize the scroll position is moved so that one
+// chosen point (the cursor, or the centre of the view) stays where it was.
+
+const canvas = document.getElementById("canvas");
+const sheet = document.getElementById("sheet");
+const MIN_ZOOM = 1;   // fit the drawing to the panel width
+const MAX_ZOOM = 12;
 
 function applyZoom() {
-  const canvas = document.getElementById("canvas");
-  document.getElementById("sheet").style.width = `${canvas.clientWidth * zoom}px`;
+  sheet.style.width = `${canvas.clientWidth * zoom}px`;
 }
+
+// Zoom by `factor`, keeping the drawing point under (x, y) in place.
+// x, y are measured from the top-left corner of the visible drawing area.
+function zoomAt(factor, x, y) {
+  const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom * factor));
+  if (next === zoom) return;
+  const ratio = next / zoom;
+  const left = (canvas.scrollLeft + x) * ratio - x;
+  const top = (canvas.scrollTop + y) * ratio - y;
+  zoom = next;
+  applyZoom();
+  canvas.scrollLeft = left;
+  canvas.scrollTop = top;
+}
+
+function zoomAtCentre(factor) {
+  zoomAt(factor, canvas.clientWidth / 2, canvas.clientHeight / 2);
+}
+
+// Mouse wheel and trackpad. Both send `wheel` events, so tell them apart:
+//  - pinch on a trackpad: ctrlKey is true (set by the browser) → zoom;
+//  - two-finger swipe: small or sideways or fractional steps → leave it to
+//    the browser, which scrolls (pans) the drawing;
+//  - mouse wheel: whole steps straight up/down → zoom.
+// A swipe keeps sending events for a moment (inertia), so once a swipe is
+// seen, the next events are treated as part of it.
+let lastSwipeAt = -Infinity;
+
+function isMouseWheel(event) {
+  if (event.deltaMode !== 0) return true; // steps in lines/pages: a mouse
+  const looksLikeSwipe = event.deltaX !== 0 || !Number.isInteger(event.deltaY) || Math.abs(event.deltaY) < 40;
+  if (looksLikeSwipe) {
+    lastSwipeAt = event.timeStamp;
+    return false;
+  }
+  return event.timeStamp - lastSwipeAt > 400;
+}
+
+// The zoom step follows deltaY, so a small pinch or a slow wheel zooms a
+// little and a fast one zooms more. Wheel events are added up and applied
+// once per screen frame, which keeps zooming smooth.
+let pendingFactor = 1;
+let anchor = null;
+let frame = null;
+
+canvas.addEventListener("wheel", (event) => {
+  const pinch = event.ctrlKey;
+  if (!pinch && !isMouseWheel(event)) return; // trackpad swipe: normal panning
+  event.preventDefault(); // stop the browser zooming or scrolling the page
+  const lines = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+  const speed = pinch ? 0.01 : 0.0025;
+  pendingFactor *= Math.exp(-event.deltaY * lines * speed);
+  const rect = canvas.getBoundingClientRect();
+  anchor = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  if (!frame) {
+    frame = requestAnimationFrame(() => {
+      zoomAt(pendingFactor, anchor.x, anchor.y);
+      pendingFactor = 1;
+      frame = null;
+    });
+  }
+}, { passive: false });
+
+// Safari sends a trackpad pinch as gesture events instead of wheel events.
+let gestureScale = 1;
+canvas.addEventListener("gesturestart", (event) => { event.preventDefault(); gestureScale = 1; });
+canvas.addEventListener("gesturechange", (event) => {
+  event.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  zoomAt(event.scale / gestureScale, event.clientX - rect.left, event.clientY - rect.top);
+  gestureScale = event.scale;
+});
 
 function scrollToItem(itemId) {
   const item = drawing.items.find((i) => i.id === itemId);
   if (!item || item.hidden) return;
-  if (zoom < 3) {
-    zoom = 3;
-    applyZoom();
-  }
-  const canvas = document.getElementById("canvas");
-  const scale = document.getElementById("sheet").clientWidth / drawing.width;
+  if (zoom < 3) zoomAtCentre(3 / zoom);
+  // Put the centre of the box in the centre of the view. scrollTo stops at
+  // the edges, so an item near an edge is shown as close to the centre as possible.
+  const scale = sheet.clientWidth / drawing.width;
   const [x0, y0, x1, y1] = item.box;
   canvas.scrollTo({
     left: ((x0 + x1) / 2) * scale - canvas.clientWidth / 2,
@@ -177,9 +255,9 @@ function scrollToItem(itemId) {
   });
 }
 
-document.getElementById("zoom-in").onclick = () => { zoom = Math.min(zoom * 1.5, 12); applyZoom(); };
-document.getElementById("zoom-out").onclick = () => { zoom = Math.max(zoom / 1.5, 1); applyZoom(); };
-document.getElementById("zoom-fit").onclick = () => { zoom = 1; applyZoom(); };
+document.getElementById("zoom-in").onclick = () => zoomAtCentre(1.5);
+document.getElementById("zoom-out").onclick = () => zoomAtCentre(1 / 1.5);
+document.getElementById("zoom-fit").onclick = () => zoomAtCentre(MIN_ZOOM / zoom);
 window.addEventListener("resize", applyZoom);
 
 // ---------- actions ----------

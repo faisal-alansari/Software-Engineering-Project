@@ -150,11 +150,11 @@ def export(db: Session, session_id: str, drawing_id: int, core_settings: Setting
 
 
 def export_file(drawing: Drawing, kind: str) -> Path:
-    """Path of one export file, if it exists. kind: "pdf", "all" or "include"."""
+    """Path of one export file, if it exists. kind: "pdf" or "csv"."""
     if drawing.exported_at is None:
         raise ActionError("This drawing has not been exported yet.", 404)
     folder = files.export_dir(Path(drawing.page_image), drawing.page_no)
-    suffix = {"pdf": "_annotated.pdf", "all": "_all_items.csv", "include": "_include_items.csv"}.get(kind)
+    suffix = {"pdf": "_annotated.pdf", "csv": "_items.csv"}.get(kind)
     matches = list(folder.glob(f"*{suffix}")) if suffix else []
     if not matches:
         raise NotFound("Export file")

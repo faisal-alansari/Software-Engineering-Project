@@ -1,10 +1,11 @@
 """Last step: the export files of an approved drawing (criteria Section 6, FR-20).
 
-Three files per drawing page:
+Two files per drawing page:
   - an annotated PDF: a copy of the original page with one mark around the
     symbol of every Include item (K01, K02, K04; on the synthetic drawings
     the mark goes around the symbol, not the tag block);
-  - a CSV of all items, and a CSV of the Include items only.
+  - one CSV of all items (file, page, type, tag, final status). The user
+    filters Include / Exclude in a spreadsheet, so there is no second CSV.
 
 Positions: the model read a page image rendered at `pdf_dpi`. Its pixel
 boxes are turned into PDF points (1/72 inch) so the marks land on the same
@@ -28,7 +29,7 @@ from pid_scope.core.models import FinalItem, Settings
 from pid_scope.core.prepare_image import IMAGE_SUFFIXES
 
 INCLUDE, EXCLUDE = "Include", "Exclude"
-CSV_COLUMNS = ["file_name", "page_no", "type", "kind", "tag", "status", "x0_pt", "y0_pt", "x1_pt", "y1_pt"]
+CSV_COLUMNS = ["file_name", "page_no", "type", "tag", "status"]
 
 
 class ExportError(ValueError):
@@ -38,13 +39,12 @@ class ExportError(ValueError):
 @dataclass
 class ExportFiles:
     annotated_pdf: Path
-    csv_all: Path
-    csv_include: Path
+    csv: Path
 
 
 def export_drawing(source: Path, page_no: int, items: list[FinalItem], settings: Settings,
                    out_dir: Path) -> ExportFiles:
-    """Write the annotated PDF and both CSV files for one page of an uploaded file."""
+    """Write the annotated PDF and the CSV file for one page of an uploaded file."""
     unresolved = [entry.item.id for entry in items if entry.status not in (INCLUDE, EXCLUDE)]
     if unresolved:
         raise ExportError(f"items not resolved to Include or Exclude: {unresolved}")
@@ -62,14 +62,11 @@ def export_drawing(source: Path, page_no: int, items: list[FinalItem], settings:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{source.stem}_page{page_no}"
-    files = ExportFiles(out_dir / f"{stem}_annotated.pdf", out_dir / f"{stem}_all_items.csv",
-                        out_dir / f"{stem}_include_items.csv")
+    files = ExportFiles(out_dir / f"{stem}_annotated.pdf", out_dir / f"{stem}_items.csv")
     document.save(files.annotated_pdf, garbage=3, deflate=True)
     document.close()
 
-    rows = [_csv_row(source.name, page_no, entry, to_points) for entry in items]
-    _write_csv(files.csv_all, rows)
-    _write_csv(files.csv_include, [row for row in rows if row["status"] == INCLUDE])
+    _write_csv(files.csv, [_csv_row(source.name, page_no, entry) for entry in items])
     return files
 
 
@@ -99,12 +96,9 @@ def _points(entry: FinalItem, to_points: float, padding_px: float) -> pymupdf.Re
                         (box.xmax + padding_px) / to_points, (box.ymax + padding_px) / to_points)
 
 
-def _csv_row(file_name: str, page_no: int, entry: FinalItem, to_points: float) -> dict:
-    box = entry.item.box
-    return {"file_name": file_name, "page_no": page_no, "type": entry.item.item_class, "kind": entry.kind,
-            "tag": entry.item.tag, "status": entry.status,
-            "x0_pt": round(box.xmin / to_points, 1), "y0_pt": round(box.ymin / to_points, 1),
-            "x1_pt": round(box.xmax / to_points, 1), "y1_pt": round(box.ymax / to_points, 1)}
+def _csv_row(file_name: str, page_no: int, entry: FinalItem) -> dict:
+    return {"file_name": file_name, "page_no": page_no, "type": entry.item.item_class,
+            "tag": entry.item.tag, "status": entry.status}
 
 
 def _write_csv(path: Path, rows: list[dict]) -> None:
