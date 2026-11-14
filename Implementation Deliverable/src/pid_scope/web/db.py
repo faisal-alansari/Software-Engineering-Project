@@ -91,10 +91,11 @@ class ItemRow(Base):
     kind: Mapped[str] = mapped_column(String(40), default="")
     tag_model: Mapped[str] = mapped_column(String(120), default="")  # tag as read by the model (kept, FR-14)
     tag: Mapped[str] = mapped_column(String(120), default="")  # current tag, may be edited by the user
-    xmin: Mapped[float] = mapped_column(Float)
-    ymin: Mapped[float] = mapped_column(Float)
-    xmax: Mapped[float] = mapped_column(Float)
-    ymax: Mapped[float] = mapped_column(Float)
+    # The box. Stored as box_xmin etc.: PostgreSQL reserves "xmin" and "xmax" for its own columns.
+    xmin: Mapped[float] = mapped_column("box_xmin", Float)
+    ymin: Mapped[float] = mapped_column("box_ymin", Float)
+    xmax: Mapped[float] = mapped_column("box_xmax", Float)
+    ymax: Mapped[float] = mapped_column("box_ymax", Float)
     # FR-07: the system's first suggestion is kept even after the user changes the status (FR-09).
     initial_status: Mapped[str] = mapped_column(String(10))
     rule_ids: Mapped[str] = mapped_column(String(60), default="")

@@ -2,7 +2,7 @@
 
 **Start:** Wednesday 11 November 2026 · **Due:** Sunday 15 November 2026, 11:30 PM
 **Base:** `Architecture_Report.md` (starting base; not updated, decided 12 Nov) · `equipment_selection_criteria_final.md` · `New_Chat_Instructions.md`
-**Status (end of 12 Nov):** Days 1–2 done; Day 3 export done early. Changes since the plan: synthetic drawings only (OPEN100 dropped, 12 Nov); no connections; no strong-model escalation. Ticks mark completed items; ⛔ marks dropped items.
+**Status (end of 14 Nov):** Days 1–4 done (one Day 4 item left open on purpose, see below); Day 3 export done early. Changes since the plan: synthetic drawings only (OPEN100 dropped, 12 Nov); no connections; no strong-model escalation. Ticks mark completed items; ⛔ marks dropped items.
 
 **Model rule for every test:** start with the cheapest model and move up only if it fails the target. Pick the **weakest model that passes**: not overkill, not too weak. Run all tests **through the API**, with the same prompt, tiles and settings the app will use. Record **accuracy, time per page and cost per page** for every run.
 
@@ -33,11 +33,11 @@
 - [x] Unit and integration tests for the main parts. Commit often with clear messages. *(81 tests, all passing.)*
 
 ## Day 4: Sat 14 Nov · Testing, evaluation, reproducibility
-- [ ] Complete the tests: unit, integration, end-to-end, negative (bad input, API down), performance.
-- [ ] Full evaluation: synthetic set (reading) and all labelled OPEN100 drawings (decisions). Measure accuracy, false Excludes, Review rate, time and cost per page. *(Now: new synthetic drawings for both; fix the false-Exclude cap first.)*
-- [ ] Fix the main bugs found.
-- [ ] README: install, configure (API key), run, test, examples, troubleshooting. Add a `.env.example` and locked dependencies (and Docker if time allows).
-- [ ] Draw the updated architecture diagram of the system as actually built.
+- [x] Complete the tests: unit, integration, end-to-end, negative (bad input, API down), performance. *(84 tests; 6 users p95 0.28 s.)*
+- [x] Full evaluation: synthetic set (reading) and all labelled OPEN100 drawings (decisions). Measure accuracy, false Excludes, Review rate, time and cost per page. *(Done on 5 unseen synthetic drawings; cap set at ≤ 5% first. Correctly assisted 81.1%, false Exclude 0.7%.)*
+- [ ] Fix the main bugs found. *(No new bugs found. Known weakness kept: untagged LG boxes / OP triangles read as other classes become Exclude instead of Review.)*
+- [x] README: install, configure (API key), run, test, examples, troubleshooting. Add a `.env.example` and locked dependencies (and Docker if time allows). *(Fresh copy installs and passes all tests.)*
+- [x] Draw the updated architecture diagram of the system as actually built. *(`docs/figures/architecture_as_built.svg`)*
 
 ## Day 5: Sun 15 Nov · Report, video, submit
 - [ ] Implementation report (8–15 pages, 9 sections): summary, alignment, architecture, implementation, testing, deployment, AI-assisted development, limitations, contributions.

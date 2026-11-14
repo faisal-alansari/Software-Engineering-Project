@@ -1,0 +1,1579 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "item_class": "general",
+   "box": {
+    "xmin": 1169.7493333333332,
+    "ymin": 876.544,
+    "xmax": 1213.44,
+    "ymax": 1003.52
+   },
+   "tag": "9\"",
+   "other_class": ""
+  },
+  {
+   "id": 2,
+   "item_class": "valve",
+   "box": {
+    "xmin": 989.8666666666666,
+    "ymin": 1205.5893333333333,
+    "xmax": 1041.7493333333332,
+    "ymax": 1257.472
+   },
+   "tag": "RV-13127",
+   "other_class": ""
+  },
+  {
+   "id": 3,
+   "item_class": "general",
+   "box": {
+    "xmin": 1438.7199999999998,
+    "ymin": 906.5813333333333,
+    "xmax": 1481.0453333333335,
+    "ymax": 1007.616
+   },
+   "tag": "21\"",
+   "other_class": ""
+  },
+  {
+   "id": 4,
+   "item_class": "general",
+   "box": {
+    "xmin": 1837.3973333333333,
+    "ymin": 503.808,
+    "xmax": 1892.0106666666666,
+    "ymax": 528.384
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 5,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1941.1626666666664,
+    "ymin": 928.4266666666667,
+    "xmax": 2044.9279999999999,
+    "ymax": 1030.8266666666666
+   },
+   "tag": "235 LG-10 129",
+   "other_class": ""
+  },
+  {
+   "id": 6,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2338.4746666666665,
+    "ymin": 1021.2693333333333,
+    "xmax": 2391.7226666666666,
+    "ymax": 1115.4773333333333
+   },
+   "tag": "AB-39482",
+   "other_class": ""
+  },
+  {
+   "id": 7,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2491.392,
+    "ymin": 959.8293333333332,
+    "xmax": 2517.333333333333,
+    "ymax": 1010.3466666666666
+   },
+   "tag": "UV-724",
+   "other_class": ""
+  },
+  {
+   "id": 8,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2493.7813333333334,
+    "ymin": 957.0986666666665,
+    "xmax": 2568.8746666666666,
+    "ymax": 1008.9813333333333
+   },
+   "tag": "UV-72493",
+   "other_class": ""
+  },
+  {
+   "id": 9,
+   "item_class": "general",
+   "box": {
+    "xmin": 2963.456,
+    "ymin": 957.0986666666665,
+    "xmax": 3053.5679999999998,
+    "ymax": 1004.8853333333333
+   },
+   "tag": "OP-79536",
+   "other_class": ""
+  },
+  {
+   "id": 10,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3184.64,
+    "ymin": 957.0986666666665,
+    "xmax": 3259.7333333333336,
+    "ymax": 1006.2506666666666
+   },
+   "tag": "KL-78341",
+   "other_class": ""
+  },
+  {
+   "id": 11,
+   "item_class": "general",
+   "box": {
+    "xmin": 3093.162666666666,
+    "ymin": 1138.6879999999999,
+    "xmax": 3145.0453333333335,
+    "ymax": 1160.5333333333333
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 12,
+   "item_class": "general",
+   "box": {
+    "xmin": 3091.797333333333,
+    "ymin": 532.48,
+    "xmax": 3146.4106666666667,
+    "ymax": 673.1093333333333
+   },
+   "tag": "INS (-46 \u00b0C)",
+   "other_class": ""
+  },
+  {
+   "id": 13,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3464.1919999999996,
+    "ymin": 447.82933333333335,
+    "xmax": 3540.6506666666664,
+    "ymax": 505.1733333333333
+   },
+   "tag": "KL-05325",
+   "other_class": ""
+  },
+  {
+   "id": 14,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3345.749333333333,
+    "ymin": 1337.6853333333333,
+    "xmax": 3454.9759999999997,
+    "ymax": 1419.6053333333332
+   },
+   "tag": "08989",
+   "other_class": ""
+  },
+  {
+   "id": 15,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3744.085333333333,
+    "ymin": 453.29066666666665,
+    "xmax": 3800.0639999999994,
+    "ymax": 506.53866666666664
+   },
+   "tag": "DV-92200",
+   "other_class": ""
+  },
+  {
+   "id": 16,
+   "item_class": "general",
+   "box": {
+    "xmin": 3845.12,
+    "ymin": 520.192,
+    "xmax": 3976.192,
+    "ymax": 558.4213333333332
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 17,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3733.162666666666,
+    "ymin": 705.8773333333334,
+    "xmax": 3823.2746666666667,
+    "ymax": 756.3946666666667
+   },
+   "tag": "AB-37382",
+   "other_class": ""
+  },
+  {
+   "id": 18,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 3951.616,
+    "ymin": 674.4746666666666,
+    "xmax": 4059.4773333333333,
+    "ymax": 783.7013333333332
+   },
+   "tag": "SDL 953",
+   "other_class": ""
+  },
+  {
+   "id": 19,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4205.567999999999,
+    "ymin": 705.8773333333334,
+    "xmax": 4294.314666666666,
+    "ymax": 756.3946666666667
+   },
+   "tag": "GH-00970",
+   "other_class": ""
+  },
+  {
+   "id": 20,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4350.293333333333,
+    "ymin": 843.776,
+    "xmax": 4400.810666666666,
+    "ymax": 912.0426666666667
+   },
+   "tag": "IJ-60271",
+   "other_class": ""
+  },
+  {
+   "id": 21,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3927.0399999999995,
+    "ymin": 957.0986666666665,
+    "xmax": 4015.786666666667,
+    "ymax": 1006.2506666666666
+   },
+   "tag": "IJ-76105",
+   "other_class": ""
+  },
+  {
+   "id": 22,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3791.872,
+    "ymin": 1041.7493333333332,
+    "xmax": 3899.7333333333336,
+    "ymax": 1156.4373333333333
+   },
+   "tag": "CV-37373",
+   "other_class": ""
+  },
+  {
+   "id": 23,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3845.12,
+    "ymin": 1326.7626666666665,
+    "xmax": 3894.272,
+    "ymax": 1395.0293333333332
+   },
+   "tag": "KL-76721",
+   "other_class": ""
+  },
+  {
+   "id": 24,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4846.9333333333325,
+    "ymin": 1021.2693333333333,
+    "xmax": 4911.103999999999,
+    "ymax": 1107.2853333333333
+   },
+   "tag": "MN-24922",
+   "other_class": ""
+  },
+  {
+   "id": 25,
+   "item_class": "valve",
+   "box": {
+    "xmin": 726.3573333333334,
+    "ymin": 1709.0559999999998,
+    "xmax": 775.5093333333332,
+    "ymax": 1758.2079999999999
+   },
+   "tag": "RV-86121",
+   "other_class": ""
+  },
+  {
+   "id": 26,
+   "item_class": "valve",
+   "box": {
+    "xmin": 902.4853333333333,
+    "ymin": 1710.4213333333332,
+    "xmax": 992.5973333333333,
+    "ymax": 1755.4773333333333
+   },
+   "tag": "CD-94772",
+   "other_class": ""
+  },
+  {
+   "id": 27,
+   "item_class": "general",
+   "box": {
+    "xmin": 834.2186666666666,
+    "ymin": 1804.6293333333333,
+    "xmax": 890.1973333333333,
+    "ymax": 1931.6053333333332
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 28,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 692.2239999999999,
+    "ymin": 1934.3359999999998,
+    "xmax": 800.0853333333332,
+    "ymax": 2038.1013333333333
+   },
+   "tag": "DDL 566",
+   "other_class": ""
+  },
+  {
+   "id": 29,
+   "item_class": "valve",
+   "box": {
+    "xmin": 957.0986666666665,
+    "ymin": 1960.2773333333334,
+    "xmax": 1008.9813333333333,
+    "ymax": 2009.4293333333335
+   },
+   "tag": "RV-33666",
+   "other_class": ""
+  },
+  {
+   "id": 30,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1176.576,
+    "ymin": 1928.8746666666666,
+    "xmax": 1289.8986666666665,
+    "ymax": 2039.4666666666665
+   },
+   "tag": "ZLO 886",
+   "other_class": ""
+  },
+  {
+   "id": 31,
+   "item_class": "general",
+   "box": {
+    "xmin": 507.904,
+    "ymin": 2085.888,
+    "xmax": 634.88,
+    "ymax": 2124.117333333333
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 32,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 555.6906666666666,
+    "ymin": 2304.0,
+    "xmax": 667.6479999999999,
+    "ymax": 2406.3999999999996
+   },
+   "tag": "DDL 127",
+   "other_class": ""
+  },
+  {
+   "id": 33,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 811.0079999999999,
+    "ymin": 2301.6106666666665,
+    "xmax": 910.6773333333333,
+    "ymax": 2410.8373333333334
+   },
+   "tag": "DDL 800",
+   "other_class": ""
+  },
+  {
+   "id": 34,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1183.4026666666666,
+    "ymin": 2185.557333333333,
+    "xmax": 1300.8213333333333,
+    "ymax": 2286.5919999999996
+   },
+   "tag": "SDL 589",
+   "other_class": ""
+  },
+  {
+   "id": 35,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1337.6853333333333,
+    "ymin": 2300.2453333333333,
+    "xmax": 1386.8373333333332,
+    "ymax": 2386.261333333333
+   },
+   "tag": "CD-93483",
+   "other_class": ""
+  },
+  {
+   "id": 36,
+   "item_class": "general",
+   "box": {
+    "xmin": 2206.037333333333,
+    "ymin": 1381.3759999999997,
+    "xmax": 2246.9973333333332,
+    "ymax": 1506.9866666666667
+   },
+   "tag": "7\"",
+   "other_class": ""
+  },
+  {
+   "id": 37,
+   "item_class": "general",
+   "box": {
+    "xmin": 2420.3946666666666,
+    "ymin": 1456.4693333333335,
+    "xmax": 2517.333333333333,
+    "ymax": 1511.0826666666665
+   },
+   "tag": "INS (-15",
+   "other_class": ""
+  },
+  {
+   "id": 38,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1557.504,
+    "ymin": 1565.696,
+    "xmax": 1669.4613333333332,
+    "ymax": 1664.0
+   },
+   "tag": "DDL 275",
+   "other_class": ""
+  },
+  {
+   "id": 39,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1935.701333333333,
+    "ymin": 1688.576,
+    "xmax": 2025.8133333333335,
+    "ymax": 1778.688
+   },
+   "tag": "STA",
+   "other_class": ""
+  },
+  {
+   "id": 40,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1562.965333333333,
+    "ymin": 1818.2826666666665,
+    "xmax": 1664.0,
+    "ymax": 1920.6826666666666
+   },
+   "tag": "367 LG-10 955",
+   "other_class": ""
+  },
+  {
+   "id": 41,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1837.3973333333333,
+    "ymin": 2055.8506666666663,
+    "xmax": 1897.472,
+    "ymax": 2128.213333333333
+   },
+   "tag": "QR-83502",
+   "other_class": ""
+  },
+  {
+   "id": 42,
+   "item_class": "general",
+   "box": {
+    "xmin": 1512.4479999999999,
+    "ymin": 2367.1466666666665,
+    "xmax": 1639.424,
+    "ymax": 2406.7413333333334
+   },
+   "tag": "2\"",
+   "other_class": ""
+  },
+  {
+   "id": 43,
+   "item_class": "general",
+   "box": {
+    "xmin": 1679.0186666666668,
+    "ymin": 2382.1653333333334,
+    "xmax": 1721.344,
+    "ymax": 2511.872
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 44,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3412.650666666667,
+    "ymin": 1460.5653333333332,
+    "xmax": 3464.5333333333333,
+    "ymax": 1506.9866666666667
+   },
+   "tag": "RV-38906",
+   "other_class": ""
+  },
+  {
+   "id": 45,
+   "item_class": "general",
+   "box": {
+    "xmin": 3547.8186666666666,
+    "ymin": 1546.581333333333,
+    "xmax": 3644.7573333333335,
+    "ymax": 1595.7333333333331
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 46,
+   "item_class": "general",
+   "box": {
+    "xmin": 3576.4906666666666,
+    "ymin": 1710.4213333333332,
+    "xmax": 3669.333333333333,
+    "ymax": 1758.2079999999999
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 47,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3094.5279999999993,
+    "ymin": 1837.3973333333333,
+    "xmax": 3151.872,
+    "ymax": 1920.6826666666666
+   },
+   "tag": "QR-18128",
+   "other_class": ""
+  },
+  {
+   "id": 48,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3210.5813333333335,
+    "ymin": 1961.6426666666666,
+    "xmax": 3291.1359999999995,
+    "ymax": 2009.4293333333335
+   },
+   "tag": "AB-29413",
+   "other_class": ""
+  },
+  {
+   "id": 49,
+   "item_class": "general",
+   "box": {
+    "xmin": 3851.9466666666667,
+    "ymin": 1152.0,
+    "xmax": 3905.1946666666668,
+    "ymax": 1179.3066666666666
+   },
+   "tag": "CP",
+   "other_class": ""
+  },
+  {
+   "id": 50,
+   "item_class": "general",
+   "box": {
+    "xmin": 3456.0,
+    "ymin": 1453.7386666666666,
+    "xmax": 3464.1919999999996,
+    "ymax": 1506.9866666666667
+   },
+   "tag": "RV-38906",
+   "other_class": ""
+  },
+  {
+   "id": 51,
+   "item_class": "general",
+   "box": {
+    "xmin": 4191.914666666667,
+    "ymin": 1407.3173333333334,
+    "xmax": 4231.509333333333,
+    "ymax": 1506.9866666666667
+   },
+   "tag": "8\"",
+   "other_class": ""
+  },
+  {
+   "id": 52,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 3701.76,
+    "ymin": 1684.48,
+    "xmax": 3809.621333333333,
+    "ymax": 1781.4186666666667
+   },
+   "tag": "DDL 992",
+   "other_class": ""
+  },
+  {
+   "id": 53,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4243.797333333333,
+    "ymin": 1711.7866666666664,
+    "xmax": 4347.562666666667,
+    "ymax": 1777.3226666666665
+   },
+   "tag": "ST-26064",
+   "other_class": ""
+  },
+  {
+   "id": 54,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 4575.573333333333,
+    "ymin": 1547.9466666666667,
+    "xmax": 4672.512,
+    "ymax": 1650.3466666666666
+   },
+   "tag": "DDL 481",
+   "other_class": ""
+  },
+  {
+   "id": 55,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4600.149333333333,
+    "ymin": 1857.8773333333331,
+    "xmax": 4652.031999999999,
+    "ymax": 1923.4133333333332
+   },
+   "tag": "AV-13830",
+   "other_class": ""
+  },
+  {
+   "id": 56,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4186.453333333333,
+    "ymin": 1954.816,
+    "xmax": 4271.103999999999,
+    "ymax": 2065.408
+   },
+   "tag": "CV-54271",
+   "other_class": ""
+  },
+  {
+   "id": 57,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3946.1546666666663,
+    "ymin": 2208.768,
+    "xmax": 4025.3439999999996,
+    "ymax": 2256.554666666667
+   },
+   "tag": "AV-90571",
+   "other_class": ""
+  },
+  {
+   "id": 58,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4460.885333333333,
+    "ymin": 2200.576,
+    "xmax": 4531.882666666666,
+    "ymax": 2270.2079999999996
+   },
+   "tag": "ERV-9-24",
+   "other_class": ""
+  },
+  {
+   "id": 59,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4851.029333333333,
+    "ymin": 2347.6906666666664,
+    "xmax": 4909.738666666666,
+    "ymax": 2429.6106666666665
+   },
+   "tag": "QR-80395",
+   "other_class": ""
+  },
+  {
+   "id": 60,
+   "item_class": "valve",
+   "box": {
+    "xmin": 734.5493333333334,
+    "ymin": 2709.504,
+    "xmax": 791.8933333333332,
+    "ymax": 2765.482666666667
+   },
+   "tag": "ERV-9-81",
+   "other_class": ""
+  },
+  {
+   "id": 61,
+   "item_class": "general",
+   "box": {
+    "xmin": 830.1226666666666,
+    "ymin": 2825.557333333333,
+    "xmax": 890.1973333333333,
+    "ymax": 2892.4586666666664
+   },
+   "tag": "1\"x6\"",
+   "other_class": ""
+  },
+  {
+   "id": 62,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 558.4213333333332,
+    "ymin": 3319.8079999999995,
+    "xmax": 662.1866666666666,
+    "ymax": 3430.4
+   },
+   "tag": "RO-10 799",
+   "other_class": ""
+  },
+  {
+   "id": 63,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 808.2773333333332,
+    "ymin": 3296.597333333333,
+    "xmax": 916.1386666666667,
+    "ymax": 3405.8239999999996
+   },
+   "tag": "264 LG-10 763",
+   "other_class": ""
+  },
+  {
+   "id": 64,
+   "item_class": "valve",
+   "box": {
+    "xmin": 685.3973333333333,
+    "ymin": 3464.5333333333333,
+    "xmax": 749.568,
+    "ymax": 3516.4159999999997
+   },
+   "tag": "CD-06382",
+   "other_class": ""
+  },
+  {
+   "id": 65,
+   "item_class": "valve",
+   "box": {
+    "xmin": 940.7146666666665,
+    "ymin": 3464.5333333333333,
+    "xmax": 1032.192,
+    "ymax": 3515.0506666666665
+   },
+   "tag": "CD-95864",
+   "other_class": ""
+  },
+  {
+   "id": 66,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1586.176,
+    "ymin": 2597.5466666666666,
+    "xmax": 1635.328,
+    "ymax": 2695.8506666666663
+   },
+   "tag": "AV-86960",
+   "other_class": ""
+  },
+  {
+   "id": 67,
+   "item_class": "general",
+   "box": {
+    "xmin": 1457.8346666666666,
+    "ymin": 2963.456,
+    "xmax": 1483.7759999999998,
+    "ymax": 3015.3386666666665
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 68,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1685.8453333333332,
+    "ymin": 2933.4186666666665,
+    "xmax": 1785.5146666666665,
+    "ymax": 3041.2799999999997
+   },
+   "tag": "SDL 969",
+   "other_class": ""
+  },
+  {
+   "id": 69,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 1558.8693333333333,
+    "ymin": 3317.077333333333,
+    "xmax": 1666.7306666666666,
+    "ymax": 3426.304
+   },
+   "tag": "RO-10 453",
+   "other_class": ""
+  },
+  {
+   "id": 70,
+   "item_class": "general",
+   "box": {
+    "xmin": 1414.1439999999998,
+    "ymin": 3385.3439999999996,
+    "xmax": 1455.1039999999998,
+    "ymax": 3516.4159999999997
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 71,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1837.3973333333333,
+    "ymin": 3594.24,
+    "xmax": 1887.9146666666668,
+    "ymax": 3669.333333333333
+   },
+   "tag": "L-80584",
+   "other_class": ""
+  },
+  {
+   "id": 72,
+   "item_class": "general",
+   "box": {
+    "xmin": 1590.272,
+    "ymin": 3042.645333333333,
+    "xmax": 1635.328,
+    "ymax": 3177.8133333333335
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 73,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 3317.077333333333,
+    "ymin": 2549.7599999999998,
+    "xmax": 3422.2079999999996,
+    "ymax": 2656.256
+   },
+   "tag": "ZLO 183",
+   "other_class": ""
+  },
+  {
+   "id": 74,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2731.3493333333336,
+    "ymin": 3158.698666666666,
+    "xmax": 2818.7306666666664,
+    "ymax": 3263.829333333333
+   },
+   "tag": "CV-95922",
+   "other_class": ""
+  },
+  {
+   "id": 75,
+   "item_class": "general",
+   "box": {
+    "xmin": 2589.3546666666666,
+    "ymin": 3327.04,
+    "xmax": 2642.6026666666667,
+    "ymax": 3395.3066666666664
+   },
+   "tag": "2\"x2\"",
+   "other_class": ""
+  },
+  {
+   "id": 76,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2982.5706666666665,
+    "ymin": 3467.2639999999997,
+    "xmax": 3033.0879999999997,
+    "ymax": 3516.4159999999997
+   },
+   "tag": "DV-33654",
+   "other_class": ""
+  },
+  {
+   "id": 77,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3347.114666666667,
+    "ymin": 3291.541333333333,
+    "xmax": 3407.189333333333,
+    "ymax": 3358.4426666666664
+   },
+   "tag": "MN-37978",
+   "other_class": ""
+  },
+  {
+   "id": 78,
+   "item_class": "general",
+   "box": {
+    "xmin": 3456.0,
+    "ymin": 3464.5333333333333,
+    "xmax": 3542.016,
+    "ymax": 3520.5119999999997
+   },
+   "tag": "9\"x8\"",
+   "other_class": ""
+  },
+  {
+   "id": 79,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3587.413333333333,
+    "ymin": 3352.981333333333,
+    "xmax": 3654.314666666666,
+    "ymax": 3419.8826666666664
+   },
+   "tag": "ERV-2-40",
+   "other_class": ""
+  },
+  {
+   "id": 80,
+   "item_class": "general",
+   "box": {
+    "xmin": 3958.4426666666664,
+    "ymin": 2712.2346666666663,
+    "xmax": 3983.018666666667,
+    "ymax": 2761.3866666666663
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 81,
+   "item_class": "general",
+   "box": {
+    "xmin": 4236.970666666666,
+    "ymin": 2712.2346666666663,
+    "xmax": 4260.181333333333,
+    "ymax": 2761.3866666666663
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 82,
+   "item_class": "general",
+   "box": {
+    "xmin": 4475.9039999999995,
+    "ymin": 2712.2346666666663,
+    "xmax": 4514.133333333333,
+    "ymax": 2840.5759999999996
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 83,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4097.706666666666,
+    "ymin": 2862.4213333333328,
+    "xmax": 4146.858666666667,
+    "ymax": 2952.5333333333333
+   },
+   "tag": "IJ-43672",
+   "other_class": ""
+  },
+  {
+   "id": 84,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3714.048,
+    "ymin": 2964.8213333333333,
+    "xmax": 3801.4293333333335,
+    "ymax": 3013.9733333333334
+   },
+   "tag": "KL-65399",
+   "other_class": ""
+  },
+  {
+   "id": 85,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3931.1359999999995,
+    "ymin": 2964.8213333333333,
+    "xmax": 4019.8826666666664,
+    "ymax": 3013.9733333333334
+   },
+   "tag": "KL-20048",
+   "other_class": ""
+  },
+  {
+   "id": 86,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4232.874666666667,
+    "ymin": 2964.8213333333333,
+    "xmax": 4310.698666666666,
+    "ymax": 3013.9733333333334
+   },
+   "tag": "WX-05414",
+   "other_class": ""
+  },
+  {
+   "id": 87,
+   "item_class": "general",
+   "box": {
+    "xmin": 4018.517333333333,
+    "ymin": 3162.7946666666667,
+    "xmax": 4146.858666666667,
+    "ymax": 3202.389333333333
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 88,
+   "item_class": "valve",
+   "box": {
+    "xmin": 3675.8186666666666,
+    "ymin": 3212.352,
+    "xmax": 3764.565333333333,
+    "ymax": 3264.2346666666663
+   },
+   "tag": "AV-50842",
+   "other_class": ""
+  },
+  {
+   "id": 89,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 4071.7653333333333,
+    "ymin": 3306.1546666666663,
+    "xmax": 4172.799999999999,
+    "ymax": 3416.7466666666664
+   },
+   "tag": "DDL 751",
+   "other_class": ""
+  },
+  {
+   "id": 90,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4099.072,
+    "ymin": 3545.0879999999997,
+    "xmax": 4155.050666666666,
+    "ymax": 3625.6426666666666
+   },
+   "tag": "DR-08858",
+   "other_class": ""
+  },
+  {
+   "id": 91,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4600.149333333333,
+    "ymin": 3303.829333333333,
+    "xmax": 4649.301333333333,
+    "ymax": 3376.192
+   },
+   "tag": "CD-42217",
+   "other_class": ""
+  },
+  {
+   "id": 92,
+   "item_class": "valve",
+   "box": {
+    "xmin": 4598.784,
+    "ymin": 3568.704,
+    "xmax": 4649.301333333333,
+    "ymax": 3656.085333333333
+   },
+   "tag": "DV-01269",
+   "other_class": ""
+  },
+  {
+   "id": 93,
+   "item_class": "general",
+   "box": {
+    "xmin": 4797.781333333333,
+    "ymin": 2914.304,
+    "xmax": 4900.181333333333,
+    "ymax": 2952.5333333333333
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 94,
+   "item_class": "general",
+   "box": {
+    "xmin": 4848.298666666667,
+    "ymin": 3074.048,
+    "xmax": 4904.277333333333,
+    "ymax": 3136.853333333333
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 95,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 4826.453333333333,
+    "ymin": 3309.2906666666663,
+    "xmax": 4926.122666666666,
+    "ymax": 3417.152
+   },
+   "tag": "846 LG-10 594",
+   "other_class": ""
+  },
+  {
+   "id": 96,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 809.6426666666666,
+    "ymin": 3809.0026666666663,
+    "xmax": 912.0426666666667,
+    "ymax": 3908.6719999999996
+   },
+   "tag": "SDL 226",
+   "other_class": ""
+  },
+  {
+   "id": 97,
+   "item_class": "general",
+   "box": {
+    "xmin": 690.8586666666666,
+    "ymin": 3967.3813333333333,
+    "xmax": 716.8,
+    "ymax": 4017.8986666666665
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 98,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 925.696,
+    "ymin": 3941.4399999999996,
+    "xmax": 1028.096,
+    "ymax": 4043.84
+   },
+   "tag": "DDL 513",
+   "other_class": ""
+  },
+  {
+   "id": 99,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1266.6879999999999,
+    "ymin": 3967.3813333333333,
+    "xmax": 1317.2053333333333,
+    "ymax": 4016.5333333333333
+   },
+   "tag": "DV-79564",
+   "other_class": ""
+  },
+  {
+   "id": 100,
+   "item_class": "general",
+   "box": {
+    "xmin": 1840.128,
+    "ymin": 3593.2799999999997,
+    "xmax": 1889.28,
+    "ymax": 3671.104
+   },
+   "tag": "KL-80584",
+   "other_class": ""
+  },
+  {
+   "id": 101,
+   "item_class": "valve",
+   "box": {
+    "xmin": 1982.1226666666666,
+    "ymin": 3717.5253333333335,
+    "xmax": 2051.7546666666667,
+    "ymax": 3766.677333333333
+   },
+   "tag": "IJ-66193",
+   "other_class": ""
+  },
+  {
+   "id": 102,
+   "item_class": "inlet/outlet",
+   "box": {
+    "xmin": 2425.8559999999998,
+    "ymin": 3686.1226666666666,
+    "xmax": 2515.968,
+    "ymax": 3796.7146666666667
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 103,
+   "item_class": "general",
+   "box": {
+    "xmin": 1588.9066666666668,
+    "ymin": 3849.9626666666663,
+    "xmax": 1639.424,
+    "ymax": 3923.6906666666664
+   },
+   "tag": "KL-59429",
+   "other_class": ""
+  },
+  {
+   "id": 104,
+   "item_class": "general",
+   "box": {
+    "xmin": 2485.5893333333333,
+    "ymin": 3888.192,
+    "xmax": 2526.5493333333334,
+    "ymax": 4020.629333333333
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 105,
+   "item_class": "general",
+   "box": {
+    "xmin": 1430.5279999999998,
+    "ymin": 3963.2853333333333,
+    "xmax": 1522.005333333333,
+    "ymax": 4016.5333333333333
+   },
+   "tag": "KL-94662",
+   "other_class": ""
+  },
+  {
+   "id": 106,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 2425.5146666666665,
+    "ymin": 3686.1226666666666,
+    "xmax": 2537.4719999999998,
+    "ymax": 3796.7146666666667
+   },
+   "tag": "902 LG-10 150",
+   "other_class": ""
+  },
+  {
+   "id": 107,
+   "item_class": "instrumentation",
+   "box": {
+    "xmin": 2684.928,
+    "ymin": 3684.7573333333335,
+    "xmax": 2791.424,
+    "ymax": 3798.08
+   },
+   "tag": "GRI 171",
+   "other_class": ""
+  },
+  {
+   "id": 108,
+   "item_class": "valve",
+   "box": {
+    "xmin": 2982.5706666666665,
+    "ymin": 3717.5253333333335,
+    "xmax": 3087.701333333333,
+    "ymax": 3787.157333333333
+   },
+   "tag": "ST-11112",
+   "other_class": ""
+  },
+  {
+   "id": 109,
+   "item_class": "general",
+   "box": {
+    "xmin": 2592.0853333333334,
+    "ymin": 4128.490666666667,
+    "xmax": 2641.237333333333,
+    "ymax": 4154.432
+   },
+   "tag": "",
+   "other_class": ""
+  },
+  {
+   "id": 110,
+   "item_class": "general",
+   "box": {
+    "xmin": 4676.608,
+    "ymin": 3717.5253333333335,
+    "xmax": 4814.506666666666,
+    "ymax": 3765.312
+   },
+   "tag": "INS(30\u00b0C)",
+   "other_class": ""
+  }
+ ],
+ "calls": [
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.4579092919884715,
+   "input_tokens": 1765,
+   "output_tokens": 91,
+   "cost_usd": 0.001665,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.355405791022349,
+   "input_tokens": 1765,
+   "output_tokens": 275,
+   "cost_usd": 0.002355,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.567797583003994,
+   "input_tokens": 1765,
+   "output_tokens": 369,
+   "cost_usd": 0.0027075,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 5.367187708005076,
+   "input_tokens": 1765,
+   "output_tokens": 464,
+   "cost_usd": 0.00306375,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.8326847499993164,
+   "input_tokens": 1765,
+   "output_tokens": 51,
+   "cost_usd": 0.001515,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.8158865830046125,
+   "input_tokens": 1765,
+   "output_tokens": 124,
+   "cost_usd": 0.00178875,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 5.568224165996071,
+   "input_tokens": 1765,
+   "output_tokens": 123,
+   "cost_usd": 0.001785,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 6.675479958008509,
+   "input_tokens": 1765,
+   "output_tokens": 555,
+   "cost_usd": 0.003405,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 7.121237209008541,
+   "input_tokens": 1765,
+   "output_tokens": 500,
+   "cost_usd": 0.00319875,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.77486616699025,
+   "input_tokens": 1765,
+   "output_tokens": 273,
+   "cost_usd": 0.0023475,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 7.821569041989278,
+   "input_tokens": 1765,
+   "output_tokens": 584,
+   "cost_usd": 0.00351375,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.112752791988896,
+   "input_tokens": 1765,
+   "output_tokens": 131,
+   "cost_usd": 0.001815,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.9303468329890165,
+   "input_tokens": 1765,
+   "output_tokens": 224,
+   "cost_usd": 0.00216375,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.8783987499773502,
+   "input_tokens": 1765,
+   "output_tokens": 224,
+   "cost_usd": 0.00216375,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.7786046249966603,
+   "input_tokens": 1765,
+   "output_tokens": 421,
+   "cost_usd": 0.0029025,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.908602208015509,
+   "input_tokens": 1765,
+   "output_tokens": 435,
+   "cost_usd": 0.002955,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.28979379197699,
+   "input_tokens": 1765,
+   "output_tokens": 318,
+   "cost_usd": 0.00251625,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 6.154970083007356,
+   "input_tokens": 1765,
+   "output_tokens": 680,
+   "cost_usd": 0.00387375,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.6914990000077523,
+   "input_tokens": 1765,
+   "output_tokens": 253,
+   "cost_usd": 0.0022725,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.49484775000019,
+   "input_tokens": 1765,
+   "output_tokens": 183,
+   "cost_usd": 0.00201,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.2904755829949863,
+   "input_tokens": 1765,
+   "output_tokens": 5,
+   "cost_usd": 0.0013425,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.064458625012776,
+   "input_tokens": 1765,
+   "output_tokens": 377,
+   "cost_usd": 0.0027375,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.042473458015593,
+   "input_tokens": 1765,
+   "output_tokens": 409,
+   "cost_usd": 0.0028575,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.473706292017596,
+   "input_tokens": 1765,
+   "output_tokens": 503,
+   "cost_usd": 0.00321,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 4.353856540983543,
+   "input_tokens": 1765,
+   "output_tokens": 374,
+   "cost_usd": 0.00272625,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.442869291990064,
+   "input_tokens": 1765,
+   "output_tokens": 128,
+   "cost_usd": 0.00180375,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.552933792001568,
+   "input_tokens": 1765,
+   "output_tokens": 129,
+   "cost_usd": 0.0018075,
+   "provider": "Google",
+   "error": ""
+  },
+  {
+   "model": "gemini38_flash",
+   "seconds": 3.591502124996623,
+   "input_tokens": 1765,
+   "output_tokens": 108,
+   "cost_usd": 0.00172875,
+   "provider": "Google",
+   "error": ""
+  }
+ ],
+ "seconds": 14.30046025000047
+}

@@ -1285,3 +1285,65 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Summary:** The website works end to end on the owner's computer: upload, background processing, review, approval and export. After testing it, the owner asked for three changes, which were made: zoom with the mouse wheel and trackpad, centring of the selected item, and one CSV export with only file name, page, type, tag and status (kind and coordinates removed). The first live run with the real model on drawing 111 took 27 s and cost $0.069: 120 items (51 Include, 43 Exclude, 26 Review, a Review rate of 22%). Error cases (bad or large file, API down, timeout, bad key, missing key, unreadable model reply) end in a clear message instead of a crash, and are covered by automated tests.
 
 **Outcome / Next Direction:** Deployment to Railway is optional and still open. Day 4: testing and the final evaluation on new drawings.
+
+### 2026-11-14 | Truth Labels for Drawings 91, 111 and 412 Confirmed
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner checked the check sheets for drawings 91, 111 and 412 and confirmed the truth labels as drafted.
+
+**Reason:** The decision scores from 12 November rest on these labels; they had not been confirmed until now.
+
+**Outcome / Next Direction:** The 12 November decision results stand on confirmed labels. Day 4: final evaluation on new drawings.
+
+### 2026-11-14 | False-Exclude Cap Set; Deviations File Kept
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner set the false-Exclude cap (architecture OQ8) at **5% or less** of real Include items, before the final evaluation run. The owner also decided to keep `Architecture_Deviations.md` as the list of changes from the architecture for the report. The final evaluation will use 5 new synthetic drawings. Railway deployment: decided later.
+
+**Reason:** The architecture requires the cap to be fixed before the final held-out run, so the target is not chosen after seeing the result.
+
+**Outcome / Next Direction:** Run the final evaluation on 5 unseen drawings and judge it against the cap.
+
+### 2026-11-14 | Final Evaluation on 5 Unseen Drawings
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** The final evaluation ran on 5 synthetic drawings never used before (35, 130, 294, 311, 489; picked at random with seed 20261114), with Gemini 3.8 Flash and the final settings. Total cost $0.35.
+- **Reading:** symbol recall 97.4%, precision 90.4%, correct class 94.0%, 15 s and $0.071 per drawing, 0 failed calls of 140. All reading targets passed.
+- **Decisions (620 items):** correctly assisted 81.1% (target ≥ 60%), false Exclude 2 of 302 real Include items = 0.7% (cap ≤ 5%), Review rate 14.7%, missed 2.4%, false Include 1.0%.
+- Both false Excludes came from reading errors (a gate valve whose tag was misread as a check-valve tag; a valve read as an untagged general item). Three items that should be Review became Exclude (two untagged LG boxes, one OP triangle read as inlet/outlet): the known weakness from 12 November.
+- Truth labels were drafted from the tag table and corrected by eye on the check sheets (25 corrections, including the misread check-valve tag); the owner is to confirm them.
+
+**Reason:** The architecture requires a final run on held-out drawings, judged against targets fixed before the run.
+
+**Outcome / Next Direction:** The system meets the 60% target and the false-Exclude cap on unseen drawings. The results go into the implementation report.
+
+### 2026-11-14 | Performance and End-to-End Tests
+
+**Category:** Result
+
+**Status:** Successful
+
+**Summary:** Added an end-to-end test (2-page PDF through the real worker and core, then review, approval, export and download; network faked) and performance tests at full drawing size. With 6 users reviewing and exporting while another drawing was processing, 95% of 258 actions answered within 0.28 s (requirement: 3 s); approval plus export took at most 0.59 s. The system's own work on a full-size page, model wait excluded, took 0.24 s; the model takes about 15 s per page (requirement: 3 minutes). 84 tests pass.
+
+**Outcome / Next Direction:** NFR-01 to NFR-04 are met in the tests. These numbers go into the report.
+
+### 2026-11-14 | Website Deployed to Railway
+
+**Category:** Decision / Result
+
+**Status:** Successful
+
+**Summary:** The owner decided to deploy. The website now runs on Railway (Hobby plan, EU West) with the database on Supabase (free plan, Frankfurt) and files on a Railway volume. Code is uploaded from the owner's Mac with the Railway tool; nothing is pushed to GitHub. The owner kept the existing OpenRouter key (to be added later) and chose not to reset the database password. The first deploy found a problem the local tests could not: two database column names are reserved in PostgreSQL. They were renamed and a test was added. After that the site started: health check passes, the access code is required, and the login page loads.
+
+**Reason:** A live link lets graders try the system without installing it.
+
+**Outcome / Next Direction:** Add the OpenRouter key on Railway, then run one test drawing on the live site (about $0.07, with the owner's OK). Until then, uploaded drawings fail with a "key not set" message.

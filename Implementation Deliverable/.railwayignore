@@ -1,0 +1,11 @@
+# Files `railway up` must not upload: secrets, local data, datasets, evaluation runs.
+.env
+.venv
+.git
+.pytest_cache
+__pycache__
+data
+Public P&ID
+evaluation
+tests
+docs
