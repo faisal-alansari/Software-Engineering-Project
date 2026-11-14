@@ -63,13 +63,13 @@
 - Tag `experiments-final`: experiment code before the cleanup.
 - OpenRouter credit: about **$2.0 left** (check the balance). One drawing costs about $0.07.
 
-## 6. Day 5 (Sun 15 Nov): Report, Video, Submission
+## 6. Day 5 (Sun 15 Nov): Report and Submission
 
 1. Agree and write `Architecture_Deviations.md` (architecture said / built / why / history date).
 2. Implementation report (8–15 pages, 9 sections per the rubric), using Section 3 above and the diagram.
 3. Proposal-to-implementation traceability matrix (completed / partial / modified / missing, with reasons).
 4. Contribution and AI-usage declaration.
-5. Demo video (5–10 min): upload → review → approve → export, plus one failure case (for example a wrong file type, or Retry after a failed drawing).
+5. ~~Demo video~~: cancelled by the instructor in class (14 Nov). Not needed.
 6. Final fresh-copy check, no secrets in the repository; owner decides merge and push.
 7. **Submit before 11:30 PM.**
 

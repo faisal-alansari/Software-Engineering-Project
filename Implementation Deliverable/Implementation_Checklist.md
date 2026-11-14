@@ -39,11 +39,11 @@
 - [x] README: install, configure (API key), run, test, examples, troubleshooting. Add a `.env.example` and locked dependencies (and Docker if time allows). *(Fresh copy installs and passes all tests.)*
 - [x] Draw the updated architecture diagram of the system as actually built. *(`docs/figures/architecture_as_built.svg`)*
 
-## Day 5: Sun 15 Nov · Report, video, submit
+## Day 5: Sun 15 Nov · Report, submit
 - [ ] Implementation report (8–15 pages, 9 sections): summary, alignment, architecture, implementation, testing, deployment, AI-assisted development, limitations, contributions.
 - [ ] Proposal-to-implementation traceability matrix (completed / partial / modified / missing, with reasons).
 - [ ] Contribution and AI-usage declaration.
-- [ ] Record the demo video (5–10 minutes): upload → review → approve → export, plus one failure case.
+- ~~Record the demo video~~ *(cancelled by the instructor in class, 14 Nov)*
 - [ ] Final check from a fresh copy: setup works, tests pass, no secrets in the repository.
 - [ ] Prepare for the defense: explain the code, model choice and test results.
 - [ ] **Submit before 11:30 PM.**
@@ -57,5 +57,5 @@
 - [ ] Proposal-to-implementation matrix
 - [ ] README and setup instructions
 - [ ] Testing and evaluation evidence
-- [ ] Demo video
+- ~~Demo video~~ *(cancelled by the instructor)*
 - [ ] Contribution and AI-usage declaration

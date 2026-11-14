@@ -1347,3 +1347,25 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** A live link lets graders try the system without installing it.
 
 **Outcome / Next Direction:** Add the OpenRouter key on Railway, then run one test drawing on the live site (about $0.07, with the owner's OK). Until then, uploaded drawings fail with a "key not set" message.
+
+### 2026-11-14 | Demo Video Cancelled
+
+**Category:** Scope Change
+
+**Status:** Selected
+
+**Summary:** The instructor announced in class that the demonstration video is no longer required for the implementation submission.
+
+**Outcome / Next Direction:** Removed from the Day 5 plan and the submission package. The live demonstration and technical defense in the rubric are unchanged.
+
+### 2026-11-14 | Manual vs AI-Assisted Review Study Not Done
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The planned study (architecture G.4.4) was not run, and no time comparison was measured.
+
+**Reason:** The study was meant to time the department's work on its real drawings. The synthetic drawings have random layouts and connections with no engineering meaning, and the department does not use them, so timing a review of them would not show the time saved in real work.
+
+**Outcome / Next Direction:** Recorded as deviation E3 in `Architecture_Deviations.md`. The time saving on real drawings (manual work about 10 minutes per drawing) is stated as an expected benefit, not a measured result.
