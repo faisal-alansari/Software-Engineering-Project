@@ -42,7 +42,7 @@
 
 - Both false Excludes came from reading errors (a gate valve whose tag was misread as a check-valve tag; a valve read as an untagged general item).
 - Known weakness: 3 items that should be Review became Exclude (untagged LG boxes, an OP triangle read as inlet/outlet). Not fixed; state it as a limitation.
-- The new labels were drafted from the tag table and corrected by eye (25 corrections). **The owner has not confirmed them yet** (check sheets in the reading run folder).
+- The new labels were drafted from the tag table and corrected by eye (25 corrections), then **confirmed by the owner** (14 Nov).
 - Earlier development results (drawings 91, 111, 412): correctly assisted 79.9–86.7%, false Exclude 0.
 - First live run through the website (drawing 111): 27 s, $0.069, 120 items.
 - **Performance:** 6 users at full drawing size while another drawing was processing: 95% of 258 actions within 0.28 s (NFR-02: 3 s); approve + export at most 0.59 s; the core's own work per page 0.24 s (model time not counted).
@@ -73,7 +73,7 @@
 6. Final fresh-copy check, no secrets in the repository; owner decides merge and push.
 7. **Submit before 11:30 PM.**
 
-Owner items: confirm the new labels (35, 130, 294, 311, 489); decide on Railway deployment; decide merge and push.
+Owner items: course code, instructor name and the synthetic dataset's source for the report; decide merge and push.
 
 ## 7. Commands
 

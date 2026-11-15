@@ -1369,3 +1369,13 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** The study was meant to time the department's work on its real drawings. The synthetic drawings have random layouts and connections with no engineering meaning, and the department does not use them, so timing a review of them would not show the time saved in real work.
 
 **Outcome / Next Direction:** Recorded as deviation E3 in `Architecture_Deviations.md`. The time saving on real drawings (manual work about 10 minutes per drawing) is stated as an expected benefit, not a measured result.
+
+### 2026-11-14 | Truth Labels for the Final 5 Drawings Confirmed
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner confirmed the truth labels for drawings 35, 130, 294, 311 and 489, including the 25 corrections made by eye.
+
+**Outcome / Next Direction:** The final evaluation results stand on confirmed labels.
