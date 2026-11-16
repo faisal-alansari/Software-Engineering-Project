@@ -1,0 +1,14 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Raw drawings: large binaries that are never modified (kept outside git)
+images/
+
+# Regenerable outputs (rebuild with the scripts)
+data/tiles/
+outputs/

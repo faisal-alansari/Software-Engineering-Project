@@ -1,0 +1,105 @@
+# CLAUDE.md — How we work in this project
+
+This project trains a model to detect KKS tag frames on GT P&ID drawings (see `README.txt` and `HANDOFF_PID_KKS_GT.md` for the dataset details).
+
+**The main goal is that Faisal learns and understands every step. A working model is the second goal.**
+
+## 1. Never build everything at once
+
+- Do NOT write the whole pipeline (or a whole training script) in one go.
+- Work one small step at a time. Each step does one clear thing (e.g. "look at image sizes", "decide the split", "tile the images").
+- After each step, stop and wait for Faisal before moving on.
+
+## 2. Explain concepts, not syntax
+
+- Explain **what** the step does and **why** we need it, as an idea.
+- Faisal should know what each piece of code is for. Do NOT walk through it line by line or explain Python/library syntax unless Faisal asks.
+- Use simple words and examples from this dataset (our drawings, our two classes, our tags).
+- When a new ML term comes up (overfitting, IoU, mAP, augmentation, data leakage…), explain it briefly the first time.
+
+## 3. The routine for every step
+
+1. **What and why** — the concept behind the step, in plain words.
+2. **Assumptions** — list the assumptions we are making, clearly and in a numbered list.
+3. **How we check them** — say how each assumption will be tested (a count, a plot, a sample image, a metric).
+4. **Faisal's input** — if there is a real choice (split ratio, tile size, model size, epochs…), give the options with a recommendation and let Faisal decide.
+5. **Run** — write and run only the small piece of code needed for this step.
+6. **Check** — show the result and say for each assumption: did it hold or not? If not, what does that mean and what should we do?
+7. **Recap and pause** — one or two lines on what we learned, then wait for Faisal before the next step.
+
+## 4. Stages of the project (each one gets its own steps)
+
+1. **Understand the data** — images, sizes, labels, class counts, related pages.
+2. **Prepare the data** — remap classes (4→0 Control Valve, 15→1 Instrument DCS), tiling of the large drawings.
+3. **Split** — train / validation / test. Explain why each set exists. Related pages must stay in the same split (data leakage). Split by drawing: tiles are stored per drawing (`data/tiles/task_XX/`), so a drawing's tiles always move together.
+4. **Train** — choose the model and settings, explain what happens during training (loss, epochs).
+5. **Validate** — read the training curves, check for overfitting, tune settings using the validation set only.
+6. **Test** — use the test set once, at the end, for the final honest result.
+7. **Evaluate** — metrics (precision, recall, mAP), per-class results, and look at real mistakes on the drawings.
+
+## 5. Rules
+
+- Ask when something is unclear. Do not guess silently.
+- If a result looks wrong or surprising, stop and discuss it with Faisal before continuing.
+- Keep code in small, separate scripts or notebook cells that match the steps, so each one can be read and re-run on its own.
+- Never touch the test set before the final test step.
+
+## 6. Project history (`history.md`)
+
+- Keep a running log of the project in `history.md` in this folder.
+- **Only append.** Never delete, rewrite or reorder older entries. If something earlier was wrong, add a new entry that corrects it.
+- Add an entry after every step, decision, or important discussion. Do not wait until the end of the session.
+- Each entry looks like this:
+
+```
+## YYYY-MM-DD — Stage N: <short step name>
+- **What we did:** ...
+- **Why:** ...
+- **Assumptions:** ... → **Result:** held / did not hold (with the numbers or evidence)
+- **Decisions (by Faisal):** ... (and the options that were rejected, with the reason)
+- **Results / files created:** ...
+- **What we learned:** ...
+- **Next step:** ...
+```
+
+- Leave out any field that does not apply to the step.
+
+## 7. Progress checklist — read this first in a new conversation
+
+**How to resume:** read this checklist, then the latest entries at the bottom of `history.md`. Continue at the first unchecked item. Keep this checklist up to date: tick items and fill in "Current status" whenever a step is finished.
+
+**Environment:** `uv` project in this folder (Python 3.12, Pillow, numpy). Run scripts with `uv run python scripts/<name>.py`. Scripts are numbered by stage and step (`s2_3_...` = Stage 2, Step 3). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`.
+
+### Stage 1 — Understand the data ✅
+- [x] 1.1 Files and labels check (`s1_1_inventory.py`)
+- [x] 1.2 Image sizes and tag sizes (`s1_2_sizes.py`)
+- [x] 1.3 What the model would see if the whole sheet were shrunk (`s1_3_tag_crops.py`)
+- [x] 1.4 Drawing table, groups, copy check, label alignment (`s1_4_drawing_table.py`, `s1_4b_compare_pairs.py`, `s1_4c_overview.py`) → `data/drawings.csv`
+
+### Stage 2 — Prepare the data ✅ (done without pauses, at Faisal's request; decisions waiting for Faisal's review)
+- [x] 2.1 Remap classes 4→0, 15→1 (`s2_1_remap_classes.py`) → `data/labels_2class/`
+- [x] 2.1b Split two merged boxes on task 8 (`s2_1b_fix_merged_boxes.py`). Re-run it after 2.1 whenever 2.1 is re-run.
+- [x] 2.2 Rescale rule: short side → 3508 px, never upscale (`s2_2_scale_rule.py`)
+- [x] 2.3 Tiling: 1024 px tiles, overlap ≥ 256, keep a cut tag if ≥ 60% is visible, otherwise whiten it (`s2_3_tile.py`) → `data/tiles/`, `data/tiles_index.csv`
+- [x] 2.4 Visual check of tiles (`s2_4_check_tiles.py`)
+- [ ] Faisal reviews the Stage 2 decisions (rescale rule, tile size and overlap, 60% rule, keeping negatives)
+- [ ] Faisal fixes the two merged boxes of task 8 in Label Studio (optional, keeps the source clean)
+
+### Stage 3 — Split
+- [ ] 3.1 Explain train / val / test and data leakage
+- [ ] 3.2 Faisal decides the split. Inputs: `data/drawings.csv` (columns `group` = hard groups that must stay together, `template` = soft group, `tier`, `family`) and the suggested split in `HANDOFF_PID_KKS_GT.md` §4. **That split has a leak:** 40 is in train, but 42/43 are in test (they share content). It also splits the hydraulic template family (23/24 val, the rest train).
+- [ ] 3.3 Build the split folders and `data.yaml`. Check: no group crosses splits, and the tier and class balance per split.
+
+### Stage 4 — Train
+- [ ] 4.1 Install Ultralytics, choose the model size and settings (no flips; light scale and brightness augmentation; how many negative tiles)
+- [ ] 4.2 First training run, read the loss curves
+- [ ] (optional) 2-class vs single-class "KKS tag" + OCR comparison
+
+### Stage 5 — Validate · Stage 6 — Test (once) · Stage 7 — Evaluate
+- [ ] Tune on val only → final test on full test drawings (tiled inference + merge) → mAP50, mAP50-95, per class, per tier, look at mistakes
+
+### Current status
+- **Last finished:** Stage 2 (data prepared, 1900 tiles).
+- **Next:** wait for Faisal's review of Stage 2, then Stage 3.1.
+- **Decided (Faisal):** hydraulic template family split 4 / 2 / 2 → train 4, 5, 6, 38 · val 15, 16 · test 23, 24 (val/test pair to confirm in 3.2).
+- **Open questions for Faisal:** 2-class or single-class YOLO? Task 40's tiny tags after rescaling?

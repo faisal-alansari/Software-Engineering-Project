@@ -1,0 +1,113 @@
+# Project history — P&ID KKS-tag detection (GT sheets)
+
+Append-only log of every step and decision. Newest entries at the bottom.
+
+## 2026-11-16 — Setup: working rules
+- **What we did:** Created `CLAUDE.md`, which sets the learning-first, step-by-step way of working, and created this `history.md` log.
+- **Decisions (by Faisal):** Build and train the model one step at a time. Explain the ideas, not the code syntax. For every step, list the assumptions and check them. Faisal makes every real choice. Every step and decision is appended here.
+- **Next step:** Stage 1, understanding the data.
+
+## 2026-11-16 — Stage 1: Step 1.1 — File and label check
+- **What we did:** Ran `scripts/s1_1_inventory.py`, which counts the images and label files and reads every label line.
+- **Why:** To confirm the dataset is complete and consistent before building anything on top of it.
+- **Assumptions → Result:**
+  1. Every one of the 50 images has exactly one label file → **held** (50/50, no orphans).
+  2. Every label line has 5 values → **held** (0 bad lines).
+  3. Only class ids 4 and 15 are used (1318 / 1257, total 2575) → **held** (exact match with the README).
+  4. All coordinates are between 0 and 1 → **held** (0 out of range).
+  5. No empty label files → **held**.
+- **Results:** Boxes per drawing: min 2, median 36, max 216. The drawings are very unbalanced, so a few sheets hold a large share of the tags.
+- **What we learned:** The label files can be trusted as they are. The uneven number of boxes per drawing will matter when we split.
+- **Next step:** Step 1.2, image sizes and box sizes in pixels (to decide on tiling).
+
+## 2026-11-16 — Stage 1: Step 1.2 — Image sizes and tag sizes
+- **What we did:** Ran `scripts/s1_2_sizes.py`, which reads each drawing's pixel size, converts every box to pixels, and works out what tags shrink to if the whole drawing is resized to 640 or 1280 px.
+- **Why:** YOLO resizes every input to a fixed size. If the tags become too small, the model can't see them. This tells us whether we need tiling and at what scale.
+- **Assumptions → Result:**
+  1. Widths run from about 3,500 to 19,000 px → **held** (3509 to 19062, median 7056).
+  2. Tasks 32 and 37 are portrait → **held**.
+  3. Shrinking the whole drawing to 1280 px makes most tags too small → **did not hold for the frame**. At 1280 px the median tag short side is about 24 px and 0% fall under 10 px. The smallest (tasks 40, 42, 45) end up around 10–12 px, which is borderline. At 640 px, 25% fall under 10 px, so 640 is clearly too small. Open question: at about 24 px the frame is visible, but the **text inside the tag** is not. Our two classes differ only by that text (AA… versus other codes).
+  4. Tags are about the same pixel size on every drawing → **did not hold**. The median tag width per drawing ranges from 59 px (task 45) to 517 px (task 46). The big sheets (13k–19k px wide) have tags of about 500 px, and the small sheets (about 5k px) have tags of about 120–185 px. Tag size grows with drawing size, so the drawings were rasterized at different resolutions.
+- **What we learned:** One fixed tile size in pixels would see very different tag sizes on different sheets. We may need to rescale the drawings so tags come out at a similar size before tiling. That decision belongs to Stage 2.
+- **Next step:** Step 1.3, look at real tag crops at full size and shrunk, to see what the model would actually see.
+
+## 2026-11-16 — Stage 1: Step 1.3 — What the model would actually see
+- **Setup:** Created a `uv` project environment (Python 3.12 and Pillow), which added `pyproject.toml`, `uv.lock` and `.venv/`. Visual outputs go in `outputs/`.
+- **What we did:** Ran `scripts/s1_3_tag_crops.py`. It takes one Control Valve and one Instrument DCS tag from a large sheet (task 3), a medium sheet (task 7) and the smallest-tag sheet (task 45). It shows each at full resolution and at the size it would be if the whole drawing were shrunk to 1280 px. Output: `outputs/s1_3_tag_crops.png`.
+- **Why:** To see whether a model looking at a shrunk whole drawing could still find the tags and read the text that decides the class.
+- **Assumptions → Result:**
+  1. At full size the text is easy to read → **held**. Task 45 is tiny (58 px) but still readable.
+  2. At 1280 px the frame is still visible → **mostly held**. It is clear on tasks 3 and 7 (25–48 px). On task 45 it is a 15×12 px smudge, barely a frame.
+  3. At 1280 px the text is unreadable → **held for tasks 3 and 45, did not hold for task 7**. On task 7 (48 px), "AA211" and "BP001" can still roughly be read. Whether the text survives depends on the sheet.
+- **Extra observations:**
+  - Some instrument tags have a different shape: a rounded frame with a function letter on top (e.g. "P" over MBP32 / CP402 on task 3). Equipment tags like BP001 use the same plain rectangle as valve tags (AA211). This confirms the handoff note that, for many tags, the class can only come from the text.
+  - Task 45 tags have an extra side-letter cell (e.g. "b" next to AA552).
+- **What we learned:** Feeding whole drawings to YOLO is not good enough. The text is lost on large sheets, and the tags almost disappear on task 45. This supports tiling, ideally after rescaling so that tags come out at a similar pixel size. It also raises a question for Stage 2: should YOLO learn both classes, or detect a single "KKS tag" class and leave the AA / non-AA decision to OCR (as the handoff pipeline describes)?
+- **Next step:** Step 1.4, class balance per drawing and the related-page groups (input for the split in Stage 3).
+
+> **Note:** Faisal asked Claude to finish all the data-preparation steps (rest of Stage 1 and all of Stage 2) **without stopping between steps**, then report every problem and solution in one go. The decisions below were made by **Claude** and are **waiting for Faisal's review**.
+
+## 2026-11-16 — Stage 1: Step 1.4 — Drawing table, groups and quality checks
+- **What we did:** Ran `scripts/s1_4_drawing_table.py`, which writes `data/drawings.csv` (one row per drawing: size, DPI, boxes, valve %, tier, group, style family, template, tag size). It also runs quality checks.
+- **Why:** The split in Stage 3 needs to know which drawings belong together and how the classes and tiers are spread.
+- **Assumptions → Result:**
+  1. Classes are balanced overall and within drawings → **only overall**. It is 51% / 49% overall, but per drawing the valve share runs from 0% to 100%. Sheets 1, 2, 30, 41 and 46 have under 20% valves; sheets 14, 26 and 28 have over 80%.
+  2. DPI metadata can tell us the physical sheet size → **did not hold**. Task 3 says 96 dpi, which gives an impossible 5 m sheet, and the DPI values are mixed (96–407). **We do not use DPI.**
+  3. The README groups are the only related drawings → **did not hold**. The visual check (`scripts/s1_4b_compare_pairs.py`, `scripts/s1_4c_overview.py`, `outputs/overview/`) found:
+     - **Task 27 is a redraw of task 1** (same GT instrumentation P&ID, Siemens and CNE versions) → new hard group G11 = [1, 27].
+     - **Task 48 is the Siemens original of task 25** (same seal-air-for-burner system) → new hard group G12 = [25, 48].
+     - **Task 40 contains the content of 42 + 43** (the whole air intake on one sheet) → G09 extended to [40, 42, 43].
+     - **Template family:** 4, 5, 6, 15, 16, 23, 24 and 38 are the same standard hydraulic-actuator module drawn for different systems (different KKS codes, near-identical layout). This is recorded as a *soft* group (`template` column), and the decision is left to Stage 3.
+     - 3 vs 11 and 40 vs 44 were checked and are **not** copies.
+  4. Labels sit on the tags, including the rotated sheets 32 and 37 → **held** (all 50 checked by eye). The YOLO labels match the Label Studio JSON exactly (same counts, centre difference 0).
+  5. No duplicate or tiny boxes → **held** (no boxes < 20 px, no duplicates; one slight overlap on task 1).
+- **Problem: an automatic copy finder did not work.** Comparing tag "fingerprints" (small pictures of each tag) could not tell "the same tag" from "a different tag with one different digit". Two different tags on the same sheet are up to 99% alike at pixel level. The approach was dropped (script deleted) and replaced by a visual check of all 50 sheets.
+- **Effect on the handoff split:** it puts 40 in train and 42/43 in test, which is **data leakage**. It also splits the hydraulic template family between train and val. The split must be revised in Stage 3.
+- **Next step:** Stage 2.
+
+## 2026-11-16 — Stage 2: Step 2.1 — Remap classes
+- **What we did:** Ran `scripts/s2_1_remap_classes.py`, which maps 4 → 0 (Control Valve) and 15 → 1 (Instrument DCS) and writes the new labels to `data/labels_2class/` with names in `data/classes_2class.txt`. The original `labels/` folder is never changed.
+- **Result:** 1318 → class 0 and 1257 → class 1, 50 files. Matches.
+- **Note:** a single-class "KKS tag" experiment needs no extra data, because YOLO can merge the classes at training time (`single_cls`).
+
+## 2026-11-16 — Stage 2: Step 2.1b — Fix two merged boxes (task 8)
+- **Problem found (in Step 2.3):** two boxes on task 8 were twice the normal height (268 px against a sheet median of 136). Each one covered **two stacked valve tags** (AA329 + AA327 and AA330 + AA328). This is an annotation error.
+- **Solution:** `scripts/s2_1b_fix_merged_boxes.py` splits each box at the gap between the two frames. **First attempt was wrong:** looking for "white rows" also matched the empty bottom row inside a tag, giving 81 px halves. **Second attempt:** the frame's left side line is continuous inside a tag and missing between frames. That gave halves of 128–132 px, checked by eye (`outputs/s2_1b_task8_fixed.png`). Task 8 now has 91 boxes and the total is **2577**.
+- **Only the derived labels were changed.** **To do (Faisal):** fix the same two boxes in Label Studio so the source matches.
+- **Also checked:** the other tall boxes (task 39 "ATM" tags, task 44 "TI" tag) are real 4-row tags, so they are correct. The task 44 box reaches a bit below the frame (loose but acceptable).
+
+## 2026-11-16 — Stage 2: Step 2.2 — Rescale rule
+- **What we did:** `scripts/s2_2_scale_rule.py` compares rules that bring tags to a more similar pixel size.
+- **Requirement:** the rule may only use information available for new, unlabelled drawings (the image size). We can't use tag sizes from the labels, and DPI is unreliable.
+- **Result:** "short side → 3508 px (A3 at 300 dpi), never upscale" brings the median tag height per sheet from 45–394 px (8.8× spread) to 41–176 px (4.3× spread). The big sheets also get much smaller (fewer tiles, faster training).
+- **Decision (Claude, for review):** use this rule.
+- **Known weak point:** **task 40** is a 14034×9921 sheet with small tags, so its tags shrink to about 41 px. Its text is very hard to read at that size. The same will happen on any big sheet drawn with small tags.
+
+## 2026-11-16 — Stage 2: Step 2.3 — Tiling
+- **What we did:** `scripts/s2_3_tile.py` rescales each drawing, converts it to grayscale (the input was a mix of L and RGB), and cuts it into 1024×1024 tiles with at least 256 px overlap. Output: `data/tiles/task_XX/{images,labels}` (stored **per drawing**, so the split moves whole drawings) and `data/tiles_index.csv`.
+- **Rules (decided by Claude, for review):**
+  - The overlap (256) must be bigger than the biggest tag. After the task 8 fix the biggest is 207 px.
+  - A tag cut by a tile edge is kept, with its box clipped, if at least 60% of it is inside the tile. Otherwise the fragment is painted white, so the model never sees an unlabelled piece of a tag. A guard puts back any kept tag that a whitened fragment would have touched.
+  - Blank tiles (under 0.2% ink) are skipped. Tiles with drawing content but no tags are **kept as negatives** (for example title blocks, which caused false positives before).
+- **Assumptions → Result:**
+  1. Every tag is completely inside at least one tile → **held** (all tags on all 50 sheets).
+  2. Overlap is bigger than the biggest tag → **first did not hold** (task 8: 268 px > 256), which **led to finding the merged boxes**. After the fix it **held**.
+- **Result:** 1900 tiles (1131 with tags, 769 negatives, 55 blank ones skipped), 5756 box instances (each tag appears in about 2.2 tiles because of the overlap), 1081 clipped boxes, 1949 whitened fragments. Size: 78 MB.
+- **Open for Stage 4:** how many of the 769 negative tiles to use in training.
+
+## 2026-11-16 — Stage 2: Step 2.4 — Visual check of tiles
+- **What we did:** `scripts/s2_4_check_tiles.py` draws labels on sample tiles: clipped and whitened examples, tasks 40, 45 and 32, and a negative. Output: `outputs/s2_4_tile_samples.png`.
+- **Result:** boxes sit on the tags, clipped boxes at the edges are correct, and the rotated sheet looks right. On task 40 and task 45 the tags are tiny (about 30–60 px) and densely packed.
+- **What we learned:** the data is ready to split. The split must respect the hard groups (now 12) and should consider the template family.
+- **Next step:** Stage 3, the split. Faisal decides how to fix the handoff split's leakage (G09 = 40/42/43) and whether to keep the hydraulic template family together.
+
+## 2026-11-16 — Discussion: Faisal's idea of adaptive cutting + combining
+- **Idea (Faisal):** Feed clear drawings to YOLO as they are. Cut only the drawings that are too big or unclear into pieces, run YOLO on each piece, then combine the results into one annotated drawing.
+- **Answer:** This is doable with modest effort, and it is the planned inference method ("tiled inference + merge", Stage 6; the SAHI library does the same). The combine step: shift each tile's boxes back to drawing coordinates, then remove the duplicates that come from tile overlaps (NMS, Non-Maximum Suppression). The "is it clear enough?" test should be **tag size in pixels after YOLO's resize**, not drawing size. Tags need roughly 40 px or more for the text to survive. Under that test almost all of our drawings (about 5000 px wide) need cutting. Only small images (long side about 1024–1500 px) could go in whole.
+- **Decision:** none yet. To be built in Stage 6, using the same rescale and tile rules as training.
+
+## 2026-11-16 — Decision: hydraulic template family split 4 / 2 / 2
+- **Decision (Faisal):** Spread the 8 hydraulic-template sheets as 4 train / 2 val / 2 test, rather than keeping them all together.
+- **Constraint check (Claude):** The hard groups inside the family must stay whole: G01 = [4, 5, 6], G03 = [15, 16], G06 = [23, 24], plus 38 alone. A 4/2/2 split fits exactly: **train = 4, 5, 6, 38 · val = 15, 16 · test = 23, 24** (or val/test swapped). To be confirmed in Step 3.2.
+- **Caveat:** the layouts are near-identical, so val/test scores on these 4 sheets will be somewhat optimistic. It is still realistic, because future drawings will contain the same standard module. Report them separately in the evaluation.
+- **Readiness check before training:** the data is verified ready (every tag fully inside at least one tile, labels aligned, no duplicate or tiny boxes, classes remapped). Machine: Apple M4 Max, 38 GB RAM, 559 GB free; training can use the Mac GPU (Ultralytics device `mps`). Known risks (not blockers): task 40's tiny tags; it is unknown whether YOLO can separate the classes by text alone; two task 8 boxes are fixed only in `data/`; the negative-tile ratio is still undecided; Ultralytics is not installed yet.
