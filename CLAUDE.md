@@ -69,7 +69,7 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 **How to resume:** read this checklist, then the latest entries at the bottom of `history.md`. Continue at the first unchecked item. Keep this checklist up to date: tick items and fill in "Current status" whenever a step is finished.
 
-**Environment:** `uv` project in this folder (Python 3.12, Pillow, numpy; ruff for code style). Git repo; restore point for Stages 1–2 is commit `f178c8c`. Commands: `uv run python -m pid_kks <command>` (`--help` lists them). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`. `images/`, `data/tiles/` and `outputs/` are git-ignored; rebuild with `table` + `prepare` (plus the picture commands).
+**Environment:** `uv` project in this folder (Python 3.12, Pillow, numpy, ultralytics 8.4; ruff for code style). Git repo; restore point for Stages 1–2 is commit `f178c8c`. Commands: `uv run python -m pid_kks <command>` (`--help` lists them). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`. `images/`, `data/tiles/` and `outputs/` are git-ignored; rebuild with `table` + `prepare` (plus the picture commands).
 
 ### Stage 1 — Understand the data ✅
 - [x] 1.1 Files and labels check (`inventory`)
@@ -86,13 +86,13 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [ ] Faisal reviews the Stage 2 decisions (rescale rule, tile size and overlap, 60% rule, keeping negatives)
 - [ ] Faisal fixes the two merged boxes of task 8 in Label Studio (optional, keeps the source clean)
 
-### Stage 3 — Split
+### Stage 3 — Split ✅
 - [x] 3.1 Explain train / val / test and data leakage
 - [x] 3.2 Split decided: **C1** (see below and history.md). Background: Inputs: `data/drawings.csv` (columns `group` = hard groups that must stay together, `template` = soft group, `tier`, `family`) and the suggested split in `HANDOFF_PID_KKS_GT.md` §4. **That split has a leak:** 40 is in train, but 42/43 are in test (they share content). It also splits the hydraulic template family (23/24 val, the rest train).
-- [ ] 3.3 Build the split folders and `data.yaml`. Check: no group crosses splits, and the tier and class balance per split.
+- [x] 3.3 Split lists + `data.yaml` (`split`) → `data/train.txt`, `val.txt`, `test.txt`, `data/data.yaml`. No leaks; YOLO reads it (train 1363 tiles / val 294 / test 243).
 
 ### Stage 4 — Train
-- [ ] 4.1 Install Ultralytics, choose the model size and settings (no flips; light scale and brightness augmentation; how many negative tiles)
+- [ ] 4.1 (Ultralytics already installed) Choose the model size and settings (no flips; light scale and brightness augmentation; how many negative tiles)
 - [ ] 4.2 First training run, read the loss curves
 - [ ] (optional) 2-class vs single-class "KKS tag" + OCR comparison
 
@@ -100,9 +100,6 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [ ] Tune on val only → final test on full test drawings (tiled inference + merge) → mAP50, mAP50-95, per class, per tier, look at mistakes
 
 ### Current status
-- **Last finished:** Step 3.2. Split **C1** confirmed by Faisal:
-  - train: 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 23, 24, 25, 26, 27, 28, 29, 32, 37, 38, 40, 41, 42, 43, 44, 46, 48, 49, 50 (1769 boxes)
-  - val: 14, 30, 31, 33, 34, 35, 36, 47 (402 boxes) · test: 2, 3, 20, 21, 22, 39, 45 (406 boxes)
-  - The whole hydraulic template family is in train (the earlier 4/2/2 idea was dropped: near-copies in test = cheating).
-- **Next:** Step 3.3. Add a `split` command to `pid_kks` (split lists in `config.py`), build the folders and `data.yaml`, and verify no leaks plus the numbers above.
+- **Last finished:** Step 3.3 (Stage 3 done). Split C1 is in `config.SPLIT`; `uv run python -m pid_kks split` writes the tile lists + `data/data.yaml` and checks for leaks. Train 35 drawings / 1363 tiles / 1769 boxes · val 8 / 294 / 402 · test 7 / 243 / 406. All 769 empty tiles are currently included.
+- **Next:** Step 4.1, choose the model size and settings (augmentation, how many empty tiles, epochs, `device=mps`).
 - **Open questions for Faisal:** 2-class or single-class YOLO? Task 40's tiny tags after rescaling?

@@ -157,3 +157,24 @@ Append-only log of every step and decision. Newest entries at the bottom.
   - **test:** 2, 3, 20, 21, 22, 39, 45
 - Faisal is starting a new chat; the next one resumes at Step 3.3.
 - **Next step:** Step 3.3, build the split folders and `data.yaml`, and check that no group or template crosses sets and that tiers and valve % match the numbers above.
+
+## 2026-11-16 — Stage 3: Step 3.3 — Split lists, data.yaml and leak check
+- **What we did:** added a `split` command (`uv run python -m pid_kks split`, code in `pid_kks/split.py`, split lists in `config.SPLIT`). It writes `data/train.txt`, `val.txt`, `test.txt` (one tile image path per line) and `data/data.yaml` (where the lists are + the 2 class names), and checks the split.
+- **Why:** YOLO needs to know which tiles belong to which set. The split decided in 3.2 only existed in history.md.
+- **Decisions (by Faisal):** option A, list files instead of copying tiles into train/val/test folders (no duplicate data, and a split change only rewrites 3 small files). Rejected B (copied folders): a second copy of 1900 tiles that can go out of date. All 1900 kept tiles are used for now, including the 769 empty (negative) tiles; how many negatives to train on is decided in Stage 4.1.
+- **Assumptions:**
+  1. Every drawing is in exactly one set → **held** (50 drawings, no duplicates, none missing).
+  2. No hard group or template family crosses sets → **held** (checked against both the `group`/`template` columns of drawings.csv and `config.GROUPS`). The check was also tested on a deliberately broken split (42 → test, 23 → val, 1 in two sets): it reported every problem.
+  3. Numbers match Step 3.2 → **held, with one small correction.** At first train showed 1767 boxes instead of 1769: drawings.csv holds the *raw* counts, while the training labels include the task 8 fix (2 merged boxes → 4). The script now counts from the training labels → 1769. The train valve share is **52.1%**, not 53% as written in 3.2 (rounding slip in 3.2; no effect on the decision).
+  4. Every tile has its label, and YOLO can read the dataset → **held.** Ultralytics 8.4.215 installed; it loaded `data.yaml` and found exactly our numbers for train and val (0 corrupt). The test set was not loaded by YOLO.
+- **Results:**
+
+  | split | drawings | tiles | with tags | empty | boxes (sheets) | box instances in tiles | valve % | tiers H/M/L |
+  |---|---|---|---|---|---|---|---|---|
+  | train | 35 | 1363 | 810 | 553 | 1769 | 3967 | 52% | 6/17/12 |
+  | val | 8 | 294 | 187 | 107 | 402 | 878 | 47% | 2/3/3 |
+  | test | 7 | 243 | 134 | 109 | 406 | 911 | 52% | 2/3/2 |
+
+  "Box instances in tiles" is larger than the sheet boxes because tiles overlap, so a tag near a tile edge appears in 2–4 tiles.
+- **What we learned:** a split can be built without copying any images. A leak check must be tested on a broken split to prove it really catches leaks. Always count from the labels the model will train on, not from an earlier table.
+- **Next step:** Stage 4.1, choose the model size and training settings.

@@ -16,11 +16,14 @@ Each command is one step of the project (see CLAUDE.md section 7):
     tile           2.3  rescale + cut into tiles
     tile-samples   2.4  picture: sample tiles with labels
     prepare             labels + tile (rebuild all derived data)
+
+  Stage 3 — split
+    split          3.3  train/val/test tile lists + data.yaml, leak check
 """
 
 import argparse
 
-from pid_kks import analysis, labels, tiling, visualize
+from pid_kks import analysis, labels, split, tiling, visualize
 
 
 def _pair(text: str) -> tuple[int, int]:
@@ -32,7 +35,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="pid_kks", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("inventory", "sizes", "tag-crops", "table", "overview", "labels", "scale-rules", "tile",
-                 "tile-samples", "prepare"):  # fmt: skip
+                 "tile-samples", "prepare", "split"):  # fmt: skip
         commands.add_parser(name)
     commands.add_parser("pairs").add_argument("pairs", nargs="+", type=_pair, help="e.g. 1-27 4-24")
     args = parser.parse_args()
@@ -63,6 +66,8 @@ def main() -> None:
         case "prepare":
             labels.build_training_labels()
             tiling.tile_all()
+        case "split":
+            split.build_split()
 
 
 if __name__ == "__main__":

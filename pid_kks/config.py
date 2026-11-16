@@ -72,3 +72,49 @@ TILE_OVERLAP = 256  # px; must be larger than the biggest tag (207 px after resc
 KEEP_FRACTION = 0.6  # keep a cut tag if at least 60% of its area is inside the tile
 INK_THRESHOLD = 128  # grey value below which a pixel counts as ink
 MIN_INK = 0.002  # tiles with less ink (and no tags) are blank paper and skipped
+
+# --- Split (Step 3.2, option C1) ----------------------------------------------
+# Split by drawing; hard groups and the hydraulic template family stay together
+# (the whole template family is in train, so no near-copies are in val/test).
+SPLIT = {
+    "train": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        32,
+        37,
+        38,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        48,
+        49,
+        50,
+    ],  # fmt: skip
+    "val": [14, 30, 31, 33, 34, 35, 36, 47],
+    "test": [2, 3, 20, 21, 22, 39, 45],
+}
+DATA_YAML = DATA_DIR / "data.yaml"  # YOLO dataset file; tile lists go to data/<split>.txt
