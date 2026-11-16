@@ -127,3 +127,33 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **How we checked nothing changed:** before the change we saved checksums of every derived file (1900 tiles + labels, 1900 tile labels, 50 training labels, 3 tables = 3853 files). We deleted all derived data, rebuilt it with the new code (`table` + `prepare`), and compared: **all 3853 files are byte-for-byte identical**. Every other command was run once and printed the same numbers as before.
 - **Fixed on the way:** the old step 2.1b only worked if run right after 2.1 (it guessed whether the fix was already applied by counting boxes). Now `labels` always rebuilds from the raw labels and then applies the fix.
 - **Next step:** Stage 3.1.
+
+## 2026-11-16 — Commit + Stage 3: Step 3.1 — Train / val / test, and split options
+- **Commit:** `163a925` (package reorganisation) is the second restore point.
+- **Concept explained:** train = what the model learns from; validation = what we use to tune settings and to choose when to stop (the model never learns from it, but our choices are fitted to it); test = touched once at the end, the honest score on unseen drawings. Data leakage = the same or copied content in two sets, which makes the scores look better than they are. Here we split by **drawing**, never by tile, and hard groups stay together.
+- **Assumptions:** (1) about 70 / 15 / 15 by boxes is a good balance for 50 drawings; (2) each set should contain high, medium and low tiers; (3) the class mix (valve %) should be similar in all sets; (4) no hard group may cross sets.
+- **Check of the handoff split (A):** leaks G09 (40 in train, 42/43 in test) → assumption 4 fails.
+- **Proposed fix (B, Claude):** move 42 and 43 to train (with 40), move 45 to test (keeps a Doosan-style, high-tier sheet in test), and apply Faisal's hydraulic 4/2/2 (15, 16 → val; 23, 24 → test).
+  - Result: train 34 sheets / 1799 boxes (70%) / valve 55%; val 8 / 372 (14%) / 40%; test 8 / 406 (16%) / 49%. No leaks. Tiers H/M/L: train 6/18/10, val 2/1/5, test 2/4/2.
+  - Weak points: val has no Doosan-style sheet, and val is a bit instrument-heavy (40% valves).
+- **Next step:** Faisal decides the split (Step 3.2).
+
+## 2026-11-16 — Stage 3: Step 3.2 — Rethinking the hydraulic 4/2/2 split
+- **Faisal's concern:** the 4/2/2 split puts 2 near-copies of training sheets in test, which is a kind of cheating.
+- **Claude's opinion: agree.** The 8 sheets are not exact copies (the KKS codes differ), but the layout, frame positions and surroundings are almost identical. A detector learns exactly those visual patterns, so a test score on 23/24 would partly measure memory instead of generalisation. The argument "future drawings will contain this module too" is valid, but it is better shown by a *separate* check than by mixing it into the honest test. The test set must stay clean. → **The whole template family goes to train.**
+- **New option C1:** hydraulic 4, 5, 6, 15, 16, 23, 24, 38 all in train; 3 → test; 33 + 34 (G07) → val.
+  - train 35 sheets / 1769 boxes (69%) / valve 53% / tiers H/M/L 6/17/12
+  - val 8 sheets: 14, 30, 31, 33, 34, 35, 36, 47 / 402 boxes (16%) / valve 47% / tiers 2/3/3
+  - test 7 sheets: 2, 3, 20, 21, 22, 39, 45 / 406 boxes (16%) / valve 52% / tiers 2/3/2
+  - No group leaks; valve % close in all sets; every set has all tiers. Better balanced than B (val in B was 40% valves with tiers 2/1/5).
+  - Rejected C2 (17 + 29 → val instead of 33 + 34): val would again be low-tier heavy (2/1/5) and instrument-heavy (43%).
+- **Supersedes:** the earlier 4/2/2 decision.
+- **Next step:** Faisal confirms C1, then Step 3.3 (build the split folders + `data.yaml`).
+
+## 2026-11-16 — Decision: split C1 confirmed
+- **Decision (Faisal):** use split C1.
+  - **train:** 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 23, 24, 25, 26, 27, 28, 29, 32, 37, 38, 40, 41, 42, 43, 44, 46, 48, 49, 50
+  - **val:** 14, 30, 31, 33, 34, 35, 36, 47
+  - **test:** 2, 3, 20, 21, 22, 39, 45
+- Faisal is starting a new chat; the next one resumes at Step 3.3.
+- **Next step:** Step 3.3, build the split folders and `data.yaml`, and check that no group or template crosses sets and that tiers and valve % match the numbers above.

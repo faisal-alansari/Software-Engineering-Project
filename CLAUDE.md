@@ -87,8 +87,8 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [ ] Faisal fixes the two merged boxes of task 8 in Label Studio (optional, keeps the source clean)
 
 ### Stage 3 — Split
-- [ ] 3.1 Explain train / val / test and data leakage
-- [ ] 3.2 Faisal decides the split. Inputs: `data/drawings.csv` (columns `group` = hard groups that must stay together, `template` = soft group, `tier`, `family`) and the suggested split in `HANDOFF_PID_KKS_GT.md` §4. **That split has a leak:** 40 is in train, but 42/43 are in test (they share content). It also splits the hydraulic template family (23/24 val, the rest train).
+- [x] 3.1 Explain train / val / test and data leakage
+- [x] 3.2 Split decided: **C1** (see below and history.md). Background: Inputs: `data/drawings.csv` (columns `group` = hard groups that must stay together, `template` = soft group, `tier`, `family`) and the suggested split in `HANDOFF_PID_KKS_GT.md` §4. **That split has a leak:** 40 is in train, but 42/43 are in test (they share content). It also splits the hydraulic template family (23/24 val, the rest train).
 - [ ] 3.3 Build the split folders and `data.yaml`. Check: no group crosses splits, and the tier and class balance per split.
 
 ### Stage 4 — Train
@@ -100,7 +100,9 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [ ] Tune on val only → final test on full test drawings (tiled inference + merge) → mAP50, mAP50-95, per class, per tier, look at mistakes
 
 ### Current status
-- **Last finished:** Stage 2 (data prepared, 1900 tiles).
-- **Next:** wait for Faisal's review of Stage 2, then Stage 3.1.
-- **Decided (Faisal):** hydraulic template family split 4 / 2 / 2 → train 4, 5, 6, 38 · val 15, 16 · test 23, 24 (val/test pair to confirm in 3.2).
+- **Last finished:** Step 3.2. Split **C1** confirmed by Faisal:
+  - train: 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 23, 24, 25, 26, 27, 28, 29, 32, 37, 38, 40, 41, 42, 43, 44, 46, 48, 49, 50 (1769 boxes)
+  - val: 14, 30, 31, 33, 34, 35, 36, 47 (402 boxes) · test: 2, 3, 20, 21, 22, 39, 45 (406 boxes)
+  - The whole hydraulic template family is in train (the earlier 4/2/2 idea was dropped: near-copies in test = cheating).
+- **Next:** Step 3.3. Add a `split` command to `pid_kks` (split lists in `config.py`), build the folders and `data.yaml`, and verify no leaks plus the numbers above.
 - **Open questions for Faisal:** 2-class or single-class YOLO? Task 40's tiny tags after rescaling?
