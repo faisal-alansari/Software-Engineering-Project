@@ -111,3 +111,19 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **Constraint check (Claude):** The hard groups inside the family must stay whole: G01 = [4, 5, 6], G03 = [15, 16], G06 = [23, 24], plus 38 alone. A 4/2/2 split fits exactly: **train = 4, 5, 6, 38 · val = 15, 16 · test = 23, 24** (or val/test swapped). To be confirmed in Step 3.2.
 - **Caveat:** the layouts are near-identical, so val/test scores on these 4 sheets will be somewhat optimistic. It is still realistic, because future drawings will contain the same standard module. Report them separately in the evaluation.
 - **Readiness check before training:** the data is verified ready (every tag fully inside at least one tile, labels aligned, no duplicate or tiny boxes, classes remapped). Machine: Apple M4 Max, 38 GB RAM, 559 GB free; training can use the Mac GPU (Ultralytics device `mps`). Known risks (not blockers): task 40's tiny tags; it is unknown whether YOLO can separate the classes by text alone; two task 8 boxes are fixed only in `data/`; the negative-tile ratio is still undecided; Ultralytics is not installed yet.
+
+## 2026-11-16 — Git + code reorganisation
+- **What we did (Faisal's request):**
+  1. Initialised git and made commit `f178c8c` ("Stages 1-2"), the restore point. `images/` (63 MB raw, never modified), `data/tiles/` and `outputs/` are git-ignored because they can be rebuilt.
+  2. Merged the 11 step scripts (`scripts/s1_*.py`, `scripts/s2_*.py`) into one package, `pid_kks/`:
+     - `config.py`: all paths and decided settings (groups, rescale, tile rules) in one place
+     - `dataset.py`: reading drawings and label files
+     - `analysis.py`: Stage 1 checks and the rescale-rule comparison
+     - `labels.py`: class remap and merged-box fix, always rebuilt from the raw labels, so it can safely be run twice
+     - `tiling.py`: rescale and tiles
+     - `visualize.py`: all check pictures
+     - `__main__.py`: one command per step, `uv run python -m pid_kks <command>` (`--help` lists them)
+  3. Added `ruff` (code formatter and linter) as a dev tool; the code passes it.
+- **How we checked nothing changed:** before the change we saved checksums of every derived file (1900 tiles + labels, 1900 tile labels, 50 training labels, 3 tables = 3853 files). We deleted all derived data, rebuilt it with the new code (`table` + `prepare`), and compared: **all 3853 files are byte-for-byte identical**. Every other command was run once and printed the same numbers as before.
+- **Fixed on the way:** the old step 2.1b only worked if run right after 2.1 (it guessed whether the fix was already applied by counting boxes). Now `labels` always rebuilds from the raw labels and then applies the fix.
+- **Next step:** Stage 3.1.

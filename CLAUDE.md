@@ -41,7 +41,8 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 - Ask when something is unclear. Do not guess silently.
 - If a result looks wrong or surprising, stop and discuss it with Faisal before continuing.
-- Keep code in small, separate scripts or notebook cells that match the steps, so each one can be read and re-run on its own.
+- Code lives in the `pid_kks/` package: settings in `config.py`, one module per concern, and one command per step in `__main__.py`. New steps get a new command, so each step can still be run and explained on its own. Run `uv run ruff format pid_kks && uv run ruff check pid_kks` before committing.
+- Git: commit after each finished stage, or before a risky change, so we can go back.
 - Never touch the test set before the final test step.
 
 ## 6. Project history (`history.md`)
@@ -68,20 +69,20 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 **How to resume:** read this checklist, then the latest entries at the bottom of `history.md`. Continue at the first unchecked item. Keep this checklist up to date: tick items and fill in "Current status" whenever a step is finished.
 
-**Environment:** `uv` project in this folder (Python 3.12, Pillow, numpy). Run scripts with `uv run python scripts/<name>.py`. Scripts are numbered by stage and step (`s2_3_...` = Stage 2, Step 3). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`.
+**Environment:** `uv` project in this folder (Python 3.12, Pillow, numpy; ruff for code style). Git repo; restore point for Stages 1–2 is commit `f178c8c`. Commands: `uv run python -m pid_kks <command>` (`--help` lists them). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`. `images/`, `data/tiles/` and `outputs/` are git-ignored; rebuild with `table` + `prepare` (plus the picture commands).
 
 ### Stage 1 — Understand the data ✅
-- [x] 1.1 Files and labels check (`s1_1_inventory.py`)
-- [x] 1.2 Image sizes and tag sizes (`s1_2_sizes.py`)
-- [x] 1.3 What the model would see if the whole sheet were shrunk (`s1_3_tag_crops.py`)
-- [x] 1.4 Drawing table, groups, copy check, label alignment (`s1_4_drawing_table.py`, `s1_4b_compare_pairs.py`, `s1_4c_overview.py`) → `data/drawings.csv`
+- [x] 1.1 Files and labels check (`inventory`)
+- [x] 1.2 Image sizes and tag sizes (`sizes`)
+- [x] 1.3 What the model would see if the whole sheet were shrunk (`tag-crops`)
+- [x] 1.4 Drawing table, groups, copy check, label alignment (`table`, `pairs 1-27 ...`, `overview`) → `data/drawings.csv`
 
 ### Stage 2 — Prepare the data ✅ (done without pauses, at Faisal's request; decisions waiting for Faisal's review)
-- [x] 2.1 Remap classes 4→0, 15→1 (`s2_1_remap_classes.py`) → `data/labels_2class/`
-- [x] 2.1b Split two merged boxes on task 8 (`s2_1b_fix_merged_boxes.py`). Re-run it after 2.1 whenever 2.1 is re-run.
-- [x] 2.2 Rescale rule: short side → 3508 px, never upscale (`s2_2_scale_rule.py`)
-- [x] 2.3 Tiling: 1024 px tiles, overlap ≥ 256, keep a cut tag if ≥ 60% is visible, otherwise whiten it (`s2_3_tile.py`) → `data/tiles/`, `data/tiles_index.csv`
-- [x] 2.4 Visual check of tiles (`s2_4_check_tiles.py`)
+- [x] 2.1 + 2.1b Training labels: remap 4→0, 15→1, and split the two merged boxes on task 8 (`labels`) → `data/labels_2class/`
+- [x] 2.2 Rescale rule: short side → 3508 px, never upscale (`scale-rules`)
+- [x] 2.3 Tiling: 1024 px tiles, overlap ≥ 256, keep a cut tag if ≥ 60% is visible, otherwise whiten it (`tile`; `prepare` = `labels` + `tile`) → `data/tiles/`, `data/tiles_index.csv`
+- [x] 2.4 Visual check of tiles (`tile-samples`)
+- [x] Git initialised; step scripts merged into the `pid_kks/` package (output checked byte-identical)
 - [ ] Faisal reviews the Stage 2 decisions (rescale rule, tile size and overlap, 60% rule, keeping negatives)
 - [ ] Faisal fixes the two merged boxes of task 8 in Label Studio (optional, keeps the source clean)
 

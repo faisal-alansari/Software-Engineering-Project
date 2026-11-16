@@ -1,0 +1,69 @@
+"""Command line: `uv run python -m pid_kks <command>`.
+
+Each command is one step of the project (see CLAUDE.md section 7):
+
+  Stage 1 — understand the data
+    inventory      1.1  files and labels match, labels are valid
+    sizes          1.2  drawing sizes and tag sizes in pixels
+    tag-crops      1.3  picture: tags at full size vs. whole sheet resized
+    table          1.4  data/drawings.csv (+ quality report)
+    pairs A-B ...  1.4b picture: two drawings side by side (copy check)
+    overview       1.4c pictures: every drawing with its labels
+
+  Stage 2 — prepare the data
+    labels         2.1  training labels: class remap + merged-box fix
+    scale-rules    2.2  compare rescale rules
+    tile           2.3  rescale + cut into tiles
+    tile-samples   2.4  picture: sample tiles with labels
+    prepare             labels + tile (rebuild all derived data)
+"""
+
+import argparse
+
+from pid_kks import analysis, labels, tiling, visualize
+
+
+def _pair(text: str) -> tuple[int, int]:
+    a, b = text.split("-")
+    return int(a), int(b)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="pid_kks", description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("inventory", "sizes", "tag-crops", "table", "overview", "labels", "scale-rules", "tile",
+                 "tile-samples", "prepare"):  # fmt: skip
+        commands.add_parser(name)
+    commands.add_parser("pairs").add_argument("pairs", nargs="+", type=_pair, help="e.g. 1-27 4-24")
+    args = parser.parse_args()
+
+    match args.command:
+        case "inventory":
+            analysis.inventory()
+        case "sizes":
+            analysis.sizes()
+        case "tag-crops":
+            visualize.tag_crops()
+        case "table":
+            analysis.drawing_table()
+            print()
+            analysis.quality_report()
+        case "pairs":
+            visualize.compare_pairs(args.pairs)
+        case "overview":
+            visualize.overview()
+        case "labels":
+            labels.build_training_labels()
+        case "scale-rules":
+            analysis.scale_rules()
+        case "tile":
+            tiling.tile_all()
+        case "tile-samples":
+            visualize.tile_samples()
+        case "prepare":
+            labels.build_training_labels()
+            tiling.tile_all()
+
+
+if __name__ == "__main__":
+    main()
