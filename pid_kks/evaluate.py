@@ -81,9 +81,9 @@ def _hints(box: list[float]) -> tuple[bool, bool]:
     return at_edge, small
 
 
-def mistakes(conf: float = 0.25) -> None:
+def mistakes(conf: float = 0.25, weights: str = "baseline") -> None:
     """Step 5.1 — count the mistakes at several thresholds, and draw the ones at `conf`."""
-    tiles = predict_tiles("val")
+    tiles = predict_tiles("val", weights)
     n_labels = sum(len(t["labels"]) for t in tiles)
     print(f"val: {len(tiles)} tiles, {n_labels} tag instances\n")
     print("conf  | correct | mix-ups | false alarms | missed | precision | recall")
@@ -111,7 +111,7 @@ def mistakes(conf: float = 0.25) -> None:
             per_task[task] = per_task.get(task, 0) + 1
         edge, small = sum(h[0] for h in hints), sum(h[1] for h in hints)
         print(f"  {name:12} {len(items):3} | at tile edge {edge:3} | small {small:3} | per drawing {per_task}")
-        visualize.mistake_sheet(items, f"s5_1_{kind}.png", f"{name} at conf {conf}")
+        visualize.mistake_sheet(items, f"s5_1_{weights}_{kind}.png", f"{weights}: {name} at conf {conf}")
 
 
 def _to_drawing_pct(box: list[float], tile: dict, sizes: dict) -> list[float]:

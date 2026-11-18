@@ -24,7 +24,7 @@ Each command is one step of the project (see CLAUDE.md section 7):
     train NAME [--epochs N] [--batch B]  4.x  train YOLO11s -> runs/NAME (--epochs 1 = quick test)
 
   Stage 5 — validate (val set only)
-    mistakes [--conf C]  5.1  count missed tags / false alarms / mix-ups, pictures of each
+    mistakes [--conf C] [--weights RUN]  5.1  count missed tags / false alarms / mix-ups, pictures of each
     disagreements        5.1c tags where model and label disagree (train + val), list + pictures
     label-crops TASK ... 5.1e every labelled tag of these drawings, grouped by label (no model)
 """
@@ -52,7 +52,9 @@ def main() -> None:
     train_parser.add_argument("--batch", type=int, help="override the batch size (bigger GPU -> bigger batch)")
     commands.add_parser("disagreements")
     commands.add_parser("label-crops").add_argument("tasks", nargs="+", type=int)
-    commands.add_parser("mistakes").add_argument("--conf", type=float, default=0.25, help="threshold for the pictures")
+    mistakes_parser = commands.add_parser("mistakes")
+    mistakes_parser.add_argument("--conf", type=float, default=0.25, help="threshold for the pictures")
+    mistakes_parser.add_argument("--weights", default="baseline", help="run name in runs/")
     args = parser.parse_args()
 
     match args.command:
@@ -90,7 +92,7 @@ def main() -> None:
         case "disagreements":
             evaluate.disagreements()
         case "mistakes":
-            evaluate.mistakes(args.conf)
+            evaluate.mistakes(args.conf, args.weights)
 
 
 if __name__ == "__main__":

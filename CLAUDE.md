@@ -100,12 +100,12 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [x] 5.1 Mistakes on val (`mistakes`): 0 missed, 25 mix-ups (≈23 look like label errors on drawings 33/35/36), 7 false alarms at conf 0.25 (3 are double boxes → class-agnostic NMS)
 - [x] 5.1c Double-box fix on (`PREDICT_SETTINGS`, agnostic NMS); `disagreements` → 18 label errors on train+val (list in history.md)
 - [x] 23 label fixes in Label Studio (18 train/val via `disagreements`, 5 test via `label-crops`, no model) → `annotations_v2.json` (= Label Studio) → `prepare` + `split` rebuilt (only 23 class changes)
-- [ ] Retrain on the fixed labels (RunPod, `cloud_bundle.tar.gz` already rebuilt)
+- [x] Retrained on fixed labels → `runs/fixed/weights/best.pt` (epoch 35/55): val 878/878 correct, 0 missed, 0 false alarms at conf 0.5
 - [ ] 5.2 Confidence threshold (missed tag is worse → lean low) · 5.3 whole-drawing prediction (tiles + merge) scored on val drawings · 5.4 tuning only if needed
 - [ ] Stage 6 final test on full test drawings (once) → Stage 7 metrics per class / tier, look at mistakes
 
 ### Current status
-- **Last finished:** Step 5.1e. All 23 label errors fixed (Label Studio = `annotations_v2.json`), data rebuilt and verified. Baseline on val with fixed labels: 876/878 correct, 0 missed, 4 false alarms (conf 0.25).
-- **RunPod:** pod `8tiwu6ehsw10yr` (A100 SXM, stopped, its disk was wiped). To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
-- **Next:** retrain on the fixed labels on RunPod (`train fixed --batch 16`), then Step 5.2 (threshold).
+- **Last finished:** Step 5.1f. Model `fixed` (retrained on the 23 label fixes) is the current best: val tiles 878/878 correct, 0 mix-ups, 0 false alarms, 0 missed at conf 0.5–0.75.
+- **RunPod:** pods `8tiwu6ehsw10yr` and `8isql2k7ppr6dl` (A100 SXM), both **stopped** ($0/hr); balance $8.03. Starting an old pod may need a migration if its GPU is taken. To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
+- **Next:** Step 5.2 (confidence threshold), using `runs/fixed`.
 - **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?

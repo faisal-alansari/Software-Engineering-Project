@@ -317,3 +317,21 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - The old cached predictions (they held the old labels) were deleted; `cloud_bundle.tar.gz` rebuilt with the fixed labels and `annotations_v2.json`.
 - **What we learned:** a model can be a good second reviewer of its own training labels, but for the test set the check must be done without it. 23 of 2575 boxes (0.9%) had the wrong class; all came from the automatic pre-annotation.
 - **Next step:** retrain on the fixed labels (RunPod), then Step 5.2.
+
+## 2026-11-18 — Stage 5: Step 5.1f — Retrained on the fixed labels (run `fixed`)
+- **What we did (Faisal approved):** started the RunPod pod again. Its old A100 machine was taken, so RunPod migrated it to a new pod `8isql2k7ppr6dl` (same A100 SXM, $2.20/hr). Uploaded the rebuilt bundle, ran `split` + `train fixed --batch 16` (same settings as the baseline: YOLO11s, imgsz 1024, amp off, agnostic NMS only at prediction). Downloaded `runs/fixed/`, **stopped the pod** ($0/hr; both pods stopped). Cost ≈ **$0.46** (balance $8.03).
+- **Run:** early stopping after 55 epochs (13.3 min incl. install), best epoch 35. Ultralytics val: P 1.000, R 1.000, mAP50 0.995, mAP50-95 0.987 (baseline: 0.971 / 0.971 / 0.980 / 0.972, but on the old labels).
+- **Comparison on val with the fixed labels** (`mistakes --weights RUN`, agnostic NMS, 878 tag instances):
+
+  | conf | baseline: correct / mix-up / false alarm / missed | fixed: correct / mix-up / false alarm / missed |
+  |---|---|---|
+  | 0.05 | 876 / 2 / 22 / 0 | 878 / 0 / 16 / 0 |
+  | 0.10 | 876 / 2 / 12 / 0 | 878 / 0 / 3 / 0 |
+  | 0.25 | 876 / 2 / 4 / 0 | 878 / 0 / 2 / 0 |
+  | 0.50 | 876 / 2 / 1 / 0 | **878 / 0 / 0 / 0** |
+  | 0.75 | 874 / 2 / 1 / 2 | 878 / 0 / 0 / 0 |
+
+- **What we learned:** cleaning 0.9% of the labels removed the last mix-ups (also the `MBV23 AC` tag the baseline got wrong) and most false alarms (the N₂ tank is gone). From conf 0.5 to 0.75 the model is perfect on the val tiles.
+- **Caution:** val is only 8 drawings, it was used for early stopping, and it is scored per tile. The honest numbers still need whole drawings (5.3) and the test set (Stage 6).
+- **Code:** `mistakes` got `--weights RUN` (pictures now named `s5_1_<run>_<kind>.png`).
+- **Next step:** Step 5.2, choose the confidence threshold (missed tag is worse).
