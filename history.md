@@ -383,3 +383,19 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **What we learned:** finding tags generalises very well (on all 7 test drawings, every tag was found somewhere). The class is the weak part on drawings with tiny text, which supports the original plan (handoff §1): YOLO finds the frame, OCR reads the code and decides the class. And: a test set can reveal label problems that train/val did not show.
 - **Rule kept:** the test set was used once; nothing is tuned on it. Any improvement must be measured on new drawings (e.g. the 25 unannotated ST sheets, tasks 51–75).
 - **Next step:** Stage 7 with Faisal: decide how to report (official numbers + explained diagnostics) and what to do next (label convention on 39; OCR for the class; fresh test drawings).
+
+## 2026-11-18 — Stage 7: Final evaluation and project close
+- **Decision (by Faisal):** accept the result. A "perfect" score is not the goal; further gains would mostly fit these 50 drawings. Rejected for now: OCR for the class, higher resolution for small tags, relabelling drawing 39 (kept as future work).
+- **Final model:** `runs/fixed/weights/best.pt` (YOLO11s, retrained on the 23 label fixes), threshold 0.25, agnostic NMS, whole-drawing tiling + merge (`drawings` command).
+- **Official result (test, used once):** precision 0.862, recall 0.892, mAP50 0.881, mAP50-95 0.723 (406 tags, 7 drawings). These numbers are reported as they are; the diagnostics explain them but do not replace them.
+- **Validation (whole drawings):** precision 0.995, recall 1.000, mAP50 1.000, mAP50-95 0.991.
+- **Known limits:**
+  1. Detection is reliable: on all 7 test drawings every tag frame was found.
+  2. The class is unreliable on very small tags (~45 px, drawing 45: 31 of 96 wrong).
+  3. Drawing 39's labels cover only 2 of the 3 frame rows, while the README convention (and the model) use the whole frame, so its score is pulled down by the box-size difference.
+  4. Tested on 7 drawings from one plant; other drawing styles (e.g. the ST sheets) are untested.
+  5. Use with a person checking the output.
+- **Future work:** OCR on each found tag to decide the class from the KKS code (the original plan in the handoff notes); keep small-tag drawings at higher resolution; one clear box rule checked across all labels; a fresh test set (e.g. ST sheets 51–75 once labelled).
+- **Cost:** RunPod total ≈ $1.97 of $10 (balance $8.03); both pods stopped.
+- **Files:** `PORTFOLIO_SUMMARY.md` (portfolio text in Faisal's style).
+- **What we learned overall:** the data (grouping, split, labels) mattered more than any training setting; a model can help find its own label errors, but the test labels must be checked without it; a test set used once shows weaknesses that validation cannot.

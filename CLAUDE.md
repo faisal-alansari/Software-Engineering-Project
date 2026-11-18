@@ -83,8 +83,8 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [x] 2.3 Tiling: 1024 px tiles, overlap ≥ 256, keep a cut tag if ≥ 60% is visible, otherwise whiten it (`tile`; `prepare` = `labels` + `tile`) → `data/tiles/`, `data/tiles_index.csv`
 - [x] 2.4 Visual check of tiles (`tile-samples`)
 - [x] Git initialised; step scripts merged into the `pid_kks/` package (output checked byte-identical)
-- [ ] Faisal reviews the Stage 2 decisions (rescale rule, tile size and overlap, 60% rule, keeping negatives)
-- [ ] Faisal fixes the two merged boxes of task 8 in Label Studio (optional, keeps the source clean)
+- [ ] (not done, project closed) Faisal reviews the Stage 2 decisions (rescale rule, tile size and overlap, 60% rule, keeping negatives)
+- [ ] (not done, project closed) Faisal fixes the two merged boxes of task 8 in Label Studio (optional, keeps the source clean)
 
 ### Stage 3 — Split ✅
 - [x] 3.1 Explain train / val / test and data leakage
@@ -94,9 +94,9 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 ### Stage 4 — Train ✅
 - [x] 4.1 Settings decided (`config.TRAIN_SETTINGS`: YOLO11s, imgsz 1024, batch 8, 100 epochs / patience 20, no flips, scale 0.2, all empty tiles kept) + 1-epoch test run OK (`train smoke --epochs 1`, 2.1 min/epoch)
 - [x] 4.2 Baseline (`train baseline --batch 16`, RunPod A100, amp off): stopped at epoch 50, best epoch 30, val mAP50 0.980 / mAP50-95 0.972 → `runs/baseline/weights/best.pt`
-- [ ] (optional) 2-class vs single-class "KKS tag" + OCR comparison
+- [ ] (not done, project closed) 2-class vs single-class "KKS tag" + OCR comparison
 
-### Stage 5 — Validate ✅ · Stage 6 — Test (once) · Stage 7 — Evaluate
+### Stage 5 — Validate ✅ · Stage 6 — Test (once) ✅ · Stage 7 — Evaluate ✅
 - [x] 5.1 Mistakes on val (`mistakes`): 0 missed, 25 mix-ups (≈23 look like label errors on drawings 33/35/36), 7 false alarms at conf 0.25 (3 are double boxes → class-agnostic NMS)
 - [x] 5.1c Double-box fix on (`PREDICT_SETTINGS`, agnostic NMS); `disagreements` → 18 label errors on train+val (list in history.md)
 - [x] 23 label fixes in Label Studio (18 train/val via `disagreements`, 5 test via `label-crops`, no model) → `annotations_v2.json` (= Label Studio) → `prepare` + `split` rebuilt (only 23 class changes)
@@ -104,10 +104,11 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [x] 5.2 Threshold **0.25** (`threshold`; safe zone 0.356..0.853) → `config.FINAL_CONF`, model `config.FINAL_WEIGHTS = fixed`
 - [x] 5.3 Whole-drawing prediction (`drawings --split val`, `pid_kks/predict.py`): 8 val drawings 402/402 correct, 0 missed, 2 false alarms, mAP50 1.000, mAP50-95 0.991
 - [x] 5.4 Tuning skipped (no weakness on val)
+- [x] Stage 7 final evaluation: result accepted by Faisal; limits and future work in history.md; `PORTFOLIO_SUMMARY.md` written
 - [x] Stage 6 final test, ONCE (done 2026-11-18 at `070ae10`): P 0.862, R 0.892, mAP50 0.881, mAP50-95 0.723; 5/7 drawings perfect, 39 = labels too small (box convention), 45 = class mix-ups on 45-px tags. Was: `uv run python -m pid_kks drawings --split test --final` (settings frozen) → Stage 7: metrics per class / tier (printed by the same command), look at the pictures in `outputs/s5_3_test/`
 
 ### Current status
-- **Last finished:** Stage 6, the one final test (see history.md). Official: P 0.862, R 0.892, mAP50 0.881, mAP50-95 0.723. Diagnosis: drawing 39 labels cover only 2 of 3 frame rows; drawing 45 tiny tags → class mix-ups. **Test set is now used: never tune on it.**
+- **Project closed (2026-11-18).** Final model `runs/fixed/weights/best.pt`, threshold 0.25. Official test: P 0.862, R 0.892, mAP50 0.881, mAP50-95 0.723. Limits and future work: last entry of history.md. Portfolio text: `PORTFOLIO_SUMMARY.md`.
 - **RunPod:** pods `8tiwu6ehsw10yr` and `8isql2k7ppr6dl` (A100 SXM), both **stopped** ($0/hr); balance $8.03. Starting an old pod may need a migration if its GPU is taken. To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
-- **Next:** Stage 7 with Faisal: how to report, and what to improve (39 label convention, OCR for the class, fresh test drawings from the ST sheets 51–75).
-- **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?
+- **If the project is reopened:** start from the future-work list (OCR for the class, higher resolution for small tags, one box rule, fresh test drawings). The old test set is used; never tune on it.
+- **Open questions:** none (project closed).
