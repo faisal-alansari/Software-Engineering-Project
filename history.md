@@ -358,3 +358,28 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **Step 5.4 (tuning): skipped.** Val shows no weakness (0 missed, 0 mix-ups), so there is nothing to tune; extra runs would only fit val more.
 - **Test guard:** `drawings --split test` refuses to run without `--final`, so the test set cannot be used by accident.
 - **Ready for Stage 6:** one command, `uv run python -m pid_kks drawings --split test --final` (≈ 15 s on the Mac). It uses exactly the settings above, which are now frozen.
+
+## 2026-11-18 — Stage 6: Final test (run once) + first look at the mistakes
+- **What we did (Faisal: "run the final test on the Mac"):** `uv run python -m pid_kks drawings --split test --final` at commit `070ae10`, settings frozen (model `fixed`, threshold 0.25, agnostic NMS, whole-drawing tiling + merge, IoU 0.5). Ran once, 8 s on the Mac. Predictions saved in `runs/fixed/drawings_test.json`, pictures in `outputs/s5_3_test/`.
+- **Official test result (7 drawings, 406 tags):**
+
+  | task | tags | correct | mix-ups | false alarms | missed |
+  |---|---|---|---|---|---|
+  | 2 | 26 | 26 | 0 | 1 | 0 |
+  | 3 | 68 | 68 | 0 | 0 | 0 |
+  | 20 | 96 | 96 | 0 | 1 | 0 |
+  | 21 | 71 | 71 | 0 | 1 | 0 |
+  | 22 | 3 | 3 | 0 | 0 | 0 |
+  | 39 | 46 | 33 | 0 | 14 | 13 |
+  | 45 | 96 | 65 | 31 | 10 | 0 |
+  | **all** | **406** | **362** | **31** | **27** | **13** |
+
+  **Precision 0.862, recall 0.892, mAP50 0.881, mAP50-95 0.723** (valve AP50 0.906 / AP50-95 0.775; instrument 0.857 / 0.671). Per tier: high 161/192 correct (31 mix-ups, all on 45), medium 172/185 (13 missed, all on 39), low 29/29.
+- **Surprise → stopped and analysed (diagnostics on the saved predictions; the official numbers above do not change):**
+  - **5 of 7 drawings (2, 3, 20, 21, 22): 264/264 tags correct, 0 missed, 3 false alarms.** Same quality as val.
+  - **Drawing 39 — box-size disagreement, not a detection failure.** All 46 tags are found with the right class (with a looser overlap rule, IoU 0.3: 46 correct, 0 missed, 1 false alarm). The labels cover only the top two rows of the frame (system + equipment code, median height 67 px); the model draws the whole frame including the location row "11UMB/11USA" (116 px). The README says a box covers the whole frame including the location row, so the **labels on 39 are too small**. The 33 "correct" ones only just pass IoU 0.5 (median 0.53). The 13 missed + 13 of the false alarms are the same tags counted twice.
+  - **Drawing 45 — real model weakness: classes on very small tags.** All 96 tags are found (class-agnostic: 96/96, 0 missed), but **31 of 96 get the wrong class** (18 valve→instrument, 13 instrument→valve), e.g. `BP052` called valve, `AA352` called instrument. Its tags are **45 px** tall; the other Doosan sheets (40, 42, 43, 44, all in train) have 104–118 px. After rescaling, the text is too small to read reliably, so the class becomes a guess. The 10 false alarms are mostly framed `BRxxx` pipe tags (by convention not boxed) and small symbols.
+  - **Why val did not show this:** val had no Doosan-style sheet (noted as a weak point of the split in Step 3.1) and no sheet with 39's label style.
+- **What we learned:** finding tags generalises very well (on all 7 test drawings, every tag was found somewhere). The class is the weak part on drawings with tiny text, which supports the original plan (handoff §1): YOLO finds the frame, OCR reads the code and decides the class. And: a test set can reveal label problems that train/val did not show.
+- **Rule kept:** the test set was used once; nothing is tuned on it. Any improvement must be measured on new drawings (e.g. the 25 unannotated ST sheets, tasks 51–75).
+- **Next step:** Stage 7 with Faisal: decide how to report (official numbers + explained diagnostics) and what to do next (label convention on 39; OCR for the class; fresh test drawings).

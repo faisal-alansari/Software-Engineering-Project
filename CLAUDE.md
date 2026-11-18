@@ -104,10 +104,10 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [x] 5.2 Threshold **0.25** (`threshold`; safe zone 0.356..0.853) → `config.FINAL_CONF`, model `config.FINAL_WEIGHTS = fixed`
 - [x] 5.3 Whole-drawing prediction (`drawings --split val`, `pid_kks/predict.py`): 8 val drawings 402/402 correct, 0 missed, 2 false alarms, mAP50 1.000, mAP50-95 0.991
 - [x] 5.4 Tuning skipped (no weakness on val)
-- [ ] Stage 6 final test, ONCE: `uv run python -m pid_kks drawings --split test --final` (settings frozen) → Stage 7: metrics per class / tier (printed by the same command), look at the pictures in `outputs/s5_3_test/`
+- [x] Stage 6 final test, ONCE (done 2026-11-18 at `070ae10`): P 0.862, R 0.892, mAP50 0.881, mAP50-95 0.723; 5/7 drawings perfect, 39 = labels too small (box convention), 45 = class mix-ups on 45-px tags. Was: `uv run python -m pid_kks drawings --split test --final` (settings frozen) → Stage 7: metrics per class / tier (printed by the same command), look at the pictures in `outputs/s5_3_test/`
 
 ### Current status
-- **Last finished:** Stage 5. Threshold 0.25, model `fixed`, whole-drawing prediction built and checked on val (402/402, 0 missed). Everything is frozen; **ready for the one final test run** (waiting for Faisal's go).
+- **Last finished:** Stage 6, the one final test (see history.md). Official: P 0.862, R 0.892, mAP50 0.881, mAP50-95 0.723. Diagnosis: drawing 39 labels cover only 2 of 3 frame rows; drawing 45 tiny tags → class mix-ups. **Test set is now used: never tune on it.**
 - **RunPod:** pods `8tiwu6ehsw10yr` and `8isql2k7ppr6dl` (A100 SXM), both **stopped** ($0/hr); balance $8.03. Starting an old pod may need a migration if its GPU is taken. To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
-- **Next:** Stage 6, only after Faisal says go: `drawings --split test --final`, then Stage 7 (read the results and the mistake pictures).
+- **Next:** Stage 7 with Faisal: how to report, and what to improve (39 label convention, OCR for the class, fresh test drawings from the ST sheets 51–75).
 - **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?
