@@ -128,6 +128,7 @@ TRAIN_SETTINGS = {
     "batch": 8,
     "epochs": 100,
     "patience": 20,  # early stopping: stop if val has not improved for 20 epochs
+    "amp": False,  # mixed precision gave NaN losses on the A100 (Step 4.2); full precision is only ~10% slower
     # Augmentation: photo defaults changed for drawings
     "fliplr": 0.0,  # mirrored text never appears on a drawing
     "flipud": 0.0,

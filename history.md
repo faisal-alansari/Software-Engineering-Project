@@ -207,3 +207,12 @@ Append-only log of every step and decision. Newest entries at the bottom.
   - `cloud_setup.sh`: installs the project on the cloud machine, rebuilds `data.yaml` for its folder (the file holds an absolute path), checks the GPU and runs a 1-epoch test.
   - `cloud_bundle.tar.gz` (67 MB, git-ignored): all git files + the 1900 tiles; the raw drawings are not included (not needed for training). Tested by unpacking it in a new folder: `split` rebuilt the lists and `data.yaml` with the same numbers, no problems.
 - **Next step:** Faisal creates the RunPod account and an A100 pod; upload the bundle, run `cloud_setup.sh`, then the baseline.
+
+## 2026-11-18 — Stage 4: Step 4.2 — RunPod A100 set up + GPU test, NaN problem found and fixed
+- **What we did:** RunPod account (Faisal, Google sign-in, $10 credit). SSH key created on the Mac (`~/.ssh/id_ed25519`) and added in RunPod → Credentials → SSH Public Keys. Deployed 1× **A100 SXM 80 GB** (PyTorch template, 50 GB disk, $2.20/hr; Faisal confirmed). Uploaded the bundle over SSH (all 1900 tiles + labels arrived), ran `cloud_setup.sh` (torch 2.15 + CUDA 13.2, Python 3.12 on the pod).
+- **Surprise:** the 1-epoch GPU test (batch 16) gave **val losses = NaN and all scores 0** (the Mac test gave mAP50 0.45). Train cls_loss also climbed during the epoch (10 → 14).
+- **Diagnosis:** on NVIDIA GPUs Ultralytics uses **AMP (mixed precision)**: part of the maths in 16-bit numbers for speed. The Mac never uses it. Test with only that one change (`amp=False`): no NaN, val losses normal, mAP50 0.12 after 1 epoch. → AMP caused the NaN.
+- **Fix:** `"amp": False` in `config.TRAIN_SETTINGS` (copied to the pod). Cost: ~10% slower (18.9 s vs 16.7 s per epoch).
+- **Why 0.12 and not 0.45 after one epoch:** batch 16 makes 86 weight updates per epoch, batch 8 makes 171. After a single epoch the model has simply learned less; this says nothing about the final result.
+- **Speed:** ~19 s per epoch on the A100 vs ~126 s on the Mac (~6.5× faster) → 100 epochs ≈ 32 min at most.
+- **Next step:** Faisal decides to start the baseline run on the pod.
