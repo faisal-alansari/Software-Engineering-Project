@@ -294,3 +294,12 @@ Append-only log of every step and decision. Newest entries at the bottom.
   - **Model box without label: 14**, almost all real false alarms (tank/vessel symbols on 7 and 33, "NC" marks on 18 and 40, title block on 32, cut fragments on 4, 42, 43). One to look at: task 40 at x=68.8%, y=45.0% (tiny framed tag, maybe a BR pipe tag).
 - **Caution:** on train the model has learned these labels, so some train errors may not be flagged.
 - **Next step:** Faisal fixes the 18 labels in Label Studio (or lets Claude apply them through the API) and checks the test drawings himself; then rebuild labels and retrain.
+
+## 2026-11-18 — Stage 5: Step 5.1d — 18 label fixes applied in Label Studio
+- **What we did (Faisal's request):** Claude changed the class of the 18 boxes from Step 5.1c through the Label Studio API (in Chrome, Faisal's session). First a dry run checked that every box existed and had the expected old class (all OK). Then one PATCH per annotation, only the `rectanglelabels` of those boxes changed; all other boxes untouched.
+  - → Control Valve (16): 7 k7_47; 13 k13_1, k13_11, k13_12, k13_20, k13_21; 35 k35_10, k35_38, k35_46, k35_52, k35_54; 36 k36_13, k36_61, k36_68; 42 eFiwaqraPu; 50 k50_15
+  - → Instrument DCS (2): 8 k8_80 (BP001); 33 k33_2 (BB001)
+  - Not changed (model was wrong): 35 k35_41 (MBV23 AC), 40 DDyN4OsAlA (AT003).
+- **Check:** read back all 50 tasks: still 2575 boxes; exactly 17 boxes now differ from the original pre-annotation (= the 17 fixed boxes that have a pre-annotation), and task 42's hand-drawn box eFiwaqraPu is now Control Valve (task 42: 84 valve / 70 instrument, was 83 / 71).
+- **Backup of the old state:** `annotations_full.json` (the original export, unchanged).
+- **Still open:** Faisal's own check of the test drawings 2, 3, 20, 21, 22, 39. Our training data (`labels/`, `data/labels_2class`) does not have the fixes yet.
