@@ -69,7 +69,7 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 **How to resume:** read this checklist, then the latest entries at the bottom of `history.md`. Continue at the first unchecked item. Keep this checklist up to date: tick items and fill in "Current status" whenever a step is finished.
 
-**Environment:** `uv` project in this folder (Python 3.14 venv, Pillow, numpy, ultralytics 8.4 + torch on the Mac GPU `mps`; ruff for code style). Git repo; restore point for Stages 1–2 is commit `f178c8c`. Commands: `uv run python -m pid_kks <command>` (`--help` lists them). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`. `images/`, `data/tiles/` and `outputs/` are git-ignored; rebuild with `table` + `prepare` (plus the picture commands).
+**Environment:** `uv` project in this folder (Python 3.14 venv, Pillow, numpy, ultralytics 8.4 + torch on the Mac GPU `mps`; ruff for code style). Git repo; restore point for Stages 1–2 is commit `f178c8c`. Commands: `uv run python -m pid_kks <command>` (`--help` lists them). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified; box classes come from `annotations_v2.json` (Label Studio after 23 class fixes). Everything derived goes in `data/`, and pictures for checking go in `outputs/`. `images/`, `data/tiles/` and `outputs/` are git-ignored; rebuild with `table` + `prepare` (plus the picture commands).
 
 ### Stage 1 — Understand the data ✅
 - [x] 1.1 Files and labels check (`inventory`)
@@ -99,12 +99,13 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 ### Stage 5 — Validate · Stage 6 — Test (once) · Stage 7 — Evaluate
 - [x] 5.1 Mistakes on val (`mistakes`): 0 missed, 25 mix-ups (≈23 look like label errors on drawings 33/35/36), 7 false alarms at conf 0.25 (3 are double boxes → class-agnostic NMS)
 - [x] 5.1c Double-box fix on (`PREDICT_SETTINGS`, agnostic NMS); `disagreements` → 18 label errors on train+val (list in history.md)
-- [ ] Label fixes in Label Studio (Faisal) + independent check of test drawings 2, 3, 20, 21, 22, 39 → rebuild labels → retrain
+- [x] 23 label fixes in Label Studio (18 train/val via `disagreements`, 5 test via `label-crops`, no model) → `annotations_v2.json` (= Label Studio) → `prepare` + `split` rebuilt (only 23 class changes)
+- [ ] Retrain on the fixed labels (RunPod, `cloud_bundle.tar.gz` already rebuilt)
 - [ ] 5.2 Confidence threshold (missed tag is worse → lean low) · 5.3 whole-drawing prediction (tiles + merge) scored on val drawings · 5.4 tuning only if needed
 - [ ] Stage 6 final test on full test drawings (once) → Stage 7 metrics per class / tier, look at mistakes
 
 ### Current status
-- **Last finished:** Step 5.1c. 18 label errors found on train+val (`outputs/s5_1c_disagreements.csv`, table in history.md). Waiting for Faisal to fix them in Label Studio (or to let Claude apply them) and to check the test drawings himself.
+- **Last finished:** Step 5.1e. All 23 label errors fixed (Label Studio = `annotations_v2.json`), data rebuilt and verified. Baseline on val with fixed labels: 876/878 correct, 0 missed, 4 false alarms (conf 0.25).
 - **RunPod:** pod `8tiwu6ehsw10yr` (A100 SXM, stopped, its disk was wiped). To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
-- **Next:** after the label fixes: get the corrected labels into `labels_2class`, rebuild tiles, retrain on RunPod, then Step 5.2.
+- **Next:** retrain on the fixed labels on RunPod (`train fixed --batch 16`), then Step 5.2 (threshold).
 - **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?

@@ -14,6 +14,8 @@ IMAGES_DIR = ROOT / "images"
 RAW_LABELS_DIR = ROOT / "labels"
 TASK_MAP_FILE = ROOT / "task_to_image.tsv"
 LABEL_STUDIO_EXPORT = ROOT / "annotations_full.json"
+# Label Studio state after the class fixes of Step 5.1 (23 boxes); classes are taken from here.
+LABEL_STUDIO_FIXED = ROOT / "annotations_v2.json"
 
 # Derived data (rebuilt by the pipeline)
 DATA_DIR = ROOT / "data"

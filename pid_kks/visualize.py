@@ -158,3 +158,26 @@ def mistake_sheet(items: list[dict], name: str, title: str, crop: int = 360, col
         ImageDraw.Draw(panel).rectangle([0, 0, crop - 1, crop - 1], outline=(150, 150, 150))
         sheet.paste(panel, ((k % cols) * crop, 50 + (k // cols) * crop))
     _save(sheet, name)
+
+
+def label_crops(tasks: list[int], cell: int = 260, cols: int = 8) -> None:
+    """Every labelled tag of the given drawings, cut from the original drawing and grouped by label
+    (no model involved). Used to check the test labels by eye against the AA rule."""
+    names = {4: "valve", 15: "instrument"}
+    for task in tasks:
+        image = open_drawing(task)
+        W, H = image.size
+        for cls in (4, 15):
+            boxes = [b for b in read_boxes(task) if b[0] == cls]
+            rows = max(1, -(-len(boxes) // cols))
+            sheet = Image.new("RGB", (cols * cell, rows * cell + 40), "white")
+            draw = ImageDraw.Draw(sheet)
+            draw.text((8, 6), f"task {task}: labelled {names[cls]} ({len(boxes)})", fill=COLORS[cls], font=_font(26))
+            for k, (_, xc, yc, w, h) in enumerate(boxes):
+                x1, y1 = (xc - w / 2) * W, (yc - h / 2) * H
+                crop = image.crop((x1, y1, x1 + w * W, y1 + h * H)).convert("RGB")
+                crop.thumbnail((cell - 10, cell - 30), Image.LANCZOS)
+                x, y = (k % cols) * cell, 40 + (k // cols) * cell
+                sheet.paste(crop, (x + 5, y + 5))
+                draw.text((x + 5, y + cell - 24), f"#{k}", fill=(120, 120, 120), font=_font(18))
+            _save(sheet, f"label_crops/task{task:02}_{names[cls]}.png")

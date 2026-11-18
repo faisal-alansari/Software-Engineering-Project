@@ -303,3 +303,17 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **Check:** read back all 50 tasks: still 2575 boxes; exactly 17 boxes now differ from the original pre-annotation (= the 17 fixed boxes that have a pre-annotation), and task 42's hand-drawn box eFiwaqraPu is now Control Valve (task 42: 84 valve / 70 instrument, was 83 / 71).
 - **Backup of the old state:** `annotations_full.json` (the original export, unchanged).
 - **Still open:** Faisal's own check of the test drawings 2, 3, 20, 21, 22, 39. Our training data (`labels/`, `data/labels_2class`) does not have the fixes yet.
+
+## 2026-11-18 — Stage 5: Step 5.1e — Test label check (no model), labels v2, data rebuilt
+- **Faisal's request:** "check whatever is needed and tell me when we are ready for the next step".
+- **Test label check, independent of the model:** new command `label-crops TASK ...` (`visualize.label_crops`) cuts every labelled tag of a drawing from the original image and groups the crops by label (`outputs/label_crops/`). Claude read every tag of the 6 automatic test drawings (2, 3, 20, 21, 22, 39) against the AA rule. **No model output was used**, so the test set stays independent.
+  - Clean: 2, 3, 20, 22.
+  - **5 errors**, all AA tags labelled Instrument: task 21 k21_31 (MBU46 AA151), k21_55 (MBU41 AA314), k21_61 (MBU41 AA324), k21_67 (MBU41 AA151); task 39 k39_22 (11SAM30 AA007). Confirmed on a second crop of exactly those boxes.
+  - Applied in Label Studio (same method as 5.1d: dry run, PATCH, read back). Label Studio now has **23 fixes** in total (18 train/val + 5 test).
+- **Labels v2:** `annotations_v2.json` = original export + the 23 fixes. Checked against Label Studio with a fingerprint of all 50 tasks (class of every box in order + sum of coordinates): **identical**. `annotations_full.json` stays as the original.
+- **Code:** `labels` now takes the class of each box from `config.LABEL_STUDIO_FIXED` (annotations_v2.json); coordinates stay those of the raw YOLO export. It checks that the raw label and the Label Studio box are the same box (same count, same order, same centre), otherwise it stops. (Checked first: the order is the same on all 50 drawings.)
+- **Rebuilt** `prepare` + `split`. Before/after check: exactly **23 label lines changed, class only**; all 1900 tile images and `tiles_index.csv` byte-identical. Training classes now 1339 valve / 1238 instrument. Valve share: train 53%, val 49%, test 53%.
+- **Baseline re-scored on val with the corrected labels** (conf 0.25, agnostic NMS): 876 correct / 2 mix-ups (MBV23 AC, one tag in two tiles) / 4 false alarms / **0 missed** → precision 0.993, recall 0.998. (The baseline was trained on the old labels; retraining on the fixed labels is next.)
+- The old cached predictions (they held the old labels) were deleted; `cloud_bundle.tar.gz` rebuilt with the fixed labels and `annotations_v2.json`.
+- **What we learned:** a model can be a good second reviewer of its own training labels, but for the test set the check must be done without it. 23 of 2575 boxes (0.9%) had the wrong class; all came from the automatic pre-annotation.
+- **Next step:** retrain on the fixed labels (RunPod), then Step 5.2.
