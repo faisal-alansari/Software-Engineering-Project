@@ -181,3 +181,27 @@ def label_crops(tasks: list[int], cell: int = 260, cols: int = 8) -> None:
                 sheet.paste(crop, (x + 5, y + 5))
                 draw.text((x + 5, y + cell - 24), f"#{k}", fill=(120, 120, 120), font=_font(18))
             _save(sheet, f"label_crops/task{task:02}_{names[cls]}.png")
+
+
+def confidence_plot(real: list[float], false_alarms: list[float], name: str) -> None:
+    """Step 5.2 — how confident the model is on real tags vs on false alarms."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(9, 4))
+    bins = [i / 50 for i in range(51)]
+    ax.hist(real, bins=bins, color="#2a6fdb", label=f"real tags found ({len(real)})")
+    ax.hist(false_alarms, bins=bins, color="#d64545", label=f"false alarms ({len(false_alarms)})")
+    ax.axvspan(max(false_alarms), min(real), color="#3aa655", alpha=0.15, label="safe zone")
+    ax.set_yscale("log")
+    ax.set_xlabel("model confidence")
+    ax.set_ylabel("number of boxes (log scale)")
+    ax.set_title("Val set: confidence of real tags vs false alarms")
+    ax.legend(loc="upper center")
+    fig.tight_layout()
+    path = config.OUTPUTS_DIR / name
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+    print("saved", path)

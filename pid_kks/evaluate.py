@@ -207,3 +207,39 @@ def disagreements(conf: float = 0.25, extra_conf: float = 0.5) -> None:
         per_split = {s: sum(1 for r in rows if r[0] == s and r[2] == kind) for s in ("train", "val")}
         print(f"  {text:26} train {per_split['train']:3} | val {per_split['val']:3}")
         visualize.mistake_sheet(pictures[kind], f"s5_1c_{kind}.png", text, limit=120)
+
+
+def threshold(weights: str = "fixed") -> None:
+    """Step 5.2 — confidences of real tags vs false alarms on val, to choose the threshold."""
+    tiles = predict_tiles("val", weights)
+    found = {0: [], 1: []}  # confidence of the best prediction on each real tag, per class
+    wrong_class, false_alarms = [], []
+    for t in tiles:
+        r = match_tile(t, 0.01)
+        for m in r["tp"]:
+            found[m["label"]["cls"]].append(m["pred"]["conf"])
+        wrong_class += [m["pred"]["conf"] for m in r["mixup"]]
+        false_alarms += [m["pred"]["conf"] for m in r["fp"]]
+    real = found[0] + found[1]
+    n = sum(len(t["labels"]) for t in tiles)
+    print(f"val: {n} tag instances | found with the right class (any confidence): {len(real)} | "
+          f"wrong class: {len(wrong_class)} | never found: {n - len(real) - len(wrong_class)}")  # fmt: skip
+    for c, name in enumerate(config.CLASS_NAMES):
+        lows = sorted(found[c])[:3]
+        print(f"  {name:15} lowest confidences of real tags: {', '.join(f'{v:.3f}' for v in lows)}")
+    highs = sorted(false_alarms, reverse=True)[:5]
+    print(f"  false alarms: {len(false_alarms)} | highest confidences: {', '.join(f'{v:.3f}' for v in highs)}")
+    print(f"  safe zone (keeps every real tag, drops every false alarm): {max(false_alarms):.3f} .. {min(real):.3f}\n")
+
+    print("thresh | real tags kept | missed | false alarms | precision | recall | F1")
+    f1s = {}
+    for th in (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9):
+        kept = sum(v >= th for v in real)
+        fa = sum(v >= th for v in false_alarms) + sum(v >= th for v in wrong_class)
+        p, rc = kept / max(kept + fa, 1), kept / n
+        f1 = 2 * p * rc / max(p + rc, 1e-9)
+        f1s[th] = f1
+        print(f"{th:6.2f} | {kept:14} | {n - kept:6} | {fa:12} | {p:9.3f} | {rc:6.3f} | {f1:.4f}")
+    top = [th for th, f in f1s.items() if f == max(f1s.values())]
+    print(f"\nF1 is highest (= {max(f1s.values()):.4f}) for thresholds {min(top)} .. {max(top)}")
+    visualize.confidence_plot(real, false_alarms, "s5_2_confidences.png")

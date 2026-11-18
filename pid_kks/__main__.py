@@ -26,6 +26,7 @@ Each command is one step of the project (see CLAUDE.md section 7):
   Stage 5 — validate (val set only)
     mistakes [--conf C] [--weights RUN]  5.1  count missed tags / false alarms / mix-ups, pictures of each
     disagreements        5.1c tags where model and label disagree (train + val), list + pictures
+    threshold [--weights RUN]  5.2  confidences of real tags vs false alarms on val, threshold table
     label-crops TASK ... 5.1e every labelled tag of these drawings, grouped by label (no model)
 """
 
@@ -50,6 +51,7 @@ def main() -> None:
     train_parser.add_argument("name", help="run name, results go to runs/NAME")
     train_parser.add_argument("--epochs", type=int, help="override the number of epochs (1 = quick test)")
     train_parser.add_argument("--batch", type=int, help="override the batch size (bigger GPU -> bigger batch)")
+    commands.add_parser("threshold").add_argument("--weights", default="fixed", help="run name in runs/")
     commands.add_parser("disagreements")
     commands.add_parser("label-crops").add_argument("tasks", nargs="+", type=int)
     mistakes_parser = commands.add_parser("mistakes")
@@ -89,6 +91,8 @@ def main() -> None:
             train.train(args.name, args.epochs, args.batch)
         case "label-crops":
             visualize.label_crops(args.tasks)
+        case "threshold":
+            evaluate.threshold(args.weights)
         case "disagreements":
             evaluate.disagreements()
         case "mistakes":

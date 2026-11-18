@@ -335,3 +335,11 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **Caution:** val is only 8 drawings, it was used for early stopping, and it is scored per tile. The honest numbers still need whole drawings (5.3) and the test set (Stage 6).
 - **Code:** `mistakes` got `--weights RUN` (pictures now named `s5_1_<run>_<kind>.png`).
 - **Next step:** Step 5.2, choose the confidence threshold (missed tag is worse).
+
+## 2026-11-18 — Stage 5: Step 5.2 — Confidence threshold analysis (model `fixed`, val)
+- **Concepts explained:** threshold (too high → missed tags, too low → false alarms), the "gap" / safe zone between the lowest confidence of a real tag and the highest confidence of a false alarm, precision-recall curve, F1. The threshold is chosen on val and then frozen for the test.
+- **What we did:** command `threshold [--weights RUN]` (`evaluate.threshold`): uses the saved val predictions, prints the lowest confidences of real tags per class, the highest confidences of false alarms, the safe zone and a threshold table; picture `outputs/s5_2_confidences.png` (`visualize.confidence_plot`).
+- **Results:** all 878 real tag instances found with the right class; lowest confidences: Control Valve 0.910, Instrument DCS 0.853. 66 false alarms, almost all < 0.10; highest 0.356, 0.254, 0.186. **Safe zone 0.356 .. 0.853.** F1 = 1.000 for thresholds 0.40–0.80; at 0.25: 0 missed, 2 false alarms; at 0.90: 2 missed.
+- **Assumptions:** (1) clear gap between real tags and false alarms → **held** (wide, ~0.5). (2) both classes equally confident → **mostly held** (instruments a bit lower, 0.853 vs 0.910). (3) the gap will be smaller on new drawings → not testable on val; choose a round value with margin.
+- **Options given to Faisal:** A 0.25 (recall first, recommended), B 0.40 (lowest F1-peak value, 0 false alarms on val), C 0.50 (middle of the safe zone).
+- **Next step:** Faisal chooses the threshold, then Step 5.3 (whole-drawing prediction on the val drawings).
