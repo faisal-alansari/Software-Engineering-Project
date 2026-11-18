@@ -12,3 +12,7 @@ images/
 # Regenerable outputs (rebuild with the scripts)
 data/tiles/
 outputs/
+
+# Training: downloaded weights and run results
+models/
+runs/

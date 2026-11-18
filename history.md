@@ -178,3 +178,22 @@ Append-only log of every step and decision. Newest entries at the bottom.
   "Box instances in tiles" is larger than the sheet boxes because tiles overlap, so a tag near a tile edge appears in 2–4 tiles.
 - **What we learned:** a split can be built without copying any images. A leak check must be tested on a broken split to prove it really catches leaks. Always count from the labels the model will train on, not from an earlier table.
 - **Next step:** Stage 4.1, choose the model size and training settings.
+
+## 2026-11-18 — Stage 4: Step 4.1 — Model and training settings, 1-epoch test run
+- **Concepts explained:** epoch (one pass over all 1363 training tiles), loss (how wrong the model still is on training tiles), pretrained weights / transfer learning (start from a model trained on COCO photos, which already knows edges and shapes), early stopping and overfitting (stop when val stops improving, so the model doesn't memorise the training tiles), augmentation (small random changes so the model sees more variety).
+- **Decisions (by Faisal):**
+  - Model **YOLO11s** (pretrained). Rejected: 11n (likely misses small/crowded tags), 11m (slower, more overfitting risk on little data; try later if s is too weak), YOLO26s (newest but less proven; possible later comparison).
+  - Augmentation: no flips, no rotation, scale 0.2 (default 0.5 would shrink 41 px tags to ~20 px), brightness 0.3, colour 0 (greyscale tiles), mosaic on (off for the last 10 epochs).
+  - Keep **all 553 empty training tiles** (41%): they are full of lines and other symbols that look like tags, and teach the model what to ignore. Rejected for now: reduce to ~15%.
+  - Fixed: imgsz 1024 (= tile size; the default 640 would shrink every tag), device mps, batch 8, 100 epochs with patience 20, 2 classes.
+- **What we did:** settings in `config.TRAIN_SETTINGS`; new module `pid_kks/train.py`; command `train NAME [--epochs N]` (results in `runs/NAME/`, pretrained weights in `models/`; both git-ignored). Ran `train smoke --epochs 1`.
+- **Assumptions:**
+  1. Tags are big enough at 1024 → **held** (tag short side in tiles: median 118 px, 5th percentile 41 px, 0.2% below 32 px).
+  2. The Mac GPU can train → **held** (MPS, Apple M4 Max).
+  3. Batch 8 at 1024 fits in memory → **held** (10.6 GB of 38 GB).
+  4. Augmentation gives realistic tiles → **held** (`runs/smoke/train_batch0.jpg`: text not mirrored, boxes on the tags, some tiles slightly zoomed out (grey border) or darkened (task 43 tile is white in the original, grey after the brightness change)). **Not yet seen:** mosaic, because with only 1 epoch it was already switched off (last 10 epochs). Check it in 4.2.
+  5. Epoch time acceptable → **held** (2.1 min per epoch incl. val → at most ~3.5 h for 100 epochs; early stopping will likely end sooner).
+  6. Pretrained weights help → not testable here; 493/499 weight blocks were transferred (the 6 that were not are the class outputs, which must be new for our 2 classes).
+- **Results:** after 1 epoch on val: precision 0.40, recall 0.84, mAP50 0.45, mAP50-95 0.30. This is only a "the pipeline works" check, not a real result.
+- **Correction:** the project venv runs **Python 3.14.4**, not 3.12 as written in the CLAUDE.md environment line (pyproject only requires ≥ 3.12). Everything works on 3.14; CLAUDE.md updated.
+- **Next step:** Step 4.2, the real training run (`train baseline`), then read the loss curves.

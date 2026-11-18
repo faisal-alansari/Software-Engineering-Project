@@ -69,7 +69,7 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 **How to resume:** read this checklist, then the latest entries at the bottom of `history.md`. Continue at the first unchecked item. Keep this checklist up to date: tick items and fill in "Current status" whenever a step is finished.
 
-**Environment:** `uv` project in this folder (Python 3.12, Pillow, numpy, ultralytics 8.4; ruff for code style). Git repo; restore point for Stages 1–2 is commit `f178c8c`. Commands: `uv run python -m pid_kks <command>` (`--help` lists them). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`. `images/`, `data/tiles/` and `outputs/` are git-ignored; rebuild with `table` + `prepare` (plus the picture commands).
+**Environment:** `uv` project in this folder (Python 3.14 venv, Pillow, numpy, ultralytics 8.4 + torch on the Mac GPU `mps`; ruff for code style). Git repo; restore point for Stages 1–2 is commit `f178c8c`. Commands: `uv run python -m pid_kks <command>` (`--help` lists them). Original data (`images/`, `labels/`, `annotations_full.json`) is never modified. Everything derived goes in `data/`, and pictures for checking go in `outputs/`. `images/`, `data/tiles/` and `outputs/` are git-ignored; rebuild with `table` + `prepare` (plus the picture commands).
 
 ### Stage 1 — Understand the data ✅
 - [x] 1.1 Files and labels check (`inventory`)
@@ -92,7 +92,7 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [x] 3.3 Split lists + `data.yaml` (`split`) → `data/train.txt`, `val.txt`, `test.txt`, `data/data.yaml`. No leaks; YOLO reads it (train 1363 tiles / val 294 / test 243).
 
 ### Stage 4 — Train
-- [ ] 4.1 (Ultralytics already installed) Choose the model size and settings (no flips; light scale and brightness augmentation; how many negative tiles)
+- [x] 4.1 Settings decided (`config.TRAIN_SETTINGS`: YOLO11s, imgsz 1024, batch 8, 100 epochs / patience 20, no flips, scale 0.2, all empty tiles kept) + 1-epoch test run OK (`train smoke --epochs 1`, 2.1 min/epoch)
 - [ ] 4.2 First training run, read the loss curves
 - [ ] (optional) 2-class vs single-class "KKS tag" + OCR comparison
 
@@ -100,6 +100,6 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [ ] Tune on val only → final test on full test drawings (tiled inference + merge) → mAP50, mAP50-95, per class, per tier, look at mistakes
 
 ### Current status
-- **Last finished:** Step 3.3 (Stage 3 done). Split C1 is in `config.SPLIT`; `uv run python -m pid_kks split` writes the tile lists + `data/data.yaml` and checks for leaks. Train 35 drawings / 1363 tiles / 1769 boxes · val 8 / 294 / 402 · test 7 / 243 / 406. All 769 empty tiles are currently included.
-- **Next:** Step 4.1, choose the model size and settings (augmentation, how many empty tiles, epochs, `device=mps`).
-- **Open questions for Faisal:** 2-class or single-class YOLO? Task 40's tiny tags after rescaling?
+- **Last finished:** Step 4.1. Training settings decided and the 1-epoch test run worked (`uv run python -m pid_kks train smoke --epochs 1`). About 2.1 min per epoch on the Mac GPU.
+- **Next:** Step 4.2, the real run `train baseline` (up to ~3.5 h), then read the loss curves and check the mosaic sample picture.
+- **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?

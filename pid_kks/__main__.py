@@ -19,11 +19,14 @@ Each command is one step of the project (see CLAUDE.md section 7):
 
   Stage 3 — split
     split          3.3  train/val/test tile lists + data.yaml, leak check
+
+  Stage 4 — train
+    train NAME [--epochs N]  4.x  train YOLO11s -> runs/NAME (--epochs 1 = quick test)
 """
 
 import argparse
 
-from pid_kks import analysis, labels, split, tiling, visualize
+from pid_kks import analysis, labels, split, tiling, train, visualize
 
 
 def _pair(text: str) -> tuple[int, int]:
@@ -38,6 +41,9 @@ def main() -> None:
                  "tile-samples", "prepare", "split"):  # fmt: skip
         commands.add_parser(name)
     commands.add_parser("pairs").add_argument("pairs", nargs="+", type=_pair, help="e.g. 1-27 4-24")
+    train_parser = commands.add_parser("train")
+    train_parser.add_argument("name", help="run name, results go to runs/NAME")
+    train_parser.add_argument("--epochs", type=int, help="override the number of epochs (1 = quick test)")
     args = parser.parse_args()
 
     match args.command:
@@ -68,6 +74,8 @@ def main() -> None:
             tiling.tile_all()
         case "split":
             split.build_split()
+        case "train":
+            train.train(args.name, args.epochs)
 
 
 if __name__ == "__main__":

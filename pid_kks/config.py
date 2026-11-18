@@ -118,3 +118,24 @@ SPLIT = {
     "test": [2, 3, 20, 21, 22, 39, 45],
 }
 DATA_YAML = DATA_DIR / "data.yaml"  # YOLO dataset file; tile lists go to data/<split>.txt
+
+# --- Training (Step 4.1) ------------------------------------------------------
+MODELS_DIR = ROOT / "models"  # downloaded pretrained weights
+RUNS_DIR = ROOT / "runs"  # one folder per training run (curves, sample pictures, best weights)
+TRAIN_SETTINGS = {
+    "model": "yolo11s.pt",  # small model, pretrained on COCO photos (transfer learning)
+    "imgsz": 1024,  # same as the tile size: tiles are not shrunk
+    "device": "mps",  # Mac GPU
+    "batch": 8,
+    "epochs": 100,
+    "patience": 20,  # early stopping: stop if val has not improved for 20 epochs
+    # Augmentation: photo defaults changed for drawings
+    "fliplr": 0.0,  # mirrored text never appears on a drawing
+    "flipud": 0.0,
+    "degrees": 0.0,  # tags are always upright
+    "scale": 0.2,  # light zoom only, so the smallest tags (~41 px) stay readable
+    "hsv_v": 0.3,  # light brightness changes
+    "hsv_h": 0.0,  # tiles are greyscale: colour changes do nothing
+    "hsv_s": 0.0,
+    "mosaic": 1.0,  # 4 tiles glued into one picture; off for the last 10 epochs (close_mosaic)
+}
