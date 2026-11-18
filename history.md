@@ -273,3 +273,13 @@ Append-only log of every step and decision. Newest entries at the bottom.
   - 4 are real false alarms on non-tags: a nitrogen tank symbol "N₂" on drawing 33 (conf 0.89, plus its cut half in the next tile), a generator circle "G" on 36 (0.31), a cut symbol at a tile edge on 14 (0.29).
 - **What we learned:** the model already reads the difference between AA and other codes quite well; YOLO alone was expected to struggle with this (handoff §1), but on val it gets it right except for 1 tag. The val score was pulled down by label errors, not by the model. Label errors of the same kind may also exist in train and test.
 - **Next step:** Faisal checks the flagged labels, and decides how to handle possible label errors in train and test.
+
+## 2026-11-18 — Stage 5: Step 5.1b — Label check in Label Studio (read only)
+- **What we did (Faisal's request):** read the annotations of tasks 1–50 through Label Studio's API in Chrome (read only, nothing changed). Compared each annotation box with the automatic pre-annotation (`kks-tag-detector-v1`).
+- **Results:**
+  - Label Studio matches our export exactly (e.g. task 33: 33 boxes = 22 valve / 11 instrument; 35: 123 = 63 / 60; 36: 92 = 39 / 53).
+  - **1902 of 2575 boxes (74%) are the automatic pre-annotation, unchanged** (`origin: prediction`). 673 boxes are manual: task 1 (60, redrawn), tasks 40, 42, 43, 44, 45 (606, re-detected), plus single fixes on 13 (3), 20 (2), 35 (2).
+  - **On no task was any box's class changed** compared with the pre-annotation. The class of every box comes from the automatic rule (read the text, "starts with AA" → valve).
+  - Tasks 33, 34, 36 are 100% automatic; task 35 has 2 manual boxes.
+- **What this means:** the mix-ups found in 5.1 (AA tags labelled Instrument on 35/36, BB001 labelled Valve on 33) are errors of the automatic text rule that the review did not catch. Not a deliberate labelling choice. The same kind of error can be anywhere in the 42 automatically labelled drawings, in train, val and **test** (test drawings 2, 3, 20, 21, 22, 39 are automatic; 45 is manual).
+- **Next step:** Faisal decides how to clean the labels (option A/B/C from 5.1).
