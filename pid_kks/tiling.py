@@ -65,15 +65,21 @@ def _cut_tile(
     return tile, lines, n_clipped, n_whitened
 
 
-def tile_drawing(task: int) -> tuple[list[dict], list[str]]:
-    """Tile one drawing. Returns its rows for the tile index and any problems found."""
+def rescaled_drawing(task: int) -> tuple[np.ndarray, float]:
+    """The drawing as the model sees it (grayscale, rescaled), and the scale factor used.
+    Shared by training (tiling) and prediction, so both cut exactly the same pixels."""
     im = open_drawing(task)
     W0, H0 = im.size
     scale = rescale_factor(W0, H0)
     if scale < 1:
         im = im.resize((round(W0 * scale), round(H0 * scale)), Image.LANCZOS, reducing_gap=3.0)
-    W, H = im.size
-    image = np.asarray(im)
+    return np.asarray(im), scale
+
+
+def tile_drawing(task: int) -> tuple[list[dict], list[str]]:
+    """Tile one drawing. Returns its rows for the tile index and any problems found."""
+    image, scale = rescaled_drawing(task)
+    H, W = image.shape
 
     boxes = [
         (c, xc * W - w * W / 2, yc * H - h * H / 2, xc * W + w * W / 2, yc * H + h * H / 2)

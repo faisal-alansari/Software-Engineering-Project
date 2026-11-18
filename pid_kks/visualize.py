@@ -205,3 +205,19 @@ def confidence_plot(real: list[float], false_alarms: list[float], name: str) -> 
     fig.savefig(path, dpi=120)
     plt.close(fig)
     print("saved", path)
+
+
+def drawing_result(task: int, r: dict, name: str, width: int = 2400) -> None:
+    """Step 5.3 — one whole drawing: correct (green), mix-up (orange), false alarm (red), missed (magenta)."""
+    im = open_drawing(task, "RGB")
+    s = width / im.width
+    im = im.resize((width, round(im.height * s)), Image.LANCZOS)
+    draw = ImageDraw.Draw(im)
+    styles = {"tp": ((0, 170, 0), 2), "mixup": ((255, 140, 0), 5), "fp": ((230, 0, 0), 5), "fn": ((220, 0, 220), 5)}
+    for kind, (color, w) in styles.items():
+        for m in r[kind]:
+            box = (m.get("pred") or m["label"])["box"]
+            draw.rectangle([v * s for v in box], outline=color, width=w)
+    counts = " | ".join(f"{k} {len(r[k])}" for k in styles)
+    draw.text((10, 10), f"task {task}: {counts}", fill=(0, 0, 0), font=_font(28))
+    _save(im, name)

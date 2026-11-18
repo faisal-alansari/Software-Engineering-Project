@@ -146,3 +146,10 @@ TRAIN_SETTINGS = {
 # agnostic_nms: on one spot keep only the strongest box, whatever its class
 # (Step 5.1 found weak second boxes of the other class on cut tags).
 PREDICT_SETTINGS = {"imgsz": 1024, "agnostic_nms": True, "conf": 0.01, "verbose": False}
+
+# --- Final model and threshold (Step 5.2, decided by Faisal: recommended options) ----
+FINAL_WEIGHTS = "fixed"  # runs/fixed/weights/best.pt (retrained on the 23 label fixes)
+FINAL_CONF = 0.25  # recall first: safe zone on val was 0.356 .. 0.853
+# Whole-drawing merge (Step 5.3): a box is a duplicate of a kept box if more than this share
+# of the smaller box lies inside the other (tags cut by a tile edge give smaller copies).
+MERGE_OVERLAP = 0.5

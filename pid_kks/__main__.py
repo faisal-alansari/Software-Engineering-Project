@@ -27,12 +27,14 @@ Each command is one step of the project (see CLAUDE.md section 7):
     mistakes [--conf C] [--weights RUN]  5.1  count missed tags / false alarms / mix-ups, pictures of each
     disagreements        5.1c tags where model and label disagree (train + val), list + pictures
     threshold [--weights RUN]  5.2  confidences of real tags vs false alarms on val, threshold table
+    drawings --split val      5.3  predict whole drawings (tiles + merge) and score them
+    drawings --split test --final   Stage 6: the ONE final test run (needs --final)
     label-crops TASK ... 5.1e every labelled tag of these drawings, grouped by label (no model)
 """
 
 import argparse
 
-from pid_kks import analysis, evaluate, labels, split, tiling, train, visualize
+from pid_kks import analysis, evaluate, labels, predict, split, tiling, train, visualize
 
 
 def _pair(text: str) -> tuple[int, int]:
@@ -52,6 +54,9 @@ def main() -> None:
     train_parser.add_argument("--epochs", type=int, help="override the number of epochs (1 = quick test)")
     train_parser.add_argument("--batch", type=int, help="override the batch size (bigger GPU -> bigger batch)")
     commands.add_parser("threshold").add_argument("--weights", default="fixed", help="run name in runs/")
+    drawings_parser = commands.add_parser("drawings")
+    drawings_parser.add_argument("--split", choices=["train", "val", "test"], default="val")
+    drawings_parser.add_argument("--final", action="store_true", help="required for the test set (Stage 6)")
     commands.add_parser("disagreements")
     commands.add_parser("label-crops").add_argument("tasks", nargs="+", type=int)
     mistakes_parser = commands.add_parser("mistakes")
@@ -93,6 +98,10 @@ def main() -> None:
             visualize.label_crops(args.tasks)
         case "threshold":
             evaluate.threshold(args.weights)
+        case "drawings":
+            if args.split == "test" and not args.final:
+                parser.error("the test set is used once, in Stage 6: add --final to run it")
+            predict.evaluate_drawings(args.split)
         case "disagreements":
             evaluate.disagreements()
         case "mistakes":

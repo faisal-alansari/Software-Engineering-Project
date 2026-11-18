@@ -343,3 +343,18 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **Assumptions:** (1) clear gap between real tags and false alarms → **held** (wide, ~0.5). (2) both classes equally confident → **mostly held** (instruments a bit lower, 0.853 vs 0.910). (3) the gap will be smaller on new drawings → not testable on val; choose a round value with margin.
 - **Options given to Faisal:** A 0.25 (recall first, recommended), B 0.40 (lowest F1-peak value, 0 false alarms on val), C 0.50 (middle of the safe zone).
 - **Next step:** Faisal chooses the threshold, then Step 5.3 (whole-drawing prediction on the val drawings).
+
+## 2026-11-18 — Stage 5: Steps 5.2 decision, 5.3 whole-drawing prediction, 5.4 skipped → ready for the test
+- **Faisal's request:** take the recommended options and prepare everything up to the final test, then stop.
+- **Decisions (recommended options, confirmed by Faisal):** threshold **0.25** (recall first; rejected 0.40 and 0.50, less margin for missed tags); final model **`fixed`**; agnostic NMS on. Frozen in `config.FINAL_CONF`, `config.FINAL_WEIGHTS`.
+- **Refactor:** `tiling.rescaled_drawing(task)` is now shared by training and prediction, so prediction cuts exactly the same pixels. Checked by re-tiling everything: all 1900 tile images, all tile labels and `tiles_index.csv` byte-identical.
+- **Step 5.3, whole-drawing prediction** (`pid_kks/predict.py`, command `drawings --split val`):
+  - Cut the rescaled drawing into the training tiles (all tiles, also blank ones), predict each tile (conf 0.01 so mAP can be computed), move the boxes to the original drawing.
+  - Merge duplicates from overlapping tiles: boxes that do not touch an inner tile edge go first (a tag is always fully inside at least one tile), then by confidence; a box is dropped if more than 50% of the smaller box lies inside an already kept box (`config.MERGE_OVERLAP`).
+  - Score per drawing at the threshold (correct / mix-up / false alarm / missed), per tier, and COCO-style AP50 / AP50-95 per class (101 recall points). One picture per drawing in `outputs/s5_3_<split>/` (green correct, orange mix-up, red false alarm, magenta missed).
+- **Result on the 8 val drawings (model `fixed`, threshold 0.25):** 402 tags → **402 correct, 0 mix-ups, 0 missed, 2 false alarms**; precision 0.995, recall 1.000; mAP50 1.000, mAP50-95 0.991 (valve 0.989, instrument 0.993). Per tier: high 215/215 (1 false alarm), medium 142/142 (1), low 45/45.
+  - The 2 false alarms (both at tile edges): drawing 30, a rectangular equipment symbol (conf 0.36); drawing 36, a thin sliver of a cut tag next to `MBV31 AA151` that the merge rule did not absorb (overlap just under 50%). Not tuned further, to avoid fitting the merge rule to val.
+- **Assumption "whole-drawing results ≈ per-tile results"** → **held** (per tile: 0 missed, 2 false alarms; whole drawings: the same).
+- **Step 5.4 (tuning): skipped.** Val shows no weakness (0 missed, 0 mix-ups), so there is nothing to tune; extra runs would only fit val more.
+- **Test guard:** `drawings --split test` refuses to run without `--final`, so the test set cannot be used by accident.
+- **Ready for Stage 6:** one command, `uv run python -m pid_kks drawings --split test --final` (≈ 15 s on the Mac). It uses exactly the settings above, which are now frozen.
