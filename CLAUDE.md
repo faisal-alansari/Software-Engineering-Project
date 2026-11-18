@@ -93,7 +93,7 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 ### Stage 4 — Train
 - [x] 4.1 Settings decided (`config.TRAIN_SETTINGS`: YOLO11s, imgsz 1024, batch 8, 100 epochs / patience 20, no flips, scale 0.2, all empty tiles kept) + 1-epoch test run OK (`train smoke --epochs 1`, 2.1 min/epoch)
-- [ ] 4.2 First training run, read the loss curves
+- [ ] 4.2 First training run (`baseline`) on a RunPod A100 80 GB (`cloud_setup.sh` + `cloud_bundle.tar.gz` ready), read the loss curves
 - [ ] (optional) 2-class vs single-class "KKS tag" + OCR comparison
 
 ### Stage 5 — Validate · Stage 6 — Test (once) · Stage 7 — Evaluate
@@ -101,5 +101,5 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 ### Current status
 - **Last finished:** Step 4.1. Training settings decided and the 1-epoch test run worked (`uv run python -m pid_kks train smoke --epochs 1`). About 2.1 min per epoch on the Mac GPU.
-- **Next:** Step 4.2, the real run `train baseline` (up to ~3.5 h), then read the loss curves and check the mosaic sample picture.
+- **Next:** Step 4.2 on a **RunPod A100 80 GB** (Faisal decided; allowed to upload the drawings). Bundle + setup script are ready and tested. Waiting for Faisal to create the pod; then upload, `bash cloud_setup.sh` (1-epoch GPU test), then `train baseline --batch 16`, then read the curves.
 - **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?

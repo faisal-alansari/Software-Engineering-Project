@@ -125,7 +125,6 @@ RUNS_DIR = ROOT / "runs"  # one folder per training run (curves, sample pictures
 TRAIN_SETTINGS = {
     "model": "yolo11s.pt",  # small model, pretrained on COCO photos (transfer learning)
     "imgsz": 1024,  # same as the tile size: tiles are not shrunk
-    "device": "mps",  # Mac GPU
     "batch": 8,
     "epochs": 100,
     "patience": 20,  # early stopping: stop if val has not improved for 20 epochs

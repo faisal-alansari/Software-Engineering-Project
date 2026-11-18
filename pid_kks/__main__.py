@@ -21,7 +21,7 @@ Each command is one step of the project (see CLAUDE.md section 7):
     split          3.3  train/val/test tile lists + data.yaml, leak check
 
   Stage 4 — train
-    train NAME [--epochs N]  4.x  train YOLO11s -> runs/NAME (--epochs 1 = quick test)
+    train NAME [--epochs N] [--batch B]  4.x  train YOLO11s -> runs/NAME (--epochs 1 = quick test)
 """
 
 import argparse
@@ -44,6 +44,7 @@ def main() -> None:
     train_parser = commands.add_parser("train")
     train_parser.add_argument("name", help="run name, results go to runs/NAME")
     train_parser.add_argument("--epochs", type=int, help="override the number of epochs (1 = quick test)")
+    train_parser.add_argument("--batch", type=int, help="override the batch size (bigger GPU -> bigger batch)")
     args = parser.parse_args()
 
     match args.command:
@@ -75,7 +76,7 @@ def main() -> None:
         case "split":
             split.build_split()
         case "train":
-            train.train(args.name, args.epochs)
+            train.train(args.name, args.epochs, args.batch)
 
 
 if __name__ == "__main__":

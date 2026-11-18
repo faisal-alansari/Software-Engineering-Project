@@ -197,3 +197,13 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **Results:** after 1 epoch on val: precision 0.40, recall 0.84, mAP50 0.45, mAP50-95 0.30. This is only a "the pipeline works" check, not a real result.
 - **Correction:** the project venv runs **Python 3.14.4**, not 3.12 as written in the CLAUDE.md environment line (pyproject only requires ≥ 3.12). Everything works on 3.14; CLAUDE.md updated.
 - **Next step:** Step 4.2, the real training run (`train baseline`), then read the loss curves.
+
+## 2026-11-18 — Stage 4: Step 4.2 explained + cloud GPU preparation
+- **Step 4.2 explained:** the baseline run (up to 100 epochs, early stopping, best.pt chosen on val). How to read the curves: the 3 losses (box, cls, dfl) on train and val; overfitting = train loss falls while val loss rises. New terms: precision (share of drawn boxes that are real tags), recall (share of real tags found), IoU (overlap of two boxes), mAP50 / mAP50-95.
+- **Cloud GPU discussion:** on the Mac a full run takes ~1.5–3.5 h. A cloud GPU mainly saves waiting time (the model is not better), and pays off most in Stage 5 when we train many runs. The drawings are real client drawings (DEWA, Jebel Ali), so uploading needs permission.
+- **Decisions (by Faisal):** Faisal is allowed to upload the drawings. Use the fastest GPU of the options discussed: **RunPod A100 80 GB**. Rejected: RTX 4090 (cheaper, a bit slower), Vast.ai (private hosts, not suitable for client drawings), Colab Pro (sessions can disconnect). The baseline will run on the A100 instead of the Mac.
+- **What we did (preparation only, nothing rented yet):**
+  - `train` now picks the GPU itself: NVIDIA (`device 0`) if present, otherwise the Mac (`mps`); new option `--batch` (bigger GPU → bigger batch).
+  - `cloud_setup.sh`: installs the project on the cloud machine, rebuilds `data.yaml` for its folder (the file holds an absolute path), checks the GPU and runs a 1-epoch test.
+  - `cloud_bundle.tar.gz` (67 MB, git-ignored): all git files + the 1900 tiles; the raw drawings are not included (not needed for training). Tested by unpacking it in a new folder: `split` rebuilt the lists and `data.yaml` with the same numbers, no problems.
+- **Next step:** Faisal creates the RunPod account and an A100 pod; upload the bundle, run `cloud_setup.sh`, then the baseline.
