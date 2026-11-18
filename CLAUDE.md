@@ -91,15 +91,16 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [x] 3.2 Split decided: **C1** (see below and history.md). Background: Inputs: `data/drawings.csv` (columns `group` = hard groups that must stay together, `template` = soft group, `tier`, `family`) and the suggested split in `HANDOFF_PID_KKS_GT.md` §4. **That split has a leak:** 40 is in train, but 42/43 are in test (they share content). It also splits the hydraulic template family (23/24 val, the rest train).
 - [x] 3.3 Split lists + `data.yaml` (`split`) → `data/train.txt`, `val.txt`, `test.txt`, `data/data.yaml`. No leaks; YOLO reads it (train 1363 tiles / val 294 / test 243).
 
-### Stage 4 — Train
+### Stage 4 — Train ✅
 - [x] 4.1 Settings decided (`config.TRAIN_SETTINGS`: YOLO11s, imgsz 1024, batch 8, 100 epochs / patience 20, no flips, scale 0.2, all empty tiles kept) + 1-epoch test run OK (`train smoke --epochs 1`, 2.1 min/epoch)
-- [ ] 4.2 First training run (`baseline`) on a RunPod A100 80 GB (`cloud_setup.sh` + `cloud_bundle.tar.gz` ready), read the loss curves
+- [x] 4.2 Baseline (`train baseline --batch 16`, RunPod A100, amp off): stopped at epoch 50, best epoch 30, val mAP50 0.980 / mAP50-95 0.972 → `runs/baseline/weights/best.pt`
 - [ ] (optional) 2-class vs single-class "KKS tag" + OCR comparison
 
 ### Stage 5 — Validate · Stage 6 — Test (once) · Stage 7 — Evaluate
 - [ ] Tune on val only → final test on full test drawings (tiled inference + merge) → mAP50, mAP50-95, per class, per tier, look at mistakes
 
 ### Current status
-- **Last finished:** Step 4.1. Training settings decided and the 1-epoch test run worked (`uv run python -m pid_kks train smoke --epochs 1`). About 2.1 min per epoch on the Mac GPU.
-- **Next:** Step 4.2 on a **RunPod A100 80 GB** (Faisal decided; allowed to upload the drawings). Bundle + setup script are ready and tested. Waiting for Faisal to create the pod; then upload, `bash cloud_setup.sh` (1-epoch GPU test), then `train baseline --batch 16`, then read the curves.
+- **Last finished:** Step 4.2, baseline trained on a RunPod A100 (pod **stopped**, $0/hr; balance $8.61). Val: precision 0.971, recall 0.971, mAP50 0.980, mAP50-95 0.972. Results in `runs/baseline/` (git-ignored).
+- **RunPod:** pod `8tiwu6ehsw10yr` (A100 SXM, stopped, its disk was wiped). To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
+- **Next:** Stage 5, look at the mistakes on val pictures, choose the confidence threshold, decide on tuning.
 - **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?

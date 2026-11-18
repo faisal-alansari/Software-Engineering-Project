@@ -216,3 +216,30 @@ Append-only log of every step and decision. Newest entries at the bottom.
 - **Why 0.12 and not 0.45 after one epoch:** batch 16 makes 86 weight updates per epoch, batch 8 makes 171. After a single epoch the model has simply learned less; this says nothing about the final result.
 - **Speed:** ~19 s per epoch on the A100 vs ~126 s on the Mac (~6.5× faster) → 100 epochs ≈ 32 min at most.
 - **Next step:** Faisal decides to start the baseline run on the pod.
+
+## 2026-11-18 — Stage 4: Step 4.2 — Baseline run (YOLO11s, A100)
+- **What we did:** `train baseline --batch 16` on the RunPod A100 (amp off). Results downloaded to `runs/baseline/` (git-ignored; `weights/best.pt` = epoch 30). Pod stopped afterwards ($0/hr). Total RunPod cost so far: **$1.39** (balance $8.61). Note: the pod sat idle ~20 min after training because my progress monitor had a bug and never reported; next time check the pod directly.
+- **Run:** early stopping ended it after **50 epochs in 11 min** (~13 s/epoch); best val score at **epoch 30**.
+- **Val results (best.pt, 294 tiles / 878 tag instances):**
+
+  | class | precision | recall | mAP50 | mAP50-95 |
+  |---|---|---|---|---|
+  | all | 0.971 | 0.971 | 0.980 | 0.972 |
+  | Control Valve | 0.953 | 0.990 | 0.979 | 0.972 |
+  | Instrument DCS | 0.989 | 0.951 | 0.981 | 0.973 |
+
+- **Assumptions:**
+  1. Run finishes without crash → **held**.
+  2. Train losses fall → **held** (box 0.63 → 0.23, cls 2.3 → 0.24).
+  3. No strong overfitting → **held**: val losses fall fast and then stay flat; they do not rise. Train loss keeps falling slowly after epoch 30 while val stays flat = the model has learned what it can from this data.
+  4. Early stopping before 100 → **held** (stopped at 50).
+  5. Both classes learned → **held** (both ~0.97 mAP50-95). Confusion matrix: 21 of 460 instruments were called "valve" and 4 of 418 valves were called "instrument" (~3% class mix-up). Instruments are missed a bit more (recall 0.95), valves get a few more false alarms (precision 0.95).
+  6. Mosaic pictures look right → **held** (`train_batch0.jpg`: 4 tiles per picture, text not mirrored, boxes on the tags; tags cut at the mosaic seams get small partial boxes, which is normal).
+  7. Clearly better than after 1 epoch → **held** (mAP50 0.98 vs 0.45).
+- **Why these scores need care (not yet a final result):**
+  - Very high scores are plausible: tag frames are printed, very regular shapes, and tiles keep full resolution.
+  - But val was used to choose the best epoch, so it is slightly optimistic.
+  - Val is scored per **tile**, not per whole drawing. The honest result needs tiled inference + merging on whole drawings (Stage 6).
+  - The confusion matrix counts 656 "background" boxes (false alarms) at its low confidence cut-off; precision 0.97 is at the best cut-off. How many false alarms remain at the confidence we would really use must be checked by looking at val predictions (Stage 5).
+- **Small fix:** the end message of `train` said "100 epoch(s) took" even when early stopping ended the run sooner; it now says "training finished in X min (max N epochs)".
+- **Next step:** Stage 5, look at the real mistakes on val pictures, choose the confidence threshold, decide if any tuning is worth trying.

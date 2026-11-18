@@ -25,4 +25,4 @@ def train(name: str, epochs: int | None = None, batch: int | None = None) -> Non
     start = time.time()
     model.train(data=config.DATA_YAML, project=config.RUNS_DIR, name=name, exist_ok=True, **settings)
     minutes = (time.time() - start) / 60
-    print(f"\n{settings['epochs']} epoch(s) took {minutes:.1f} min -> {config.RUNS_DIR / name}")
+    print(f"\ntraining finished in {minutes:.1f} min (max {settings['epochs']} epochs) -> {config.RUNS_DIR / name}")
