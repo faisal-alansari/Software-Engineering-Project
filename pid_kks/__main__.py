@@ -25,6 +25,7 @@ Each command is one step of the project (see CLAUDE.md section 7):
 
   Stage 5 — validate (val set only)
     mistakes [--conf C]  5.1  count missed tags / false alarms / mix-ups, pictures of each
+    disagreements        5.1c tags where model and label disagree (train + val), list + pictures
 """
 
 import argparse
@@ -48,6 +49,7 @@ def main() -> None:
     train_parser.add_argument("name", help="run name, results go to runs/NAME")
     train_parser.add_argument("--epochs", type=int, help="override the number of epochs (1 = quick test)")
     train_parser.add_argument("--batch", type=int, help="override the batch size (bigger GPU -> bigger batch)")
+    commands.add_parser("disagreements")
     commands.add_parser("mistakes").add_argument("--conf", type=float, default=0.25, help="threshold for the pictures")
     args = parser.parse_args()
 
@@ -81,6 +83,8 @@ def main() -> None:
             split.build_split()
         case "train":
             train.train(args.name, args.epochs, args.batch)
+        case "disagreements":
+            evaluate.disagreements()
         case "mistakes":
             evaluate.mistakes(args.conf)
 

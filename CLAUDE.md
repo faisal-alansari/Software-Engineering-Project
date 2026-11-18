@@ -98,11 +98,13 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 
 ### Stage 5 — Validate · Stage 6 — Test (once) · Stage 7 — Evaluate
 - [x] 5.1 Mistakes on val (`mistakes`): 0 missed, 25 mix-ups (≈23 look like label errors on drawings 33/35/36), 7 false alarms at conf 0.25 (3 are double boxes → class-agnostic NMS)
+- [x] 5.1c Double-box fix on (`PREDICT_SETTINGS`, agnostic NMS); `disagreements` → 18 label errors on train+val (list in history.md)
+- [ ] Label fixes in Label Studio (Faisal) + independent check of test drawings 2, 3, 20, 21, 22, 39 → rebuild labels → retrain
 - [ ] 5.2 Confidence threshold (missed tag is worse → lean low) · 5.3 whole-drawing prediction (tiles + merge) scored on val drawings · 5.4 tuning only if needed
 - [ ] Stage 6 final test on full test drawings (once) → Stage 7 metrics per class / tier, look at mistakes
 
 ### Current status
-- **Last finished:** Step 5.1. Val mistakes: none missed; most mix-ups look like **label errors** (AA tags labelled Instrument on 35/36, BB001 labelled Valve on 33). Waiting for Faisal to check those labels and decide on a label check for train/test.
+- **Last finished:** Step 5.1c. 18 label errors found on train+val (`outputs/s5_1c_disagreements.csv`, table in history.md). Waiting for Faisal to fix them in Label Studio (or to let Claude apply them) and to check the test drawings himself.
 - **RunPod:** pod `8tiwu6ehsw10yr` (A100 SXM, stopped, its disk was wiped). To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
-- **Next:** Faisal's decision on the label errors, then Step 5.2 (threshold).
+- **Next:** after the label fixes: get the corrected labels into `labels_2class`, rebuild tiles, retrain on RunPod, then Step 5.2.
 - **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?

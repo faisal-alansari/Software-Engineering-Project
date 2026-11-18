@@ -283,3 +283,14 @@ Append-only log of every step and decision. Newest entries at the bottom.
   - Tasks 33, 34, 36 are 100% automatic; task 35 has 2 manual boxes.
 - **What this means:** the mix-ups found in 5.1 (AA tags labelled Instrument on 35/36, BB001 labelled Valve on 33) are errors of the automatic text rule that the review did not catch. Not a deliberate labelling choice. The same kind of error can be anywhere in the 42 automatically labelled drawings, in train, val and **test** (test drawings 2, 3, 20, 21, 22, 39 are automatic; 45 is manual).
 - **Next step:** Faisal decides how to clean the labels (option A/B/C from 5.1).
+
+## 2026-11-18 — Stage 5: Step 5.1c — Double-box fix + disagreement list (train + val)
+- **Decisions (by Faisal):** option **A**: model-assisted label check on train + val, Faisal fixes in Label Studio, then retrain; test drawings (2, 3, 20, 21, 22, 39) checked by Faisal **without** the model's list, so the test stays independent. Turn on the double-box fix.
+- **Double-box fix:** `config.PREDICT_SETTINGS` with `agnostic_nms=True` (on one spot keep only the strongest box, whatever its class). Val at conf 0.25: false alarms 7 → 4, nothing lost (still 853 correct, 0 missed).
+- **What we did:** command `disagreements` (`evaluate.disagreements`): predicts all train + val tiles, moves every box back to whole-drawing coordinates (%), matches it to the Label Studio box, and merges the duplicates from overlapping tiles. Output: `outputs/s5_1c_disagreements.csv` (task, LS box id, label, model, conf, x%, y%) + pictures `s5_1c_class.png`, `s5_1c_missed.png`, `s5_1c_extra.png`. Runs in ~25 s.
+- **Results:**
+  - **Class differs: 20 tags** (train 10, val 10). Reading the codes: **18 are label errors** (AA tags labelled Instrument: 7 k7_47, 13 k13_1/11/12/20/21, 42 eFiwaqraPu, 50 k50_15, 35 k35_10/38/46/52/54, 36 k36_13/61/68; non-AA tags labelled Valve: 8 k8_80 BP001, 33 k33_2 BB001), **2 are model errors** (35 k35_41 "MBV23 AC"; 40 DDyN4OsAlA, tiny tag, probably AT003, to be confirmed).
+  - **Label not found by the model: 0.**
+  - **Model box without label: 14**, almost all real false alarms (tank/vessel symbols on 7 and 33, "NC" marks on 18 and 40, title block on 32, cut fragments on 4, 42, 43). One to look at: task 40 at x=68.8%, y=45.0% (tiny framed tag, maybe a BR pipe tag).
+- **Caution:** on train the model has learned these labels, so some train errors may not be flagged.
+- **Next step:** Faisal fixes the 18 labels in Label Studio (or lets Claude apply them through the API) and checks the test drawings himself; then rebuild labels and retrain.

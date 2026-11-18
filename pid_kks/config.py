@@ -139,3 +139,8 @@ TRAIN_SETTINGS = {
     "hsv_s": 0.0,
     "mosaic": 1.0,  # 4 tiles glued into one picture; off for the last 10 epochs (close_mosaic)
 }
+
+# --- Prediction (Stage 5) -----------------------------------------------------
+# agnostic_nms: on one spot keep only the strongest box, whatever its class
+# (Step 5.1 found weak second boxes of the other class on cut tags).
+PREDICT_SETTINGS = {"imgsz": 1024, "agnostic_nms": True, "conf": 0.01, "verbose": False}
