@@ -127,3 +127,33 @@ def tile_samples(panel: int = 512, seed: int = 0) -> None:
                   fill=(0, 140, 0), font=font)  # fmt: skip
         sheet.paste(im.resize((panel, panel), Image.LANCZOS), ((k % 3) * panel, (k // 3) * panel))
     _save(sheet, "s2_4_tile_samples.png")
+
+
+def mistake_sheet(items: list[dict], name: str, title: str, crop: int = 360, cols: int = 6, limit: int = 60) -> None:
+    """Step 5.1 — one crop per mistake: label in green, prediction in red (class:confidence)."""
+    names = {0: "valve", 1: "instr"}
+    items = items[:limit]
+    rows = max(1, -(-len(items) // cols))
+    font, small = _font(30), _font(18)
+    sheet = Image.new("RGB", (cols * crop, rows * crop + 50), "white")
+    ImageDraw.Draw(sheet).text((10, 8), f"{title}: {len(items)} shown", fill=(0, 0, 0), font=font)
+    for k, m in enumerate(items):
+        im = Image.open(m["path"]).convert("RGB")
+        draw = ImageDraw.Draw(im)
+        if "label" in m:
+            draw.rectangle(m["label"]["box"], outline=(0, 170, 0), width=5)
+        if "pred" in m:
+            p = m["pred"]
+            draw.rectangle(p["box"], outline=(230, 0, 0), width=3)
+            draw.text(
+                (p["box"][0], p["box"][1] - 22), f"{names[p['cls']]}:{p['conf']:.2f}", fill=(230, 0, 0), font=small
+            )
+        box = (m.get("label") or m["pred"])["box"]
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        half = max(crop / 2, (box[2] - box[0]) / 2 + 40, (box[3] - box[1]) / 2 + 40)
+        x0, y0 = max(0, min(cx - half, im.width - 2 * half)), max(0, min(cy - half, im.height - 2 * half))
+        panel = im.crop((x0, y0, x0 + 2 * half, y0 + 2 * half)).resize((crop, crop), Image.LANCZOS)
+        ImageDraw.Draw(panel).text((4, crop - 22), m["path"].rsplit("/", 1)[1][:-4], fill=(0, 0, 200), font=small)
+        ImageDraw.Draw(panel).rectangle([0, 0, crop - 1, crop - 1], outline=(150, 150, 150))
+        sheet.paste(panel, ((k % cols) * crop, 50 + (k // cols) * crop))
+    _save(sheet, name)

@@ -243,3 +243,33 @@ Append-only log of every step and decision. Newest entries at the bottom.
   - The confusion matrix counts 656 "background" boxes (false alarms) at its low confidence cut-off; precision 0.97 is at the best cut-off. How many false alarms remain at the confidence we would really use must be checked by looking at val predictions (Stage 5).
 - **Small fix:** the end message of `train` said "100 epoch(s) took" even when early stopping ended the run sooner; it now says "training finished in X min (max N epochs)".
 - **Next step:** Stage 5, look at the real mistakes on val pictures, choose the confidence threshold, decide if any tuning is worth trying.
+
+## 2026-11-18 — Stage 5: Step 5.1 — Mistakes on the val set
+- **Concepts explained:** confidence threshold (low = fewer misses, more false alarms; high = the reverse), false positive / false negative, F1. Stage 5 plan: 5.1 mistakes, 5.2 threshold, 5.3 whole-drawing prediction scored on the val drawings, 5.4 tuning only if needed.
+- **Decisions (by Faisal):** a **missed tag is worse** than a false alarm (lean to a lower threshold). Run Stage 5 on the Mac (prediction is fast and free).
+- **What we did:** new module `pid_kks/evaluate.py` + command `mistakes [--conf C]`. It predicts every val tile once (saved in `runs/baseline/val_predictions.json`), matches predictions to labels (IoU ≥ 0.5), counts correct / mix-up / false alarm / missed at several thresholds, and draws one picture per mistake (`outputs/s5_1_fn.png`, `s5_1_fp.png`, `s5_1_mixup.png`; drawing code in `visualize.mistake_sheet`). Runs in ~8 s on the Mac.
+- **Results (294 val tiles, 878 tag instances; tiles overlap, so one tag can count 2–4 times):**
+
+  | conf | correct | mix-ups | false alarms | missed |
+  |---|---|---|---|---|
+  | 0.05 | 853 | 25 | 25 | 0 |
+  | 0.10 | 853 | 25 | 15 | 0 |
+  | 0.25 | 853 | 25 | 7 | 0 |
+  | 0.50 | 853 | 25 | 2 | 0 |
+  | 0.75 | 851 | 25 | 1 | 2 |
+
+- **Assumptions:**
+  1. Most of the 656 "false alarms" of the confusion matrix are low-confidence → **held**: only 25 at conf 0.05 and 7 at 0.25 (the matrix counts boxes down to a very low confidence).
+  2. Mistakes fall into a few clear types → **held**, see below.
+  3. Some "mistakes" are label errors → **held, strongly** (see mix-ups).
+- **Missed tags:** **none** at any threshold up to 0.5.
+- **Mix-ups (25 instances ≈ 10 different tags, all on drawings 33, 35, 36):** reading the codes with the README rule (equipment code `AA…` → Control Valve, anything else → Instrument DCS):
+  - Drawings 35/36: tags like `MBV21 AA301`, `MBV31 AA306`, `MBV31 AA302`, `MBV25 AA252`, `MBV21 AA207`, `MBV24 AA281`, `MBV35 AA251` are **labelled Instrument DCS, the model says Control Valve** → by the rule the **label is wrong**, the model is right (≈ 8 tags).
+  - Drawing 33: `MBA51 BB001` (a tank) is **labelled Control Valve, the model says Instrument** → by the rule the **label is wrong** (1 tag).
+  - Drawing 35: `MBV23 AC` is labelled Instrument, the model says Valve → **real model mistake** (1 tag, 2 instances).
+  - So of 25 mix-ups, about 23 are probably label errors and 2 are real model errors.
+- **False alarms at 0.25 (7):**
+  - 3 are **double boxes** on tags cut by the tile edge: the tag is found correctly (e.g. valve 0.92) and a weak second box of the *other* class (0.29–0.55) sits on the same spot. Cause: YOLO removes overlapping boxes per class only. Possible fix: class-agnostic NMS (keep only the strongest box, whatever its class).
+  - 4 are real false alarms on non-tags: a nitrogen tank symbol "N₂" on drawing 33 (conf 0.89, plus its cut half in the next tile), a generator circle "G" on 36 (0.31), a cut symbol at a tile edge on 14 (0.29).
+- **What we learned:** the model already reads the difference between AA and other codes quite well; YOLO alone was expected to struggle with this (handoff §1), but on val it gets it right except for 1 tag. The val score was pulled down by label errors, not by the model. Label errors of the same kind may also exist in train and test.
+- **Next step:** Faisal checks the flagged labels, and decides how to handle possible label errors in train and test.

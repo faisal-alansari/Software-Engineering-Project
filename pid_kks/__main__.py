@@ -22,11 +22,14 @@ Each command is one step of the project (see CLAUDE.md section 7):
 
   Stage 4 — train
     train NAME [--epochs N] [--batch B]  4.x  train YOLO11s -> runs/NAME (--epochs 1 = quick test)
+
+  Stage 5 — validate (val set only)
+    mistakes [--conf C]  5.1  count missed tags / false alarms / mix-ups, pictures of each
 """
 
 import argparse
 
-from pid_kks import analysis, labels, split, tiling, train, visualize
+from pid_kks import analysis, evaluate, labels, split, tiling, train, visualize
 
 
 def _pair(text: str) -> tuple[int, int]:
@@ -45,6 +48,7 @@ def main() -> None:
     train_parser.add_argument("name", help="run name, results go to runs/NAME")
     train_parser.add_argument("--epochs", type=int, help="override the number of epochs (1 = quick test)")
     train_parser.add_argument("--batch", type=int, help="override the batch size (bigger GPU -> bigger batch)")
+    commands.add_parser("mistakes").add_argument("--conf", type=float, default=0.25, help="threshold for the pictures")
     args = parser.parse_args()
 
     match args.command:
@@ -77,6 +81,8 @@ def main() -> None:
             split.build_split()
         case "train":
             train.train(args.name, args.epochs, args.batch)
+        case "mistakes":
+            evaluate.mistakes(args.conf)
 
 
 if __name__ == "__main__":

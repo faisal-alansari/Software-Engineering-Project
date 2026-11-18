@@ -97,10 +97,12 @@ This project trains a model to detect KKS tag frames on GT P&ID drawings (see `R
 - [ ] (optional) 2-class vs single-class "KKS tag" + OCR comparison
 
 ### Stage 5 — Validate · Stage 6 — Test (once) · Stage 7 — Evaluate
-- [ ] Tune on val only → final test on full test drawings (tiled inference + merge) → mAP50, mAP50-95, per class, per tier, look at mistakes
+- [x] 5.1 Mistakes on val (`mistakes`): 0 missed, 25 mix-ups (≈23 look like label errors on drawings 33/35/36), 7 false alarms at conf 0.25 (3 are double boxes → class-agnostic NMS)
+- [ ] 5.2 Confidence threshold (missed tag is worse → lean low) · 5.3 whole-drawing prediction (tiles + merge) scored on val drawings · 5.4 tuning only if needed
+- [ ] Stage 6 final test on full test drawings (once) → Stage 7 metrics per class / tier, look at mistakes
 
 ### Current status
-- **Last finished:** Step 4.2, baseline trained on a RunPod A100 (pod **stopped**, $0/hr; balance $8.61). Val: precision 0.971, recall 0.971, mAP50 0.980, mAP50-95 0.972. Results in `runs/baseline/` (git-ignored).
+- **Last finished:** Step 5.1. Val mistakes: none missed; most mix-ups look like **label errors** (AA tags labelled Instrument on 35/36, BB001 labelled Valve on 33). Waiting for Faisal to check those labels and decide on a label check for train/test.
 - **RunPod:** pod `8tiwu6ehsw10yr` (A100 SXM, stopped, its disk was wiped). To use again: start it (or deploy a new one), upload `cloud_bundle.tar.gz` over SSH (`ssh root@<ip> -p <port> -i ~/.ssh/id_ed25519`, shown on the pod's Connect tab), `bash cloud_setup.sh`. **Always stop the pod when done.**
-- **Next:** Stage 5, look at the mistakes on val pictures, choose the confidence threshold, decide on tuning.
+- **Next:** Faisal's decision on the label errors, then Step 5.2 (threshold).
 - **Open questions for Faisal:** single-class comparison later? Task 40's tiny tags after rescaling?
