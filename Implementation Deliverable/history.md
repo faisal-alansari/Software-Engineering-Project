@@ -1379,3 +1379,39 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Summary:** The owner confirmed the truth labels for drawings 35, 130, 294, 311 and 489, including the 25 corrections made by eye.
 
 **Outcome / Next Direction:** The final evaluation results stand on confirmed labels.
+
+### 2026-11-16 | Fine-Tuned Detector Test with Roboflow
+
+**Category:** Experiment
+
+**Status:** Planned
+
+**Summary:** The owner plans to fine-tune a pretrained object detector on the synthetic drawings using Roboflow, then test it on the OPEN100 drawings. The work happens on a separate branch (`roboflow-tests`); the version before it is marked by the commit "before RoboFlow".
+
+**Reason:** To compare a fine-tuned detector with the current cloud vision model and decide later which to keep. This revisits the 2026-11-10 rejection of a fine-tuned detector (ADR-015, pretrained models only).
+
+**Outcome / Next Direction:** Not started. The current system stays unchanged until the owner decides.
+
+### 2026-11-18 | Fine-Tuned YOLO Tag Detector Trained on Real GT Drawings
+
+**Category:** Experiment
+
+**Status:** Successful
+
+**Summary:** The fine-tuning test was done differently from the 16 November plan, which is now Superseded: not with Roboflow on synthetic drawings, but with Label Studio and YOLO11s on 50 real GT drawings (2,577 hand-checked KKS tag boxes, 2 classes: valve tag `AA…` and other tag). The model finds the KKS tag frames, not the symbols, and does not read the tag text. Drawings were split by drawing (35 train, 8 validation, 7 test), and the test set was used once. Validation: precision 0.995, recall 1.000. Test (406 tags): precision 0.862, recall 0.892, mAP50 0.881. Every test tag was found; the losses come from one drawing whose labels cover only part of the frame and one drawing with very small tags, where about a third got the wrong class. About 1 second per drawing on the Mac, no cost per drawing; training cost about $2. Full details are in `PID_GT_dataset/history.md`.
+
+**Reason:** To test whether a fine-tuned detector on the real drawings works better than the cloud model, and to return to the drawings the department actually uses.
+
+**Outcome / Next Direction:** Finding tags is reliable; the class is weak on very small tags. Compared with the current system in `Comparison_Gemini_vs_YOLO.md`.
+
+### 2026-11-18 | YOLO Model Selected for the Final System; Return to Real GT Drawings
+
+**Category:** Scope Change
+
+**Status:** Selected
+
+**Summary:** The owner decided that the final system will use the fine-tuned YOLO tag detector on the real GT drawings. This reverses three earlier decisions: pretrained models only (26 October), the rejection of a fine-tuned detector (10 November) and the synthetic-only scope (12 November).
+
+**Reason:** The detector meets the reading targets on unseen real drawings, runs locally, needs no API key and costs nothing per drawing.
+
+**Outcome / Next Direction:** Open points for the owner: how the two classes map to Include, Exclude and Review; whether tag reading (OCR) is added now or left as future work; whether the hosted website may hold real drawings; how decisions are evaluated without Include/Exclude labels on the GT drawings; informing the doctor of the change.
