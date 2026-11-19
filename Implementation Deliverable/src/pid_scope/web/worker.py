@@ -3,8 +3,8 @@
 One worker thread inside the web app takes drawings from a queue, one at a
 time, and runs the core on them. Web requests never wait for the model.
 
-Why a thread and not a separate job service: the detector takes about a
-second per drawing on the Mac GPU, so one thread serves 6-10 users. A
+Why a thread and not a separate job service: detection and tag reading take
+about 5 s per drawing on the Mac, so one thread serves 6-10 users. A
 crash or restart is handled at start-up (drawings.recover_after_restart).
 When the queue is idle, the worker deletes old sessions (FR-23).
 """

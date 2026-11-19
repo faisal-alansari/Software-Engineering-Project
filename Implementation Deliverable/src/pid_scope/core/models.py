@@ -74,6 +74,11 @@ class Settings:
     merge_overlap: float
     edge_px: float
     batch_size: int
+    # Reading the KKS text inside each tag
+    ocr_enabled: bool
+    ocr_padding: float
+    ocr_min_height: int
+    ocr_max_height: int
     # Marks on the exported PDF
     class_colours: dict[str, tuple[float, float, float]]
     default_colour: tuple[float, float, float]

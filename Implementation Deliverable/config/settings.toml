@@ -29,6 +29,17 @@ edge_px = 3
 # Tiles given to the model at once.
 batch_size = 16
 
+[ocr]
+# Read the KKS code inside each found tag (RapidOCR, PP-OCRv5 mobile models).
+# false = tags stay empty and the user types them.
+enabled = true
+# Margin around the tag frame, as a share of the frame width.
+padding = 0.08
+# Each tag is resized to this height range before reading: tiny tags are enlarged,
+# big ones shrunk, so the text is a size the OCR reads well.
+min_height_px = 48
+max_height_px = 160
+
 [export]
 # Mark colour per class (RGB, each value from 0 to 1): the colours of the GT annotations.
 class_colours = { "Control Valve" = [0.0, 0.35, 0.9], "Instrument DCS" = [0.9, 0.2, 0.6] }

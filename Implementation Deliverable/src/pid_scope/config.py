@@ -30,7 +30,7 @@ def _colour(values: list) -> tuple[float, float, float]:
 
 def load_settings() -> Settings:
     data = _read_toml("settings.toml")
-    image, detector, export = data["image"], data["detector"], data["export"]
+    image, detector, ocr, export = data["image"], data["detector"], data["ocr"], data["export"]
     return Settings(
         pdf_dpi=int(image["pdf_dpi"]),
         max_page_px=int(image["max_page_px"]),
@@ -42,6 +42,10 @@ def load_settings() -> Settings:
         merge_overlap=float(detector["merge_overlap"]),
         edge_px=float(detector["edge_px"]),
         batch_size=int(detector["batch_size"]),
+        ocr_enabled=bool(ocr["enabled"]),
+        ocr_padding=float(ocr["padding"]),
+        ocr_min_height=int(ocr["min_height_px"]),
+        ocr_max_height=int(ocr["max_height_px"]),
         class_colours={name: _colour(rgb) for name, rgb in export["class_colours"].items()},
         default_colour=_colour(export["default_colour"]),
         mark_width_pt=float(export["mark_width_pt"]),
