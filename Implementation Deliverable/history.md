@@ -1415,3 +1415,21 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** The detector meets the reading targets on unseen real drawings, runs locally, needs no API key and costs nothing per drawing.
 
 **Outcome / Next Direction:** Open points for the owner: how the two classes map to Include, Exclude and Review; whether tag reading (OCR) is added now or left as future work; whether the hosted website may hold real drawings; how decisions are evaluated without Include/Exclude labels on the GT drawings; informing the doctor of the change.
+
+### 2026-11-19 | Gemini Replaced; Criteria Removed; GT Only; Local Deployment
+
+**Category:** Scope Change
+
+**Status:** Selected
+
+**Summary:** The owner decided:
+- The fine-tuned YOLO tag detector fully replaces Gemini 3.8 Flash. The Gemini code and the synthetic evaluation are saved under a git tag and removed from the code; their results stay in the report as the earlier tested approach.
+- Only the company's GT drawings are used. ST drawings are out of scope.
+- The equipment-selection criteria are no longer applied. Every found tag starts as Include, and the user excludes what is not wanted before export. Only two statuses remain (Include, Exclude); Review is dropped. Export marks go around the tag frame, coloured by class (blue for valves, pink for instruments).
+- Tag reading (OCR) gets a short test. If it is not straightforward, KKS reading is cancelled and left as future work.
+- Everything runs locally, as in the original architecture: FastAPI and PostgreSQL on the owner's machine. Railway and Supabase are no longer used.
+- The YOLO fine-tuning work is merged into the main project, keeping its full commit history, and the two history files become one.
+
+**Reason:** The ST department has no constant annotation standard, while GT does. The drawings are confidential, so they stay on the owner's machine. Without tag reading, the two classes cannot support the criteria rules.
+
+**Outcome / Next Direction:** How the system runs locally (Docker Compose or no containers) is still to be decided. The doctor is to be told that the project returns to real GT drawings.
