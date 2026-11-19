@@ -1,4 +1,4 @@
-"""The tables must also work on PostgreSQL (Supabase), not only on SQLite."""
+"""The tables must also work on PostgreSQL (the demo database), not only on SQLite."""
 
 from pid_scope.web.db import Base
 

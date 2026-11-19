@@ -1,6 +1,6 @@
 ## Start Here
 
-Before working on the implementation deliverable, read `New_Chat_Instructions.md` first. It says where the project stands now, the newest decisions (synthetic drawings only, from 12 Nov 2026) and the next steps in order.
+Before working on the implementation deliverable, read `New_Chat_Instructions.md` first. It says where the project stands now, the newest decisions (fine-tuned YOLO on the company GT drawings, no criteria, local run, from 19 Nov 2026) and the next steps in order.
 
 `Implementation_Context.md` is older background from the end of the architecture phase (final criteria, public P&ID datasets, early ideas). Where the two differ, `New_Chat_Instructions.md` wins.
 
@@ -19,18 +19,19 @@ The code has two separate parts. Follow these rules whenever writing or changing
 
 ### 1. Core part (the owner must understand it)
 Everything that makes the system smart:
-- preparing the drawing for the AI (e.g. tiling, image size),
-- calling the AI model(s) and combining their outputs,
-- applying `equipment_selection_criteria_final.md` to give each item Include, Exclude or Review,
-- sending uncertain items to a stronger model or to Review,
-- drawing the marks on the exported P&ID (marking rules K01–K06) and producing the export files.
+- preparing the drawing for the model (image size, rescaling, tiling) exactly as in training,
+- running the fine-tuned YOLO tag detector and merging its tile results,
+- reading the KKS code inside each found tag (OCR),
+- drawing the marks on the exported P&ID (around the tag frame, coloured by class) and producing the export files.
+
+Every found tag starts as Include; there are no selection criteria (decided 19 Nov 2026). The user excludes what is not wanted.
 
 The goal is that the owner can follow **the decisions step by step**, not every line. Write the core so that:
 - it lives in **one separate folder**, with **one file per step**, named after the step;
 - **one short main pipeline function** calls the steps in order, so reading it shows the whole flow;
-- the **rules code mirrors the criteria file**: each rule carries its ID (S04, S12, S19, K03…), so code and criteria can be read side by side;
+- the core prepares drawings **exactly as the training code does** (`training/pid_kks`); a test checks they stay identical;
 - comments explain **why** a decision is made, not what the syntax does;
-- settings (model names, tile size, thresholds, prompts) live in one configuration place, not scattered in the code;
+- settings (model file, tile size, thresholds, OCR, mark colours) live in one configuration place (`config/settings.toml`), not scattered in the code;
 - it **never depends on the website code**. It can be run on a drawing without the website (e.g. from a script or the tests);
 - a short guide document for the core walks through the steps in order and points to the file for each step. Keep it updated when the core changes.
 
@@ -38,7 +39,7 @@ Prefer simple, readable structure over clever or compact code.
 
 ### Recommended folder structure (a guide, not fixed)
 
-Follow this general layout. File and folder names can be changed, added or removed when the work shows a better fit (for example, if tests show a step is not needed). Keep the main ideas: one package, core separate from web, and tests, evaluation, prompts, docs and data in their own folders.
+Follow this general layout. File and folder names can be changed, added or removed when the work shows a better fit. Keep the main ideas: one package, core separate from web, the model's training in `training/`, and tests, docs and data in their own folders.
 
 ```
 Implementation Deliverable/
@@ -46,31 +47,42 @@ Implementation Deliverable/
 │   └── pid_scope/                 ← the application package
 │       ├── core/                  ← the AI pipeline (owner understands this)
 │       │   ├── pipeline.py        ← main function: calls the steps in order
-│       │   ├── prepare_image.py   ← load image/PDF, PDF pages → images, rotation, tiling
-│       │   ├── read_drawing.py    ← model finds items, boxes, tags
-│       │   ├── merge_items.py     ← merge duplicates from overlapping tiles
-│       │   ├── connections.py     ← local line facts per item
-│       │   ├── criteria_rules.py  ← rules S01–S27 → Include/Exclude/Review
-│       │   ├── escalate.py        ← uncertain items → stronger model or Review
-│       │   ├── marking_export.py  ← marks K01–K06, annotated drawing, CSV
-│       │   ├── model_adapter.py   ← one way to call any LLM provider
+│       │   ├── prepare_image.py   ← load image/PDF, PDF pages → images, rescale, tile positions
+│       │   ├── detect_tags.py     ← YOLO finds the KKS tag frames, merges tile results
+│       │   ├── read_tags.py       ← OCR reads the KKS code in each frame
+│       │   ├── marking_export.py  ← marks around tag frames, annotated PDF, CSV
 │       │   └── models.py          ← data shapes (Item, Box, Result)
 │       ├── web/                   ← the website; may use core, never the reverse
 │       └── config.py              ← settings from .env / config file
+├── training/                      ← how the YOLO model was made (pid_kks package, labels, runs)
 ├── tests/                         ← automated tests, mirroring the package (core/, web/)
-├── evaluation/                    ← model-ladder and accuracy experiments, with results
-├── prompts/                       ← prompt texts kept as files
 ├── docs/                          ← core guide, architecture diagram, report material
-├── data/                          ← local drawings and labels (ignored by git)
+├── config/                        ← settings.toml
+├── data/                          ← local website data (ignored by git)
 ├── .env.example                   ← setting names without real keys
 ├── pyproject.toml                 ← dependencies and versions
 └── README.md                      ← install, configure, run, test
 ```
 
-- `tests/` checks that code works (pass/fail). `evaluation/` measures how good the models are (accuracy, time, cost). Keep them apart.
+- `tests/` checks that code works (pass/fail). How good the model is (precision, recall, mAP) is measured in `training/` (`drawings --split test --final`, run once). Keep them apart.
+- The company drawings (`P&ID to Photos/`, `training/images/`) and the model file (`training/runs/`) are confidential or large and never go into git.
 - The app accepts images (PNG, JPG) and PDFs. Each PDF page becomes one image (one drawing). Keep the image-to-page scale and rotation, so export marks land correctly on the original PDF.
 
-### 2. Website part (the owner does not need to understand it in depth)
+### 2. Training part (`training/`, the YOLO model)
+
+How the model was made: data checks, labels, tiling, split, training, threshold, test. The owner learned and decided every step. When working in `training/`:
+
+- **The main goal is that Faisal learns and understands every step. A working model is the second goal.**
+- **Never build everything at once.** Work one small step at a time; each step does one clear thing. After each step, stop and wait for Faisal.
+- **Explain concepts, not syntax.** Say what the step does and why, with examples from our drawings, our two classes and our tags. Explain a new ML term (overfitting, IoU, mAP, augmentation, data leakage…) briefly the first time.
+- **The routine for every step:** (1) what and why; (2) assumptions, numbered; (3) how each assumption is checked (a count, a plot, a sample image, a metric); (4) Faisal's input on any real choice, with options and a recommendation; (5) run only the small piece of code needed; (6) check each assumption: held or not, and what that means; (7) recap in one or two lines and pause.
+- **Stages:** understand the data → prepare (class remap 4→0 Control Valve, 15→1 Instrument DCS; tiling) → split by drawing (related pages stay in the same split) → train → validate (tune on validation only) → test once at the end → evaluate (per class, per tier, real mistakes on the drawings).
+- **Rules:** ask when something is unclear; stop and discuss surprising results; code lives in the `pid_kks/` package (settings in `config.py`, one module per concern, one command per step in `__main__.py`, run from `training/` with `uv run python -m pid_kks <command>`); run `uv run ruff format training/pid_kks && uv run ruff check training/pid_kks` before committing; commit after each finished stage or before a risky change; **never touch the test set before the final test step** (it was used once on 18 Nov 2026; never tune on it).
+- **History:** training steps go into the main `history.md`, in the YOLO entry format used there (heading `### YYYY-MM-DD | YOLO — Stage N: <step>`, then what we did, why, assumptions → result, decisions by Faisal, results / files, what we learned, next step). Append only.
+- Original data (`images/`, `labels/`, `annotations_full.json`) is never modified; box classes come from `annotations_v2.json`. Status, environment and cloud GPU notes: `training/README.md`.
+- If the core's image preparation must change, change the training code the same way and keep `tests/core/test_same_as_training.py` passing; otherwise the model no longer sees drawings as it was trained.
+
+### 3. Website part (the owner does not need to understand it in depth)
 Pages, upload and review screens, server routes, job handling and storage. It calls the core and shows its results. It must still be clean, organized, tested and meet the rubric's quality standards, because all code is graded and can be asked about in the defense.
 
 ## Project History Rules
