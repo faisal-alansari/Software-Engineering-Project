@@ -1,0 +1,50 @@
+[project]
+name = "pid-scope"
+version = "0.1.0"
+description = "AI-assisted P&ID equipment scope identification and annotation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.162.5",
+    "httpx>=0.27",
+    "itsdangerous>=2.2.0",
+    "jinja2>=3.1.6",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.31.1",
+    "pillow>=11.0",
+    "psycopg[binary]>=3.3.9",
+    "pymupdf>=1.25",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.33",
+    "rapidocr>=3.10.0",
+    "sqlalchemy>=2.1.8",
+    "ultralytics>=8.4.215",
+    "uvicorn>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.17.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pid_scope"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI declares request inputs as default values; that is its normal style.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.File", "fastapi.Form"]

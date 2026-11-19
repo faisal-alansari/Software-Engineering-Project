@@ -1,0 +1,149 @@
+{
+  "categories": [
+    {
+      "id": 0,
+      "name": "Ball Valve"
+    },
+    {
+      "id": 1,
+      "name": "Butterfly Valve"
+    },
+    {
+      "id": 2,
+      "name": "Check Valve"
+    },
+    {
+      "id": 3,
+      "name": "Compressor"
+    },
+    {
+      "id": 4,
+      "name": "Control Valve"
+    },
+    {
+      "id": 5,
+      "name": "Cooler"
+    },
+    {
+      "id": 6,
+      "name": "Duplex Filter"
+    },
+    {
+      "id": 7,
+      "name": "Fan"
+    },
+    {
+      "id": 8,
+      "name": "Filter"
+    },
+    {
+      "id": 9,
+      "name": "Flexible Hose"
+    },
+    {
+      "id": 10,
+      "name": "Flow Meter"
+    },
+    {
+      "id": 11,
+      "name": "Gate Valve"
+    },
+    {
+      "id": 12,
+      "name": "Globe Valve"
+    },
+    {
+      "id": 13,
+      "name": "Heat Exchanger"
+    },
+    {
+      "id": 14,
+      "name": "Heater"
+    },
+    {
+      "id": 15,
+      "name": "Instrument DCS"
+    },
+    {
+      "id": 16,
+      "name": "Instrument Field"
+    },
+    {
+      "id": 17,
+      "name": "Interlock Logic"
+    },
+    {
+      "id": 18,
+      "name": "Motor"
+    },
+    {
+      "id": 19,
+      "name": "Needle Valve"
+    },
+    {
+      "id": 20,
+      "name": "Off-Page Connector"
+    },
+    {
+      "id": 21,
+      "name": "Orifice Plate"
+    },
+    {
+      "id": 22,
+      "name": "Plug Valve"
+    },
+    {
+      "id": 23,
+      "name": "Pressure Regulating Valve"
+    },
+    {
+      "id": 24,
+      "name": "Pressure Safety Valve"
+    },
+    {
+      "id": 25,
+      "name": "Pump"
+    },
+    {
+      "id": 26,
+      "name": "Reducer"
+    },
+    {
+      "id": 27,
+      "name": "Sight Glass"
+    },
+    {
+      "id": 28,
+      "name": "Silencer"
+    },
+    {
+      "id": 29,
+      "name": "Solenoid Valve"
+    },
+    {
+      "id": 30,
+      "name": "Spectacle Blind"
+    },
+    {
+      "id": 31,
+      "name": "Strainer"
+    },
+    {
+      "id": 32,
+      "name": "Tank"
+    },
+    {
+      "id": 33,
+      "name": "Three-Way Valve"
+    },
+    {
+      "id": 34,
+      "name": "Vessel"
+    }
+  ],
+  "info": {
+    "year": 2026,
+    "version": "1.0",
+    "contributor": "Label Studio"
+  }
+}

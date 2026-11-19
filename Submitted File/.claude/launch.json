@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "website",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "uvicorn",
+        "pid_scope.web.app:create_app",
+        "--factory",
+        "--port",
+        "8000"
+      ],
+      "port": 8000
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+drawing 14: 9 tags, 9 read
+drawing 30: 66 tags, 63 read
+drawing 31: 16 tags, 16 read
+drawing 33: 33 tags, 33 read
+drawing 34: 44 tags, 44 read
+drawing 35: 123 tags, 122 read
+drawing 36: 93 tags, 92 read
+drawing 47: 20 tags, 20 read
+
+399 of 404 tags read as a full KKS code (98.8%); 4.6 s per drawing (detection + reading)
+code and class disagree on 4 tags (check each by eye):
+  drawing 31: read 'MBX90 AR001', detector says Control Valve
+  drawing 33: read 'MBA51 AP002', detector says Control Valve
+  drawing 33: read 'MBA51 AP001', detector says Control Valve
+  drawing 34: read 'MBA51 AR305', detector says Control Valve

@@ -1,0 +1,8 @@
+uv run pytest -s tests/performance   (2026-11-19 19:03, Apple M4 Max)
+198 actions by 6 users: median 0.010 s, p95 0.642 s, slowest 1.757 s
+  open            n= 66  median 0.009 s  max 0.639 s
+  change          n=120  median 0.009 s  max 1.757 s
+  image           n=  6  median 0.022 s  max 0.034 s
+  approve+export  n=  6  median 0.963 s  max 1.355 s
+whole core on a 9934x7016 page: 0 tags, 0.67 s
+2 passed, 6 warnings in 10.45s

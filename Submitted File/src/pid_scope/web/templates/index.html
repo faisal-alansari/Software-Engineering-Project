@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Upload a drawing</h1>
+  <p class="muted">PDF, PNG or JPG, up to {{ max_upload_mb }} MB. Each PDF page (at most {{ max_pages }}) becomes one drawing.
+    One upload at a time.</p>
+  {% if error %}<p class="alert" id="upload-error">{{ error }}</p>{% endif %}
+  <form method="post" action="/upload" enctype="multipart/form-data" class="row">
+    <input type="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required>
+    <button type="submit" class="primary">Upload and process</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>My drawings</h2>
+  <table class="list" id="drawing-list">
+    <thead><tr><th>File</th><th>Page</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for d in drawings %}
+      <tr data-id="{{ d.id }}" data-state="{{ d.state }}">
+        <td>{{ d.upload.file_name }}</td>
+        <td>{{ d.page_no }}</td>
+        <td><span class="state state-{{ d.state }}">{{ state_label(d.state) }}</span>
+          {% if d.error %}<div class="error-text">{{ d.error }}</div>{% endif %}</td>
+        <td class="actions">
+          {% if d.state in ("in_review", "approved") %}<a class="button" href="/drawings/{{ d.id }}">Open</a>{% endif %}
+          {% if d.state == "failed" %}<button class="retry" data-id="{{ d.id }}">Retry</button>{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">No drawings yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>My data</h2>
+  <p class="muted">Your drawings and results are deleted automatically after {{ retention_days }} days without activity.</p>
+  <form method="post" action="/delete-my-data" onsubmit="return confirm('Delete all your drawings, results and exports now?');">
+    <button type="submit" class="danger">Delete my data</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/list.js"></script>{% endblock %}
