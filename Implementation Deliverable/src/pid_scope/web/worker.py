@@ -3,8 +3,8 @@
 One worker thread inside the web app takes drawings from a queue, one at a
 time, and runs the core on them. Web requests never wait for the model.
 
-Why a thread and not a separate job service: the AI runs at OpenRouter, so
-processing is mostly waiting, and one app instance serves 6-10 users. A
+Why a thread and not a separate job service: the detector takes about a
+second per drawing on the Mac GPU, so one thread serves 6-10 users. A
 crash or restart is handled at start-up (drawings.recover_after_restart).
 When the queue is idle, the worker deletes old sessions (FR-23).
 """
@@ -19,14 +19,15 @@ from pathlib import Path
 from PIL import Image
 from sqlalchemy.orm import sessionmaker
 
-from pid_scope.config import CONFIG_DIR, PROJECT_DIR, WebSettings, path_setting
+from pid_scope.config import CONFIG_DIR, WebSettings
 from pid_scope.core.models import ReadResult
+from pid_scope.core.pipeline import INITIAL_STATUS
 from pid_scope.web.db import FAILED, IN_REVIEW, PROCESSING, QUEUED, Drawing, ItemRow
 from pid_scope.web.drawings import delete_old_sessions
 
 log = logging.getLogger(__name__)
 
-# Reads one page image and returns items with their criteria decisions (core pipeline).
+# Reads one page image and returns the tags found on it (core pipeline).
 Reader = Callable[[Image.Image], ReadResult]
 
 
@@ -84,7 +85,7 @@ class Worker:
         try:
             with Image.open(page_image) as image:
                 result = self.reader(image.convert("RGB"))
-            error = _failure_message(result)
+            error = ""
         except Exception as exception:  # noqa: BLE001 - any failure must end in a controlled state
             log.exception("drawing %s: processing failed", drawing_id)
             result, error = None, f"Processing failed: {exception}"
@@ -102,46 +103,24 @@ class Worker:
             log.info("drawing %s: %s", drawing_id, drawing.state)
 
 
-def _failure_message(result: ReadResult) -> str:
-    """A page with any failed tile call is failed, not shown half-read: missing
-    tiles would mean missing equipment that nobody notices."""
-    if result.failed_calls:
-        first_error = next(call.error for call in result.calls if call.error)
-        return (f"The AI model could not read {result.failed_calls} of {len(result.calls)} parts of the "
-                f"drawing ({first_error[:200]}). Please retry.")
-    return ""
-
-
 def _store_result(drawing: Drawing, result: ReadResult, versions: dict[str, str]) -> None:
     drawing.items.clear()
     for item in result.items:
-        decision = result.decisions[item.id]
         drawing.items.append(ItemRow(
-            number=item.id, item_class=item.item_class, kind=decision.kind,
+            number=item.id, item_class=item.item_class, confidence=item.confidence,
             tag_model=item.tag, tag=item.tag,
             xmin=item.box.xmin, ymin=item.box.ymin, xmax=item.box.xmax, ymax=item.box.ymax,
-            initial_status=decision.status, rule_ids=", ".join(decision.rule_ids), reason=decision.reason,
-            status=decision.status,
+            initial_status=INITIAL_STATUS, status=INITIAL_STATUS,
         ))
     drawing.versions = versions
     drawing.seconds = round(result.seconds, 1)
-    drawing.cost_usd = round(result.cost_usd, 4)
     drawing.error = ""
 
 
-def current_versions(model_id: str) -> dict[str, str]:
+def current_versions(weights: Path) -> dict[str, str]:
     """FR-25: short fingerprints of everything that shapes a result, so a result
-    can be traced to the exact model, prompt, rules and settings used."""
-    def fingerprint(*paths: Path) -> str:
-        digest = hashlib.sha256()
-        for path in paths:
-            digest.update(path.read_bytes())
-        return digest.hexdigest()[:12]
+    can be traced to the exact model file and settings used."""
+    def fingerprint(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()[:12] if path.is_file() else "missing"
 
-    core = PROJECT_DIR / "src" / "pid_scope" / "core"
-    return {
-        "model": model_id,
-        "prompt": fingerprint(path_setting("read_prompt")),
-        "rules": fingerprint(core / "criteria_rules.py", CONFIG_DIR / "tag_prefixes.csv"),
-        "settings": fingerprint(CONFIG_DIR / "settings.toml", CONFIG_DIR / "models.toml"),
-    }
+    return {"model": fingerprint(weights), "settings": fingerprint(CONFIG_DIR / "settings.toml")}

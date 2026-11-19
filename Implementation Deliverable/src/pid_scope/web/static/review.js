@@ -47,12 +47,10 @@ function render() {
   document.getElementById("state").className = `state state-${drawing.state}`;
   const c = drawing.counts;
   document.getElementById("counts").textContent =
-    `Include ${c.include} · Exclude ${c.exclude} · Review ${c.review} · Not equipment ${c.hidden}` +
-    ` · Corrections ${c.corrections} (Exclude→Include ${c.exclude_to_include})`;
+    `Include ${c.include} · Exclude ${c.exclude} · Not a tag ${c.hidden} · Excluded by user ${c.corrections}`;
   const v = drawing.versions || {};
   document.getElementById("versions").textContent =
-    `Model ${v.model || "-"} · prompt ${v.prompt || "-"} · rules ${v.rules || "-"} · settings ${v.settings || "-"}` +
-    ` · ${drawing.seconds}s · $${drawing.cost_usd}`;
+    `Model ${v.model || "-"} · settings ${v.settings || "-"} · ${drawing.seconds}s`;
 
   renderBoxes();
   renderList();
@@ -64,8 +62,6 @@ function render() {
   document.getElementById("outdated").textContent = drawing.export_outdated
     ? "The last export is outdated: export again."
     : "";
-  document.getElementById("approve").textContent =
-    c.review > 0 ? `Approve drawing (${c.review} Review left)` : "Approve drawing";
 }
 
 function visibleInList(item) {
@@ -120,9 +116,9 @@ function renderDetail(editable) {
   detail.hidden = !item;
   if (!item) return;
   document.getElementById("detail-title").textContent =
-    `#${item.number} ${item.item_class}${item.kind ? " · " + item.kind : ""} — ${item.status}`;
+    `#${item.number} ${item.item_class} — ${item.status}`;
   document.getElementById("detail-system").textContent =
-    `System: ${item.initial_status} (${item.rule_ids}) — ${item.reason}`;
+    `Found by the detector (confidence ${item.confidence.toFixed(2)})`;
   document.querySelectorAll(".status-button").forEach((button) => {
     button.disabled = !editable || item.hidden;
     button.classList.toggle("active", button.dataset.status === item.status);
@@ -131,9 +127,9 @@ function renderDetail(editable) {
   if (document.activeElement !== tagInput) tagInput.value = item.tag;
   tagInput.disabled = !editable;
   document.getElementById("tag-save").disabled = !editable;
-  document.getElementById("tag-model").textContent = `Tag read by the model: ${item.tag_model || "(none)"}`;
+  document.getElementById("tag-model").textContent = `Tag read by the system: ${item.tag_model || "(none; type it above)"}`;
   const hide = document.getElementById("hide-toggle");
-  hide.textContent = item.hidden ? "Undo “Not equipment”" : "Mark as “Not equipment”";
+  hide.textContent = item.hidden ? "Undo “Not a tag”" : "Mark as “Not a tag”";
   hide.disabled = !editable;
 }
 
@@ -155,7 +151,7 @@ async function select(itemId, scrollDrawing) {
 
 // ---------- zoom ----------
 // The sheet (image + SVG boxes) is resized by changing its width; the boxes
-// use the image's own pixel coordinates, so they stay on their equipment at
+// use the image's own pixel coordinates, so they stay on their tags at
 // every zoom. After each resize the scroll position is moved so that one
 // chosen point (the cursor, or the centre of the view) stays where it was.
 

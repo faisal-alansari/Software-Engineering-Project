@@ -1,8 +1,9 @@
 """Review, approval and export of one drawing (FR-07, FR-09, FR-12, FR-14 to FR-20, FR-24).
 
-The user changes statuses and tags, hides items that are not equipment,
-then approves. Approval is the gate before export: no Review item may be
-left, because the export must show only items a person has decided (K01).
+Every found tag starts as Include. The user excludes what is not wanted,
+types or corrects tags, hides boxes that are not tags, then approves.
+Approval is the gate before export: the user confirms they looked for
+tags the detector missed.
 """
 
 import logging
@@ -14,12 +15,12 @@ from sqlalchemy.orm import Session
 from pid_scope.core.marking_export import ExportError, ExportFiles, export_drawing
 from pid_scope.core.models import Box, FinalItem, Item, Settings
 from pid_scope.web import files
-from pid_scope.web.db import APPROVED, EXCLUDE, IN_REVIEW, INCLUDE, REVIEW, Change, Drawing, ItemRow, now
+from pid_scope.web.db import APPROVED, EXCLUDE, IN_REVIEW, INCLUDE, Change, Drawing, ItemRow, now
 from pid_scope.web.drawings import ActionError, NotFound, get_drawing
 
 log = logging.getLogger(__name__)
 
-# FR-09: the user decides Include or Exclude. Review is only ever a system suggestion.
+# FR-09: the user decides Include or Exclude.
 USER_STATUSES = (INCLUDE, EXCLUDE)
 MAX_TAG_LENGTH = 120
 
@@ -33,7 +34,7 @@ def get_item(db: Session, session_id: str, item_id: int) -> ItemRow:
 
 def update_item(db: Session, session_id: str, item_id: int, status: str | None = None,
                 tag: str | None = None, hidden: bool | None = None) -> ItemRow:
-    """Change an item's status, tag or "not equipment" flag. Every change is logged (FR-15)."""
+    """Change an item's status, tag or "not a tag" flag. Every change is logged (FR-15)."""
     item = get_item(db, session_id, item_id)
     if item.drawing.state != IN_REVIEW:
         raise ActionError("This drawing is not in review. Reopen it to make changes.")
@@ -64,7 +65,7 @@ def _set(db: Session, item: ItemRow, field: str, value) -> None:
 
 
 def visible_items(drawing: Drawing) -> list[ItemRow]:
-    """Items that count: "not equipment" items are left out of counts, approval and export."""
+    """Items that count: "not a tag" items are left out of counts, approval and export."""
     return [item for item in drawing.items if not item.hidden]
 
 
@@ -74,41 +75,31 @@ class Counts:
 
     include: int
     exclude: int
-    review: int
-    hidden: int
-    corrections: int  # final status differs from the system's first suggestion
-    exclude_to_include: int  # the costly error: a real scope item the system left out
-    review_rate: float  # share of items the system could not decide
+    hidden: int  # boxes marked "not a tag" (false detections)
+    corrections: int  # items the user excluded (every item starts as Include)
     correction_rate: float
 
 
 def counts(drawing: Drawing) -> Counts:
     items = visible_items(drawing)
     total = len(items) or 1
-    decided_by_system = [item for item in items if item.initial_status != REVIEW]
-    corrections = [item for item in decided_by_system if item.status != item.initial_status]
+    corrections = [item for item in items if item.status != item.initial_status]
     return Counts(
         include=sum(item.status == INCLUDE for item in items),
         exclude=sum(item.status == EXCLUDE for item in items),
-        review=sum(item.status == REVIEW for item in items),
         hidden=len(drawing.items) - len(items),
         corrections=len(corrections),
-        exclude_to_include=sum(item.initial_status == EXCLUDE and item.status == INCLUDE for item in items),
-        review_rate=round(sum(item.initial_status == REVIEW for item in items) / total, 3),
-        correction_rate=round(len(corrections) / (len(decided_by_system) or 1), 3),
+        correction_rate=round(len(corrections) / total, 3),
     )
 
 
 def approve(db: Session, session_id: str, drawing_id: int, missed_equipment_checked: bool) -> Drawing:
-    """FR-18 approval gate: every item decided, and the user confirms they looked for missed equipment."""
+    """FR-18 approval gate: the user confirms they looked for tags the detector missed."""
     drawing = get_drawing(db, session_id, drawing_id)
     if drawing.state != IN_REVIEW:
         raise ActionError("Only a drawing in review can be approved.")
-    left = sum(item.status == REVIEW for item in visible_items(drawing))
-    if left:
-        raise ActionError(f"{left} item(s) are still Review. Decide each one as Include or Exclude first.")
     if not missed_equipment_checked:
-        raise ActionError("Please confirm that you checked the drawing for equipment the system missed.", 422)
+        raise ActionError("Please confirm that you checked the drawing for tags the system missed.", 422)
     drawing.state = APPROVED
     db.commit()
     log.info("drawing %s approved", drawing.id)
@@ -127,20 +118,20 @@ def reopen(db: Session, session_id: str, drawing_id: int) -> Drawing:
 
 
 def export(db: Session, session_id: str, drawing_id: int, core_settings: Settings) -> ExportFiles:
-    """FR-20: annotated PDF and both CSV files, made by the core from the approved statuses."""
+    """FR-20: annotated PDF and the CSV file, made by the core from the approved statuses."""
     drawing = get_drawing(db, session_id, drawing_id)
     if drawing.state != APPROVED:
         raise ActionError("Approve the drawing before exporting it.")
     final_items = [
         FinalItem(item=Item(id=row.number, item_class=row.item_class,
                             box=Box(row.xmin, row.ymin, row.xmax, row.ymax), tag=row.tag),
-                  status=row.status, kind=row.kind)
+                  status=row.status)
         for row in visible_items(drawing)
     ]
     out_dir = files.export_dir(Path(drawing.page_image), drawing.page_no)
     try:
         result = export_drawing(Path(drawing.upload.stored_path), drawing.page_no, final_items, core_settings,
-                                out_dir, file_name=drawing.upload.file_name)
+                                out_dir, page_width_px=drawing.width, file_name=drawing.upload.file_name)
     except ExportError as error:
         raise ActionError(f"Export failed: {error}") from error
     drawing.exported_at, drawing.export_outdated = now(), False

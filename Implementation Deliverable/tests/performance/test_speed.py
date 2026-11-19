@@ -1,22 +1,22 @@
-"""Performance at real drawing size (NFR-01 to NFR-04). Free: no model calls.
+"""Performance at real drawing size (NFR-01 to NFR-04).
 
-- NFR-01/02/04: 6 users review and export full-size drawings (7168 x 4561 px,
-  120 items) on a real running server while another drawing is being
-  processed. 95% of actions must answer within 3 s, exports included.
-- NFR-03: the core's own work on a full-size page (resize, 28 tiles, reply
-  parsing, merging, rules) must leave most of the 3-minute budget to the
-  model. The model's own time is measured in the evaluation (about 15 s).
+- NFR-01/02/04: 6 users review and export full-size drawings (A1 at 300 DPI,
+  9934 x 7016 px, 120 tags) on a real running server while another drawing
+  is being processed. 95% of actions must answer within 3 s, exports included.
+- NFR-03: the whole core (rescale, tiles, the real YOLO model, merging) on a
+  full-size page must stay far below 3 minutes. Skipped if the model file
+  is missing.
 
 Run with `-s` to see the measured times.
 """
 
 import io
-import json
 import socket
 import statistics
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import httpx
 import pytest
@@ -24,17 +24,14 @@ import uvicorn
 from PIL import Image
 
 from pid_scope import config
-from pid_scope.core import model_adapter
-from pid_scope.core.criteria_rules import decide_all
-from pid_scope.core.models import Box, CallStats, Item, ReadResult
+from pid_scope.core.models import Box, Item, ReadResult
 from pid_scope.core.pipeline import process_page
 from pid_scope.web.app import create_app
 from tests.web.conftest import make_settings
 
-WIDTH, HEIGHT = 7168, 4561        # the synthetic drawings' size
+WIDTH, HEIGHT = 9934, 7016        # an A1 drawing at 300 DPI
 USERS = 6                         # NFR-01
 LIMIT_SECONDS = 3.0               # NFR-02
-TAGS = ["GH-1", "KL-2", "AV-3", "", "CV-4", "UV-5"]  # Include, Exclude, Include, Review, Include, Include
 
 
 def full_size_png() -> bytes:
@@ -47,7 +44,7 @@ def items_like_a_real_drawing(count=120) -> list[Item]:
     items = []
     for n in range(count):
         x, y = 200 + (n % 15) * 450, 200 + (n // 15) * 500
-        items.append(Item(n + 1, "valve", Box(x, y, x + 60, y + 60), TAGS[n % len(TAGS)]))
+        items.append(Item(n + 1, "Control Valve", Box(x, y, x + 120, y + 60), confidence=0.9))
     return items
 
 
@@ -67,15 +64,12 @@ def p95(values):
 
 
 def test_six_users_stay_fast_while_a_drawing_is_processed(tmp_path):
-    prefixes = config.load_tag_prefixes()
-    slow = threading.Event()
+    slow, measured = threading.Event(), threading.Event()
 
     def reader(page):
         if slow.is_set():
-            time.sleep(4)  # stands in for the model's wait on another user's drawing
-        items = items_like_a_real_drawing()
-        return ReadResult(items=items, calls=[CallStats(model="fake", seconds=0.1)], seconds=0.1,
-                          decisions=decide_all(items, prefixes))
+            measured.wait(60)  # stands in for the detector working on another user's drawing
+        return ReadResult(items=items_like_a_real_drawing(), seconds=0.1)
 
     app = create_app(make_settings(tmp_path, max_upload_mb=20), reader=reader)
     server, base = run_server(app)
@@ -109,11 +103,10 @@ def test_six_users_stay_fast_while_a_drawing_is_processed(tmp_path):
 
             items = timed("open", lambda: user.get(f"/api/drawings/{drawing_id}")).json()["items"]
             timed("image", lambda: user.get(f"/drawings/{drawing_id}/image"))
-            for item in items:
-                if item["status"] == "Review":
-                    timed("change", lambda: user.patch(f"/api/items/{item['id']}", json={"status": "Include"}))
             for item in items[:10]:
-                timed("change", lambda: user.patch(f"/api/items/{item['id']}", json={"tag": item["tag"] + "x"}))
+                url, tag = f"/api/items/{item['id']}", f"11MBA10 AA{item['number']:03}"
+                timed("change", lambda url=url: user.patch(url, json={"status": "Exclude"}))
+                timed("change", lambda url=url, tag=tag: user.patch(url, json={"tag": tag}))
                 timed("open", lambda: user.get(f"/api/drawings/{drawing_id}"))
 
             def approve_and_export():
@@ -126,6 +119,7 @@ def test_six_users_stay_fast_while_a_drawing_is_processed(tmp_path):
             results = list(pool.map(one_user_session, users, drawing_ids))
         assert busy_user.get("/api/drawings").json()[0]["state"] == "processing"  # it really overlapped
     finally:
+        measured.set()
         server.should_exit = True
 
     all_times = [t for result in results for times in result.values() for t in times]
@@ -138,21 +132,15 @@ def test_six_users_stay_fast_while_a_drawing_is_processed(tmp_path):
     assert max(t for result in results for t in result["approve+export"]) < LIMIT_SECONDS
 
 
-def test_core_work_on_a_full_size_page_leaves_time_for_the_model(monkeypatch):
-    # Every tile gets a reply with 5 symbols, as on a busy drawing.
-    reply = {"items": [{"id": n, "class": "valve", "box": [100 + 150 * n, 100, 180 + 150 * n, 180],
-                        "tag": f"GH-{n}"} for n in range(5)]}
-    body = {"choices": [{"message": {"content": json.dumps(reply)}}], "usage": {"cost": 0.0}}
-    monkeypatch.setattr(model_adapter.httpx, "post", lambda url, **kwargs: httpx.Response(200, json=body))
+SETTINGS = config.load_settings()
 
-    settings = config.load_settings()
-    spec = config.load_models()["gemini38_flash"]
+
+@pytest.mark.skipif(not Path(SETTINGS.weights).is_file(), reason="needs the model file (not in git)")
+def test_whole_core_on_a_full_size_page_is_far_below_three_minutes():
     page = Image.new("RGB", (WIDTH, HEIGHT), "white")
+    process_page(Image.new("RGB", (1200, 1200), "white"), SETTINGS)  # load the model once, as the website does
     started = time.perf_counter()
-    result = process_page(page, spec, settings, config.load_prompt(), "test-key", config.load_tag_prefixes())
+    result = process_page(page, SETTINGS)
     seconds = time.perf_counter() - started
-
-    print(f"\ncore work on a {WIDTH}x{HEIGHT} page: {len(result.calls)} tiles, "
-          f"{len(result.items)} items, {seconds:.2f} s (model time excluded)")
-    assert len(result.calls) == 28 and not result.failed_calls
-    assert seconds < 30  # NFR-03 allows 180 s per page in total; the model needs about 15 s
+    print(f"\nwhole core on a {WIDTH}x{HEIGHT} page: {len(result.items)} tags, {seconds:.2f} s")
+    assert seconds < 30  # NFR-03 allows 180 s per page

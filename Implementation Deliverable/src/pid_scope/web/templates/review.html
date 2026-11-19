@@ -16,8 +16,7 @@
       <button id="zoom-out" title="Zoom out">−</button>
       <button id="zoom-fit" title="Fit width">Fit</button>
       <button id="zoom-in" title="Zoom in">+</button>
-      <span class="legend"><i class="sw Include"></i>Include <i class="sw Exclude"></i>Exclude
-        <i class="sw Review"></i>Review</span>
+      <span class="legend"><i class="sw Include"></i>Include <i class="sw Exclude"></i>Exclude</span>
     </div>
     <div class="canvas" id="canvas">
       <div class="sheet" id="sheet">
@@ -30,10 +29,9 @@
   <aside class="side">
     <div class="filters">
       <label><input type="radio" name="filter" value="all" checked> All</label>
-      <label><input type="radio" name="filter" value="Review"> Review</label>
       <label><input type="radio" name="filter" value="Include"> Include</label>
       <label><input type="radio" name="filter" value="Exclude"> Exclude</label>
-      <label><input type="radio" name="filter" value="hidden"> Not equipment</label>
+      <label><input type="radio" name="filter" value="hidden"> Not a tag</label>
     </div>
     <div class="items" id="items"></div>
 
@@ -53,7 +51,7 @@
     </div>
 
     <div class="approve" id="approve-box">
-      <label><input type="checkbox" id="missed-checked"> I checked the drawing for equipment the system missed.</label>
+      <label><input type="checkbox" id="missed-checked"> I checked the drawing for tags the system missed.</label>
       <button id="approve" class="primary">Approve drawing</button>
     </div>
     <div class="approve" id="approved-box" hidden>

@@ -3,7 +3,7 @@
 {% block content %}
 <section class="card narrow">
   <h1>Access code</h1>
-  <p class="muted">This site uses a paid AI model, so it is protected by a shared access code.</p>
+  <p class="muted">The drawings are confidential, so this site is protected by a shared access code.</p>
   {% if error %}<p class="alert">{{ error }}</p>{% endif %}
   <form method="post" action="/login">
     <input type="password" name="code" placeholder="Access code" autofocus required>

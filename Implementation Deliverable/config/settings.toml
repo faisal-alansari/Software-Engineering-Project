@@ -1,40 +1,46 @@
-# Settings for reading a drawing. Change values here, not in the code.
+# Settings of the system. Change values here, not in the code.
 
 [image]
-# The page is resized by this factor before tiling (1.0 = original size).
-# Smaller is cheaper and faster, but small symbols and tags get harder to see.
-# Selected 2026-11-11 with Gemini 3.8 Flash (94% of symbols found on 5 test drawings).
-scale = 0.75
-# Tile edge length in pixels (after resizing). Each tile is one model call.
-tile_size = 1024
-# Overlap between neighbouring tiles, so a symbol on a tile edge is seen whole in at least one tile.
-tile_overlap = 160
-# Resolution used when a PDF page is turned into an image.
-pdf_dpi = 200
+# Resolution used when a PDF page is turned into an image. The training drawings were
+# made from the same PDFs at 300-400 DPI; the detector shrinks every page to the same
+# size anyway, so 300 DPI loses nothing.
+pdf_dpi = 300
+# A few PDFs have huge page sizes. The long side of a page image is capped at this many
+# pixels (the largest training drawing is about 19,000 px wide).
+max_page_px = 20000
 
-[reading]
-# How many tiles are sent to the model at the same time.
-max_parallel_calls = 10
-# Give up on one model call after this many seconds.
-request_timeout_seconds = 240
-# Upper limit on the length of one model reply. A normal tile reply is 2,000-5,000 tokens;
-# the limit stops a model that gets stuck repeating itself from wasting time and money.
-max_output_tokens = 10000
-# Two boxes of the same class from different tiles are treated as the same symbol above this overlap.
-merge_iou = 0.5
+[detector]
+# The fine-tuned YOLO11s model (training/, run "fixed"). Relative to the project folder.
+weights = "training/runs/fixed/weights/best.pt"
+# Boxes below this confidence are dropped. 0.25 was chosen on the validation drawings
+# (no real tag below 0.85, no false alarm above 0.36): a missed tag is worse than an
+# extra box the user can exclude.
+confidence = 0.25
+# The page is shrunk so its short side is this many pixels (A3 at 300 DPI), never enlarged.
+target_short_side = 3508
+# Tile edge and overlap in pixels of the shrunk page. The overlap is larger than the
+# largest tag (207 px), so every tag is whole in at least one tile.
+tile_size = 1024
+tile_overlap = 256
+# Two boxes are one tag when more than this share of the smaller box lies inside the other.
+merge_overlap = 0.5
+# A box this close (pixels) to an inner tile edge is treated as a cut copy of a tag.
+edge_px = 3
+# Tiles given to the model at once.
+batch_size = 16
 
 [export]
-# Marks on the exported drawing (criteria K01-K06). One colour for all marks (K02);
-# the colour has no meaning (K05). RGB, each value from 0 to 1.
-mark_colour = [0.85, 0.0, 0.0]
+# Mark colour per class (RGB, each value from 0 to 1): the colours of the GT annotations.
+class_colours = { "Control Valve" = [0.0, 0.35, 0.9], "Instrument DCS" = [0.9, 0.2, 0.6] }
+# Colour for any other class.
+default_colour = [0.85, 0.0, 0.0]
 # Line width of a mark, in PDF points (1 point = 1/72 inch).
 mark_width_pt = 2.0
-# Space between the symbol and its mark, in pixels of the page image the model read,
-# so the mark goes around the symbol without touching it.
+# Space between the tag frame and its mark, in pixels of the page image.
 mark_padding_px = 8
 
 [web]
-# Website limits. Secrets and deployment values (database address, access code,
+# Website limits. Secrets and local values (database address, access code,
 # data folder) are environment variables, see .env.example.
 max_upload_mb = 20
 # A PDF with more pages is rejected; each page becomes one drawing (FR-02).
@@ -43,10 +49,3 @@ max_pages = 10
 retention_days = 7
 # How often the background worker looks for old sessions to delete, in seconds.
 cleanup_interval_seconds = 3600
-# The model used by the website (a name from config/models.toml).
-model = "gemini38_flash"
-
-[paths]
-# Relative to the "Implementation Deliverable" folder.
-public_pid_dir = "Public P&ID"
-read_prompt = "prompts/read_drawing.md"

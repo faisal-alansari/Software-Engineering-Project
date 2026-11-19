@@ -1,6 +1,6 @@
 """Database tables of the website (SQLAlchemy).
 
-PostgreSQL (Supabase) in the cloud; SQLite for local runs and the tests.
+PostgreSQL on the owner's machine for the demo; SQLite for quick local runs and the tests.
 Every row belongs to one browser session, and every query in store.py
 filters by that session, so users never see each other's data (NFR-05).
 """
@@ -13,7 +13,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship,
 
 # Drawing states (A.3, simplified): no stages, so "processing" ends in "in_review" or "failed".
 QUEUED, PROCESSING, IN_REVIEW, APPROVED, FAILED = "queued", "processing", "in_review", "approved", "failed"
-INCLUDE, EXCLUDE, REVIEW = "Include", "Exclude", "Review"
+INCLUDE, EXCLUDE = "Include", "Exclude"
 
 
 def now() -> datetime:
@@ -68,7 +68,6 @@ class Drawing(Base):
     # FR-25: what produced the result, so every result can be traced.
     versions: Mapped[dict] = mapped_column(JSON, default=dict)
     seconds: Mapped[float] = mapped_column(Float, default=0.0)
-    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
     exported_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     export_outdated: Mapped[bool] = mapped_column(Boolean, default=False)  # FR-19
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
@@ -80,7 +79,7 @@ class Drawing(Base):
 
 
 class ItemRow(Base):
-    """One symbol on a drawing: what the system suggested and what the user decided."""
+    """One tag frame on a drawing: what the system found and what the user decided."""
 
     __tablename__ = "item"
 
@@ -88,21 +87,19 @@ class ItemRow(Base):
     drawing_id: Mapped[int] = mapped_column(ForeignKey("drawing.id", ondelete="CASCADE"), index=True)
     number: Mapped[int] = mapped_column(Integer)  # item id from the core, shown as "#12"
     item_class: Mapped[str] = mapped_column(String(40))
-    kind: Mapped[str] = mapped_column(String(40), default="")
-    tag_model: Mapped[str] = mapped_column(String(120), default="")  # tag as read by the model (kept, FR-14)
+    confidence: Mapped[float] = mapped_column(Float, default=0.0)  # the detector's confidence
+    tag_model: Mapped[str] = mapped_column(String(120), default="")  # tag as read by the system (kept, FR-14)
     tag: Mapped[str] = mapped_column(String(120), default="")  # current tag, may be edited by the user
     # The box. Stored as box_xmin etc.: PostgreSQL reserves "xmin" and "xmax" for its own columns.
     xmin: Mapped[float] = mapped_column("box_xmin", Float)
     ymin: Mapped[float] = mapped_column("box_ymin", Float)
     xmax: Mapped[float] = mapped_column("box_xmax", Float)
     ymax: Mapped[float] = mapped_column("box_ymax", Float)
-    # FR-07: the system's first suggestion is kept even after the user changes the status (FR-09).
+    # The first status (always Include) is kept even after the user changes it (FR-09).
     initial_status: Mapped[str] = mapped_column(String(10))
-    rule_ids: Mapped[str] = mapped_column(String(60), default="")
-    reason: Mapped[str] = mapped_column(Text, default="")
     status: Mapped[str] = mapped_column(String(10))
     changed_by_user: Mapped[bool] = mapped_column(Boolean, default=False)
-    hidden: Mapped[bool] = mapped_column(Boolean, default=False)  # FR-12 "Not equipment"
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False)  # FR-12 "Not a tag" (a false detection)
 
     drawing: Mapped[Drawing] = relationship(back_populates="items")
     changes: Mapped[list["Change"]] = relationship(back_populates="item", cascade="all, delete-orphan",
@@ -135,5 +132,5 @@ def _make_engine(database_url: str) -> Engine:
     if database_url.startswith("sqlite"):
         # The web requests and the worker thread share the SQLite file.
         return create_engine(database_url, connect_args={"check_same_thread": False})
-    # pool_pre_ping: drop connections the cloud database closed while idle.
+    # pool_pre_ping: drop connections the database closed while idle.
     return create_engine(database_url, pool_pre_ping=True, pool_size=5)

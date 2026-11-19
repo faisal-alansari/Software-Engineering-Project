@@ -1,1 +1,1 @@
-"""AI-assisted P&ID equipment scope identification and annotation."""
+"""AI-assisted KKS tag detection and review for GT P&ID drawings."""

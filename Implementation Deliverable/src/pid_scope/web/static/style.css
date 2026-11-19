@@ -7,7 +7,6 @@
   --primary: #1f5fbf;
   --include: #16a34a;
   --exclude: #8b95a5;
-  --review: #f59e0b;
   --danger: #c0352b;
 }
 
@@ -64,7 +63,6 @@ td.actions { text-align: right; white-space: nowrap; }
 .box { fill: transparent; cursor: pointer; }
 .box.Include { stroke: var(--include); }
 .box.Exclude { stroke: var(--exclude); }
-.box.Review { stroke: var(--review); fill: rgba(245, 158, 11, .12); }
 .box.selected { stroke: var(--primary); fill: rgba(31, 95, 191, .15); }
 
 .side { display: flex; flex-direction: column; gap: .6rem; padding: .6rem; overflow: auto; background: #fff; border-left: 1px solid var(--line); }
@@ -76,7 +74,6 @@ td.actions { text-align: right; white-space: nowrap; }
 .sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; vertical-align: middle; margin: 0 .2rem; }
 .sw.Include { background: var(--include); }
 .sw.Exclude { background: var(--exclude); }
-.sw.Review { background: var(--review); }
 .detail, .approve { border: 1px solid var(--line); border-radius: 6px; padding: .6rem; display: flex; flex-direction: column; gap: .5rem; }
 .detail[hidden], .approve[hidden], .downloads[hidden] { display: none; }
 .status-button.active { background: var(--text); color: #fff; }

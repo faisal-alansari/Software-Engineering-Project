@@ -30,18 +30,12 @@ OPEN_PATHS = ("/login", "/health", "/static/")
 log = logging.getLogger(__name__)
 
 
-def core_reader(settings: WebSettings, core_settings: Settings) -> tuple[Reader, str]:
-    """The core pipeline as one function: page image in, items with decisions out."""
-    spec = config.load_models()[settings.model]
-    prompt = config.load_prompt()
-    prefixes = config.load_tag_prefixes()
-
+def core_reader(core_settings: Settings) -> Reader:
+    """The core pipeline as one function: page image in, tags found out."""
     def read(page):
-        # The key is read per drawing, so a missing key fails one drawing with a
-        # clear message instead of stopping the whole website.
-        return process_page(page, spec, core_settings, prompt, config.get_api_key(), prefixes)
+        return process_page(page, core_settings)
 
-    return read, spec.openrouter_id
+    return read
 
 
 def create_app(settings: WebSettings | None = None, reader: Reader | None = None,
@@ -50,13 +44,12 @@ def create_app(settings: WebSettings | None = None, reader: Reader | None = None
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     settings = settings or config.load_web_settings()
     core_settings = config.load_settings()
-    model_id = settings.model
     if reader is None:
-        reader, model_id = core_reader(settings, core_settings)
+        reader = core_reader(core_settings)
 
     settings.data_dir.mkdir(parents=True, exist_ok=True)
     session_factory = make_session_factory(settings.database_url)
-    worker = worker_class(session_factory, reader, settings, current_versions(model_id))
+    worker = worker_class(session_factory, reader, settings, current_versions(Path(core_settings.weights)))
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -77,7 +70,7 @@ def create_app(settings: WebSettings | None = None, reader: Reader | None = None
 
     @app.middleware("http")
     async def require_access_code(request: Request, call_next):
-        """Only people who know the access code can use the site (protects the model credit)."""
+        """Only people who know the access code can use the site (the drawings are confidential)."""
         if settings.access_code and not request.session.get("authorized") \
                 and not request.url.path.startswith(OPEN_PATHS):
             if request.url.path.startswith("/api/"):

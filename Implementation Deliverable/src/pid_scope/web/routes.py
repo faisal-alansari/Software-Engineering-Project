@@ -65,16 +65,15 @@ def drawing_summary(drawing: Drawing) -> dict:
 
 
 def item_out(item: ItemRow) -> dict:
-    return {"id": item.id, "number": item.number, "item_class": item.item_class, "kind": item.kind,
+    return {"id": item.id, "number": item.number, "item_class": item.item_class, "confidence": item.confidence,
             "tag": item.tag, "tag_model": item.tag_model,
-            "box": [item.xmin, item.ymin, item.xmax, item.ymax],
-            "initial_status": item.initial_status, "rule_ids": item.rule_ids, "reason": item.reason,
+            "box": [item.xmin, item.ymin, item.xmax, item.ymax], "initial_status": item.initial_status,
             "status": item.status, "changed_by_user": item.changed_by_user, "hidden": item.hidden}
 
 
 def drawing_detail(drawing: Drawing) -> dict:
     return {**drawing_summary(drawing), "width": drawing.width, "height": drawing.height,
-            "versions": drawing.versions, "seconds": drawing.seconds, "cost_usd": drawing.cost_usd,
+            "versions": drawing.versions, "seconds": drawing.seconds,
             "exported": drawing.exported_at is not None, "export_outdated": drawing.export_outdated,
             "counts": vars(review.counts(drawing)), "items": [item_out(item) for item in drawing.items]}
 
@@ -98,7 +97,7 @@ def login(request: Request, code: str = Form("")):
 
 @router.get("/health")
 def health(db: Session = Depends(get_db)):
-    """For the hosting platform: the app runs and the database answers."""
+    """For a quick check: the app runs and the database answers."""
     db.execute(text("SELECT 1"))
     return {"status": "ok"}
 
@@ -127,7 +126,7 @@ async def upload(request: Request, file: UploadFile = File(...), sid: str = Depe
     content = await file.read(settings.max_upload_mb * 1024 * 1024 + 1)
     try:
         created = drawings.create_upload(db, sid, file.filename or "upload", content, settings,
-                                         request.app.state.core_settings.pdf_dpi)
+                                         request.app.state.core_settings)
     except (ActionError, UploadError) as error:
         message = error.message if isinstance(error, ActionError) else str(error)
         status = error.status_code if isinstance(error, ActionError) else 422

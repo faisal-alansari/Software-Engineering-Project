@@ -1,7 +1,7 @@
 """Where the website keeps files: one folder per session under DATA_DIR.
 
     DATA_DIR/sessions/<session id>/upload_<n>/original.pdf     the uploaded file
-    DATA_DIR/sessions/<session id>/upload_<n>/page_<p>.png     page image the model reads
+    DATA_DIR/sessions/<session id>/upload_<n>/page_<p>.png     page image the detector reads
     DATA_DIR/sessions/<session id>/upload_<n>/export_page_<p>/ annotated PDF + CSV files
 
 Files are saved under our own names, never the user's file name, so a
@@ -42,7 +42,8 @@ def check_upload(file_name: str, content: bytes, max_upload_mb: int) -> str:
     return suffix
 
 
-def save_upload(folder: Path, suffix: str, content: bytes, pdf_dpi: int, max_pages: int) -> tuple[Path, list[Path]]:
+def save_upload(folder: Path, suffix: str, content: bytes, pdf_dpi: int, max_page_px: int,
+                max_pages: int) -> tuple[Path, list[Path]]:
     """Save the file and one PNG per page. Rejects files that cannot be read.
 
     The pages are made now, not by the worker, so a broken file is rejected
@@ -52,7 +53,7 @@ def save_upload(folder: Path, suffix: str, content: bytes, pdf_dpi: int, max_pag
     original = folder / f"original{suffix}"
     original.write_bytes(content)
     try:
-        pages = load_pages(original, pdf_dpi)
+        pages = load_pages(original, pdf_dpi, max_page_px)
     except UnsupportedFileError as error:
         raise UploadError("The file could not be read. Is it a valid PDF or image?") from error
     except Image.DecompressionBombError as error:

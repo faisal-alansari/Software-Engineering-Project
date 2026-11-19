@@ -1,21 +1,17 @@
-"""Last step: the export files of an approved drawing (criteria Section 6, FR-20).
+"""Last step: the export files of an approved drawing (FR-20).
 
 Two files per drawing page:
   - an annotated PDF: a copy of the original page with one mark around the
-    symbol of every Include item (K01, K02, K04; on the synthetic drawings
-    the mark goes around the symbol, not the tag block);
+    tag frame of every Include item, coloured by class (blue = valve tag,
+    pink = instrument tag), the colours of the department's GT annotations;
   - one CSV of all items (file, page, type, tag, final status). The user
     filters Include / Exclude in a spreadsheet, so there is no second CSV.
 
-Positions: the model read a page image rendered at `pdf_dpi`. Its pixel
-boxes are turned into PDF points (1/72 inch) so the marks land on the same
-place of the original page, also when the PDF page is stored rotated. An
-uploaded PNG/JPG becomes a one-page PDF of the same size, so both kinds of
-upload are handled the same way.
-
-Export happens only after approval: the user has resolved every Review
-item, so a Review status here is an error (K01: Review never appears in an
-export).
+Positions: boxes are in pixels of the page image. They are turned into PDF
+points (1/72 inch) by comparing the image size with the page size, so the
+marks land on the same place of the original page, also when the PDF page
+is stored rotated. An uploaded PNG/JPG becomes a one-page PDF of the same
+size, so both kinds of upload are handled the same way.
 """
 
 import csv
@@ -33,7 +29,7 @@ CSV_COLUMNS = ["file_name", "page_no", "type", "tag", "status"]
 
 
 class ExportError(ValueError):
-    """The drawing cannot be exported yet (for example, Review items remain)."""
+    """The drawing cannot be exported (for example, an item without a final status)."""
 
 
 @dataclass
@@ -43,27 +39,28 @@ class ExportFiles:
 
 
 def export_drawing(source: Path, page_no: int, items: list[FinalItem], settings: Settings,
-                   out_dir: Path, file_name: str | None = None) -> ExportFiles:
+                   out_dir: Path, page_width_px: int, file_name: str | None = None) -> ExportFiles:
     """Write the annotated PDF and the CSV file for one page of an uploaded file.
 
+    page_width_px: width of the page image the boxes refer to.
     file_name: the name the user knows the file by, for the CSV. The caller
     may store the upload under another name; by default the source's own
     name is used.
     """
     unresolved = [entry.item.id for entry in items if entry.status not in (INCLUDE, EXCLUDE)]
     if unresolved:
-        raise ExportError(f"items not resolved to Include or Exclude: {unresolved}")
+        raise ExportError(f"items without a final Include or Exclude status: {unresolved}")
 
     document, page = _page_copy(source, page_no, settings.pdf_dpi)
-    to_points = settings.pdf_dpi / 72  # pixels of the rendered page per PDF point
+    to_points = page_width_px / page.rect.width  # pixels of the page image per PDF point
 
-    # K01: only Include items are marked. K02: one colour. K04 / synthetic
-    # drawings: around the symbol, with a little space so the symbol stays readable.
+    # Only Include items are marked; the mark keeps a little space around the frame,
+    # so the tag text stays readable.
     for entry in items:
         if entry.status == INCLUDE:
+            colour = settings.class_colours.get(entry.item.item_class, settings.default_colour)
             visible = _points(entry, to_points, settings.mark_padding_px)
-            page.draw_rect(visible * page.derotation_matrix, color=settings.mark_colour,
-                           width=settings.mark_width_pt)
+            page.draw_rect(visible * page.derotation_matrix, color=colour, width=settings.mark_width_pt)
 
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{source.stem}_page{page_no}"

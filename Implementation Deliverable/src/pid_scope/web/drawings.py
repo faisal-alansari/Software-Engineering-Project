@@ -14,6 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from pid_scope.config import WebSettings
+from pid_scope.core.models import Settings
 from pid_scope.web import files
 from pid_scope.web.db import FAILED, PROCESSING, QUEUED, Drawing, Upload, UserSession, now
 
@@ -45,7 +46,7 @@ def touch_session(db: Session, session_id: str) -> None:
 
 
 def create_upload(db: Session, session_id: str, file_name: str, content: bytes, settings: WebSettings,
-                  pdf_dpi: int) -> list[Drawing]:
+                  core_settings: Settings) -> list[Drawing]:
     """Store an uploaded file and queue one drawing per page (FR-01, FR-02)."""
     # FR-01: one upload at a time per session, so one user cannot fill the queue.
     busy = db.scalar(select(Drawing.id).where(Drawing.session_id == session_id,
@@ -59,7 +60,8 @@ def create_upload(db: Session, session_id: str, file_name: str, content: bytes, 
     db.flush()  # gives the upload its id, used in the folder name
     folder = files.upload_dir(settings.data_dir, session_id, upload.id)
     try:
-        original, page_paths = files.save_upload(folder, suffix, content, pdf_dpi, settings.max_pages)
+        original, page_paths = files.save_upload(folder, suffix, content, core_settings.pdf_dpi,
+                                                 core_settings.max_page_px, settings.max_pages)
     except files.UploadError:
         # A rejected upload stores nothing: no rows, no files.
         db.rollback()
