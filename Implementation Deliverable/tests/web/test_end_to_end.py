@@ -66,7 +66,7 @@ def test_upload_review_approve_export(tmp_path, monkeypatch):
         assert sorted(item["box"][:2] for item in drawing["items"]) == \
             [[100, 100], [100, 326], [326, 100], [326, 326]]
         assert {item["status"] for item in drawing["items"]} == {"Include"}
-        assert drawing["versions"]["model"] != "missing"
+        assert set(drawing["versions"]) == {"model", "settings"}  # FR-25: what produced the result
 
         # 3. Review: the user excludes one tag and types the KKS of another.
         first, second = drawing["items"][0], drawing["items"][1]
