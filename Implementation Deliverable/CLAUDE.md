@@ -56,6 +56,7 @@ Implementation Deliverable/
 │       └── config.py              ← settings from .env / config file
 ├── training/                      ← how the YOLO model was made (pid_kks package, labels, runs)
 ├── tests/                         ← automated tests, mirroring the package (core/, web/)
+├── evaluation/                    ← measured results (numbers only) and the scripts that repeat them
 ├── docs/                          ← core guide, architecture diagram, report material
 ├── config/                        ← settings.toml
 ├── data/                          ← local website data (ignored by git)
@@ -64,7 +65,7 @@ Implementation Deliverable/
 └── README.md                      ← install, configure, run, test
 ```
 
-- `tests/` checks that code works (pass/fail). How good the model is (precision, recall, mAP) is measured in `training/` (`drawings --split test --final`, run once). Keep them apart.
+- `tests/` checks that code works (pass/fail). `evaluation/` holds how good the system is (precision, recall, mAP, KKS reading, speed), numbers only. Keep them apart. The test set was used once (18 Nov 2026); never tune on it.
 - The company drawings (`P&ID to Photos/`, `training/images/`) and the model file (`training/runs/`) are confidential or large and never go into git.
 - The app accepts images (PNG, JPG) and PDFs. Each PDF page becomes one image (one drawing). Keep the image-to-page scale and rotation, so export marks land correctly on the original PDF.
 

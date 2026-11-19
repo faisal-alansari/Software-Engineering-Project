@@ -50,7 +50,7 @@ Tests that need the company drawings or the model file are skipped when those ar
 
 ## Model results
 
-Measured in `training/` (see `training/README.md`): on 7 test drawings never used before (406 tags), precision 0.862, recall 0.892, mAP50 0.881; every tag was found. KKS reading on the 8 validation drawings: 399 of 404 tags read as a full code. Commands to repeat them are in `training/README.md`.
+On 7 test drawings never used before (406 tags): precision 0.862, recall 0.892, mAP50 0.881; every tag was found. KKS reading on the 8 validation drawings: 399 of 404 tags read as a full code. All results, and the commands that repeat them, are in `evaluation/README.md`.
 
 ## Troubleshooting
 
@@ -74,4 +74,5 @@ Measured in `training/` (see `training/README.md`): on 7 test drawings never use
 | `config/settings.toml` | All settings: page images, detector, OCR, mark colours, website limits |
 | `docs/` | `core_guide.md` (the core step by step) and `figures/` |
 | `tests/` | Automated tests |
+| `evaluation/` | Measured results (numbers only) and the scripts that repeat them |
 | `history.md` | Every decision, experiment and result, including the YOLO training log |
