@@ -1,5 +1,5 @@
 # Built by `python -m pid_kks split` (Step 3.3). Split C1, see config.SPLIT.
-path: /Users/faisalalansari/Downloads/PID_GT_dataset/data
+path: /Users/faisalalansari/Desktop/MBZUAI/Software Engineering/Course Project/Implementation Deliverable/training/data
 train: train.txt
 val: val.txt
 test: test.txt
