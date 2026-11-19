@@ -1,6 +1,6 @@
 """Command line: `uv run python -m pid_kks <command>`.
 
-Each command is one step of the project (see training/README.md):
+Each command is one step of the project (see README.md, "Training guide"):
 
   Stage 1 — understand the data
     inventory      1.1  files and labels match, labels are valid

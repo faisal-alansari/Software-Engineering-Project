@@ -9,8 +9,6 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 *.egg-info/
-/submission-work/
-/.submission-work/
 /data/
 # Confidential inputs and model files
 /training/images/

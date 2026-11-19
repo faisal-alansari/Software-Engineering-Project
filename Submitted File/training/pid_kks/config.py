@@ -35,7 +35,7 @@ CLASS_REMAP = {"4": "0", "15": "1"}
 CLASS_NAMES = ["Control Valve", "Instrument DCS"]
 
 # --- Drawing groups (Step 1.4) ------------------------------------------------
-# HARD groups must stay in the same split. G01-G10 come from the README.
+# HARD groups must stay in the same split; see the grouping rationale in the report.
 # After the visual check: 40 contains the content of 42+43 (G09 extended),
 # 27 is a redraw of 1 (G11), 48 is the Siemens original of 25 (G12).
 GROUPS = [

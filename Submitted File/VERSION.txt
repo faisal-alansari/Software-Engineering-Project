@@ -1,5 +1,0 @@
-Implementation Deliverable — Faisal Alansari (26021259)
-Prepared 2026-11-19 from branch roboflow-tests.
-Source baseline: f08fa76dab57ae2a91182a52f36d5abbed6af9b9.
-Includes the subsequent uncommitted submission cleanup verified in evaluation/results/submission_verification.txt.
-No new commit, push or zip was created. Company drawings, model weights and secrets are excluded.
