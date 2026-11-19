@@ -1875,3 +1875,21 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Summary:** The trained model file (18 MB) is not added to git or pushed to GitHub. It stays on the owner's Mac, where the demo runs; it can be added to the submission package if sharing it is allowed.
 
 **Reason:** The model was trained on the company's drawings. Once a file is in git history it is hard to remove, and whether a file made from company data may leave the Mac is a company question.
+
+### 2026-11-19 | Cloud Deployment Shut Down
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** At the owner's request, the Railway website was taken offline, the Railway Hobby subscription was cancelled (final amount $0; active until 14 December 2026, then it ends) and the Supabase `pid-scope` database was paused. Nothing was deleted; both can be restored.
+
+**Reason:** The system now runs only on the owner's Mac; the cloud deployment of the earlier synthetic version was no longer used.
+
+### 2026-11-19 | Doctor Informed; Submission as One Zip
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The owner has informed the doctor of the return to the real GT drawings, the YOLO model and the removal of the criteria. The submission is one zip file with everything the implementation deliverable asks for, except the demonstration video, which the doctor cancelled in class. Merging into `main` and pushing to GitHub are postponed; the owner decides later. The owner fills in the course code, course name and instructor name on the report cover by hand. The public dataset of the earlier phase is PID2Graph (the OPEN100 P&IDs and the synthetic P&IDs).

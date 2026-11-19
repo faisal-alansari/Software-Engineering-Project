@@ -352,7 +352,7 @@ brew services start postgresql@18 && createdb pid_scope      # once
 uv run uvicorn pid_scope.web.app:create_app --factory --host 0.0.0.0
 ```
 
-The worker thread starts with the app; tables are created on first start. For the supervised demo the access code is set and classmates open `http://<Mac's IP>:8000`. The README covers setup, the model file, running, tests, evaluation and troubleshooting. A fresh copy of the repository installed from the README and passed all tests that do not need the confidential files.
+The same steps are in `run_local.sh`, which also starts PostgreSQL and creates the database if needed. The worker thread starts with the app; tables are created on first start. For the supervised demo the access code is set and classmates open `http://<Mac's IP>:8000`. The README covers setup, the model file, running, tests, evaluation and troubleshooting. A fresh copy of the repository installed from the README and passed all tests that do not need the confidential files.
 
 **Earlier deployment.** Between 13 and 18 November the synthetic version was hosted on Railway with a Supabase database. It is no longer used since the project returned to confidential drawings.
 
@@ -450,7 +450,7 @@ uv run python -m evaluation.ocr_check        # KKS reading on validation (needs 
 uv run pytest -s tests/performance           # speed
 ```
 
-**Earlier phase.** The Gemini results (Section 5.5) come from the reading and decision tests on the public synthetic P&ID dataset *[source of the synthetic dataset — to be added by the owner]*, kept with their scripts, labels and results in the git tag `gemini-final`.
+**Earlier phase.** The Gemini results (Section 5.5) come from the reading and decision tests on the public **PID2Graph** dataset, which provides the 12 OPEN100 power-plant P&IDs and the synthetic P&IDs with graph answer keys (symbol boxes, classes, connections), kept with their scripts, labels and results in the git tag `gemini-final`.
 
 ## Appendix B: Repository Map
 
@@ -465,4 +465,5 @@ uv run pytest -s tests/performance           # speed
 | `docs/figures/architecture_as_built.svg` | Figure 1 |
 | `Architecture_Deviations.md` | Every deviation from the graded architecture |
 | `history.md` | Dated log of every decision and experiment, including the YOLO training log |
-| `README.md`, `.env.example`, `pyproject.toml`, `uv.lock` | Setup, running and dependencies |
+| `README.md`, `run_local.sh`, `.env.example`, `pyproject.toml`, `uv.lock` | Setup, running and dependencies |
+| `SUBMISSION.md` | Where each item of the required submission package is |

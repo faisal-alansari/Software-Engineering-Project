@@ -32,6 +32,8 @@ uv run uvicorn pid_scope.web.app:create_app --factory
 
 Open http://localhost:8000, upload a PDF/PNG/JPG, wait for "In review" (about 5 s per drawing), then open it.
 
+Or start everything with one script (PostgreSQL service, database, website on all network addresses): `bash run_local.sh`.
+
 **For classmates on the same Wi-Fi (presentation day):** start with `--host 0.0.0.0`, set `ACCESS_CODE` and `SESSION_SECRET` in `.env`, and give them `http://<this Mac's IP>:8000` (System Settings → Wi-Fi → Details shows the IP). Drawings never leave the Mac.
 
 ## Run the tests
@@ -76,3 +78,5 @@ On 7 test drawings never used before (406 tags): precision 0.862, recall 0.892, 
 | `tests/` | Automated tests |
 | `evaluation/` | Measured results (numbers only) and the scripts that repeat them |
 | `history.md` | Every decision, experiment and result, including the YOLO training log |
+| `run_local.sh` | Starts PostgreSQL and the website for the local demo |
+| `SUBMISSION.md` | Where each item of the required submission package is |
