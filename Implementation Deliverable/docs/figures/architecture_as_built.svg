@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 870" width="1300" height="870" font-family="Helvetica, Arial, sans-serif" font-size="13">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
@@ -13,132 +13,167 @@
       .label { font-size: 11.5px; fill: #222; font-style: italic; }
     </style>
   </defs>
-  <rect width="1200" height="780" fill="#ffffff"/>
+  <rect width="1300" height="870" fill="#ffffff"/>
 
-  <text x="20" y="34" class="title">P&amp;ID Equipment Scope — architecture as built (14 Nov 2026)</text>
+  <text x="20" y="34" class="title">P&amp;ID KKS Tag Review — architecture as built (19 Nov 2026)</text>
+  <text x="20" y="54" class="note">Everything inside the dashed box runs on the owner's Mac; the company drawings never leave it. Only training used a cloud GPU, once.</text>
 
-  <!-- User -->
-  <rect x="20" y="105" width="150" height="80" rx="8" fill="#eef1f5" stroke="#555"/>
-  <text x="95" y="135" text-anchor="middle" class="head">User</text>
-  <text x="95" y="155" text-anchor="middle" class="note">web browser</text>
-  <text x="95" y="172" text-anchor="middle" class="note">(upload, review, export)</text>
+  <!-- The owner's Mac -->
+  <rect x="190" y="70" width="1095" height="590" rx="12" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <text x="205" y="90" class="head" fill="#555">Owner's Mac (Apple M4 Max) — local network only</text>
+
+  <!-- Users -->
+  <rect x="15" y="150" width="155" height="96" rx="8" fill="#eef1f5" stroke="#555"/>
+  <text x="92" y="176" text-anchor="middle" class="head">Users (5–6)</text>
+  <text x="92" y="195" text-anchor="middle" class="note">web browsers on</text>
+  <text x="92" y="211" text-anchor="middle" class="note">the same Wi-Fi</text>
+  <text x="92" y="231" text-anchor="middle" class="small">upload · review · export</text>
 
   <!-- Website -->
-  <rect x="200" y="60" width="340" height="485" rx="10" fill="#e8f0fd" stroke="#1f5fbf" stroke-width="1.5"/>
-  <text x="215" y="84" class="head">Website — src/pid_scope/web</text>
-  <text x="215" y="101" class="note">one FastAPI app; uses the core, never the reverse</text>
+  <rect x="205" y="100" width="330" height="500" rx="10" fill="#e8f0fd" stroke="#1f5fbf" stroke-width="1.5"/>
+  <text x="220" y="124" class="head">Website — src/pid_scope/web</text>
+  <text x="220" y="141" class="note">one FastAPI app; uses the core, never the reverse</text>
 
-  <rect x="215" y="112" width="310" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="227" y="132" class="file">routes.py + templates/ + static/</text>
-  <text x="227" y="149" class="small">pages, JSON API, file downloads</text>
-  <text x="227" y="165" class="small">access code · session cookie · data kept per session</text>
+  <rect x="220" y="152" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
+  <text x="232" y="172" class="file">routes.py + templates/ + static/</text>
+  <text x="232" y="189" class="small">pages, JSON API, downloads · access code</text>
+  <text x="232" y="205" class="small">review screen: boxes coloured by class</text>
 
-  <rect x="215" y="188" width="310" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="227" y="208" class="file">drawings.py</text>
-  <text x="227" y="225" class="small">checks type, size, pages · 1 PDF page = 1 drawing</text>
-  <text x="227" y="241" class="small">status · retry failed · delete my data · 7-day clean-up</text>
+  <rect x="220" y="228" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
+  <text x="232" y="248" class="file">drawings.py</text>
+  <text x="232" y="265" class="small">checks type, size, pages · 1 PDF page = 1 drawing</text>
+  <text x="232" y="281" class="small">retry failed · delete my data · 7-day clean-up</text>
 
-  <rect x="215" y="264" width="310" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="227" y="284" class="file">worker.py</text>
-  <text x="227" y="301" class="small">one background thread with a queue</text>
-  <text x="227" y="317" class="small">any failure → drawing Failed with a message</text>
+  <rect x="220" y="304" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
+  <text x="232" y="324" class="file">worker.py</text>
+  <text x="232" y="341" class="small">one background thread with a queue</text>
+  <text x="232" y="357" class="small">every tag starts Include · failure → Failed</text>
 
-  <rect x="215" y="340" width="310" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="227" y="360" class="file">review.py</text>
-  <text x="227" y="377" class="small">change status / tag / "not equipment" (logged)</text>
-  <text x="227" y="393" class="small">approval gate: no Review left · reopen · export</text>
+  <rect x="220" y="380" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
+  <text x="232" y="400" class="file">review.py</text>
+  <text x="232" y="417" class="small">Include / Exclude · edit tag · "not a tag" (logged)</text>
+  <text x="232" y="433" class="small">approval gate (missed-tags check) · reopen</text>
 
-  <rect x="215" y="416" width="150" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="227" y="436" class="file">db.py</text>
-  <text x="227" y="453" class="small">tables: sessions, uploads,</text>
-  <text x="227" y="469" class="small">drawings, items, changes</text>
-  <rect x="375" y="416" width="150" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="387" y="436" class="file">files.py</text>
-  <text x="387" y="453" class="small">uploads, page images,</text>
-  <text x="387" y="469" class="small">export files on disk</text>
+  <rect x="220" y="456" width="145" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
+  <text x="232" y="476" class="file">db.py</text>
+  <text x="232" y="493" class="small">5 tables (SQLAlchemy)</text>
+  <text x="232" y="509" class="small">every query per session</text>
 
-  <text x="215" y="510" class="small">app.py: set-up, middleware, start of the worker</text>
-  <text x="215" y="527" class="small">config.py: settings from .env and config/</text>
+  <rect x="375" y="456" width="145" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
+  <text x="387" y="476" class="file">files.py</text>
+  <text x="387" y="493" class="small">uploads, page images,</text>
+  <text x="387" y="509" class="small">exports per session</text>
+
+  <text x="242" y="550" class="small">config.py: settings.toml + .env</text>
+  <text x="242" y="567" class="small">(database, access code, secret)</text>
 
   <!-- Core -->
-  <rect x="580" y="60" width="390" height="485" rx="10" fill="#e9f7ee" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="595" y="84" class="head">Core — src/pid_scope/core</text>
-  <text x="595" y="101" class="note">pipeline.py: process_page() runs steps 1–5 in order</text>
+  <rect x="615" y="100" width="340" height="500" rx="10" fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="630" y="124" class="head">Core — src/pid_scope/core</text>
+  <text x="630" y="141" class="note">runs without the website (tests, evaluation)</text>
 
-  <rect x="595" y="112" width="360" height="54" rx="6" fill="#fff" stroke="#16a34a"/>
-  <text x="607" y="132" class="file">1  prepare_image.py</text>
-  <text x="607" y="151" class="small">PDF page → image (200 dpi) · resize ×0.75 · 1024 px tiles</text>
+  <rect x="630" y="152" width="310" height="44" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="642" y="171" class="file">pipeline.py — process_page()</text>
+  <text x="642" y="187" class="small">calls steps 1–3 in order</text>
 
-  <rect x="595" y="174" width="360" height="54" rx="6" fill="#fff" stroke="#16a34a"/>
-  <text x="607" y="194" class="file">2  read_drawing.py + model_adapter.py</text>
-  <text x="607" y="213" class="small">every tile to the model (10 at once) · JSON → class, box, tag</text>
+  <rect x="630" y="206" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="642" y="226" class="file">1 prepare_image.py</text>
+  <text x="642" y="243" class="small">PDF page → image at 300 DPI · greyscale</text>
+  <text x="642" y="259" class="small">short side 3,508 px · tiles as in training</text>
 
-  <rect x="595" y="236" width="360" height="54" rx="6" fill="#fff" stroke="#16a34a"/>
-  <text x="607" y="256" class="file">3  merge_items.py</text>
-  <text x="607" y="275" class="small">join the tiles · remove copies from tile overlaps</text>
+  <rect x="630" y="282" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="642" y="302" class="file">2 detect_tags.py — fine-tuned YOLO11s</text>
+  <text x="642" y="319" class="small">tag frames: Control Valve / Instrument DCS</text>
+  <text x="642" y="335" class="small">merge tile copies · keep confidence ≥ 0.25</text>
 
-  <rect x="595" y="298" width="360" height="54" rx="6" fill="#fff" stroke="#16a34a"/>
-  <text x="607" y="318" class="file">4  remove_duplicates.py</text>
-  <text x="607" y="337" class="small">one symbol read as two classes → keep one (tag decides)</text>
+  <rect x="630" y="358" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="642" y="378" class="file">3 read_tags.py — RapidOCR (PP-OCRv5)</text>
+  <text x="642" y="395" class="small">reads each frame → "MBV21 CP503"</text>
+  <text x="642" y="411" class="small">unreadable → empty, the user types it</text>
 
-  <rect x="595" y="360" width="360" height="54" rx="6" fill="#fff" stroke="#16a34a"/>
-  <text x="607" y="380" class="file">5  criteria_rules.py  (code, not AI)</text>
-  <text x="607" y="399" class="small">rules S01–S27 + tag prefix table → Include / Exclude / Review</text>
+  <rect x="630" y="434" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
+  <text x="642" y="454" class="file">4 marking_export.py — export_drawing()</text>
+  <text x="642" y="471" class="small">after approval: annotated PDF + CSV</text>
+  <text x="642" y="487" class="small">marks around tag frames, coloured by class</text>
 
-  <line x1="595" y1="430" x2="955" y2="430" stroke="#16a34a" stroke-dasharray="5,4"/>
-  <text x="955" y="446" text-anchor="end" class="small">after the user approves</text>
-  <rect x="595" y="452" width="360" height="54" rx="6" fill="#fff" stroke="#16a34a"/>
-  <text x="607" y="472" class="file">6  marking_export.py</text>
-  <text x="607" y="491" class="small">annotated PDF (marks on Include items: K01, K02, K04) + one CSV</text>
-  <text x="595" y="530" class="small">models.py: data shapes (Item, Box, Decision, ReadResult)</text>
+  <text x="630" y="532" class="small">models.py: shared data shapes (Box, Item, …)</text>
+  <text x="630" y="550" class="small">about 5 s per drawing on the Mac GPU</text>
 
-  <!-- External model -->
-  <rect x="1005" y="166" width="175" height="70" rx="8" fill="#f1f1f1" stroke="#555"/>
-  <text x="1092" y="190" text-anchor="middle" class="head">OpenRouter</text>
-  <text x="1092" y="208" text-anchor="middle" class="note">Gemini 3.8 Flash</text>
-  <text x="1092" y="224" text-anchor="middle" class="small">external cloud API</text>
+  <!-- Storage -->
+  <rect x="1000" y="152" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00"/>
+  <text x="1012" y="174" class="file">Model file (not in git)</text>
+  <text x="1012" y="192" class="small">training/runs/fixed/weights/best.pt</text>
+  <text x="1012" y="208" class="small">YOLO11s, 18 MB</text>
+  <text x="1012" y="224" class="small">OCR models: downloaded once</text>
 
-  <!-- Evaluation -->
-  <rect x="1005" y="300" width="175" height="110" rx="8" fill="#fbf3e4" stroke="#b7791f"/>
-  <text x="1017" y="322" class="head">evaluation/</text>
-  <text x="1017" y="341" class="small">offline tests on public</text>
-  <text x="1017" y="357" class="small">drawings with answer keys:</text>
-  <text x="1017" y="373" class="small">reading and decisions</text>
-  <text x="1017" y="393" class="small">calls the core directly</text>
+  <rect x="1000" y="400" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00"/>
+  <text x="1012" y="422" class="file">Files on disk</text>
+  <text x="1012" y="440" class="small">data/web/sessions/&lt;id&gt;/…</text>
+  <text x="1012" y="456" class="small">original upload, page images,</text>
+  <text x="1012" y="472" class="small">annotated PDF + CSV</text>
 
-  <!-- Storage and configuration -->
-  <rect x="200" y="590" width="220" height="80" rx="8" fill="#fff8e1" stroke="#b7791f"/>
-  <text x="212" y="612" class="head">Database</text>
-  <text x="212" y="631" class="small">local: SQLite</text>
-  <text x="212" y="648" class="small">cloud: PostgreSQL on Supabase</text>
-  <rect x="435" y="590" width="225" height="80" rx="8" fill="#fff8e1" stroke="#b7791f"/>
-  <text x="447" y="612" class="head">Files</text>
-  <text x="447" y="631" class="small">local: data/web/</text>
-  <text x="447" y="648" class="small">cloud: Railway volume at /data</text>
-  <rect x="680" y="590" width="290" height="80" rx="8" fill="#fff8e1" stroke="#b7791f"/>
-  <text x="692" y="612" class="head">config/ and prompts/</text>
-  <text x="692" y="631" class="small">settings.toml, models.toml, targets.toml,</text>
-  <text x="692" y="648" class="small">tag_prefixes.csv, reading prompt</text>
+  <rect x="1000" y="500" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00"/>
+  <text x="1012" y="522" class="file">PostgreSQL 18</text>
+  <text x="1012" y="540" class="small">local service (Homebrew)</text>
+  <text x="1012" y="556" class="small">sessions, uploads, drawings,</text>
+  <text x="1012" y="572" class="small">items, change log</text>
 
-  <!-- Arrows -->
-  <path class="line" d="M170,145 L213,145"/>
-  <text x="172" y="137" class="label">HTTPS</text>
-  <path class="line" d="M370,254 L370,262"/>
-  <path class="line" d="M525,297 L560,297 L560,139 L593,139"/>
-  <text x="528" y="290" class="label">run</text>
-  <path class="line" d="M525,373 L560,373 L560,479 L593,479"/>
-  <text x="528" y="366" class="label">export</text>
-  <path class="line" d="M955,201 L1003,201"/>
-  <text x="959" y="193" class="label">tiles</text>
-  <path class="line" d="M1005,355 L957,355"/>
-  <path class="line" d="M290,545 L290,588"/>
-  <path class="line" d="M500,545 L540,588"/>
-  <path class="line" d="M825,545 L825,588"/>
-  <text x="831" y="572" class="label">reads</text>
+  <!-- Training -->
+  <rect x="205" y="680" width="1080" height="170" rx="10" fill="#f6f0fb" stroke="#6a3d9a" stroke-width="1.5"/>
+  <text x="220" y="704" class="head">Training — training/ (offline, done once, 16–18 Nov 2026)</text>
 
-  <!-- Footer -->
-  <text x="20" y="705" class="note"><tspan class="file">Runs as:</tspan> one process. Local: uvicorn + SQLite + local disk. Cloud (prepared): one Docker container on Railway + Supabase PostgreSQL + Railway volume.</text>
-  <text x="20" y="725" class="note"><tspan class="file">Changes from the architecture:</tspan> cloud model instead of local AI · one worker thread instead of a job queue · no line tracing (connections) ·</text>
-  <text x="20" y="743" class="note">no escalation to a stronger model · tag prefix table instead of KKS · marks around the symbol instead of the tag.</text>
-  <text x="20" y="765" class="note">The core can run without the website (tests, evaluation). Settings live in config/, never in the code.</text>
+  <rect x="220" y="716" width="230" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
+  <text x="232" y="736" class="file">Label Studio (local)</text>
+  <text x="232" y="754" class="small">50 GT drawings, 2,577 tag boxes</text>
+  <text x="232" y="770" class="small">pre-annotated by a script,</text>
+  <text x="232" y="786" class="small">reviewed by the owner;</text>
+  <text x="232" y="802" class="small">23 class errors fixed later</text>
+
+  <rect x="490" y="716" width="250" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
+  <text x="502" y="736" class="file">pid_kks (one command per step)</text>
+  <text x="502" y="754" class="small">data checks · rescale + tiles</text>
+  <text x="502" y="770" class="small">split by drawing 35 / 8 / 7</text>
+  <text x="502" y="786" class="small">threshold on validation · test once</text>
+  <text x="502" y="802" class="small">numbers kept in evaluation/</text>
+
+  <rect x="780" y="716" width="230" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
+  <text x="792" y="736" class="file">RunPod A100 (cloud GPU)</text>
+  <text x="792" y="754" class="small">training only, owner-approved</text>
+  <text x="792" y="770" class="small">YOLO11s from COCO weights</text>
+  <text x="792" y="786" class="small">~13 min per run, ~$2 in total</text>
+  <text x="792" y="802" class="small">pod stopped afterwards</text>
+
+  <rect x="1050" y="716" width="220" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
+  <text x="1062" y="736" class="file">Result: best.pt</text>
+  <text x="1062" y="754" class="small">test, 7 drawings, used once:</text>
+  <text x="1062" y="770" class="small">precision 0.862</text>
+  <text x="1062" y="786" class="small">recall 0.892 · mAP50 0.881</text>
+  <text x="1062" y="802" class="small">every test tag found</text>
+
+  <!-- Arrows: users and website -->
+  <path d="M170,198 L218,186" class="line"/>
+  <text x="172" y="182" class="label">HTTP</text>
+
+  <!-- website ↔ core -->
+  <path d="M520,330 L628,176" class="line"/>
+  <text x="568" y="248" text-anchor="middle" class="label" transform="rotate(-55 568 248)">process_page</text>
+  <path d="M520,413 L628,466" class="line"/>
+  <text x="572" y="432" text-anchor="middle" class="label" transform="rotate(26 572 432)">export_drawing</text>
+
+  <!-- core → model file -->
+  <path d="M940,315 L998,200" class="line"/>
+  <text x="944" y="248" class="label">loads</text>
+
+  <!-- website → storage (below the core) -->
+  <path d="M230,522 L230,630 L1135,630 L1135,586" class="line"/>
+  <text x="700" y="624" class="label">SQL (database rows)</text>
+  <path d="M510,522 L510,615 L980,615 L980,442 L998,442" class="line"/>
+  <text x="700" y="609" class="label">read / write files</text>
+
+  <!-- training flow -->
+  <path d="M450,775 L488,775" class="line"/>
+  <path d="M740,775 L778,775" class="line"/>
+  <path d="M1010,775 L1048,775" class="line"/>
+  <path d="M1278,716 L1278,250 L1272,236" class="line"/>
+  <text x="1205" y="700" class="label">best.pt</text>
 </svg>
