@@ -12,9 +12,11 @@ How good the system is, measured on the company's GT drawings. `tests/` checks t
 | `results/yolo_training_args.yaml` | Every training setting of that run |
 | `results/yolo_confusion_matrix_val_tiles.png`, `results/yolo_pr_curve_val_tiles.png` | Ultralytics' own validation plots (per tile) |
 | `results/ocr_check_val.txt` | KKS reading on the 8 validation drawings: 399 of 404 tags read as a full code, and the 4 tags where code and class disagree |
-| `results/tests_run.txt` | The full automated test run (54 tests) |
-| `results/performance_run.txt` | 6 users on A1 drawings while a drawing is processing; whole core on an A1 page |
+| `results/tests_run.txt` | Historical owner-machine run: 54 passed, including private-input checks |
+| `results/performance_run.txt` | Six simulated users on generated A1 pages, SQLite and a blocked processing stand-in; separate real-core timing on a blank A1 page |
 | `results/largest_drawings_run.txt` | Time and peak memory on the two largest company drawings |
+
+Current submission checks: `results/submission_verification.txt`. Historical evidence files above are preserved unchanged. Test stand-ins do not establish model quality or PostgreSQL throughput. Archived paths in `results/yolo_training_args.yaml` describe the GPU training machine; they are provenance, not active configuration.
 
 ## Main numbers
 
@@ -27,7 +29,7 @@ How good the system is, measured on the company's GT drawings. `tests/` checks t
 | Found boxes that are tags | 99.5% | 93.6% |
 | Correct class of found tags | 100% | 92.1% |
 
-KKS reading (validation): 98.8% of tags read as a full code; about 5 s per drawing for detection and reading together.
+KKS reading (validation): 399 of 404 detector outputs yielded complete codes (98.8%); 402 are labelled tags and two are false alarms. Completeness is not exact-text accuracy; about 5 s per drawing for detection and reading together.
 
 ## Repeat the measurements
 
@@ -37,4 +39,8 @@ uv run python -m evaluation.ocr_check                  # KKS reading (needs the 
 uv run pytest -s tests/performance                     # speed
 ```
 
-The test set is never run again for tuning. The original whole-drawing evaluation command is `drawings --split val|test` in `training/` (see `training/README.md`).
+The class-independent test recall is 96.8% at IoU ≥ 0.5. A later visual observation that every tag was present does not replace that score. The test set is never run again for tuning. The original whole-drawing evaluation command is `drawings --split val|test` in `training/` (see `training/README.md`).
+
+## Unresolved historical provenance
+
+The archived tile confusion matrix shows 433 valve and 445 instrument true positives, with 356 valve and 260 instrument predictions against background. Its plotting threshold is not recorded in the package, so those background counts cannot be equated to the final threshold-0.25 whole-drawing false-alarm count. The PNG is unchanged and is retained as historical training output, not as evidence for the final precision. Confirm its threshold/provenance from the original run before using it in the defense. The whole-drawing saved predictions and rescore table provide the reproducible final metrics.

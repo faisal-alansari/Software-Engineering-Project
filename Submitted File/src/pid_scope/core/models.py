@@ -43,7 +43,7 @@ class Item:
     id: int
     item_class: str  # "Control Valve" (KKS code AA...) or "Instrument DCS" (every other tag)
     box: Box  # around the whole tag frame, in pixels of the page image
-    tag: str = ""  # the KKS text; the detector does not read it, the user can type it
+    tag: str = ""  # the KKS text; OCR fills it when readable; the user can correct it
     confidence: float = 0.0  # the detector's confidence, 0..1
 
 
@@ -68,6 +68,8 @@ class Settings:
     # The tag detector
     weights: str
     confidence: float
+    collect_confidence: float
+    agnostic_nms: bool
     target_short_side: int
     tile_size: int
     tile_overlap: int

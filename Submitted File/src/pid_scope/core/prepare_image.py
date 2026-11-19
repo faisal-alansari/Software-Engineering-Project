@@ -30,6 +30,12 @@ def load_pages(path: Path, pdf_dpi: int, max_page_px: int) -> list[Image.Image]:
     if suffix in IMAGE_SUFFIXES:
         try:
             return [Image.open(path).convert("RGB")]
+        except ModuleNotFoundError as error:
+            # Ultralytics wraps Pillow and tries an optional HEIF decoder when bytes
+            # are unrecognised. HEIF is outside our PNG/JPG inputs; never install it.
+            if error.name != "pi_heif":
+                raise
+            raise UnsupportedFileError(f"Cannot read image {path.name}: invalid PNG or JPG") from error
         except OSError as error:
             raise UnsupportedFileError(f"Cannot read image {path.name}: {error}") from error
     if suffix == ".pdf":

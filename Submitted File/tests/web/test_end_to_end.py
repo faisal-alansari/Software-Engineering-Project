@@ -2,9 +2,9 @@
 
 A 2-page PDF is uploaded and processed by the real background worker thread
 and the real core (page rendering, rescaling, tiling, moving boxes back to the
-page, merging copies). Only the YOLO model is replaced by a stand-in that
-finds one tag in every tile, so the test runs anywhere and always gives the
-same result. Then the user excludes one tag, types a tag, approves, exports
+page, merging copies). The YOLO model and OCR engine are deterministic stand-ins; real tag
+cropping and KKS parsing still run. No model download or private file is needed.
+Then the user excludes one tag, types a tag, approves, exports
 and downloads the files.
 """
 
@@ -15,7 +15,7 @@ from types import SimpleNamespace
 import pymupdf
 from fastapi.testclient import TestClient
 
-from pid_scope.core import detect_tags
+from pid_scope.core import detect_tags, read_tags
 from pid_scope.web.app import create_app
 from tests.web.conftest import make_settings
 
@@ -51,6 +51,8 @@ def wait_until_processed(client, seconds=20):
 
 def test_upload_review_approve_export(tmp_path, monkeypatch):
     monkeypatch.setattr(detect_tags, "load_model", lambda weights: StandInModel())
+    monkeypatch.setattr(read_tags, "load_ocr",
+                        lambda: lambda crop: SimpleNamespace(txts=["MBV21", "AA421"]))
     app = create_app(make_settings(tmp_path))  # real worker thread and real core
 
     with TestClient(app) as client:
@@ -66,6 +68,8 @@ def test_upload_review_approve_export(tmp_path, monkeypatch):
         assert sorted(item["box"][:2] for item in drawing["items"]) == \
             [[100, 100], [100, 326], [326, 100], [326, 326]]
         assert {item["status"] for item in drawing["items"]} == {"Include"}
+        assert {item["tag"] for item in drawing["items"]} == {"MBV21 AA421"}
+        assert {item["tag_model"] for item in drawing["items"]} == {"MBV21 AA421"}
         assert set(drawing["versions"]) == {"model", "settings"}  # FR-25: what produced the result
 
         # 3. Review: the user excludes one tag and types the KKS of another.

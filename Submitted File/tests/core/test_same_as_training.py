@@ -15,12 +15,13 @@ import pytest
 from PIL import Image
 
 from pid_scope.config import PROJECT_DIR, load_settings
-from pid_scope.core.detect_tags import detect_tags, merge_copies
+from pid_scope.core.detect_tags import detect_tags, device, merge_copies
 from pid_scope.core.prepare_image import detector_image, tile_starts
 
 sys.path.insert(0, str(PROJECT_DIR / "training"))
 from pid_kks import config as training_config  # noqa: E402
 from pid_kks import tiling as training_tiling  # noqa: E402
+from pid_kks.evaluate import EDGE_PX  # noqa: E402
 
 SETTINGS = load_settings()
 
@@ -31,6 +32,19 @@ def test_settings_match_training():
     assert SETTINGS.tile_overlap == training_config.TILE_OVERLAP
     assert SETTINGS.merge_overlap == training_config.MERGE_OVERLAP
     assert SETTINGS.confidence == training_config.FINAL_CONF
+    assert SETTINGS.edge_px == EDGE_PX
+    assert SETTINGS.collect_confidence == training_config.PREDICT_SETTINGS["conf"]
+    assert SETTINGS.agnostic_nms == training_config.PREDICT_SETTINGS["agnostic_nms"]
+    assert SETTINGS.tile_size == training_config.PREDICT_SETTINGS["imgsz"]
+
+
+def test_detector_disables_ultralytics_network_features():
+    from ultralytics.utils import AUTOINSTALL, ONLINE
+    from ultralytics.utils.events import events
+
+    assert not AUTOINSTALL
+    assert not ONLINE
+    assert not events.enabled
 
 
 @pytest.mark.parametrize("length", [500, 1024, 1025, 3508, 4963, 7016, 18728])
@@ -54,19 +68,31 @@ def test_merge_keeps_the_whole_box_over_a_cut_copy():
     assert merge_copies([cut, whole, neighbour], SETTINGS.merge_overlap) == [neighbour, whole]
 
 
-VAL_PREDICTIONS = PROJECT_DIR / "training" / "runs" / "fixed" / "drawings_val.json"
+VAL_PREDICTIONS = PROJECT_DIR / "evaluation" / "results" / "yolo_drawings_val.json"
 
 
-@pytest.mark.skipif(not (VAL_PREDICTIONS.is_file() and Path(SETTINGS.weights).is_file()
-                         and training_config.IMAGES_DIR.is_dir()),
-                    reason="needs the company drawings and the model file (not in git)")
 def test_same_tags_as_the_scored_validation_run():
+    from importlib.metadata import version
+
     from pid_kks.dataset import image_path
 
+    drawings = json.loads(VAL_PREDICTIONS.read_text())
+    if not Path(SETTINGS.weights).is_file() or not all(image_path(d["task"]).is_file() for d in drawings):
+        pytest.skip("needs all company validation drawings and the model file (excluded from submission)")
+    if device() != "mps":
+        pytest.skip("saved validation predictions used MPS; this check requires the same device")
+    versions = f"torch {version('torch')}, ultralytics {version('ultralytics')}, device mps"
     names = {"Control Valve": 0, "Instrument DCS": 1}
-    for drawing in json.loads(VAL_PREDICTIONS.read_text())[:3]:
-        expected = sorted((p["cls"], round(p["box"][0], 1), round(p["box"][1], 1))
-                          for p in drawing["preds"] if p["conf"] >= SETTINGS.confidence)
+    for drawing in drawings:
+        expected = [p for p in drawing["preds"] if p["conf"] >= SETTINGS.confidence]
         items = detect_tags(Image.open(image_path(drawing["task"])).convert("RGB"), SETTINGS)
-        found = sorted((names[i.item_class], round(i.box.xmin, 1), round(i.box.ymin, 1)) for i in items)
-        assert found == expected, f"drawing {drawing['task']}"
+        context = f"drawing {drawing['task']}; threshold {SETTINGS.confidence}; {versions}"
+        assert len(items) == len(expected), context
+        remaining = list(expected)
+        for item in items:
+            box = [item.box.xmin, item.box.ymin, item.box.xmax, item.box.ymax]
+            # Match all four coordinates, allowing small floating-point differences.
+            match = next((p for p in remaining if p["cls"] == names[item.item_class]
+                          and np.allclose(p["box"], box, atol=1.0, rtol=0)), None)
+            assert match is not None, context
+            remaining.remove(match)

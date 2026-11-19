@@ -13,9 +13,13 @@ max_page_px = 20000
 # The fine-tuned YOLO11s model (training/, run "fixed"). Relative to the project folder.
 weights = "training/runs/fixed/weights/best.pt"
 # Boxes below this confidence are dropped. 0.25 was chosen on the validation drawings
-# (no real tag below 0.85, no false alarm above 0.36): a missed tag is worse than an
+# (validation tile analysis: no real tag below 0.85, no false alarm above 0.36): a missed tag is worse than an
 # extra box the user can exclude.
 confidence = 0.25
+# Collect weak tile boxes before merging, exactly as in the scored training run.
+collect_confidence = 0.01
+# Suppress overlapping boxes across both classes within each tile.
+agnostic_nms = true
 # The page is shrunk so its short side is this many pixels (A3 at 300 DPI), never enlarged.
 target_short_side = 3508
 # Tile edge and overlap in pixels of the shrunk page. The overlap is larger than the

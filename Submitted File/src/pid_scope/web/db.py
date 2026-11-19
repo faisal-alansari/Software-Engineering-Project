@@ -1,7 +1,7 @@
 """Database tables of the website (SQLAlchemy).
 
 PostgreSQL on the owner's machine for the demo; SQLite for quick local runs and the tests.
-Every row belongs to one browser session, and every query in store.py
+Every row belongs to one browser session, and every drawing/item operation in drawings.py and review.py
 filters by that session, so users never see each other's data (NFR-05).
 """
 

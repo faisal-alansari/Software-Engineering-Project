@@ -1,21 +1,42 @@
 #!/usr/bin/env bash
-# Start the system on this Mac for the supervised demo (no containers, as in the architecture).
-#   bash run_local.sh            # website on http://localhost:8000 and http://<this Mac's IP>:8000
-# Needs: uv, Homebrew PostgreSQL 18, the model file (see README, "The model file").
+# Run after the PostgreSQL setup in README.md. Default: this Mac only.
+# Use --lan for the supervised demo; ACCESS_CODE and SESSION_SECRET are required.
 set -euo pipefail
 cd "$(dirname "$0")"
-
+host=127.0.0.1
+case "${1:-}" in
+  "") ;;
+  --lan) host=0.0.0.0 ;;
+  *) echo "Usage: bash run_local.sh [--lan]" >&2; exit 2 ;;
+esac
+[ "$#" -le 1 ] || { echo "Usage: bash run_local.sh [--lan]" >&2; exit 2; }
 uv sync --quiet
+uv run python - "$host" <<'PYTHON'
+import sys
+from pathlib import Path
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import make_url
+from pid_scope.config import ConfigError, load_settings, load_web_settings
 
-# Database: local PostgreSQL, one database for the website.
-brew services start postgresql@18 >/dev/null
-for _ in $(seq 1 20); do pg_isready -q && break; sleep 0.5; done
-psql -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = 'pid_scope'" | grep -q 1 || createdb pid_scope
-grep -q '^DATABASE_URL=.' .env 2>/dev/null || echo "Tip: set DATABASE_URL=postgresql://localhost/pid_scope in .env (otherwise SQLite is used)."
-
-# The model file is not in git.
-weights=$(uv run python -c "from pid_scope.config import load_settings; print(load_settings().weights)")
-[ -f "$weights" ] || echo "Warning: model file missing: $weights (drawings will fail until it is in place)."
-
-# Classmates on the same Wi-Fi open http://<this Mac's IP>:8000 (set ACCESS_CODE in .env first).
-exec uv run uvicorn pid_scope.web.app:create_app --factory --host 0.0.0.0 --port 8000
+try:
+    settings = load_web_settings()
+    if sys.argv[1] == "0.0.0.0" and not (settings.access_code and settings.session_secret):
+        raise ConfigError("LAN mode requires ACCESS_CODE and SESSION_SECRET in .env.")
+    url = make_url(settings.database_url)
+    if url.get_backend_name() != "postgresql" or url.host not in (None, "localhost", "127.0.0.1", "::1"):
+        raise ConfigError("Set DATABASE_URL to local PostgreSQL; follow README database setup first.")
+    engine = create_engine(settings.database_url)
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except Exception:
+        raise ConfigError("Cannot connect to local PostgreSQL. Follow README database setup first.") from None
+    finally:
+        engine.dispose()
+    weights = Path(load_settings().weights)
+    if not weights.is_file():
+        print("Model file is absent: the website will open, but processing needs separately authorised weights.")
+except ConfigError as error:
+    raise SystemExit(str(error)) from None
+PYTHON
+exec uv run uvicorn pid_scope.web.app:create_app --factory --host "$host" --port 8000

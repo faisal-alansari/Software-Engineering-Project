@@ -1,7 +1,7 @@
 """All paths and settings of the project in one place.
 
 Every value that was decided in Stages 1-2 lives here, with a short note on why
-(details and evidence are in history.md).
+(details and evidence are in ../Implementation_Report.md and ../evaluation/).
 """
 
 from pathlib import Path
@@ -127,7 +127,7 @@ RUNS_DIR = ROOT / "runs"  # one folder per training run (curves, sample pictures
 TRAIN_SETTINGS = {
     "model": "yolo11s.pt",  # small model, pretrained on COCO photos (transfer learning)
     "imgsz": 1024,  # same as the tile size: tiles are not shrunk
-    "batch": 8,
+    "batch": 16,  # final run fixed (see evaluation/results/yolo_training_args.yaml)
     "epochs": 100,
     "patience": 20,  # early stopping: stop if val has not improved for 20 epochs
     "amp": False,  # mixed precision gave NaN losses on the A100 (Step 4.2); full precision is only ~10% slower

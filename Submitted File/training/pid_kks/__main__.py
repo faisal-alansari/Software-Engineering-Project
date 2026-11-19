@@ -1,6 +1,6 @@
 """Command line: `uv run python -m pid_kks <command>`.
 
-Each command is one step of the project (see CLAUDE.md section 7):
+Each command is one step of the project (see training/README.md):
 
   Stage 1 — understand the data
     inventory      1.1  files and labels match, labels are valid
@@ -34,7 +34,7 @@ Each command is one step of the project (see CLAUDE.md section 7):
 
 import argparse
 
-from pid_kks import analysis, evaluate, labels, predict, split, tiling, train, visualize
+from pid_kks import analysis, config, evaluate, labels, predict, split, tiling, train, visualize
 
 
 def _pair(text: str) -> tuple[int, int]:
@@ -53,7 +53,7 @@ def main() -> None:
     train_parser.add_argument("name", help="run name, results go to runs/NAME")
     train_parser.add_argument("--epochs", type=int, help="override the number of epochs (1 = quick test)")
     train_parser.add_argument("--batch", type=int, help="override the batch size (bigger GPU -> bigger batch)")
-    commands.add_parser("threshold").add_argument("--weights", default="fixed", help="run name in runs/")
+    commands.add_parser("threshold").add_argument("--weights", default=config.FINAL_WEIGHTS, help="run name in runs/")
     drawings_parser = commands.add_parser("drawings")
     drawings_parser.add_argument("--split", choices=["train", "val", "test"], default="val")
     drawings_parser.add_argument("--final", action="store_true", help="required for the test set (Stage 6)")
@@ -61,7 +61,7 @@ def main() -> None:
     commands.add_parser("label-crops").add_argument("tasks", nargs="+", type=int)
     mistakes_parser = commands.add_parser("mistakes")
     mistakes_parser.add_argument("--conf", type=float, default=0.25, help="threshold for the pictures")
-    mistakes_parser.add_argument("--weights", default="baseline", help="run name in runs/")
+    mistakes_parser.add_argument("--weights", default=config.FINAL_WEIGHTS, help="run name in runs/")
     args = parser.parse_args()
 
     match args.command:

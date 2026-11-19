@@ -1,0 +1,24 @@
+# Local settings and runtime files
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.egg-info/
+/submission-work/
+/.submission-work/
+/data/
+# Confidential inputs and model files
+/training/images/
+/training/data/tiles/
+/training/outputs/
+/training/models/
+/training/runs/
+/training/data/data.yaml
+*.pt
+*.onnx
+*.safetensors

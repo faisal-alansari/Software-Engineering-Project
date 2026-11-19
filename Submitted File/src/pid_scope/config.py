@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 from pid_scope.core.models import Settings
 
-PROJECT_DIR = Path(__file__).resolve().parents[2]  # the "Implementation Deliverable" folder
+PROJECT_DIR = Path(__file__).resolve().parents[2]  # the extracted submission folder
 CONFIG_DIR = PROJECT_DIR / "config"
 
 
@@ -36,6 +36,8 @@ def load_settings() -> Settings:
         max_page_px=int(image["max_page_px"]),
         weights=str(PROJECT_DIR / detector["weights"]),
         confidence=float(detector["confidence"]),
+        collect_confidence=float(detector["collect_confidence"]),
+        agnostic_nms=bool(detector["agnostic_nms"]),
         target_short_side=int(detector["target_short_side"]),
         tile_size=int(detector["tile_size"]),
         tile_overlap=int(detector["tile_overlap"]),

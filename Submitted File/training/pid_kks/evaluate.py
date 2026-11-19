@@ -39,7 +39,7 @@ def _read_labels(image_path: str) -> list[dict]:
     return boxes
 
 
-def predict_tiles(split: str, weights: str = "baseline") -> list[dict]:
+def predict_tiles(split: str, weights: str = config.FINAL_WEIGHTS) -> list[dict]:
     """Predict every tile of a split once (very low confidence); saved so later steps can reuse it."""
     out = config.RUNS_DIR / weights / f"predictions_{split}.json"
     if out.exists():
@@ -81,7 +81,7 @@ def _hints(box: list[float]) -> tuple[bool, bool]:
     return at_edge, small
 
 
-def mistakes(conf: float = 0.25, weights: str = "baseline") -> None:
+def mistakes(conf: float = 0.25, weights: str = config.FINAL_WEIGHTS) -> None:
     """Step 5.1 — count the mistakes at several thresholds, and draw the ones at `conf`."""
     tiles = predict_tiles("val", weights)
     n_labels = sum(len(t["labels"]) for t in tiles)
@@ -209,7 +209,7 @@ def disagreements(conf: float = 0.25, extra_conf: float = 0.5) -> None:
         visualize.mistake_sheet(pictures[kind], f"s5_1c_{kind}.png", text, limit=120)
 
 
-def threshold(weights: str = "fixed") -> None:
+def threshold(weights: str = config.FINAL_WEIGHTS) -> None:
     """Step 5.2 — confidences of real tags vs false alarms on val, to choose the threshold."""
     tiles = predict_tiles("val", weights)
     found = {0: [], 1: []}  # confidence of the best prediction on each real tag, per class

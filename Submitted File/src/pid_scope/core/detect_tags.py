@@ -7,27 +7,28 @@ How (the same method that was scored on the test drawings, training/pid_kks/pred
    ("agnostic NMS"), so one tag does not get a valve box and an instrument box.
 3. Move every box back to page pixels and merge the copies that overlapping tiles
    produce (see `merge_copies`).
-4. Keep only boxes at or above the confidence threshold (0.25, chosen on the
-   validation drawings: a missed tag is worse than an extra box the user can exclude).
+4. Keep only boxes at or above the confidence threshold (0.25, chosen by the
+   validation tile analysis: a missed tag is worse than an extra box the user can exclude).
 
 The detector finds the frame and its class only. It does not read the KKS text.
 """
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import torch
 from PIL import Image
-from ultralytics import YOLO
 
 from pid_scope.core.models import Box, Item, Settings
 from pid_scope.core.prepare_image import detector_image, tile_starts
 
-# Boxes are first collected down to this confidence and merged, and only then cut at
-# the real threshold. Training scored the model this way; cutting first can let a weak
-# copy win the merge and then disappear, losing a tag.
-COLLECT_CONFIDENCE = 0.01
+# Ultralytics checks connectivity and enables telemetry at import. Inference on
+# company drawings must stay local; weights are supplied explicitly below.
+os.environ["YOLO_OFFLINE"] = "true"
+os.environ["YOLO_AUTOINSTALL"] = "false"
+from ultralytics import YOLO  # noqa: E402
 
 
 class DetectorError(RuntimeError):
@@ -74,8 +75,9 @@ def _predict_tiles(model: YOLO, image: np.ndarray, settings: Settings) -> list[d
         batch = starts[first : first + settings.batch_size]
         # The model was trained on 3-channel tiles, so the grey tile is repeated 3 times.
         tiles = [np.stack([image[y : y + size, x : x + size]] * 3, axis=-1) for x, y in batch]
-        results = model.predict(tiles, device=device(), imgsz=size, agnostic_nms=True,
-                                conf=COLLECT_CONFIDENCE, verbose=False)
+        # Merge weak copies before thresholding, as in the scored training run.
+        results = model.predict(tiles, device=device(), imgsz=size, agnostic_nms=settings.agnostic_nms,
+                                conf=settings.collect_confidence, verbose=False)
         for (x0, y0), result in zip(batch, results, strict=True):
             for b, cls, conf in zip(result.boxes.xyxy.tolist(), result.boxes.cls.tolist(),
                                     result.boxes.conf.tolist(), strict=True):

@@ -16,5 +16,5 @@ outputs/
 # Training: downloaded weights and run results
 models/
 runs/
-# Upload bundle for the cloud GPU (rebuild with the tar command in history.md)
+# Historical upload bundle for GPU training
 cloud_bundle.tar.gz

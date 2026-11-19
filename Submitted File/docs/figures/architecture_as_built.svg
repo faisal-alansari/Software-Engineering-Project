@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 870" width="1300" height="870" font-family="Helvetica, Arial, sans-serif" font-size="13">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#333" />
     </marker>
     <style>
       .title { font-size: 20px; font-weight: bold; }
@@ -13,167 +13,167 @@
       .label { font-size: 11.5px; fill: #222; font-style: italic; }
     </style>
   </defs>
-  <rect width="1300" height="870" fill="#ffffff"/>
+  <rect width="1300" height="870" fill="#ffffff" />
 
-  <text x="20" y="34" class="title">P&amp;ID KKS Tag Review — architecture as built (19 Nov 2026)</text>
-  <text x="20" y="54" class="note">Everything inside the dashed box runs on the owner's Mac; the company drawings never leave it. Only training used a cloud GPU, once.</text>
+  <text x="20" y="34" class="title" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold">P&amp;ID KKS Tag Review — architecture as built (19 Nov 2026)</text>
+  <text x="20" y="54" class="note" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#444">Inference and storage run on the owner's Mac; authorised LAN browsers receive previews/exports. Cloud GPU use was limited to training.</text>
 
-  <!-- The owner's Mac -->
-  <rect x="190" y="70" width="1095" height="590" rx="12" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="8 6"/>
-  <text x="205" y="90" class="head" fill="#555">Owner's Mac (Apple M4 Max) — local network only</text>
+  
+  <rect x="190" y="70" width="1095" height="590" rx="12" fill="none" stroke="#777" stroke-width="1.5" stroke-dasharray="8 6" />
+  <text x="205" y="90" class="head" fill="#555" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">Owner's Mac (Apple M4 Max) — local network only</text>
 
-  <!-- Users -->
-  <rect x="15" y="150" width="155" height="96" rx="8" fill="#eef1f5" stroke="#555"/>
-  <text x="92" y="176" text-anchor="middle" class="head">Users (5–6)</text>
-  <text x="92" y="195" text-anchor="middle" class="note">web browsers on</text>
-  <text x="92" y="211" text-anchor="middle" class="note">the same Wi-Fi</text>
-  <text x="92" y="231" text-anchor="middle" class="small">upload · review · export</text>
+  
+  <rect x="15" y="150" width="155" height="96" rx="8" fill="#eef1f5" stroke="#555" />
+  <text x="92" y="176" text-anchor="middle" class="head" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">Users (5–6)</text>
+  <text x="92" y="195" text-anchor="middle" class="note" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#444">web browsers on</text>
+  <text x="92" y="211" text-anchor="middle" class="note" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#444">the same Wi-Fi</text>
+  <text x="92" y="231" text-anchor="middle" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">upload · review · export</text>
 
-  <!-- Website -->
-  <rect x="205" y="100" width="330" height="500" rx="10" fill="#e8f0fd" stroke="#1f5fbf" stroke-width="1.5"/>
-  <text x="220" y="124" class="head">Website — src/pid_scope/web</text>
-  <text x="220" y="141" class="note">one FastAPI app; uses the core, never the reverse</text>
+  
+  <rect x="205" y="100" width="330" height="500" rx="10" fill="#e8f0fd" stroke="#1f5fbf" stroke-width="1.5" />
+  <text x="220" y="124" class="head" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">Website — src/pid_scope/web</text>
+  <text x="220" y="141" class="note" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#444">one FastAPI app; uses the core, never the reverse</text>
 
-  <rect x="220" y="152" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="232" y="172" class="file">routes.py + templates/ + static/</text>
-  <text x="232" y="189" class="small">pages, JSON API, downloads · access code</text>
-  <text x="232" y="205" class="small">review screen: boxes coloured by class</text>
+  <rect x="220" y="152" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf" />
+  <text x="232" y="172" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">routes.py + templates/ + static/</text>
+  <text x="232" y="189" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">pages, JSON API, downloads · access code</text>
+  <text x="232" y="205" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">review screen: boxes coloured by class</text>
 
-  <rect x="220" y="228" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="232" y="248" class="file">drawings.py</text>
-  <text x="232" y="265" class="small">checks type, size, pages · 1 PDF page = 1 drawing</text>
-  <text x="232" y="281" class="small">retry failed · delete my data · 7-day clean-up</text>
+  <rect x="220" y="228" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf" />
+  <text x="232" y="248" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">drawings.py</text>
+  <text x="232" y="265" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">checks type/size/pages · one drawing per page</text>
+  <text x="232" y="281" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">retry failed · delete my data · 7-day clean-up</text>
 
-  <rect x="220" y="304" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="232" y="324" class="file">worker.py</text>
-  <text x="232" y="341" class="small">one background thread with a queue</text>
-  <text x="232" y="357" class="small">every tag starts Include · failure → Failed</text>
+  <rect x="220" y="304" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf" />
+  <text x="232" y="324" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">worker.py</text>
+  <text x="232" y="341" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">one background thread with a queue</text>
+  <text x="232" y="357" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">every tag starts Include · failure → Failed</text>
 
-  <rect x="220" y="380" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="232" y="400" class="file">review.py</text>
-  <text x="232" y="417" class="small">Include / Exclude · edit tag · "not a tag" (logged)</text>
-  <text x="232" y="433" class="small">approval gate (missed-tags check) · reopen</text>
+  <rect x="220" y="380" width="300" height="66" rx="6" fill="#fff" stroke="#1f5fbf" />
+  <text x="232" y="400" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">review.py</text>
+  <text x="232" y="417" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">Include / Exclude · edit tag · "not a tag" (logged)</text>
+  <text x="232" y="433" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">approval gate (missed-tags check) · reopen</text>
 
-  <rect x="220" y="456" width="145" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="232" y="476" class="file">db.py</text>
-  <text x="232" y="493" class="small">5 tables (SQLAlchemy)</text>
-  <text x="232" y="509" class="small">every query per session</text>
+  <rect x="220" y="456" width="145" height="66" rx="6" fill="#fff" stroke="#1f5fbf" />
+  <text x="232" y="476" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">db.py</text>
+  <text x="232" y="493" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">5 tables (SQLAlchemy)</text>
+  <text x="232" y="509" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">every query per session</text>
 
-  <rect x="375" y="456" width="145" height="66" rx="6" fill="#fff" stroke="#1f5fbf"/>
-  <text x="387" y="476" class="file">files.py</text>
-  <text x="387" y="493" class="small">uploads, page images,</text>
-  <text x="387" y="509" class="small">exports per session</text>
+  <rect x="375" y="456" width="145" height="66" rx="6" fill="#fff" stroke="#1f5fbf" />
+  <text x="387" y="476" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">files.py</text>
+  <text x="387" y="493" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">uploads, page images,</text>
+  <text x="387" y="509" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">exports per session</text>
 
-  <text x="242" y="550" class="small">config.py: settings.toml + .env</text>
-  <text x="242" y="567" class="small">(database, access code, secret)</text>
+  <text x="242" y="550" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">config.py: settings.toml + .env</text>
+  <text x="242" y="567" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">(database, access code, secret)</text>
 
-  <!-- Core -->
-  <rect x="615" y="100" width="340" height="500" rx="10" fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.5"/>
-  <text x="630" y="124" class="head">Core — src/pid_scope/core</text>
-  <text x="630" y="141" class="note">runs without the website (tests, evaluation)</text>
+  
+  <rect x="615" y="100" width="340" height="500" rx="10" fill="#eaf6ec" stroke="#2e7d32" stroke-width="1.5" />
+  <text x="630" y="124" class="head" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">Core — src/pid_scope/core</text>
+  <text x="630" y="141" class="note" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#444">runs without the website (tests, evaluation)</text>
 
-  <rect x="630" y="152" width="310" height="44" rx="6" fill="#fff" stroke="#2e7d32"/>
-  <text x="642" y="171" class="file">pipeline.py — process_page()</text>
-  <text x="642" y="187" class="small">calls steps 1–3 in order</text>
+  <rect x="630" y="152" width="310" height="44" rx="6" fill="#fff" stroke="#2e7d32" />
+  <text x="642" y="171" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">pipeline.py — process_page()</text>
+  <text x="642" y="187" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">takes a page image → detects → reads codes</text>
 
-  <rect x="630" y="206" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
-  <text x="642" y="226" class="file">1 prepare_image.py</text>
-  <text x="642" y="243" class="small">PDF page → image at 300 DPI · greyscale</text>
-  <text x="642" y="259" class="small">short side 3,508 px · tiles as in training</text>
+  <rect x="630" y="206" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32" />
+  <text x="642" y="226" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">1 prepare_image.py</text>
+  <text x="642" y="243" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">PDF page → image at 300 DPI · greyscale</text>
+  <text x="642" y="259" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">short side 3,508 px · tiles as in training</text>
 
-  <rect x="630" y="282" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
-  <text x="642" y="302" class="file">2 detect_tags.py — fine-tuned YOLO11s</text>
-  <text x="642" y="319" class="small">tag frames: Control Valve / Instrument DCS</text>
-  <text x="642" y="335" class="small">merge tile copies · keep confidence ≥ 0.25</text>
+  <rect x="630" y="282" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32" />
+  <text x="642" y="302" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">2 detect_tags.py — fine-tuned YOLO11s</text>
+  <text x="642" y="319" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">tag frames: Control Valve / Instrument DCS</text>
+  <text x="642" y="335" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">merge tile copies · keep confidence ≥ 0.25</text>
 
-  <rect x="630" y="358" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
-  <text x="642" y="378" class="file">3 read_tags.py — RapidOCR (PP-OCRv5)</text>
-  <text x="642" y="395" class="small">reads each frame → "MBV21 CP503"</text>
-  <text x="642" y="411" class="small">unreadable → empty, the user types it</text>
+  <rect x="630" y="358" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32" />
+  <text x="642" y="378" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">3 read_tags.py — RapidOCR (PP-OCRv5)</text>
+  <text x="642" y="395" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">reads each frame → "MBV21 CP503"</text>
+  <text x="642" y="411" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">unreadable → empty, the user types it</text>
 
-  <rect x="630" y="434" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32"/>
-  <text x="642" y="454" class="file">4 marking_export.py — export_drawing()</text>
-  <text x="642" y="471" class="small">after approval: annotated PDF + CSV</text>
-  <text x="642" y="487" class="small">marks around tag frames, coloured by class</text>
+  <rect x="630" y="434" width="310" height="66" rx="6" fill="#fff" stroke="#2e7d32" />
+  <text x="642" y="454" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">4 marking_export.py</text>
+  <text x="642" y="471" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">export_drawing(): approved PDF + CSV</text>
+  <text x="642" y="487" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">marks around tag frames, coloured by class</text>
 
-  <text x="630" y="532" class="small">models.py: shared data shapes (Box, Item, …)</text>
-  <text x="630" y="550" class="small">about 5 s per drawing on the Mac GPU</text>
+  <text x="630" y="532" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">models.py: shared data shapes (Box, Item, …)</text>
+  <text x="630" y="550" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">about 5 s per drawing on the Mac GPU</text>
 
-  <!-- Storage -->
-  <rect x="1000" y="152" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00"/>
-  <text x="1012" y="174" class="file">Model file (not in git)</text>
-  <text x="1012" y="192" class="small">training/runs/fixed/weights/best.pt</text>
-  <text x="1012" y="208" class="small">YOLO11s, 18 MB</text>
-  <text x="1012" y="224" class="small">OCR models: downloaded once</text>
+  
+  <rect x="1000" y="152" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00" />
+  <text x="1012" y="174" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">Model file (not in git)</text>
+  <text x="1012" y="192" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">training/runs/fixed/weights/best.pt</text>
+  <text x="1012" y="208" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">YOLO11s, 18 MB</text>
+  <text x="1012" y="224" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">OCR models: downloaded once</text>
 
-  <rect x="1000" y="400" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00"/>
-  <text x="1012" y="422" class="file">Files on disk</text>
-  <text x="1012" y="440" class="small">data/web/sessions/&lt;id&gt;/…</text>
-  <text x="1012" y="456" class="small">original upload, page images,</text>
-  <text x="1012" y="472" class="small">annotated PDF + CSV</text>
+  <rect x="1000" y="400" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00" />
+  <text x="1012" y="422" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">Files on disk</text>
+  <text x="1012" y="440" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">data/web/sessions/&lt;id&gt;/…</text>
+  <text x="1012" y="456" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">original upload, page images,</text>
+  <text x="1012" y="472" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">annotated PDF + CSV</text>
 
-  <rect x="1000" y="500" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00"/>
-  <text x="1012" y="522" class="file">PostgreSQL 18</text>
-  <text x="1012" y="540" class="small">local service (Homebrew)</text>
-  <text x="1012" y="556" class="small">sessions, uploads, drawings,</text>
-  <text x="1012" y="572" class="small">items, change log</text>
+  <rect x="1000" y="500" width="270" height="84" rx="8" fill="#fff6e5" stroke="#b26a00" />
+  <text x="1012" y="522" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">PostgreSQL 18</text>
+  <text x="1012" y="540" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">local service (Homebrew)</text>
+  <text x="1012" y="556" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">sessions, uploads, drawings,</text>
+  <text x="1012" y="572" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">items, change log</text>
 
-  <!-- Training -->
-  <rect x="205" y="680" width="1080" height="170" rx="10" fill="#f6f0fb" stroke="#6a3d9a" stroke-width="1.5"/>
-  <text x="220" y="704" class="head">Training — training/ (offline, done once, 16–18 Nov 2026)</text>
+  
+  <rect x="205" y="680" width="1080" height="170" rx="10" fill="#f6f0fb" stroke="#6a3d9a" stroke-width="1.5" />
+  <text x="220" y="704" class="head" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold">Training — training/ (offline, done once, 16–18 Nov 2026)</text>
 
-  <rect x="220" y="716" width="230" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
-  <text x="232" y="736" class="file">Label Studio (local)</text>
-  <text x="232" y="754" class="small">50 GT drawings, 2,577 tag boxes</text>
-  <text x="232" y="770" class="small">pre-annotated by a script,</text>
-  <text x="232" y="786" class="small">reviewed by the owner;</text>
-  <text x="232" y="802" class="small">23 class errors fixed later</text>
+  <rect x="220" y="716" width="230" height="118" rx="6" fill="#fff" stroke="#6a3d9a" />
+  <text x="232" y="736" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">Label Studio (local)</text>
+  <text x="232" y="754" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">50 GT drawings, 2,577 tag boxes</text>
+  <text x="232" y="770" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">pre-annotated by a script,</text>
+  <text x="232" y="786" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">reviewed by the owner;</text>
+  <text x="232" y="802" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">23 class errors fixed later</text>
 
-  <rect x="490" y="716" width="250" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
-  <text x="502" y="736" class="file">pid_kks (one command per step)</text>
-  <text x="502" y="754" class="small">data checks · rescale + tiles</text>
-  <text x="502" y="770" class="small">split by drawing 35 / 8 / 7</text>
-  <text x="502" y="786" class="small">threshold on validation · test once</text>
-  <text x="502" y="802" class="small">numbers kept in evaluation/</text>
+  <rect x="490" y="716" width="250" height="118" rx="6" fill="#fff" stroke="#6a3d9a" />
+  <text x="502" y="736" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">pid_kks (one command per step)</text>
+  <text x="502" y="754" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">data checks · rescale + tiles</text>
+  <text x="502" y="770" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">split by drawing 35 / 8 / 7</text>
+  <text x="502" y="786" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">threshold on validation · test once</text>
+  <text x="502" y="802" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">numbers kept in evaluation/</text>
 
-  <rect x="780" y="716" width="230" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
-  <text x="792" y="736" class="file">RunPod A100 (cloud GPU)</text>
-  <text x="792" y="754" class="small">training only, owner-approved</text>
-  <text x="792" y="770" class="small">YOLO11s from COCO weights</text>
-  <text x="792" y="786" class="small">~13 min per run, ~$2 in total</text>
-  <text x="792" y="802" class="small">pod stopped afterwards</text>
+  <rect x="780" y="716" width="230" height="118" rx="6" fill="#fff" stroke="#6a3d9a" />
+  <text x="792" y="736" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">RunPod A100 (cloud GPU)</text>
+  <text x="792" y="754" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">training only, owner-approved</text>
+  <text x="792" y="770" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">YOLO11s from COCO weights</text>
+  <text x="792" y="786" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">~13 min per run, ~$2 in total</text>
+  <text x="792" y="802" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">pod stopped afterwards</text>
 
-  <rect x="1050" y="716" width="220" height="118" rx="6" fill="#fff" stroke="#6a3d9a"/>
-  <text x="1062" y="736" class="file">Result: best.pt</text>
-  <text x="1062" y="754" class="small">test, 7 drawings, used once:</text>
-  <text x="1062" y="770" class="small">precision 0.862</text>
-  <text x="1062" y="786" class="small">recall 0.892 · mAP50 0.881</text>
-  <text x="1062" y="802" class="small">every test tag found</text>
+  <rect x="1050" y="716" width="220" height="118" rx="6" fill="#fff" stroke="#6a3d9a" />
+  <text x="1062" y="736" class="file" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold">Result: best.pt</text>
+  <text x="1062" y="754" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">test, 7 drawings, used once:</text>
+  <text x="1062" y="770" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">precision 0.862</text>
+  <text x="1062" y="786" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">recall 0.892 · mAP50 0.881</text>
+  <text x="1062" y="802" class="small" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#444">96.8% found (IoU ≥ 0.5)</text>
 
-  <!-- Arrows: users and website -->
-  <path d="M170,198 L218,186" class="line"/>
-  <text x="172" y="182" class="label">HTTP</text>
+  
+  <path d="M170,198 L218,186" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <text x="172" y="182" class="label" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#222" font-style="italic">HTTP</text>
 
-  <!-- website ↔ core -->
-  <path d="M520,330 L628,176" class="line"/>
-  <text x="568" y="248" text-anchor="middle" class="label" transform="rotate(-55 568 248)">process_page</text>
-  <path d="M520,413 L628,466" class="line"/>
-  <text x="572" y="432" text-anchor="middle" class="label" transform="rotate(26 572 432)">export_drawing</text>
+  
+  <path d="M520,330 L628,176" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <text x="568" y="248" text-anchor="middle" class="label" transform="rotate(-55 568 248)" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#222" font-style="italic">process_page</text>
+  <path d="M520,413 L628,466" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <text x="572" y="432" text-anchor="middle" class="label" transform="rotate(26 572 432)" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#222" font-style="italic">export_drawing</text>
 
-  <!-- core → model file -->
-  <path d="M940,315 L998,200" class="line"/>
-  <text x="944" y="248" class="label">loads</text>
+  
+  <path d="M940,315 L998,200" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <text x="944" y="248" class="label" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#222" font-style="italic">loads</text>
 
-  <!-- website → storage (below the core) -->
-  <path d="M230,522 L230,630 L1135,630 L1135,586" class="line"/>
-  <text x="700" y="624" class="label">SQL (database rows)</text>
-  <path d="M510,522 L510,615 L980,615 L980,442 L998,442" class="line"/>
-  <text x="700" y="609" class="label">read / write files</text>
+  
+  <path d="M230,522 L230,630 L1135,630 L1135,586" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <text x="700" y="624" class="label" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#222" font-style="italic">SQL (database rows)</text>
+  <path d="M510,522 L510,615 L980,615 L980,442 L998,442" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <text x="700" y="609" class="label" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#222" font-style="italic">read / write files</text>
 
-  <!-- training flow -->
-  <path d="M450,775 L488,775" class="line"/>
-  <path d="M740,775 L778,775" class="line"/>
-  <path d="M1010,775 L1048,775" class="line"/>
-  <path d="M1278,716 L1278,250 L1272,236" class="line"/>
-  <text x="1205" y="700" class="label">best.pt</text>
+  
+  <path d="M450,775 L488,775" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <path d="M740,775 L778,775" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <path d="M1010,775 L1048,775" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <path d="M1278,716 L1278,250 L1272,236" class="line" stroke="#333" stroke-width="1.6" fill="none" marker-end="url(#arrow)" />
+  <text x="1205" y="700" class="label" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#222" font-style="italic">best.pt</text>
 </svg>
