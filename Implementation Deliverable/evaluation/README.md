@@ -14,6 +14,7 @@ How good the system is, measured on the company's GT drawings. `tests/` checks t
 | `results/ocr_check_val.txt` | KKS reading on the 8 validation drawings: 399 of 404 tags read as a full code, and the 4 tags where code and class disagree |
 | `results/tests_run.txt` | The full automated test run (54 tests) |
 | `results/performance_run.txt` | 6 users on A1 drawings while a drawing is processing; whole core on an A1 page |
+| `results/largest_drawings_run.txt` | Time and peak memory on the two largest company drawings |
 
 ## Main numbers
 
