@@ -162,7 +162,17 @@ def api_retry(request: Request, drawing_id: int, sid: str = Depends(session_id),
 @router.get("/drawings/{drawing_id}")
 def review_page(request: Request, drawing_id: int, sid: str = Depends(session_id), db: Session = Depends(get_db)):
     drawing = drawings.get_drawing(db, sid, drawing_id)
-    return templates.TemplateResponse(request, "review.html", {"drawing": drawing})
+    # The screen uses the same class colours as the exported PDF (config/settings.toml [export]).
+    core_settings = request.app.state.core_settings
+    colours = {name: _css_colour(rgb) for name, rgb in core_settings.class_colours.items()}
+    return templates.TemplateResponse(request, "review.html",
+                                      {"drawing": drawing, "class_colours": colours,
+                                       "default_colour": _css_colour(core_settings.default_colour)})
+
+
+def _css_colour(rgb: tuple[float, float, float]) -> str:
+    red, green, blue = (round(255 * part) for part in rgb)
+    return f"rgb({red}, {green}, {blue})"
 
 
 @router.get("/drawings/{drawing_id}/image")

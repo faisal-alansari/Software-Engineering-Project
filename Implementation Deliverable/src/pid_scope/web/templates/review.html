@@ -10,13 +10,16 @@
   <span id="counts" class="counts"></span>
 </div>
 
-<div class="review" id="review" data-id="{{ drawing.id }}">
+<div class="review" id="review" data-id="{{ drawing.id }}" data-colours='{{ class_colours | tojson }}'
+     data-default-colour="{{ default_colour }}">
   <div class="viewer">
     <div class="zoom-tools">
       <button id="zoom-out" title="Zoom out">−</button>
       <button id="zoom-fit" title="Fit width">Fit</button>
       <button id="zoom-in" title="Zoom in">+</button>
-      <span class="legend"><i class="sw Include"></i>Include <i class="sw Exclude"></i>Exclude</span>
+      <span class="legend">
+        {% for name, colour in class_colours.items() %}<i class="sw" style="background: {{ colour }}"></i>{{ name }} {% endfor %}
+        <i class="sw Exclude"></i>Exclude</span>
     </div>
     <div class="canvas" id="canvas">
       <div class="sheet" id="sheet">

@@ -1865,3 +1865,13 @@ Repeat runs of the same setting differed by several points. On synthetic, howeve
 **Reason:** The owner's condition was to keep KKS reading only if it proved straightforward.
 
 **Outcome / Next Direction:** Kept. The tag column is now filled automatically; a tag that cannot be read stays empty for the user to type. The class still comes from the detector.
+
+### 2026-11-19 | Model File Kept Out of Git
+
+**Category:** Decision
+
+**Status:** Selected
+
+**Summary:** The trained model file (18 MB) is not added to git or pushed to GitHub. It stays on the owner's Mac, where the demo runs; it can be added to the submission package if sharing it is allowed.
+
+**Reason:** The model was trained on the company's drawings. Once a file is in git history it is hard to remove, and whether a file made from company data may leave the Mac is a company question.

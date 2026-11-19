@@ -4,6 +4,14 @@
 
 const drawingId = document.getElementById("review").dataset.id;
 const svg = document.getElementById("boxes");
+// Boxes are coloured by class, as in the exported PDF; Exclude items are grey and dashed.
+const reviewElement = document.getElementById("review");
+const classColours = JSON.parse(reviewElement.dataset.colours || "{}");
+const defaultColour = reviewElement.dataset.defaultColour;
+
+function itemColour(item) {
+  return item.status === "Exclude" ? "var(--exclude)" : classColours[item.item_class] || defaultColour;
+}
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 let drawing = null;
@@ -83,6 +91,7 @@ function renderBoxes() {
     rect.setAttribute("height", y1 - y0);
     rect.setAttribute("stroke-width", item.id === selectedId ? stroke * 2.5 : stroke);
     rect.setAttribute("class", `box ${item.status}${item.id === selectedId ? " selected" : ""}`);
+    if (item.id !== selectedId) rect.style.stroke = itemColour(item);
     rect.addEventListener("click", () => select(item.id, false));
     const title = document.createElementNS(SVG_NS, "title");
     title.textContent = `#${item.number} ${item.item_class} ${item.tag} – ${item.status}`;
@@ -97,7 +106,10 @@ function renderList() {
   for (const item of drawing.items.filter(visibleInList)) {
     const row = document.createElement("button");
     row.className = `item-row${item.id === selectedId ? " selected" : ""}`;
-    row.innerHTML = `<i class="sw ${item.status}"></i>`;
+    const swatch = document.createElement("i");
+    swatch.className = "sw";
+    swatch.style.background = itemColour(item);
+    row.appendChild(swatch);
     const label = document.createElement("span");
     label.textContent = `#${item.number} ${item.item_class} ${item.tag || "(no tag)"}`;
     const status = document.createElement("span");
