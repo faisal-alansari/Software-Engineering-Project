@@ -1,0 +1,102 @@
+uv run --with pytest-cov pytest -v -rs --cov=pid_scope --cov-report=term   (2026-12-08 19:52, Apple M4 Max; no private inputs)
+Installed 7 packages in 38ms
+============================= test session starts ==============================
+platform darwin -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- <uv temporary environment>/bin/python
+cachedir: .pytest_cache
+rootdir: <project>
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 55 items
+
+tests/core/test_marking_export.py::test_image_upload_marks_include_items_only_coloured_by_class PASSED [  1%]
+tests/core/test_marking_export.py::test_rotated_pdf_page_gets_marks_in_the_right_place PASSED [  3%]
+tests/core/test_marking_export.py::test_marks_land_right_when_page_image_has_another_resolution PASSED [  5%]
+tests/core/test_marking_export.py::test_unresolved_items_block_the_export PASSED [  7%]
+tests/core/test_marking_export.py::test_csv_lists_all_items_without_coordinates PASSED [  9%]
+tests/core/test_marking_export.py::test_missing_page_is_an_error PASSED  [ 10%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines0-MBV21 AA301] PASSED [ 12%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines1-MBV21 CP503] PASSED [ 14%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines2-11MBL10 CT101] PASSED [ 16%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines3-MBQ13 AA001] PASSED [ 18%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines4-MBA51 AP002] PASSED [ 20%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines5-MBV30 AA305] PASSED [ 21%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines6-MBA53 AA152b] PASSED [ 23%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines7-] PASSED        [ 25%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines8-] PASSED        [ 27%]
+tests/core/test_read_tags.py::test_kks_from_lines[lines9-] PASSED        [ 29%]
+tests/core/test_same_as_training.py::test_settings_match_training PASSED [ 30%]
+tests/core/test_same_as_training.py::test_detector_disables_ultralytics_network_features PASSED [ 32%]
+tests/core/test_same_as_training.py::test_tile_positions_match_training[500] PASSED [ 34%]
+tests/core/test_same_as_training.py::test_tile_positions_match_training[1024] PASSED [ 36%]
+tests/core/test_same_as_training.py::test_tile_positions_match_training[1025] PASSED [ 38%]
+tests/core/test_same_as_training.py::test_tile_positions_match_training[3508] PASSED [ 40%]
+tests/core/test_same_as_training.py::test_tile_positions_match_training[4963] PASSED [ 41%]
+tests/core/test_same_as_training.py::test_tile_positions_match_training[7016] PASSED [ 43%]
+tests/core/test_same_as_training.py::test_tile_positions_match_training[18728] PASSED [ 45%]
+tests/core/test_same_as_training.py::test_rescaled_page_matches_training PASSED [ 47%]
+tests/core/test_same_as_training.py::test_merge_keeps_the_whole_box_over_a_cut_copy PASSED [ 49%]
+tests/core/test_same_as_training.py::test_same_tags_as_the_scored_validation_run SKIPPED [ 50%]
+tests/performance/test_speed.py::test_six_users_stay_fast_while_a_drawing_is_processed PASSED [ 52%]
+tests/performance/test_speed.py::test_whole_core_on_a_full_size_page_is_far_below_three_minutes SKIPPED [ 54%]
+tests/web/test_access_and_isolation.py::test_other_session_cannot_see_or_change_a_drawing PASSED [ 56%]
+tests/web/test_access_and_isolation.py::test_access_code_is_required PASSED [ 58%]
+tests/web/test_database_tables.py::test_no_column_uses_a_postgres_system_name PASSED [ 60%]
+tests/web/test_end_to_end.py::test_upload_review_approve_export PASSED   [ 61%]
+tests/web/test_review_and_export.py::test_exclude_keeps_first_status_and_is_logged PASSED [ 63%]
+tests/web/test_review_and_export.py::test_only_include_or_exclude_can_be_set PASSED [ 65%]
+tests/web/test_review_and_export.py::test_typed_tag_keeps_system_reading PASSED [ 67%]
+tests/web/test_review_and_export.py::test_approval_needs_the_missed_tags_check PASSED [ 69%]
+tests/web/test_review_and_export.py::test_no_edits_after_approval_until_reopened PASSED [ 70%]
+tests/web/test_review_and_export.py::test_export_needs_approval PASSED   [ 72%]
+tests/web/test_review_and_export.py::test_export_files_contain_only_visible_items_and_mark_include PASSED [ 74%]
+tests/web/test_upload_and_processing.py::test_upload_is_processed_and_ready_for_review PASSED [ 76%]
+tests/web/test_upload_and_processing.py::test_each_pdf_page_becomes_a_drawing PASSED [ 78%]
+tests/web/test_upload_and_processing.py::test_wrong_file_type_is_rejected PASSED [ 80%]
+tests/web/test_upload_and_processing.py::test_too_large_file_is_rejected PASSED [ 81%]
+tests/web/test_upload_and_processing.py::test_broken_file_is_rejected_and_nothing_is_stored PASSED [ 83%]
+tests/web/test_upload_and_processing.py::test_too_many_pages_are_rejected PASSED [ 85%]
+tests/web/test_upload_and_processing.py::test_one_upload_at_a_time PASSED [ 87%]
+tests/web/test_upload_and_processing.py::test_detector_failure_fails_the_drawing_and_retry_works PASSED [ 89%]
+tests/web/test_upload_and_processing.py::test_unexpected_error_ends_in_failed_drawing_not_a_crash PASSED [ 90%]
+tests/web/test_upload_and_processing.py::test_only_failed_drawings_can_be_retried PASSED [ 92%]
+tests/web/test_upload_and_processing.py::test_restart_marks_interrupted_drawing_failed PASSED [ 94%]
+tests/web/test_upload_and_processing.py::test_delete_my_data_removes_rows_and_files PASSED [ 96%]
+tests/web/test_upload_and_processing.py::test_inactive_sessions_are_deleted PASSED [ 98%]
+
+
+
+
+
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+
+
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.4-final-0 _______________
+
+Name                                   Stmts   Miss  Cover
+----------------------------------------------------------
+src/pid_scope/__init__.py                  0      0   100%
+src/pid_scope/config.py                   36     13    64%
+src/pid_scope/core/__init__.py             0      0   100%
+src/pid_scope/core/detect_tags.py         51      2    96%
+src/pid_scope/core/marking_export.py      55      1    98%
+src/pid_scope/core/models.py              27      3    89%
+src/pid_scope/core/pipeline.py            17      2    88%
+src/pid_scope/core/prepare_image.py       47      7    85%
+src/pid_scope/core/read_tags.py           52      4    92%
+src/pid_scope/web/__init__.py              0      0   100%
+src/pid_scope/web/app.py                  58      1    98%
+src/pid_scope/web/db.py                   80      1    99%
+src/pid_scope/web/drawings.py             83      0   100%
+src/pid_scope/web/files.py                43      4    91%
+src/pid_scope/web/review.py               92      7    92%
+src/pid_scope/web/routes.py              136      8    94%
+src/pid_scope/web/worker.py               84      8    90%
+----------------------------------------------------------
+TOTAL                                    861     61    93%
+=========================== short test summary info ============================
+SKIPPED [1] tests/core/test_same_as_training.py:81: needs all company validation drawings and the model file (excluded from submission)
+SKIPPED [1] tests/performance/test_speed.py:138: needs the model file (not in git)
+================== 53 passed, 2 skipped, 8 warnings in 23.57s ==================

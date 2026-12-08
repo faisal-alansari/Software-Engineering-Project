@@ -1,0 +1,5 @@
+uv run python -m evaluation.baseline_majority   (2026-12-08 19:55)
+validation labels: 402 tags, Control Valve 195, Instrument DCS 207
+rule chosen on validation: every tag is 'Instrument DCS'
+test labels: 406 tags, Control Valve 215, Instrument DCS 191
+baseline on test: right class for 191 of 406 tags (47.0%)
