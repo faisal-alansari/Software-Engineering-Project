@@ -1,0 +1,9 @@
+Security and configuration checks, 2026-12-08 19:54, Apple M4 Max
+
+$ bash run_local.sh --lan      # no ACCESS_CODE or SESSION_SECRET set (no .env file)
+LAN mode requires ACCESS_CODE and SESSION_SECRET in .env.
+exit code: 1
+
+$ uv run ruff check
+All checks passed!
+exit code: 0

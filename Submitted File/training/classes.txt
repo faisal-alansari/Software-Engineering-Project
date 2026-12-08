@@ -1,0 +1,35 @@
+Ball Valve
+Butterfly Valve
+Check Valve
+Compressor
+Control Valve
+Cooler
+Duplex Filter
+Fan
+Filter
+Flexible Hose
+Flow Meter
+Gate Valve
+Globe Valve
+Heat Exchanger
+Heater
+Instrument DCS
+Instrument Field
+Interlock Logic
+Motor
+Needle Valve
+Off-Page Connector
+Orifice Plate
+Plug Valve
+Pressure Regulating Valve
+Pressure Safety Valve
+Pump
+Reducer
+Sight Glass
+Silencer
+Solenoid Valve
+Spectacle Blind
+Strainer
+Tank
+Three-Way Valve
+Vessel

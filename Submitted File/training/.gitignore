@@ -1,0 +1,20 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# Raw drawings: large binaries that are never modified (kept outside git)
+images/
+
+# Regenerable outputs (rebuild with the scripts)
+data/tiles/
+outputs/
+
+# Training: downloaded weights and run results
+models/
+runs/
+# Historical upload bundle for GPU training
+cloud_bundle.tar.gz

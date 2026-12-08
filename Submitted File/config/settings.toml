@@ -1,0 +1,66 @@
+# Settings of the system. Change values here, not in the code.
+
+[image]
+# Resolution used when a PDF page is turned into an image. The training drawings were
+# made from the same PDFs at 300-400 DPI; the detector shrinks every page to the same
+# size anyway, so 300 DPI loses nothing.
+pdf_dpi = 300
+# A few PDFs have huge page sizes. The long side of a page image is capped at this many
+# pixels (the largest training drawing is about 19,000 px wide).
+max_page_px = 20000
+
+[detector]
+# The fine-tuned YOLO11s model (training/, run "fixed"). Relative to the project folder.
+weights = "training/runs/fixed/weights/best.pt"
+# Boxes below this confidence are dropped. 0.25 was chosen on the validation drawings
+# (validation tile analysis: no real tag below 0.85, no false alarm above 0.36): a missed tag is worse than an
+# extra box the user can exclude.
+confidence = 0.25
+# Collect weak tile boxes before merging, exactly as in the scored training run.
+collect_confidence = 0.01
+# Suppress overlapping boxes across both classes within each tile.
+agnostic_nms = true
+# The page is shrunk so its short side is this many pixels (A3 at 300 DPI), never enlarged.
+target_short_side = 3508
+# Tile edge and overlap in pixels of the shrunk page. The overlap is larger than the
+# largest tag (207 px), so every tag is whole in at least one tile.
+tile_size = 1024
+tile_overlap = 256
+# Two boxes are one tag when more than this share of the smaller box lies inside the other.
+merge_overlap = 0.5
+# A box this close (pixels) to an inner tile edge is treated as a cut copy of a tag.
+edge_px = 3
+# Tiles given to the model at once.
+batch_size = 16
+
+[ocr]
+# Read the KKS code inside each found tag (RapidOCR, PP-OCRv5 mobile models).
+# false = tags stay empty and the user types them.
+enabled = true
+# Margin around the tag frame, as a share of the frame width.
+padding = 0.08
+# Each tag is resized to this height range before reading: tiny tags are enlarged,
+# big ones shrunk, so the text is a size the OCR reads well.
+min_height_px = 48
+max_height_px = 160
+
+[export]
+# Mark colour per class (RGB, each value from 0 to 1): the colours of the GT annotations.
+class_colours = { "Control Valve" = [0.0, 0.35, 0.9], "Instrument DCS" = [0.9, 0.2, 0.6] }
+# Colour for any other class.
+default_colour = [0.85, 0.0, 0.0]
+# Line width of a mark, in PDF points (1 point = 1/72 inch).
+mark_width_pt = 2.0
+# Space between the tag frame and its mark, in pixels of the page image.
+mark_padding_px = 8
+
+[web]
+# Website limits. Secrets and local values (database address, access code,
+# data folder) are environment variables, see .env.example.
+max_upload_mb = 20
+# A PDF with more pages is rejected; each page becomes one drawing (FR-02).
+max_pages = 10
+# Data of a session with no activity for this many days is deleted (FR-23).
+retention_days = 7
+# How often the background worker looks for old sessions to delete, in seconds.
+cleanup_interval_seconds = 3600

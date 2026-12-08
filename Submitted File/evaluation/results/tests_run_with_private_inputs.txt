@@ -1,0 +1,73 @@
+uv run pytest -v -s -rs  (with the private model and drawings present; 2026-12-08 19:53, Apple M4 Max)
+============================= test session starts ==============================
+platform darwin -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- <project>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <project>
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 55 items
+tests/core/test_marking_export.py::test_image_upload_marks_include_items_only_coloured_by_class PASSED
+tests/core/test_marking_export.py::test_rotated_pdf_page_gets_marks_in_the_right_place PASSED
+tests/core/test_marking_export.py::test_marks_land_right_when_page_image_has_another_resolution PASSED
+tests/core/test_marking_export.py::test_unresolved_items_block_the_export PASSED
+tests/core/test_marking_export.py::test_csv_lists_all_items_without_coordinates PASSED
+tests/core/test_marking_export.py::test_missing_page_is_an_error PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines0-MBV21 AA301] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines1-MBV21 CP503] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines2-11MBL10 CT101] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines3-MBQ13 AA001] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines4-MBA51 AP002] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines5-MBV30 AA305] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines6-MBA53 AA152b] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines7-] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines8-] PASSED
+tests/core/test_read_tags.py::test_kks_from_lines[lines9-] PASSED
+tests/core/test_same_as_training.py::test_settings_match_training PASSED
+tests/core/test_same_as_training.py::test_detector_disables_ultralytics_network_features PASSED
+tests/core/test_same_as_training.py::test_tile_positions_match_training[500] PASSED
+tests/core/test_same_as_training.py::test_tile_positions_match_training[1024] PASSED
+tests/core/test_same_as_training.py::test_tile_positions_match_training[1025] PASSED
+tests/core/test_same_as_training.py::test_tile_positions_match_training[3508] PASSED
+tests/core/test_same_as_training.py::test_tile_positions_match_training[4963] PASSED
+tests/core/test_same_as_training.py::test_tile_positions_match_training[7016] PASSED
+tests/core/test_same_as_training.py::test_tile_positions_match_training[18728] PASSED
+tests/core/test_same_as_training.py::test_rescaled_page_matches_training PASSED
+tests/core/test_same_as_training.py::test_merge_keeps_the_whole_box_over_a_cut_copy PASSED
+tests/core/test_same_as_training.py::test_same_tags_as_the_scored_validation_run PASSED
+tests/performance/test_speed.py::test_six_users_stay_fast_while_a_drawing_is_processed 
+198 actions by 6 users: median 0.009 s, p95 0.618 s, slowest 1.246 s
+PASSED
+tests/performance/test_speed.py::test_whole_core_on_a_full_size_page_is_far_below_three_minutes 
+whole core on a 9934x7016 page: 0 tags, 0.64 s
+PASSED
+tests/web/test_access_and_isolation.py::test_other_session_cannot_see_or_change_a_drawing PASSED
+tests/web/test_access_and_isolation.py::test_access_code_is_required PASSED
+tests/web/test_database_tables.py::test_no_column_uses_a_postgres_system_name PASSED
+tests/web/test_end_to_end.py::test_upload_review_approve_export PASSED
+tests/web/test_review_and_export.py::test_exclude_keeps_first_status_and_is_logged PASSED
+tests/web/test_review_and_export.py::test_only_include_or_exclude_can_be_set PASSED
+tests/web/test_review_and_export.py::test_typed_tag_keeps_system_reading PASSED
+tests/web/test_review_and_export.py::test_approval_needs_the_missed_tags_check PASSED
+tests/web/test_review_and_export.py::test_no_edits_after_approval_until_reopened PASSED
+tests/web/test_review_and_export.py::test_export_needs_approval PASSED
+tests/web/test_review_and_export.py::test_export_files_contain_only_visible_items_and_mark_include PASSED
+tests/web/test_upload_and_processing.py::test_upload_is_processed_and_ready_for_review PASSED
+tests/web/test_upload_and_processing.py::test_each_pdf_page_becomes_a_drawing PASSED
+tests/web/test_upload_and_processing.py::test_wrong_file_type_is_rejected PASSED
+tests/web/test_upload_and_processing.py::test_too_large_file_is_rejected PASSED
+tests/web/test_upload_and_processing.py::test_broken_file_is_rejected_and_nothing_is_stored WARNING ⚠️ [31m[1mrequirements:[0m Ultralytics requirement ['pi-heif'] not found, AutoUpdate disabled by YOLO_AUTOINSTALL=False
+PASSED
+tests/web/test_upload_and_processing.py::test_too_many_pages_are_rejected PASSED
+tests/web/test_upload_and_processing.py::test_one_upload_at_a_time PASSED
+tests/web/test_upload_and_processing.py::test_detector_failure_fails_the_drawing_and_retry_works PASSED
+tests/web/test_upload_and_processing.py::test_unexpected_error_ends_in_failed_drawing_not_a_crash PASSED
+tests/web/test_upload_and_processing.py::test_only_failed_drawings_can_be_retried PASSED
+tests/web/test_upload_and_processing.py::test_restart_marks_interrupted_drawing_failed PASSED
+tests/web/test_upload_and_processing.py::test_delete_my_data_removes_rows_and_files PASSED
+tests/web/test_upload_and_processing.py::test_inactive_sessions_are_deleted PASSED
+tests/web/test_upload_and_processing.py::test_missing_model_file_fails_the_drawing_with_a_clear_message PASSED
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 55 passed, 6 warnings in 26.75s ========================

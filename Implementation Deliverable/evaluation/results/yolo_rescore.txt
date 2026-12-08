@@ -1,0 +1,47 @@
+val: 8 whole drawings | saved predictions of model 'fixed' | threshold 0.25
+
+task | tags | correct | mix-ups | false alarms | missed
+  14 |    9 |       9 |       0 |            0 |      0
+  30 |   65 |      65 |       0 |            1 |      0
+  31 |   16 |      16 |       0 |            0 |      0
+  33 |   33 |      33 |       0 |            0 |      0
+  34 |   44 |      44 |       0 |            0 |      0
+  35 |  123 |     123 |       0 |            0 |      0
+  36 |   92 |      92 |       0 |            1 |      0
+  47 |   20 |      20 |       0 |            0 |      0
+all  |  402 |     402 |       0 |            2 |      0
+
+precision 0.9950 | recall 1.0000  (a match needs the right class)
+any class: found 100.0% of tags | 99.5% of boxes are tags | correct class 100.0% of found tags
+
+per tier | drawings | tags | correct | mix-ups | false alarms | missed
+high     |        2 |  215 |     215 |       0 |            1 |      0
+medium   |        3 |  142 |     142 |       0 |            1 |      0
+low      |        3 |   45 |      45 |       0 |            0 |      0
+Control Valve   AP50 1.0000 | AP50-95 0.9885
+Instrument DCS  AP50 1.0000 | AP50-95 0.9933
+all             mAP50 1.0000 | mAP50-95 0.9909
+
+test: 7 whole drawings | saved predictions of model 'fixed' | threshold 0.25
+
+task | tags | correct | mix-ups | false alarms | missed
+   2 |   26 |      26 |       0 |            1 |      0
+   3 |   68 |      68 |       0 |            0 |      0
+  20 |   96 |      96 |       0 |            1 |      0
+  21 |   71 |      71 |       0 |            1 |      0
+  22 |    3 |       3 |       0 |            0 |      0
+  39 |   46 |      33 |       0 |           14 |     13
+  45 |   96 |      65 |      31 |           10 |      0
+all  |  406 |     362 |      31 |           27 |     13
+
+precision 0.8619 | recall 0.8916  (a match needs the right class)
+any class: found 96.8% of tags | 93.6% of boxes are tags | correct class 92.1% of found tags
+
+per tier | drawings | tags | correct | mix-ups | false alarms | missed
+high     |        2 |  192 |     161 |      31 |           11 |      0
+medium   |        3 |  185 |     172 |       0 |           15 |     13
+low      |        2 |   29 |      29 |       0 |            1 |      0
+Control Valve   AP50 0.9055 | AP50-95 0.7753
+Instrument DCS  AP50 0.8570 | AP50-95 0.6713
+all             mAP50 0.8813 | mAP50-95 0.7233
+
